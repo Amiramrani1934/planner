@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.7">
+<meta name="app-version" content="2.8">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,9 +55,12 @@ html[dir="ltr"] .help-tip:hover::after{right:auto;left:50%;transform:translateX(
 .auth-tab.active{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
 .auth-err{color:#e11d48;font-size:12px;font-weight:800;margin-bottom:10px;display:none;background:#fff1f2;padding:8px 10px;border-radius:10px}
 .auth-ok{color:#059669;font-size:12px;font-weight:800;margin-bottom:10px;display:none;background:#ecfdf5;padding:8px 10px;border-radius:10px}
-.words-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:#f8fafc;border:1.5px dashed #6366f1;border-radius:12px;padding:10px;margin-bottom:10px;direction:ltr}
-.word-chip{background:#eef2ff;color:#1e1b4b;border:1px solid #c7d2fe;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
-.word-chip b{color:#4f46e5;margin-right:6px}
+.words-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--surface-2);border:1.5px dashed var(--primary);border-radius:12px;padding:10px;margin-bottom:10px;direction:ltr}
+.auth-card .words-grid{background:#f8fafc;border-color:#6366f1}
+.word-chip{background:color-mix(in srgb,var(--primary) 12%,var(--surface-solid));color:var(--text);border:1px solid color-mix(in srgb,var(--primary) 30%,var(--border));border-radius:8px;padding:6px 9px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}
+.auth-card .word-chip{background:#eef2ff;color:#1e1b4b;border-color:#c7d2fe}
+.word-chip b{color:var(--primary);margin-right:6px}
+.auth-card .word-chip b{color:#4f46e5}
 .challenge-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;direction:ltr}
 .challenge-num{min-width:44px;text-align:center;background:#ede9fe;color:#4f46e5;font-weight:900;font-size:12px;padding:7px 8px;border-radius:9px;border:1px solid #c4b5fd}
 .challenge-row input{flex:1;padding:7px 10px;border-radius:9px;border:1.5px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;text-align:left}
@@ -82,7 +85,8 @@ html[dir="ltr"] .help-tip:hover::after{right:auto;left:50%;transform:translateX(
 html[dir="ltr"] .drawer{right:auto;left:-320px;box-shadow:12px 0 40px rgba(0,0,0,.3)}
 html[dir="ltr"] .drawer.open{left:0}
 .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:2px}
-.drawer-user{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.drawer-user{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:9px 12px;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;cursor:pointer}
+.drawer-user:hover{border-color:var(--primary)}
 .drawer-sep{border:none;border-top:1px dashed var(--border);margin:4px 0}
 .drawer-item{width:100%;text-align:start;padding:10px 13px;border-radius:12px;background:var(--surface-2);color:var(--text);font-weight:800;font-size:12.5px;border:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .drawer-item:hover{background:var(--primary);color:#fff;border-color:transparent}
@@ -262,24 +266,20 @@ th{background:var(--surface-2);font-weight:800}
             <option value="art">هنر / زبان / آزاد</option>
           </select>
         </div>
-        <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:4px" data-i18n="regWordsTitle">۱۰ کلمه بازیابی اختصاصی حساب شما (با بزرگی و کوچکی حروف ذخیره می‌شود):</div>
+        <div style="font-size:11.5px;font-weight:800;color:#475569;margin-bottom:4px" data-i18n="regWordsTitle">۱۰ کلمه بازیابی حساب شما (حتماً یادداشت کنید؛ در صفحه بازیابی نمایش داده نمی‌شوند):</div>
         <div class="words-grid" id="regWordsGrid"></div>
       </div>
       <button class="btn-sm btn-log" style="width:100%;padding:11px;font-size:14px" id="authSubmitBtn" onclick="submitAuth()" data-i18n="enterBtn">ورود به پلنر</button>
     </div>
 
-    <!-- 10-Word Indexed Recovery Form -->
+    <!-- 10-Word Indexed Recovery Form (Words Hidden During Recovery) -->
     <div id="authRecoverForm" style="display:none">
       <div class="rec-guide-box" data-i18n="recGuide">
-        💡 راهنما: نام کاربری را وارد کن تا ۱۰ کلمه انگلیسی حساب نمایش داده شود؛ سپس کلمه متناظر با هر ۵ شماره خواسته ‌شده را دقیقاً جلوی همان شماره بنویس. این بررسی به <b>بزرگی و کوچکی حروف</b> حساس است.
+        💡 راهنما: نام کاربری را وارد کن؛ ۵ شماره از لیست ۱۰ کلمه‌ای حساب شما انتخاب می‌شود. کلمه متناظر با هر شماره را دقیقاً جلوی همان شماره بنویس. این بررسی به بزرگی و کوچکی حروف حساس است و کلمات برای امنیت نمایش داده نمی‌شوند.
       </div>
-      <div class="field" style="margin-bottom:8px">
+      <div class="field" style="margin-bottom:10px">
         <label data-i18n="username">نام کاربری فعلی</label>
         <input id="recUser" placeholder="amir" oninput="loadRecoveryChallenge()">
-      </div>
-      <div id="recWordsPreviewWrap" style="display:none;margin-bottom:8px">
-        <div style="font-size:11px;font-weight:800;color:#475569;margin-bottom:4px" data-i18n="recAllWordsLbl">۱۰ کلمه انگلیسی حساب شما:</div>
-        <div class="words-grid" id="recAllWordsGrid"></div>
       </div>
       <div style="font-size:12px;font-weight:800;color:#1e293b;margin-bottom:6px" data-i18n="recAsk5Lbl">کلمات ۵ شماره زیر را دقیقاً جلوی شماره خودش وارد کنید:</div>
       <div id="recChallengeRows"></div>
@@ -310,9 +310,10 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.7</small></div>
+    <div class="drawer-user" onclick="toggleDrawer(false);openAccountInfoModal()" title="Account Info"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.75">🔑 v2.8</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
+    <button class="drawer-item" onclick="toggleDrawer(false);openAccountInfoModal()"><span>🔑 اطلاعات حساب و کلمات بازیابی</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openBackupModal()"><span data-i18n="backupMenu">☁️ وضعیت ابری و پشتیبان</span><span>›</span></button>
     <hr class="drawer-sep">
@@ -568,10 +569,27 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
+<!-- MODAL 6: ACCOUNT INFO & RECOVERY WORDS -->
+<div class="modal-backdrop" id="accountInfoModal">
+  <div class="modal">
+    <div class="modal-head"><h3>🔑 اطلاعات حساب کاربری</h3><button class="btn-sm btn-outline" onclick="closeAccountInfoModal()">✕</button></div>
+    <div class="guide-item">
+      <b>نام کاربری فعال</b>
+      <span id="accInfoUsername" style="font-weight:900;font-size:14px;direction:ltr;display:inline-block"></span>
+    </div>
+    <div style="font-size:12px;font-weight:800;margin-bottom:6px">۱۰ کلمه بازیابی اختصاصی شما (حساس به بزرگی و کوچکی حروف):</div>
+    <div class="words-grid" id="accInfoWordsGrid"></div>
+    <div class="chip-row" style="margin-top:8px">
+      <button class="btn-sm btn-log" onclick="copyAccountWords()">📋 کپی کلمات</button>
+      <button class="btn-sm btn-outline" onclick="closeAccountInfoModal()">بستن</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.7';
+const APP_VERSION='2.8';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -612,9 +630,9 @@ const I18N={
   fa:{
     appBrand:'پلنر هوشمند درسی',authSub:'با حساب شخصی خودت وارد شو تا داده‌هایت در هر دستگاهی در دسترس باشد',
     login:'🔑 ورود',register:'✨ ثبت‌نام',recover:'🛟 بازیابی',username:'نام کاربری',password:'رمز عبور',
-    chooseMajor:'انتخاب رشته',regWordsTitle:'۱۰ کلمه بازیابی حساب شما (با بزرگی و کوچکی حروف ذخیره می‌شود):',
-    recGuide:'💡 راهنما: نام کاربری را وارد کن تا ۱۰ کلمه انگلیسی حساب نمایش داده شود؛ سپس کلمه متناظر با هر ۵ شماره خواسته ‌شده را دقیقاً جلوی همان شماره بنویس. این بررسی به بزرگی و کوچکی حروف حساس است.',
-    recAllWordsLbl:'۱۰ کلمه انگلیسی حساب شما:',recAsk5Lbl:'کلمات ۵ شماره زیر را دقیقاً جلوی شماره خودش وارد کنید:',
+    chooseMajor:'انتخاب رشته',regWordsTitle:'۱۰ کلمه بازیابی حساب شما (حتماً یادداشت کنید؛ در صفحه بازیابی نمایش داده نمی‌شوند):',
+    recGuide:'💡 راهنما: نام کاربری را وارد کن؛ ۵ شماره از لیست ۱۰ کلمه‌ای حساب شما انتخاب می‌شود. کلمه متناظر با هر شماره را دقیقاً جلوی همان شماره بنویس. این بررسی به بزرگی و کوچکی حروف حساس است و کلمات برای امنیت نمایش داده نمی‌شوند.',
+    recAsk5Lbl:'کلمات ۵ شماره زیر را دقیقاً جلوی شماره خودش وارد کنید:',
     newUserLbl:'نام کاربری جدید (اختیاری)',newPassLbl:'رمز عبور جدید',
     recBtn:'🔄 تأیید کلمات و ریست حساب',enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',menuTitle:'☰ منو',
     addSlot:'➕ افزودن پارت جدید',addShort:'➕ پارت جدید',settingsMenu:'🎨 شخصی‌سازی و رشته',
@@ -646,9 +664,9 @@ const I18N={
   en:{
     appBrand:'Smart Study Planner',authSub:'Sign in to access your personal data across all devices',
     login:'🔑 Login',register:'✨ Register',recover:'🛟 Recover',username:'Username',password:'Password',
-    chooseMajor:'Study Track',regWordsTitle:'Your 10 account recovery words (case-sensitive):',
-    recGuide:'💡 Guide: Enter your username to load the 10 words, then type the exact word for each of the 5 numbered prompts. Matching is strictly case-sensitive.',
-    recAllWordsLbl:'Your 10 English recovery words:',recAsk5Lbl:'Enter the exact word next to each of the 5 numbers:',
+    chooseMajor:'Study Track',regWordsTitle:'Your 10 account recovery words (save them; hidden on recovery screen):',
+    recGuide:'💡 Guide: Enter your username to generate 5 numbered prompts from your 10 words. Type the exact word next to each number. Matching is strictly case-sensitive and words are hidden for security.',
+    recAsk5Lbl:'Enter the exact word next to each of the 5 numbers:',
     newUserLbl:'New Username (optional)',newPassLbl:'New Password',
     recBtn:'🔄 Verify Words & Reset Account',enterBtn:'Sign In',regBtn:'Create Account',menuTitle:'☰ Menu',
     addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Subjects',
@@ -809,7 +827,7 @@ async function checkForUpdates(manual=false){
 function applyAppUpdate(){if('caches' in window)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));location.replace(location.pathname+'?u='+Date.now())}
 
 let authMode='login',authLang='fa',currentUser=null,appState=null,activeTimer=null;
-let regWords=[],activeRecoveryUser='',activeRecoveryWords=[],challengeIndices=[];
+let regWords=[],activeRecoveryUser='',challengeIndices=[];
 let selectedWeek='all',selectedDate='all',selectedSubject='all',mistakeFilter='all';
 let quoteIndex=new Date().getDate()%4,timerInterval=null,lastShiftSnapshot=null;
 let atomicOffsetMs=0,atomicSynced=false,clockInterval=null;
@@ -836,7 +854,7 @@ function userTimerKey(u){return'konkoor_1406_timer_'+u}
 function renderRegWords(){
   if(!regWords.length)regWords=generateTenRandomWords();
   const g=document.getElementById('regWordsGrid');
-  if(g)g.innerHTML=regWords.map((w,i)=>`<div class="word-chip"><span><b>#${i+1}</b>${w}</span></div>`).join('');
+  if(g)g.innerHTML=regWords.map((w,i)=>`<div class="word-chip"><span><b>#${i+1}</b>${esc(w)}</span></div>`).join('');
 }
 
 function setAuthMode(m){
@@ -909,39 +927,17 @@ async function submitAuth(){
   }
 }
 
-async function loadRecoveryChallenge(){
+function loadRecoveryChallenge(){
   const u=(document.getElementById('recUser')?.value||'').trim().toLowerCase();
-  const users=getUsers();
-  let rec=users[u]||null;
-  const dbUrl=getCloudUrl();
-  if(!rec&&u&&dbUrl&&navigator.onLine){
-    try{
-      const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
-      if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}
-    }catch(e){}
-  }
-
-  const prevWrap=document.getElementById('recWordsPreviewWrap');
-  const prevGrid=document.getElementById('recAllWordsGrid');
-  if(rec && Array.isArray(rec.words) && rec.words.length===10){
+  if(activeRecoveryUser !== u || !challengeIndices.length){
     activeRecoveryUser=u;
-    activeRecoveryWords=[...rec.words];
-    if(users[u])users[u].words=activeRecoveryWords;
-    saveUsers(users);
-    prevWrap.style.display='block';
-    prevGrid.innerHTML=activeRecoveryWords.map((w,i)=>`<div class="word-chip"><span><b>#${i+1}</b>${w}</span></div>`).join('');
-  }else{
-    activeRecoveryUser=u;
-    activeRecoveryWords=[];
-    prevWrap.style.display='none';
+    const idxs=[0,1,2,3,4,5,6,7,8,9];
+    for(let i=idxs.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [idxs[i],idxs[j]]=[idxs[j],idxs[i]];
+    }
+    challengeIndices=idxs.slice(0,5).sort((a,b)=>a-b);
   }
-
-  const idxs=[0,1,2,3,4,5,6,7,8,9];
-  for(let i=idxs.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [idxs[i],idxs[j]]=[idxs[j],idxs[i]];
-  }
-  challengeIndices=idxs.slice(0,5).sort((a,b)=>a-b);
 
   document.getElementById('recChallengeRows').innerHTML=challengeIndices.map((idx,pos)=>`
     <div class="challenge-row">
@@ -964,7 +960,7 @@ async function recoverAccount(){
     const users=getUsers();
     let rec=users[u]||null;
     const dbUrl=getCloudUrl();
-    if(!rec&&dbUrl&&navigator.onLine){
+    if(!rec&&u&&dbUrl&&navigator.onLine){
       try{
         const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
         if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}
@@ -972,14 +968,12 @@ async function recoverAccount(){
     }
 
     if(!rec || !Array.isArray(rec.words) || rec.words.length!==10){
-      const localNames=Object.keys(users);
-      const extra=localNames.length?` (${lang()==='en'?'Saved accounts':'حساب‌های ثبت‌شده'}: ${localNames.join(' , ')})`:'';
-      showAuthErr((lang()==='en'?'Account or 10-word list not found':'حساب یا لیست ۱۰ کلمه‌ای برای این نام کاربری یافت نشد')+extra);
+      showAuthErr(lang()==='en'?'Account not found or no recovery words stored':'حساب کاربری یا کلمات بازیابی برای این نام کاربری یافت نشد');
       return;
     }
 
-    if(!challengeIndices.length || activeRecoveryUser!==u){
-      await loadRecoveryChallenge();
+    if(!challengeIndices.length){
+      loadRecoveryChallenge();
       showAuthErr(lang()==='en'?'Please fill in the 5 numbered word boxes':'لطفاً ۵ کلمه شماره‌گذاری‌شده را وارد کنید');
       return;
     }
@@ -990,7 +984,7 @@ async function recoverAccount(){
       const enteredWord=(document.getElementById(`recWordInput_${pos}`)?.value||'').trim();
       if(enteredWord !== expectedWord){
         showAuthErr(lang()==='en'
-          ?`Word for #${targetIdx+1} is incorrect (check uppercase/lowercase). Reset denied.`
+          ?`Word for #${targetIdx+1} is incorrect (case-sensitive). Reset denied.`
           :`کلمه جلوی شماره #${targetIdx+1} اشتباه است (به بزرگی و کوچکی حروف دقت کن). امکان ریست وجود ندارد.`);
         return;
       }
@@ -1030,14 +1024,41 @@ async function recoverAccount(){
       }catch(e){}
     }
 
+    challengeIndices=[];
     showAuthOk(lang()==='en'
-      ?`Verified! Account "${newU}" updated with new password & fresh 10 words.`
-      :`تأیید شد! حساب «${newU}» با رمز جدید و لیست ۱۰ کلمه‌ای تازه به‌روزرسانی شد. اکنون وارد شوید.`);
+      ?`Verified! Account "${newU}" updated with new password.`
+      :`تأیید شد! حساب «${newU}» با رمز جدید به‌روزرسانی شد. اکنون می‌توانید وارد شوید.`);
     document.getElementById('authUser').value=newU;
     document.getElementById('authPass').value=np;
   }catch(err){
     showAuthErr('خطا در بازیابی: '+err.message);
   }
+}
+
+function openAccountInfoModal(){
+  if(!currentUser)return;
+  const users=getUsers();
+  let rec=users[currentUser]||null;
+  if(!rec || !Array.isArray(rec.words) || rec.words.length!==10){
+    const freshWords=generateTenRandomWords();
+    rec={pass:rec?.pass||'',words:freshWords,created:rec?.created||Date.now()};
+    users[currentUser]=rec;
+    saveUsers(users);
+    const dbUrl=getCloudUrl();
+    if(dbUrl&&navigator.onLine){
+      fetch(`${dbUrl}/users/${encodeURIComponent(currentUser)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).catch(()=>{});
+    }
+  }
+  document.getElementById('accInfoUsername').textContent=currentUser;
+  document.getElementById('accInfoWordsGrid').innerHTML=rec.words.map((w,i)=>`<div class="word-chip"><span><b>#${i+1}</b>${esc(w)}</span></div>`).join('');
+  document.getElementById('accountInfoModal').classList.add('open');
+}
+function closeAccountInfoModal(){document.getElementById('accountInfoModal').classList.remove('open')}
+function copyAccountWords(){
+  const rec=getUsers()[currentUser];
+  if(!rec||!Array.isArray(rec.words))return;
+  const txt=`Username: ${currentUser}\n`+rec.words.map((w,i)=>`#${i+1}: ${w}`).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>showToast('📋 کلمات بازیابی کپی شد'));
 }
 
 function createFreshState(username,major='tajrobi'){
@@ -1336,7 +1357,7 @@ function closeSettingsModal(){document.getElementById('settingsModal').classList
 function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=Math.max(1,Number(document.getElementById('setDailyGoal').value)||10);appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
 function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>☁️ دسترسی در همه حالت‌ها</b>با یک نام کاربری و رمز عبور وارد شو تا داده‌هایت در وب، ویندوز و اندروید همگام و محفوظ بماند.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد و روز هفته به‌صورت تقویمی تشخیص داده می‌شود.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>🔑 کلمات بازیابی حساب</b>در بخش «اطلاعات حساب و کلمات بازیابی» ۱۰ کلمه اختصاصی حساب شما ذخیره است؛ هنگام بازیابی باید کلمات ۵ شماره خواسته ‌شده را دقیقاً با رعایت بزرگی و کوچکی حروف وارد کنید.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد و روز هفته به‌صورت تقویمی تشخیص داده می‌شود.</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function renderDashboard(){
