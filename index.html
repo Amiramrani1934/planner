@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.4">
+<meta name="app-version" content="2.5">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,11 +49,12 @@ button:active{transform:scale(.96)}
 html[dir="ltr"] .help-tip:hover::after{right:auto;left:50%;transform:translateX(-50%)}
 
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 20%,#4f46e5 0%,#1e1b4b 45%,#0f172a 100%)}
-.auth-card{background:rgba(255,255,255,.96);color:#0f172a;border-radius:24px;padding:26px;max-width:430px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.auth-tabs{display:flex;gap:8px;background:#f1f5f9;padding:6px;border-radius:14px;margin:14px 0}
-.auth-tab{flex:1;padding:9px;border-radius:10px;font-weight:800;background:transparent;color:#475569}
+.auth-card{background:rgba(255,255,255,.96);color:#0f172a;border-radius:24px;padding:26px;max-width:440px;width:100%;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.auth-tabs{display:flex;gap:6px;background:#f1f5f9;padding:6px;border-radius:14px;margin:14px 0}
+.auth-tab{flex:1;padding:8px 6px;border-radius:10px;font-weight:800;font-size:12px;background:transparent;color:#475569}
 .auth-tab.active{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
 .auth-err{color:#e11d48;font-size:12px;font-weight:800;margin-bottom:10px;display:none;background:#fff1f2;padding:8px 10px;border-radius:10px}
+.auth-ok{color:#059669;font-size:12px;font-weight:800;margin-bottom:10px;display:none;background:#ecfdf5;padding:8px 10px;border-radius:10px}
 
 .header{background:var(--header-grad);color:#fff;padding:14px 20px;box-shadow:0 12px 32px -6px rgba(15,23,42,.35);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
 .header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -236,21 +237,37 @@ th{background:var(--surface-2);font-weight:800}
     <div class="auth-tabs">
       <button class="auth-tab active" id="tabAuthLogin" onclick="setAuthMode('login')" data-i18n="login">🔑 ورود</button>
       <button class="auth-tab" id="tabAuthReg" onclick="setAuthMode('register')" data-i18n="register">✨ ثبت‌نام</button>
+      <button class="auth-tab" id="tabAuthRec" onclick="setAuthMode('recover')" data-i18n="recover">🛟 بازیابی</button>
     </div>
     <div class="auth-err" id="authErr"></div>
-    <div class="field" style="margin-bottom:10px"><label data-i18n="username">نام کاربری</label><input id="authUser" placeholder="amir"></div>
-    <div class="field" style="margin-bottom:12px"><label data-i18n="password">رمز عبور</label><input id="authPass" type="password" placeholder="••••"></div>
-    <div id="regExtraWrap" style="display:none;margin-bottom:12px">
-      <div class="field"><label data-i18n="chooseMajor">انتخاب رشته</label>
-        <select id="regMajor">
-          <option value="tajrobi">تجربی (زیست، شیمی، ریاضی، فیزیک)</option>
-          <option value="riyazi">ریاضی (حسابان، هندسه، فیزیک، شیمی)</option>
-          <option value="ensani">انسانی (ادبیات، عربی، فلسفه، اقتصاد)</option>
-          <option value="art">هنر / زبان / آزاد</option>
-        </select>
+    <div class="auth-ok" id="authOk"></div>
+
+    <!-- Login & Register Form -->
+    <div id="authMainForm">
+      <div class="field" style="margin-bottom:10px"><label data-i18n="username">نام کاربری</label><input id="authUser" placeholder="amir"></div>
+      <div class="field" style="margin-bottom:12px"><label data-i18n="password">رمز عبور</label><input id="authPass" type="password" placeholder="••••"></div>
+      <div id="regExtraWrap" style="display:none;margin-bottom:12px">
+        <div class="field" style="margin-bottom:8px"><label data-i18n="chooseMajor">انتخاب رشته</label>
+          <select id="regMajor">
+            <option value="tajrobi">تجربی (زیست، شیمی، ریاضی، فیزیک)</option>
+            <option value="riyazi">ریاضی (حسابان، هندسه، فیزیک، شیمی)</option>
+            <option value="ensani">انسانی (ادبیات، عربی، فلسفه، اقتصاد)</option>
+            <option value="art">هنر / زبان / آزاد</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="secHintLbl">کد یا کلمه بازیابی (اختیاری؛ برای ریست رمز)</label><input id="regSecHint" placeholder="مثلاً نام حیوان خانگی یا عدد دلخواه"></div>
       </div>
+      <button class="btn-sm btn-log" style="width:100%;padding:11px;font-size:14px" id="authSubmitBtn" onclick="submitAuth()" data-i18n="enterBtn">ورود به پلنر</button>
     </div>
-    <button class="btn-sm btn-log" style="width:100%;padding:11px;font-size:14px" id="authSubmitBtn" onclick="submitAuth()" data-i18n="enterBtn">ورود به پلنر</button>
+
+    <!-- Account Recovery Form -->
+    <div id="authRecoverForm" style="display:none">
+      <p style="font-size:12px;color:#475569;margin-bottom:10px" data-i18n="recDesc">نام کاربری خود را وارد کنید تا حساب بررسی و رمز عبور جدید تنظیم شود:</p>
+      <div class="field" style="margin-bottom:10px"><label data-i18n="username">نام کاربری</label><input id="recUser" placeholder="amir"></div>
+      <div class="field" style="margin-bottom:10px"><label data-i18n="secHintCheckLbl">کد / کلمه بازیابی (اگر موقع ثبت‌نام وارد کرده‌اید)</label><input id="recHint" placeholder="اختیاری"></div>
+      <div class="field" style="margin-bottom:12px"><label data-i18n="newPassLbl">رمز عبور جدید</label><input id="recNewPass" type="password" placeholder="حداقل ۴ کاراکتر"></div>
+      <button class="btn-sm btn-start" style="width:100%;padding:11px;font-size:14px" onclick="recoverAccount()" data-i18n="recBtn">🔄 بازیابی و تنظیم رمز جدید</button>
+    </div>
   </div>
 </section>
 
@@ -272,7 +289,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.4</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.5</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
@@ -533,7 +550,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.4';
+const APP_VERSION='2.5';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -554,8 +571,11 @@ async function installPWA(){
 const I18N={
   fa:{
     appBrand:'پلنر هوشمند درسی',authSub:'با حساب شخصی خودت وارد شو تا داده‌هایت در هر دستگاهی در دسترس باشد',
-    login:'🔑 ورود',register:'✨ ثبت‌نام',username:'نام کاربری',password:'رمز عبور',chooseMajor:'انتخاب رشته',
-    enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',menuTitle:'☰ منو',
+    login:'🔑 ورود',register:'✨ ثبت‌نام',recover:'🛟 بازیابی',username:'نام کاربری',password:'رمز عبور',
+    chooseMajor:'انتخاب رشته',secHintLbl:'کد یا کلمه بازیابی (اختیاری؛ برای ریست رمز)',
+    recDesc:'نام کاربری خود را وارد کنید تا حساب بررسی و رمز عبور جدید تنظیم شود:',
+    secHintCheckLbl:'کد / کلمه بازیابی (اگر موقع ثبت‌نام وارد کرده‌اید)',newPassLbl:'رمز عبور جدید',
+    recBtn:'🔄 بازیابی و تنظیم رمز جدید',enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',menuTitle:'☰ منو',
     addSlot:'➕ افزودن پارت جدید',addShort:'➕ پارت جدید',settingsMenu:'🎨 شخصی‌سازی و رشته',
     guideMenu:'📖 راهنما',backupMenu:'☁️ وضعیت ابری و پشتیبان',checkUpd:'🔄 بررسی آپدیت',logoutMenu:'🚪 خروج از حساب',
     pause:'⏸ توقف',resume:'▶ ادامه',stopSave:'⏹ پایان و ثبت',cancel:'انصراف',save:'💾 ذخیره',
@@ -575,7 +595,7 @@ const I18N={
     backupDesc:'علاوه بر ذخیره ابری خودکار، می‌توانید نسخه پشتیبان JSON را دانلود و در هر زمان بازیابی کنید:',
     dlBackup:'⬇️ دانلود پشتیبان (JSON)',ulBackup:'⬆️ بازیابی از فایل',online:'آنلاین',offline:'آفلاین',
     allWeeks:'همه هفته‌ها',allDays:'همه روزها',allSubj:'🎨 همه درس‌ها',nowActive:'🔥 الان دقیقاً نوبت این کاره',
-    nowFree:'☕ تایم آزاد / بین پارت‌ها',startNow:'▶ شروع تایمر همین پارت',logBtn:'📝 ثبت عملکرد',editBtn:'✏️ ویرایش',timerBtn:'▶ تایمر',
+    nowFree:'☕ تایم آزاد / بدون پارت فعال',startNow:'▶ شروع تایمر همین پارت',logBtn:'📝 ثبت عملکرد',editBtn:'✏️ ویرایش',timerBtn:'▶ تایمر',
     restLabel:'استراحت',
     tipAutoShift:'اگر یک پارت بیشتر یا کمتر طول بکشد، ساعات پارت‌های بعدی همان روز خودکار جابه‌جا می‌شوند.',
     tipMistakes:'ایراداتی که در بخش ثبت عملکرد می‌نویسی خودکار اینجا جمع می‌شوند.',
@@ -584,8 +604,11 @@ const I18N={
   },
   en:{
     appBrand:'Smart Study Planner',authSub:'Sign in to access your personal data across all devices',
-    login:'🔑 Login',register:'✨ Register',username:'Username',password:'Password',chooseMajor:'Study Track',
-    enterBtn:'Sign In',regBtn:'Create Account',menuTitle:'☰ Menu',
+    login:'🔑 Login',register:'✨ Register',recover:'🛟 Recover',username:'Username',password:'Password',
+    chooseMajor:'Study Track',secHintLbl:'Recovery code / word (optional; for password reset)',
+    recDesc:'Enter your username to verify the account and set a new password:',
+    secHintCheckLbl:'Recovery code / word (if set during registration)',newPassLbl:'New Password',
+    recBtn:'🔄 Recover & Set New Password',enterBtn:'Sign In',regBtn:'Create Account',menuTitle:'☰ Menu',
     addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Subjects',
     guideMenu:'📖 Guide',backupMenu:'☁️ Cloud & Backup',checkUpd:'🔄 Check Updates',logoutMenu:'🚪 Logout',
     pause:'⏸ Pause',resume:'▶ Resume',stopSave:'⏹ Stop & Save',cancel:'Cancel',save:'💾 Save',
@@ -605,7 +628,7 @@ const I18N={
     backupDesc:'In addition to automatic cloud sync, you can download or restore a JSON backup anytime:',
     dlBackup:'⬇️ Download JSON',ulBackup:'⬆️ Restore JSON',online:'Online',offline:'Offline',
     allWeeks:'All Weeks',allDays:'All Days',allSubj:'🎨 All Subjects',nowActive:'🔥 Active Task Now',
-    nowFree:'☕ Free Time',startNow:'▶ Start Timer Now',logBtn:'📝 Log',editBtn:'✏️ Edit',timerBtn:'▶ Timer',
+    nowFree:'☕ Free Time / No Active Task',startNow:'▶ Start Timer Now',logBtn:'📝 Log',editBtn:'✏️ Edit',timerBtn:'▶ Timer',
     restLabel:'Break / Rest',
     tipAutoShift:'Pending tasks shift automatically when a task takes more/less time.',
     tipMistakes:'Notes logged in tasks appear here for review.',
@@ -632,7 +655,7 @@ function jalaliToJDN(jy,jm,jd){
   return jd+(jm<=7?(jm-1)*31:(jm-1)*30+6)+Math.floor((epyear*682-110)/2816)+(epyear-1)*365+Math.floor(epbase/2820)*1029983+1948320;
 }
 
-// Returns 0=Sat, 1=Sun, 2=Mon, 3=Tue, 4=Wed, 5=Thu, 6=Fri
+// 0=Saturday ... 6=Friday
 function getWeekdayIndex(dateStr){
   if(!dateStr)return 0;
   if(dateStr.includes('/')){
@@ -657,7 +680,7 @@ function autoFillDayName(){
 }
 
 function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
-  const resolvedDay=(dayName&&dayName.trim())?dayName.trim():getWeekdayName(date,'fa');
+  const resolvedDay=getWeekdayName(date,'fa');
   return{id,date,dayName:resolvedDay,start,end,subject,title,subtitle,plannedHours,status:subject==='rest'?'done':'pending',actualHours:0,testCount:0,percentage:null,sessionCompleted:false,notes:'',noteReviewed:false,timerSeconds:0,timerLogs:[],timerPauses:[],actualStart:null,actualEnd:null,originalStart:null,originalEnd:null,shiftMinutes:0};
 }
 
@@ -668,19 +691,29 @@ function isRestSlot(slot){
   return /ناهار|استراحت|lunch|break|rest/i.test(txt) && !/فیلم|تست|آزمون|تحلیل|مرور/i.test(slot.title||'');
 }
 
-// SATURDAY-TO-FRIDAY WEEKS
+// STRICT SATURDAY-TO-FRIDAY WEEKS (Starts on Saturday, ends on Friday)
 function getWeeksList(){
   const dates=[...new Set(appState.slots.map(s=>s.date))].sort();
   if(!dates.length)return[];
   const weeks=[];let cur=[];
   for(const dt of dates){
-    const slotDay=(appState.slots.find(s=>s.date===dt)?.dayName||'').trim();
-    const isSat=slotDay==='شنبه'||slotDay.toLowerCase()==='sat'||getWeekdayIndex(dt)===0;
-    if(cur.length&&(isSat||cur.length===7)){weeks.push(cur);cur=[]}
+    const dow=getWeekdayIndex(dt); // 0 = Saturday
+    if(cur.length && dow===0){
+      weeks.push(cur);
+      cur=[];
+    }
     cur.push(dt);
+    if(dow===6){ // Friday ends the week
+      weeks.push(cur);
+      cur=[];
+    }
   }
   if(cur.length)weeks.push(cur);
-  return weeks.map((arr,i)=>({id:'w_'+arr[0],label:`${lang()==='en'?'Week':'هفته'} ${i+1} (${arr[0].slice(5)} - ${arr[arr.length-1].slice(5)})`,dates:arr}));
+  return weeks.map((arr,i)=>({
+    id:'w_'+arr[0],
+    label:`${lang()==='en'?'Week':'هفته'} ${i+1} (${getWeekdayName(arr[0])} ${arr[0].slice(5)} - ${getWeekdayName(arr[arr.length-1])} ${arr[arr.length-1].slice(5)})`,
+    dates:arr
+  }));
 }
 
 // CLOUD SYNC
@@ -768,13 +801,19 @@ function userDataKey(u){return'konkoor_1406_data_'+u}
 function userTimerKey(u){return'konkoor_1406_timer_'+u}
 
 function setAuthMode(m){
-  authMode=m;document.getElementById('tabAuthLogin').classList.toggle('active',m==='login');
+  authMode=m;
+  document.getElementById('tabAuthLogin').classList.toggle('active',m==='login');
   document.getElementById('tabAuthReg').classList.toggle('active',m==='register');
+  document.getElementById('tabAuthRec').classList.toggle('active',m==='recover');
+  document.getElementById('authMainForm').style.display=m==='recover'?'none':'block';
+  document.getElementById('authRecoverForm').style.display=m==='recover'?'block':'none';
   document.getElementById('regExtraWrap').style.display=m==='register'?'block':'none';
   document.getElementById('authSubmitBtn').textContent=m==='login'?t('enterBtn'):t('regBtn');
   document.getElementById('authErr').style.display='none';
+  document.getElementById('authOk').style.display='none';
 }
-function showAuthErr(msg){const e=document.getElementById('authErr');e.textContent=msg;e.style.display='block'}
+function showAuthErr(msg){const e=document.getElementById('authErr'),ok=document.getElementById('authOk');ok.style.display='none';e.textContent=msg;e.style.display='block'}
+function showAuthOk(msg){const e=document.getElementById('authErr'),ok=document.getElementById('authOk');e.style.display='none';ok.textContent=msg;ok.style.display='block'}
 
 async function submitAuth(){
   try{
@@ -789,14 +828,16 @@ async function submitAuth(){
 
     if(authMode==='register'){
       if(users[u]){showAuthErr(lang()==='en'?'Username already exists':'این نام کاربری قبلاً ثبت شده');return;}
+      const secHintVal=(document.getElementById('regSecHint')?.value||'').trim().toLowerCase();
+      const secHash=secHintVal?hashPass(secHintVal):'';
       if(dbUrl&&navigator.onLine){
         try{
           const chk=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
           if(chk.ok&&(await chk.json())){showAuthErr(lang()==='en'?'Username taken':'این نام کاربری قبلاً ثبت شده');return;}
-          await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:passHash,created:Date.now()})});
+          await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:passHash,secHash,created:Date.now()})});
         }catch(netErr){}
       }
-      users[u]={pass:passHash,created:Date.now()};
+      users[u]={pass:passHash,secHash,created:Date.now()};
       saveUsers(users);
       const legacy=localStorage.getItem(LEGACY_KEY);
       if(legacy&&!localStorage.getItem('konkoor_1406_legacy_migrated')){
@@ -828,6 +869,60 @@ async function submitAuth(){
   }
 }
 
+async function recoverAccount(){
+  try{
+    const u=document.getElementById('recUser').value.trim().toLowerCase();
+    const hint=(document.getElementById('recHint').value||'').trim().toLowerCase();
+    const np=document.getElementById('recNewPass').value;
+    if(!u||u.length<2){showAuthErr(lang()==='en'?'Enter username':'نام کاربری را وارد کنید');return;}
+    if(!np||np.length<4){showAuthErr(lang()==='en'?'New password min 4 chars':'رمز جدید حداقل ۴ کاراکتر باشد');return;}
+
+    const users=getUsers();
+    let rec=users[u]||null;
+    const dbUrl=getCloudUrl();
+
+    if(!rec&&dbUrl&&navigator.onLine){
+      try{
+        const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+        if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}
+      }catch(e){}
+    }
+
+    if(!rec){
+      const allUsers=Object.keys(users);
+      const hintMsg=allUsers.length?` (${lang()==='en'?'Local accounts':'حساب‌های ثبت‌شده روی این دستگاه'}: ${allUsers.join(' , ')})`:'';
+      showAuthErr((lang()==='en'?'Account not found':'حسابی با این نام کاربری یافت نشد')+hintMsg);
+      return;
+    }
+
+    if(rec.secHash){
+      if(!hint||hashPass(hint)!==rec.secHash){
+        showAuthErr(lang()==='en'?'Recovery code does not match':'کد / کلمه بازیابی با مقدار ثبت‌شده مطابقت ندارد');
+        return;
+      }
+    }
+
+    const newHash=hashPass(np);
+    rec.pass=newHash;
+    users[u]=rec;
+    saveUsers(users);
+
+    if(dbUrl&&navigator.onLine){
+      try{
+        await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
+      }catch(e){}
+    }
+
+    showAuthOk(lang()==='en'
+      ?`Username "${u}" verified & new password set! You can sign in now.`
+      :`نام کاربری «${u}» تأیید شد و رمز عبور جدید ذخیره شد! اکنون می‌توانید وارد شوید.`);
+    document.getElementById('authUser').value=u;
+    document.getElementById('authPass').value=np;
+  }catch(err){
+    showAuthErr('خطا در بازیابی: '+err.message);
+  }
+}
+
 function createFreshState(username,major='tajrobi'){
   return{
     lang:authLang,
@@ -845,7 +940,7 @@ function normalizeState(p,u){
   if(!p.subjects.rest)p.subjects.rest={name:'استراحت',color:'#64748b',total:0,watched:0};
   if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
   p.slots=p.slots.map(s=>{
-    const resolvedDay=(s.dayName&&s.dayName.trim())?s.dayName.trim():getWeekdayName(s.date,p.lang||'fa');
+    const resolvedDay=getWeekdayName(s.date,p.lang||'fa');
     const item={timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,originalStart:null,originalEnd:null,shiftMinutes:0,...s,dayName:resolvedDay};
     if(isRestSlot(item)){item.subject='rest';item.actualHours=0;item.testCount=0;}
     return item;
@@ -906,6 +1001,7 @@ function getTodayStr(d){
   if(lang()==='en')return d.toISOString().slice(0,10);
   try{const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);return`${pts.find(x=>x.type==='year').value}/${pts.find(x=>x.type==='month').value}/${pts.find(x=>x.type==='day').value}`}catch(e){return d.toISOString().slice(0,10)}
 }
+
 function tickAtomicClock(){
   if(!appState)return;const d=nowDate();
   document.getElementById('atomicClock').textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
@@ -913,13 +1009,13 @@ function tickAtomicClock(){
 
   const jToday=getTodayStr(d);
   const todayDayName=getWeekdayName(jToday);
-  const hasTodaySlots=appState.slots.some(x=>x.date===jToday);
-  const targetDate=hasTodaySlots?jToday:(selectedDate!=='all'?selectedDate:(appState.slots[0]?.date||jToday));
-  const isActuallyToday=(targetDate===jToday);
+  const todaySlots=appState.slots.filter(x=>x.date===jToday).sort((a,b)=>toMin(a.start)-toMin(b.start));
+  const hasTodaySlots=todaySlots.length>0;
 
-  const daySlots=appState.slots.filter(x=>x.date===targetDate).sort((a,b)=>toMin(a.start)-toMin(b.start));
-  const studyDay=daySlots.filter(x=>!isRestSlot(x));
-  const acSum=studyDay.reduce((a,b)=>a+(Number(b.actualHours)||0),0),goal=Number(appState.profile.dailyGoal)||10,tstSum=studyDay.reduce((a,b)=>a+(Number(b.testCount)||0),0);
+  const statDate=hasTodaySlots?jToday:(selectedDate!=='all'?selectedDate:(appState.slots[0]?.date||jToday));
+  const statSlots=appState.slots.filter(x=>x.date===statDate);
+  const studyStat=statSlots.filter(x=>!isRestSlot(x));
+  const acSum=studyStat.reduce((a,b)=>a+(Number(b.actualHours)||0),0),goal=Number(appState.profile.dailyGoal)||10,tstSum=studyStat.reduce((a,b)=>a+(Number(b.testCount)||0),0);
 
   document.getElementById('todayDatePill').textContent=`${todayDayName} ${jToday}`;
   document.getElementById('todayHoursBig').innerHTML=`${acSum.toFixed(1)} <span style="font-size:13px;color:var(--text-muted)">${lang()==='en'?'hrs':'ساعت'}</span>`;
@@ -928,28 +1024,31 @@ function tickAtomicClock(){
   document.getElementById('todayTestsLbl').textContent=`📝 ${tstSum}`;
 
   const nowM=d.getHours()*60+d.getMinutes();
-  const cur=isActuallyToday?daySlots.find(x=>nowM>=toMin(x.start)&&nowM<toMin(x.end)):null;
-  const nxtToday=isActuallyToday?daySlots.find(x=>toMin(x.start)>nowM):null;
-  const upcomingSlot=nxtToday||(!hasTodaySlots?appState.slots.slice().sort((a,b)=>a.date.localeCompare(b.date)||toMin(a.start)-toMin(b.start)).find(x=>!isRestSlot(x)):null);
+  const curToday=hasTodaySlots?todaySlots.find(x=>nowM>=toMin(x.start)&&nowM<toMin(x.end)):null;
+  const nxtToday=hasTodaySlots?todaySlots.find(x=>toMin(x.start)>nowM):null;
   const card=document.getElementById('nowCard');
 
-  if(cur){
-    const restCur=isRestSlot(cur);
+  if(curToday){
+    const restCur=isRestSlot(curToday);
     card.classList.toggle('has-active',!restCur);
     document.getElementById('nowLiveLabel').textContent=restCur?t('nowFree'):t('nowActive');
-    document.getElementById('nowTaskTitle').textContent=cur.title;
-    document.getElementById('nowTaskSub').textContent=`⏰ ${cur.start} - ${cur.end} (${toMin(cur.end)-nowM}m)`+(nxtToday?` • ⏭ ${nxtToday.title} (${nxtToday.start})`:'');
-    document.getElementById('nowActionRow').innerHTML=!restCur?`<button class="btn-sm btn-glow" onclick="startTimer('${cur.id}')">${t('startNow')}</button><button class="btn-sm btn-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)" onclick="openLogModal('${cur.id}')">${t('logBtn')}</button>`:'';
+    document.getElementById('nowTaskTitle').textContent=curToday.title;
+    document.getElementById('nowTaskSub').textContent=`⏰ ${curToday.start} - ${curToday.end} (${toMin(curToday.end)-nowM}m)`+(nxtToday?` • ⏭ ${nxtToday.title} (${nxtToday.start})`:'');
+    document.getElementById('nowActionRow').innerHTML=!restCur?`<button class="btn-sm btn-glow" onclick="startTimer('${curToday.id}')">${t('startNow')}</button><button class="btn-sm btn-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)" onclick="openLogModal('${curToday.id}')">${t('logBtn')}</button>`:'';
   }else{
     card.classList.remove('has-active');
-    document.getElementById('nowLiveLabel').textContent=hasTodaySlots?t('nowFree'):`${lang()==='en'?'Today is':'امروز'} ${todayDayName}`;
-    if(upcomingSlot){
-      const upDay=upcomingSlot.dayName||getWeekdayName(upcomingSlot.date);
-      document.getElementById('nowTaskTitle').textContent=hasTodaySlots?upcomingSlot.title:`${lang()==='en'?'First scheduled task':'اولین پارت برنامه'}: ${upcomingSlot.title}`;
-      document.getElementById('nowTaskSub').textContent=hasTodaySlots?`⏰ ${upcomingSlot.start}`:`📅 ${upDay} ${upcomingSlot.date} | ⏰ ${upcomingSlot.start}`;
+    document.getElementById('nowLiveLabel').textContent=t('nowFree');
+    if(hasTodaySlots){
+      document.getElementById('nowTaskTitle').textContent=nxtToday?nxtToday.title:(lang()==='en'?'All tasks for today finished 🎉':'برنامه امروز تمام شده 🎉');
+      document.getElementById('nowTaskSub').textContent=nxtToday?`⏰ ${nxtToday.start}`:`${todayDayName} ${jToday}`;
     }else{
-      document.getElementById('nowTaskTitle').textContent=lang()==='en'?'No active task':'بدون پارت فعال';
-      document.getElementById('nowTaskSub').textContent=`${todayDayName} ${jToday}`;
+      const nextFuture=appState.slots.filter(x=>!isRestSlot(x)&&x.date>jToday).sort((a,b)=>a.date.localeCompare(b.date)||toMin(a.start)-toMin(b.start))[0];
+      document.getElementById('nowTaskTitle').textContent=lang()==='en'
+        ?`No tasks scheduled for ${todayDayName}`
+        :`امروز (${todayDayName}) هیچ پارتی در برنامه ثبت نشده است`;
+      document.getElementById('nowTaskSub').textContent=nextFuture
+        ?`⏭ ${lang()==='en'?'Next task':'شروع برنامه بعدی'}: ${getWeekdayName(nextFuture.date)} ${nextFuture.date} (${nextFuture.start})`
+        :`📅 ${todayDayName} ${jToday}`;
     }
     document.getElementById('nowActionRow').innerHTML='';
   }
@@ -977,7 +1076,7 @@ function renderPlanner(){
   document.getElementById('weekFilterRow').innerHTML=`<button class="chip ${selectedWeek==='all'?'active':''}" onclick="selectWeek('all')">${t('allWeeks')}</button>`+weeks.map(w=>`<button class="chip ${selectedWeek===w.id?'active':''}" onclick="selectWeek('${w.id}')">${w.label}</button>`).join('');
   const wObj=weeks.find(w=>w.id===selectedWeek),visDates=selectedWeek==='all'?[...new Set(appState.slots.map(s=>s.date))].sort():(wObj?wObj.dates:[]);
   if(selectedDate!=='all'&&!visDates.includes(selectedDate))selectedDate='all';
-  document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=(appState.slots.find(s=>s.date===dt)||{}).dayName||getWeekdayName(dt);return`<button class="chip day-chip ${selectedDate===dt?'active':''}" onclick="selectDate('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${ds.reduce((a,b)=>a+(Number(b.actualHours)||0),0).toFixed(1)}/${ds.reduce((a,b)=>a+(Number(b.plannedHours)||0),0).toFixed(1)}</small></button>`}).join('');
+  document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=getWeekdayName(dt);return`<button class="chip day-chip ${selectedDate===dt?'active':''}" onclick="selectDate('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${ds.reduce((a,b)=>a+(Number(b.actualHours)||0),0).toFixed(1)}/${ds.reduce((a,b)=>a+(Number(b.plannedHours)||0),0).toFixed(1)}</small></button>`}).join('');
   document.getElementById('subjectFilterRow').innerHTML=`<button class="chip ${selectedSubject==='all'?'active':''}" onclick="selectSubject('all')">${t('allSubj')}</button>`+Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([k,v])=>`<button class="chip" style="${selectedSubject===k?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="selectSubject('${k}')">● ${esc(v.name)}</button>`).join('');
 
   const jToday=getTodayStr(nowDate()),nowM=nowDate().getHours()*60+nowDate().getMinutes(),datesToRender=selectedDate==='all'?visDates:[selectedDate];
@@ -985,7 +1084,7 @@ function renderPlanner(){
   for(const dt of datesToRender){
     const allDay=appState.slots.filter(s=>s.date===dt).sort((a,b)=>toMin(a.start)-toMin(b.start)),filt=selectedSubject==='all'?allDay:allDay.filter(s=>s.subject===selectedSubject);
     if(!filt.length)continue;
-    const dn=allDay[0].dayName||getWeekdayName(dt),stSlots=allDay.filter(s=>!isRestSlot(s)),hasSh=allDay.some(s=>s.originalStart);
+    const dn=getWeekdayName(dt),stSlots=allDay.filter(s=>!isRestSlot(s)),hasSh=allDay.some(s=>s.originalStart);
     html+=`<div class="day-block"><div class="day-header"><h3>📅 ${esc(dn)} — ${esc(dt)}</h3><div class="chip-row"><span class="stat-pill">⏱️ ${stSlots.reduce((a,b)=>a+(Number(b.actualHours)||0),0).toFixed(2)} / ${stSlots.reduce((a,b)=>a+(Number(b.plannedHours)||0),0).toFixed(1)}</span>${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}</div></div><div class="slots-grid">`;
     for(const slot of filt){
       const isRest=isRestSlot(slot);
@@ -1088,7 +1187,7 @@ function openEditModal(id){
   document.getElementById('editSlotId').value=s.id;document.getElementById('editModalTitle').textContent=t('editBtn');
   document.getElementById('editTitle').value=s.title;document.getElementById('editSubtitle').value=s.subtitle||'';
   document.getElementById('editSubject').value=s.subject;document.getElementById('editDate').value=s.date;
-  document.getElementById('editDayName').value=s.dayName||getWeekdayName(s.date);
+  document.getElementById('editDayName').value=getWeekdayName(s.date);
   document.getElementById('editStart').value=s.start;document.getElementById('editEnd').value=s.end;
   document.getElementById('editPlannedHours').value=s.plannedHours;document.getElementById('btnDeleteSlot').style.display='inline-block';
   document.getElementById('editModal').classList.add('open');
@@ -1101,7 +1200,7 @@ function saveEditModal(){
   if(!s){s=mk('u-'+Date.now(),date,'','','','rest','',0);appState.slots.push(s)}
   s.title=title;s.subtitle=document.getElementById('editSubtitle').value.trim();
   s.subject=document.getElementById('editSubject').value;s.date=date;
-  s.dayName=document.getElementById('editDayName').value.trim()||getWeekdayName(date);
+  s.dayName=getWeekdayName(date);
   s.start=document.getElementById('editStart').value||'08:00';s.end=document.getElementById('editEnd').value||'10:00';
   s.plannedHours=Math.max(0,Number(document.getElementById('editPlannedHours').value)||0);
   if(isRestSlot(s)){s.subject='rest';s.plannedHours=0;s.actualHours=0;}
