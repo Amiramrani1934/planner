@@ -271,11 +271,11 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.1</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.2</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
-    <button class="drawer-item" onclick="toggleDrawer(false);openBackupModal()"><span data-i18n="backupMenu">☁️ ذخیره ابری و پشتیبان</span><span>›</span></button>
+    <button class="drawer-item" onclick="toggleDrawer(false);openBackupModal()"><span data-i18n="backupMenu">☁️ وضعیت ابری و پشتیبان</span><span>›</span></button>
     <hr class="drawer-sep">
     <button class="drawer-item" onclick="toggleTheme()"><span id="drawerThemeLbl">🌙 حالت شب</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleMute()"><span id="drawerMuteLbl">🔊 هشدار تایمر</span><span>›</span></button>
@@ -509,20 +509,16 @@ th{background:var(--surface-2);font-weight:800}
   <div class="modal"><div class="modal-head"><h3 data-i18n="guideTitle">📖 راهنما</h3><button class="btn-sm btn-outline" onclick="closeGuideModal()">✕</button></div><div id="guideContent"></div></div>
 </div>
 
-<!-- MODAL 5: CLOUD SYNC & BACKUP -->
+<!-- MODAL 5: CLOUD & BACKUP -->
 <div class="modal-backdrop" id="backupModal">
   <div class="modal">
-    <div class="modal-head"><h3 data-i18n="backupTitle">☁️ ذخیره ابری و پشتیبان‌گیری</h3><button class="btn-sm btn-outline" onclick="closeBackupModal()">✕</button></div>
+    <div class="modal-head"><h3 data-i18n="backupTitle">☁️ وضعیت ابری و پشتیبان‌گیری</h3><button class="btn-sm btn-outline" onclick="closeBackupModal()">✕</button></div>
     <div class="guide-item">
-      <b>☁️ همگام‌سازی ابری (حفظ اطلاعات حتی با پاک شدن کش مرورگر)</b>
-      اگر یک دیتابیس رایگان در Firebase (Realtime Database) بسازی و آدرسش را اینجا وارد کنی، اطلاعات حسابت روی وب، ویندوز و اندروید خودکار ذخیره و همگام می‌شود:
+      <b>☁️ همگام‌سازی خودکار در همه دستگاه‌ها</b>
+      <span id="cloudStatusText">متصل به فضای ابری مرکزی. اطلاعاتت در وب، ویندوز و اندروید همگام می‌شود و با پاک شدن کش مرورگر نیز قابل بازیابی است.</span>
       <div class="chip-row" style="margin-top:8px">
-        <input id="cloudDbUrl" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com" style="flex:1;padding:7px 10px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-solid);color:var(--text)">
-        <button class="btn-sm btn-start" onclick="saveCloudUrl()">💾 اتصال</button>
-      </div>
-      <div class="chip-row" style="margin-top:8px">
-        <button class="btn-sm btn-log" onclick="syncToCloud(true)">⬆️ ارسال به ابر</button>
-        <button class="btn-sm btn-outline" onclick="pullFromCloud(true)">⬇️ دریافت از ابر</button>
+        <button class="btn-sm btn-log" onclick="syncToCloud(true)">⬆️ همگام‌سازی به ابر</button>
+        <button class="btn-sm btn-outline" onclick="pullFromCloud(true)">⬇️ بازیابی از ابر</button>
       </div>
     </div>
     <p style="font-size:12px;color:var(--text-muted);margin:10px 0" data-i18n="backupDesc"></p>
@@ -537,9 +533,9 @@ th{background:var(--surface-2);font-weight:800}
 
 <script>
 const APP_VERSION='2.2';
+const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
-// PWA Registration & Install Prompt
 let deferredPrompt=null;
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
   navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -556,10 +552,11 @@ async function installPWA(){
 
 const I18N={
   fa:{
-    appBrand:'پلنر هوشمند درسی',authSub:'با حساب شخصی خودت وارد شو',login:'🔑 ورود',register:'✨ ثبت‌نام',
-    username:'نام کاربری',password:'رمز عبور',chooseMajor:'انتخاب رشته',enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',
-    menuTitle:'☰ منو',addSlot:'➕ افزودن پارت جدید',addShort:'➕ پارت جدید',settingsMenu:'🎨 شخصی‌سازی و رشته',
-    guideMenu:'📖 راهنما',backupMenu:'☁️ ذخیره ابری و پشتیبان',checkUpd:'🔄 بررسی آپدیت',logoutMenu:'🚪 خروج از حساب',
+    appBrand:'پلنر هوشمند درسی',authSub:'با حساب شخصی خودت وارد شو تا داده‌هایت در هر دستگاهی در دسترس باشد',
+    login:'🔑 ورود',register:'✨ ثبت‌نام',username:'نام کاربری',password:'رمز عبور',chooseMajor:'انتخاب رشته',
+    enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',menuTitle:'☰ منو',
+    addSlot:'➕ افزودن پارت جدید',addShort:'➕ پارت جدید',settingsMenu:'🎨 شخصی‌سازی و رشته',
+    guideMenu:'📖 راهنما',backupMenu:'☁️ وضعیت ابری و پشتیبان',checkUpd:'🔄 بررسی آپدیت',logoutMenu:'🚪 خروج از حساب',
     pause:'⏸ توقف',resume:'▶ ادامه',stopSave:'⏹ پایان و ثبت',cancel:'انصراف',save:'💾 ذخیره',
     todayStatus:'⚡ وضعیت مطالعه امروز',tabPlanner:'📅 برنامه من',tabDash:'📊 داشبورد',tabNote:'📝 اشتباهات و آزمون',
     tabGemini:'🤖 هوش مصنوعی',nextQuote:'🔄 بعدی',delWeek:'🗑️ حذف هفته',autoShift:'جابه‌جایی خودکار',
@@ -573,8 +570,8 @@ const I18N={
     settingsTitle:'🎨 شخصی‌سازی',stGen:'ظاهر و عمومی',stSubj:'رشته و درس‌ها',stGoal:'اهداف و تایمر',
     pickTheme:'تم رنگی:',plannerTitle:'عنوان',plannerSub:'زیرعنوان',targetDate:'تاریخ هدف',targetLbl:'متن شمارش',
     langLbl:'زبان',dailyGoal:'هدف روزانه (ساعت)',breakMin:'هشدار استراحت (دقیقه)',clearAll:'🧹 خالی کردن کل برنامه',
-    guideTitle:'📖 راهنمای سریع',backupTitle:'☁️ ذخیره ابری و پشتیبان‌گیری',
-    backupDesc:'یا به‌صورت دستی فایل JSON پشتیبان را دانلود و در دستگاه دیگر بازیابی کن:',
+    guideTitle:'📖 راهنمای سریع',backupTitle:'☁️ وضعیت ابری و پشتیبان‌گیری',
+    backupDesc:'علاوه بر ذخیره ابری خودکار، می‌توانید نسخه پشتیبان JSON را دانلود و در هر زمان بازیابی کنید:',
     dlBackup:'⬇️ دانلود پشتیبان (JSON)',ulBackup:'⬆️ بازیابی از فایل',online:'آنلاین',offline:'آفلاین',
     allWeeks:'همه هفته‌ها',allDays:'همه روزها',allSubj:'🎨 همه درس‌ها',nowActive:'🔥 الان دقیقاً نوبت این کاره',
     nowFree:'☕ تایم آزاد / بین پارت‌ها',startNow:'▶ شروع تایمر همین پارت',logBtn:'📝 ثبت عملکرد',editBtn:'✏️ ویرایش',timerBtn:'▶ تایمر',
@@ -584,9 +581,10 @@ const I18N={
     tipImport:'کد JSON برنامه هفته جدید را اینجا پیست کن تا بدون پاک شدن اطلاعات قبلی اضافه شود.'
   },
   en:{
-    appBrand:'Smart Study Planner',authSub:'Sign in to your personal workspace',login:'🔑 Login',register:'✨ Register',
-    username:'Username',password:'Password',chooseMajor:'Study Track',enterBtn:'Sign In',regBtn:'Create Account',
-    menuTitle:'☰ Menu',addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Subjects',
+    appBrand:'Smart Study Planner',authSub:'Sign in to access your personal data across all devices',
+    login:'🔑 Login',register:'✨ Register',username:'Username',password:'Password',chooseMajor:'Study Track',
+    enterBtn:'Sign In',regBtn:'Create Account',menuTitle:'☰ Menu',
+    addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Subjects',
     guideMenu:'📖 Guide',backupMenu:'☁️ Cloud & Backup',checkUpd:'🔄 Check Updates',logoutMenu:'🚪 Logout',
     pause:'⏸ Pause',resume:'▶ Resume',stopSave:'⏹ Stop & Save',cancel:'Cancel',save:'💾 Save',
     todayStatus:'⚡ Today\'s Study Status',tabPlanner:'📅 Planner',tabDash:'📊 Dashboard',tabNote:'📝 Mistakes & Exams',
@@ -602,7 +600,7 @@ const I18N={
     pickTheme:'Accent:',plannerTitle:'Title',plannerSub:'Subtitle',targetDate:'Goal Date',targetLbl:'Label',
     langLbl:'Language',dailyGoal:'Daily Goal (hrs)',breakMin:'Break Alert (min)',clearAll:'🧹 Clear All',
     guideTitle:'📖 Quick Guide',backupTitle:'☁️ Cloud Sync & Backup',
-    backupDesc:'Or manually download/restore a JSON backup file:',
+    backupDesc:'In addition to automatic cloud sync, you can download or restore a JSON backup anytime:',
     dlBackup:'⬇️ Download JSON',ulBackup:'⬆️ Restore JSON',online:'Online',offline:'Offline',
     allWeeks:'All Weeks',allDays:'All Days',allSubj:'🎨 All Subjects',nowActive:'🔥 Active Task Now',
     nowFree:'☕ Free Time',startNow:'▶ Start Timer Now',logBtn:'📝 Log',editBtn:'✏️ Edit',timerBtn:'▶ Timer',
@@ -626,7 +624,7 @@ function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
   return{id,date,dayName,start,end,subject,title,subtitle,plannedHours,status:subject==='rest'?'done':'pending',actualHours:0,testCount:0,percentage:null,sessionCompleted:false,notes:'',noteReviewed:false,timerSeconds:0,timerLogs:[],timerPauses:[],actualStart:null,actualEnd:null,originalStart:null,originalEnd:null,shiftMinutes:0};
 }
 
-// EXACT SATURDAY-TO-FRIDAY WEEKS (Starts strictly on شنبه / Sat)
+// SATURDAY-TO-FRIDAY WEEKS
 function getWeeksList(){
   const dates=[...new Set(appState.slots.map(s=>s.date))].sort();
   if(!dates.length)return[];
@@ -640,33 +638,50 @@ function getWeeksList(){
   return weeks.map((arr,i)=>({id:'w_'+arr[0],label:`${lang()==='en'?'Week':'هفته'} ${i+1} (${arr[0].slice(5)} - ${arr[arr.length-1].slice(5)})`,dates:arr}));
 }
 
-// CLOUD SYNC (Firebase Realtime DB REST API — Survives Cache Clearing)
-function getCloudUrl(){return(appState&&appState.cloudUrl)||localStorage.getItem('konkoor_cloud_url')||DEFAULT_CLOUD_URL}
-function saveCloudUrl(){
-  const url=document.getElementById('cloudDbUrl').value.trim().replace(/\/+$/,'');
-  appState.cloudUrl=url;localStorage.setItem('konkoor_cloud_url',url);
-  saveState();showToast(url?'☁️ آدرس سرور ابری ذخیره شد':'اتصال ابری غیرفعال شد');
-}
+// CLOUD SYNC
+function getCloudUrl(){return DEFAULT_CLOUD_URL.replace(/\/+$/,'')}
 async function syncToCloud(manual=false){
-  const url=getCloudUrl();if(!url||!currentUser||!navigator.onLine){if(manual)showToast('ابتدا آدرس Firebase را وارد کن');return}
+  const url=getCloudUrl();
+  if(!url||!currentUser||!navigator.onLine){
+    if(currentUser)localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
+    if(manual)showToast(lang()==='en'?'Saved locally; will sync when online':'در حافظه دستگاه ذخیره شد؛ پس از اتصال همگام می‌شود');
+    return;
+  }
   try{
-    const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{method:'PUT',body:JSON.stringify(appState)});
-    if(res.ok&&manual)showToast('☁️ اطلاعات با موفقیت در ابر ذخیره شد');
-  }catch(e){if(manual)showToast('❌ خطا در اتصال به ابر')}
+    const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...appState,updatedAt:Date.now()})
+    });
+    if(res.ok){
+      localStorage.removeItem('konkoor_pending_sync_'+currentUser);
+      if(manual)showToast(lang()==='en'?'☁️ Synced to cloud':'☁️ اطلاعات در ابر ذخیره شد');
+    }
+  }catch(e){
+    localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
+    if(manual)showToast(lang()==='en'?'Saved locally':'در حافظه محلی ذخیره شد');
+  }
 }
 async function pullFromCloud(manual=false){
-  const url=getCloudUrl();if(!url||!currentUser||!navigator.onLine){if(manual)showToast('ابتدا آدرس Firebase را وارد کن');return}
+  const url=getCloudUrl();if(!url||!currentUser||!navigator.onLine)return;
   try{
     const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`);
     if(res.ok){
       const data=await res.json();
-      if(data&&data.slots){
-        appState=data;appState.cloudUrl=url;saveStateObj(appState);
-        applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();
-        if(manual)showToast('☁️ اطلاعات از ابر دریافت و همگام شد');
-      }else if(manual)showToast('داده‌ای برای این نام کاربری در ابر یافت نشد');
+      if(data&&typeof data==='object'&&Array.isArray(data.slots)){
+        const localObj=loadUserState(currentUser);
+        const hasPending=localStorage.getItem('konkoor_pending_sync_'+currentUser)==='1';
+        if(!hasPending || (data.updatedAt||0) >= (localObj.updatedAt||0)){
+          appState=normalizeState(data,currentUser);
+          saveStateObj(appState);
+          applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();
+          if(manual)showToast(lang()==='en'?'☁️ Data restored from cloud':'☁️ اطلاعات از ابر بازیابی شد');
+        }
+      }else if(manual){
+        showToast(lang()==='en'?'No cloud data found yet':'هنوز داده‌ای در ابر برای این حساب ثبت نشده');
+      }
     }
-  }catch(e){if(manual)showToast('❌ خطا در دریافت از ابر')}
+  }catch(e){if(manual)showToast(lang()==='en'?'Cloud error':'خطا در ارتباط با ابر')}
 }
 
 // AUTO UPDATE CHECKER
@@ -716,53 +731,77 @@ function setAuthMode(m){
 }
 function showAuthErr(msg){const e=document.getElementById('authErr');e.textContent=msg;e.style.display='block'}
 
-function getCloudUrl(){
-  return (appState && appState.cloudUrl) || localStorage.getItem('konkoor_cloud_url') || DEFAULT_CLOUD_URL;
-}
-
 async function submitAuth(){
-  const u = document.getElementById('authUser').value.trim().toLowerCase();
-  const p = document.getElementById('authPass').value;
-  if(!u || u.length < 2){ showAuthErr('نام کاربری حداقل ۲ کاراکتر'); return; }
-  if(!p || p.length < 4){ showAuthErr('رمز عبور حداقل ۴ کاراکتر'); return; }
+  try{
+    const u=document.getElementById('authUser').value.trim().toLowerCase();
+    const p=document.getElementById('authPass').value;
+    if(!u||u.length<2){showAuthErr(lang()==='en'?'Username min 2 chars':'نام کاربری حداقل ۲ کاراکتر');return;}
+    if(!p||p.length<4){showAuthErr(lang()==='en'?'Password min 4 chars':'رمز عبور حداقل ۴ کاراکتر');return;}
 
-  const users = getUsers();
-  const passHash = hashPass(p);
-  const dbUrl = getCloudUrl();
+    const users=getUsers();
+    const passHash=hashPass(p);
+    const dbUrl=getCloudUrl();
 
-  if(authMode === 'register'){
-    if(users[u]){ showAuthErr('این نام کاربری قبلاً ثبت شده'); return; }
-    if(dbUrl && navigator.onLine){
-      try {
-        const chk = await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
-        if(chk.ok && await chk.json()){ showAuthErr('این نام کاربری قبلاً در سیستم ثبت شده'); return; }
-        await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`, { method:'PUT', body:JSON.stringify({pass:passHash, created:Date.now()}) });
-      } catch(e){}
+    if(authMode==='register'){
+      if(users[u]){showAuthErr(lang()==='en'?'Username already exists':'این نام کاربری قبلاً ثبت شده');return;}
+      if(dbUrl&&navigator.onLine){
+        try{
+          const chk=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+          if(chk.ok&&(await chk.json())){showAuthErr(lang()==='en'?'Username taken':'این نام کاربری قبلاً ثبت شده');return;}
+          await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:passHash,created:Date.now()})});
+        }catch(netErr){}
+      }
+      users[u]={pass:passHash,created:Date.now()};
+      saveUsers(users);
+      const legacy=localStorage.getItem(LEGACY_KEY);
+      if(legacy&&!localStorage.getItem('konkoor_1406_legacy_migrated')){
+        localStorage.setItem(userDataKey(u),legacy);
+        localStorage.setItem('konkoor_1406_legacy_migrated','1');
+      }else{
+        const maj=document.getElementById('regMajor')?.value||'tajrobi';
+        localStorage.setItem(userDataKey(u),JSON.stringify(createFreshState(u,maj)));
+      }
+      loginSuccess(u);
+    }else{
+      let valid=Boolean(users[u]&&users[u].pass===passHash);
+      if(!valid&&dbUrl&&navigator.onLine){
+        try{
+          const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+          const remoteUser=res.ok?await res.json():null;
+          if(remoteUser&&remoteUser.pass===passHash){
+            users[u]=remoteUser;
+            saveUsers(users);
+            valid=true;
+          }
+        }catch(netErr){}
+      }
+      if(!valid){showAuthErr(lang()==='en'?'Invalid username or password':'نام کاربری یا رمز عبور اشتباه است');return;}
+      loginSuccess(u);
     }
-    users[u] = { pass: passHash, created: Date.now() };
-    saveUsers(users);
-    localStorage.setItem(userDataKey(u), JSON.stringify(createFreshState(u, document.getElementById('regMajor').value)));
-    loginSuccess(u);
-  } else {
-    let valid = users[u] && users[u].pass === passHash;
-    if(!valid && dbUrl && navigator.onLine){
-      try {
-        const res = await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
-        const remoteUser = res.ok ? await res.json() : null;
-        if(remoteUser && remoteUser.pass === passHash){
-          users[u] = remoteUser;
-          saveUsers(users);
-          valid = true;
-        }
-      } catch(e){}
-    }
-    if(!valid){ showAuthErr('نام کاربری یا رمز عبور اشتباه است'); return; }
-    loginSuccess(u);
+  }catch(err){
+    showAuthErr('خطا: '+err.message);
   }
 }
+
 function createFreshState(username,major='tajrobi'){
-  return{lang:authLang,profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی مطالعه',targetDate:'2027-04-04',targetLabel:'تا هدف',dailyGoal:10,breakMin:120,accent:'default'},subjects:JSON.parse(JSON.stringify(MAJOR_PRESETS[major]||MAJOR_PRESETS.tajrobi)),slots:[],exams:[],autoShift:true,muted:false,theme:'light',cloudUrl:localStorage.getItem('konkoor_cloud_url')||''};
+  return{
+    lang:authLang,
+    profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی مطالعه',targetDate:'2027-04-04',targetLabel:'تا هدف',dailyGoal:10,breakMin:120,accent:'default'},
+    subjects:JSON.parse(JSON.stringify(MAJOR_PRESETS[major]||MAJOR_PRESETS.tajrobi)),
+    slots:[],exams:[],autoShift:true,muted:false,theme:'light',updatedAt:Date.now()
+  };
 }
+
+function normalizeState(p,u){
+  if(!p||typeof p!=='object')p=createFreshState(u,'tajrobi');
+  if(!p.lang)p.lang='fa';
+  if(!p.profile)p.profile={title:`🎯 ${u}`,subtitle:'',targetDate:'2027-04-04',targetLabel:'',dailyGoal:10,breakMin:120,accent:'default'};
+  if(!p.subjects){p.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS.tajrobi));if(p.courses){for(const k of Object.keys(p.courses)){if(p.subjects[k]){p.subjects[k].watched=p.courses[k].watched;p.subjects[k].total=p.courses[k].total}}}}
+  if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
+  p.slots=p.slots.map(s=>({timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,originalStart:null,originalEnd:null,shiftMinutes:0,...s}));
+  return p;
+}
+
 function loginSuccess(u){
   currentUser=u;localStorage.setItem(SESSION_KEY,u);
   document.getElementById('authScreen').style.display='none';document.getElementById('appShell').style.display='block';
@@ -771,23 +810,18 @@ function loginSuccess(u){
   const wks=getWeeksList();selectedWeek=wks.length?wks[wks.length-1].id:'all';
   applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();updateNetworkBadge();
   renderQuote();updateTimerUI();renderPlanner();syncAtomicClock(false);tickAtomicClock();checkForUpdates(false);
-  if(getCloudUrl())pullFromCloud(false);
+  pullFromCloud(false);
   if(!clockInterval)clockInterval=setInterval(tickAtomicClock,1000);
 }
 function logoutUser(){toggleDrawer(false);localStorage.removeItem(SESSION_KEY);currentUser=null;appState=null;clearInterval(timerInterval);timerInterval=null;document.getElementById('appShell').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('authPass').value=''}
 
 function loadUserState(u){
   let p=null;try{const r=localStorage.getItem(userDataKey(u));if(r)p=JSON.parse(r)}catch(e){}
-  if(!p||typeof p!=='object')p=createFreshState(u,'tajrobi');
-  if(!p.lang)p.lang='fa';
-  if(!p.profile)p.profile={title:`🎯 ${u}`,subtitle:'',targetDate:'2027-04-04',targetLabel:'',dailyGoal:10,breakMin:120,accent:'default'};
-  if(!p.subjects){p.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS.tajrobi));if(p.courses){for(const k of Object.keys(p.courses)){if(p.subjects[k]){p.subjects[k].watched=p.courses[k].watched;p.subjects[k].total=p.courses[k].total}}}}
-  if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
-  p.slots=p.slots.map(s=>({timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,originalStart:null,originalEnd:null,shiftMinutes:0,...s}));
-  saveStateObj(p);return p;
+  const norm=normalizeState(p,u);
+  saveStateObj(norm);return norm;
 }
-function saveStateObj(o){if(!currentUser)return;try{localStorage.setItem(userDataKey(currentUser),JSON.stringify(o))}catch(e){}}
-function saveState(){saveStateObj(appState);if(getCloudUrl())syncToCloud(false)}
+function saveStateObj(o){if(!currentUser)return;o.updatedAt=Date.now();try{localStorage.setItem(userDataKey(currentUser),JSON.stringify(o))}catch(e){}}
+function saveState(){saveStateObj(appState);syncToCloud(false)}
 function loadActiveTimer(){if(!currentUser)return null;try{const r=localStorage.getItem(userTimerKey(currentUser));return r?JSON.parse(r):null}catch(e){return null}}
 function saveActiveTimer(){if(!currentUser)return;if(activeTimer)localStorage.setItem(userTimerKey(currentUser),JSON.stringify(activeTimer));else localStorage.removeItem(userTimerKey(currentUser))}
 
@@ -803,7 +837,12 @@ function showToast(msg,undo=false){const b=document.getElementById('toastBox');d
 function playBeep(){if(appState.muted)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.12;o.start();setTimeout(()=>{o.stop();c.close()},350)}catch(e){}}
 
 function updateNetworkBadge(){const on=navigator.onLine,b=document.getElementById('netBadge'),tx=document.getElementById('netText');b.classList.toggle('net-online',on);b.classList.toggle('net-offline',!on);tx.textContent=on?t('online'):t('offline');if(on&&!atomicSynced)syncAtomicClock(false)}
-window.addEventListener('online',()=>{updateNetworkBadge();syncAtomicClock(false);checkForUpdates(false)});
+window.addEventListener('online',()=>{
+  updateNetworkBadge();syncAtomicClock(false);checkForUpdates(false);
+  if(currentUser&&localStorage.getItem('konkoor_pending_sync_'+currentUser)==='1'){
+    syncToCloud(false).then(()=>showToast('☁️ تغییرات آفلاین همگام‌سازی شد'));
+  }
+});
 window.addEventListener('offline',()=>{updateNetworkBadge();atomicSynced=false;tickAtomicClock()});
 
 async function syncAtomicClock(manual=false){
@@ -958,7 +997,7 @@ function closeSettingsModal(){document.getElementById('settingsModal').classList
 function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=Math.max(1,Number(document.getElementById('setDailyGoal').value)||10);appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
 function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>وقتی لینک گیت‌هاب را باز می‌کنی، از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا مثل یک برنامه واقعی روی دسکتاپ یا گوشی نصب شود.</div><div class="guide-item"><b>☁️ حفظ اطلاعات با حذف کش</b>در بخش «ذخیره ابری و پشتیبان» آدرس Firebase Realtime Database خودت را وارد کن تا اطلاعاتت همیشگی و همگام بین همه دستگاه‌ها بماند.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» خودکار یک هفته جدید تا جمعه می‌سازد.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>☁️ دسترسی در همه حالت‌ها</b>با یک نام کاربری و رمز عبور وارد شو تا داده‌هایت در وب، ویندوز و اندروید همگام و محفوظ بماند.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد.</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function renderDashboard(){
@@ -994,10 +1033,10 @@ function generateGeminiReport(){const f=document.getElementById('repFrom').value
 function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 کپی شد'))}
 function importWeekJson(){try{const arr=JSON.parse(document.getElementById('importJsonText').value.trim());if(!Array.isArray(arr))throw 0;const ex=new Set(appState.slots.map(s=>`${s.date}|${s.originalStart||s.start}`));let n=0;for(const it of arr){if(!it.date||!it.start||!it.title)continue;const k=`${it.date}|${it.start}`;if(!ex.has(k)){appState.slots.push(mk('imp-'+Date.now()+'-'+n,it.date,it.dayName||'',it.start,it.end||'',appState.subjects[it.subject]?it.subject:Object.keys(appState.subjects)[0],it.title,Number(it.plannedHours)||0,it.subtitle||''));ex.add(k);n++}}saveState();document.getElementById('importJsonText').value='';renderPlanner();showToast(`✅ +${n}`)}catch(e){showToast('❌ فرمت JSON نامعتبر')}}
 
-function openBackupModal(){document.getElementById('cloudDbUrl').value=getCloudUrl();document.getElementById('backupModal').classList.add('open')}
+function openBackupModal(){document.getElementById('backupModal').classList.add('open')}
 function closeBackupModal(){document.getElementById('backupModal').classList.remove('open')}
 function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(appState,null,2)],{type:'application/json'}));a.download=`planner-${currentUser}-${new Date().toISOString().slice(0,10)}.json`;a.click();showToast('⬇️ دانلود شد')}
-function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.slots)throw 0;appState=d;saveState();closeBackupModal();applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();showToast('✅ بازیابی شد')}catch(err){showToast('❌ فایل نامعتبر')}};r.readAsText(f)}
+function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.slots)throw 0;appState=normalizeState(d,currentUser);saveState();closeBackupModal();applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();showToast('✅ بازیابی شد')}catch(err){showToast('❌ فایل نامعتبر')}};r.readAsText(f)}
 
 (function init(){
   applyLanguage();
