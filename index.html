@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.3">
+<meta name="app-version" content="2.4">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -272,7 +272,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.3</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.4</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
@@ -437,7 +437,7 @@ th{background:var(--surface-2);font-weight:800}
       <div class="field"><label data-i18n="title">عنوان</label><input id="editTitle"></div>
       <div class="field"><label data-i18n="sub">توضیح کوتاه</label><input id="editSubtitle"></div>
       <div class="field"><label data-i18n="subject">درس</label><select id="editSubject"></select></div>
-      <div class="field"><label data-i18n="date">تاریخ</label><input id="editDate" dir="ltr"></div>
+      <div class="field"><label data-i18n="date">تاریخ</label><input id="editDate" dir="ltr" onchange="autoFillDayName()"></div>
       <div class="field"><label data-i18n="day">روز هفته</label><input id="editDayName" placeholder="شنبه"></div>
       <div class="field"><label data-i18n="start">شروع</label><input id="editStart" type="time"></div>
       <div class="field"><label data-i18n="end">پایان</label><input id="editEnd" type="time"></div>
@@ -533,7 +533,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.3';
+const APP_VERSION='2.4';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -623,11 +623,44 @@ const MAJOR_PRESETS={
 const QUOTES_FA=['✨ موفقیت حاصل کارهای کوچکی است که هر روز با استمرار تکرار می‌شوند.','🔥 هر تستی که امروز تحلیل می‌کنی، یک رقیب را پشت سر می‌گذاری.','🎯 فقط روی همین پارت پیش‌رو تمرکز کن.','🏆 استمرارِ معمولی، از استعدادِ بدون نظم همیشه برنده است.'];
 const QUOTES_EN=['✨ Success is the sum of small efforts repeated daily.','🔥 Every mistake reviewed today is a point earned on exam day.','🎯 Just win this study block.','🚀 Consistency beats motivation.'];
 
-function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
-  return{id,date,dayName,start,end,subject,title,subtitle,plannedHours,status:subject==='rest'?'done':'pending',actualHours:0,testCount:0,percentage:null,sessionCompleted:false,notes:'',noteReviewed:false,timerSeconds:0,timerLogs:[],timerPauses:[],actualStart:null,actualEnd:null,originalStart:null,originalEnd:null,shiftMinutes:0};
+const WEEKDAY_NAMES_FA=['شنبه','یکشنبه','دوشنبه','سه‌شنبه','چهارشنبه','پنجشنبه','جمعه'];
+const WEEKDAY_NAMES_EN=['Sat','Sun','Mon','Tue','Wed','Thu','Fri'];
+
+function jalaliToJDN(jy,jm,jd){
+  jy=Number(jy);jm=Number(jm);jd=Number(jd);
+  const epbase=jy-(jy>=0?474:473),epyear=474+(epbase%2820);
+  return jd+(jm<=7?(jm-1)*31:(jm-1)*30+6)+Math.floor((epyear*682-110)/2816)+(epyear-1)*365+Math.floor(epbase/2820)*1029983+1948320;
 }
 
-// Rest / Break slot helper
+// Returns 0=Sat, 1=Sun, 2=Mon, 3=Tue, 4=Wed, 5=Thu, 6=Fri
+function getWeekdayIndex(dateStr){
+  if(!dateStr)return 0;
+  if(dateStr.includes('/')){
+    const[y,m,d]=dateStr.split('/').map(Number);
+    if(y&&m&&d)return((jalaliToJDN(y,m,d)+2)%7+7)%7;
+  }
+  if(dateStr.includes('-')){
+    const[y,m,d]=dateStr.split('-').map(Number);
+    if(y&&m&&d){const dt=new Date(y,m-1,d);return(dt.getDay()+1)%7;}
+  }
+  return 0;
+}
+
+function getWeekdayName(dateStr,locale){
+  const idx=getWeekdayIndex(dateStr);
+  return (locale||lang())==='en'?WEEKDAY_NAMES_EN[idx]:WEEKDAY_NAMES_FA[idx];
+}
+
+function autoFillDayName(){
+  const dt=document.getElementById('editDate').value.trim();
+  if(dt)document.getElementById('editDayName').value=getWeekdayName(dt);
+}
+
+function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
+  const resolvedDay=(dayName&&dayName.trim())?dayName.trim():getWeekdayName(date,'fa');
+  return{id,date,dayName:resolvedDay,start,end,subject,title,subtitle,plannedHours,status:subject==='rest'?'done':'pending',actualHours:0,testCount:0,percentage:null,sessionCompleted:false,notes:'',noteReviewed:false,timerSeconds:0,timerLogs:[],timerPauses:[],actualStart:null,actualEnd:null,originalStart:null,originalEnd:null,shiftMinutes:0};
+}
+
 function isRestSlot(slot){
   if(!slot)return false;
   if(slot.subject==='rest')return true;
@@ -641,8 +674,9 @@ function getWeeksList(){
   if(!dates.length)return[];
   const weeks=[];let cur=[];
   for(const dt of dates){
-    const dn=(appState.slots.find(s=>s.date===dt)?.dayName||'').trim();
-    if(cur.length&&(dn==='شنبه'||dn.toLowerCase()==='sat'||cur.length===7)){weeks.push(cur);cur=[]}
+    const slotDay=(appState.slots.find(s=>s.date===dt)?.dayName||'').trim();
+    const isSat=slotDay==='شنبه'||slotDay.toLowerCase()==='sat'||getWeekdayIndex(dt)===0;
+    if(cur.length&&(isSat||cur.length===7)){weeks.push(cur);cur=[]}
     cur.push(dt);
   }
   if(cur.length)weeks.push(cur);
@@ -811,7 +845,8 @@ function normalizeState(p,u){
   if(!p.subjects.rest)p.subjects.rest={name:'استراحت',color:'#64748b',total:0,watched:0};
   if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
   p.slots=p.slots.map(s=>{
-    const item={timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,originalStart:null,originalEnd:null,shiftMinutes:0,...s};
+    const resolvedDay=(s.dayName&&s.dayName.trim())?s.dayName.trim():getWeekdayName(s.date,p.lang||'fa');
+    const item={timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,originalStart:null,originalEnd:null,shiftMinutes:0,...s,dayName:resolvedDay};
     if(isRestSlot(item)){item.subject='rest';item.actualHours=0;item.testCount=0;}
     return item;
   });
@@ -875,26 +910,48 @@ function tickAtomicClock(){
   if(!appState)return;const d=nowDate();
   document.getElementById('atomicClock').textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
   document.getElementById('atomicSourceLbl').textContent=atomicSynced?'🛰️ ساعت آنلاین':'💻 ساعت دستگاه';
-  const jToday=getTodayStr(d),targetDate=appState.slots.some(x=>x.date===jToday)?jToday:(selectedDate!=='all'?selectedDate:(appState.slots[0]?.date||jToday));
-  const daySlots=appState.slots.filter(x=>x.date===targetDate).sort((a,b)=>toMin(a.start)-toMin(b.start)),studyDay=daySlots.filter(x=>!isRestSlot(x));
+
+  const jToday=getTodayStr(d);
+  const todayDayName=getWeekdayName(jToday);
+  const hasTodaySlots=appState.slots.some(x=>x.date===jToday);
+  const targetDate=hasTodaySlots?jToday:(selectedDate!=='all'?selectedDate:(appState.slots[0]?.date||jToday));
+  const isActuallyToday=(targetDate===jToday);
+
+  const daySlots=appState.slots.filter(x=>x.date===targetDate).sort((a,b)=>toMin(a.start)-toMin(b.start));
+  const studyDay=daySlots.filter(x=>!isRestSlot(x));
   const acSum=studyDay.reduce((a,b)=>a+(Number(b.actualHours)||0),0),goal=Number(appState.profile.dailyGoal)||10,tstSum=studyDay.reduce((a,b)=>a+(Number(b.testCount)||0),0);
-  document.getElementById('todayDatePill').textContent=targetDate;
+
+  document.getElementById('todayDatePill').textContent=`${todayDayName} ${jToday}`;
   document.getElementById('todayHoursBig').innerHTML=`${acSum.toFixed(1)} <span style="font-size:13px;color:var(--text-muted)">${lang()==='en'?'hrs':'ساعت'}</span>`;
   document.getElementById('todayTargetLbl').textContent=`${lang()==='en'?'Goal':'هدف'}: ${goal} (${Math.min(100,Math.round((acSum/goal)*100))}%)`;
   document.getElementById('todayProgressFill').style.width=`${Math.min(100,Math.round((acSum/goal)*100))}%`;
   document.getElementById('todayTestsLbl').textContent=`📝 ${tstSum}`;
-  const nowM=d.getHours()*60+d.getMinutes(),cur=daySlots.find(x=>nowM>=toMin(x.start)&&nowM<toMin(x.end)),nxt=daySlots.find(x=>toMin(x.start)>nowM),card=document.getElementById('nowCard');
+
+  const nowM=d.getHours()*60+d.getMinutes();
+  const cur=isActuallyToday?daySlots.find(x=>nowM>=toMin(x.start)&&nowM<toMin(x.end)):null;
+  const nxtToday=isActuallyToday?daySlots.find(x=>toMin(x.start)>nowM):null;
+  const upcomingSlot=nxtToday||(!hasTodaySlots?appState.slots.slice().sort((a,b)=>a.date.localeCompare(b.date)||toMin(a.start)-toMin(b.start)).find(x=>!isRestSlot(x)):null);
+  const card=document.getElementById('nowCard');
+
   if(cur){
     const restCur=isRestSlot(cur);
     card.classList.toggle('has-active',!restCur);
     document.getElementById('nowLiveLabel').textContent=restCur?t('nowFree'):t('nowActive');
     document.getElementById('nowTaskTitle').textContent=cur.title;
-    document.getElementById('nowTaskSub').textContent=`⏰ ${cur.start} - ${cur.end} (${toMin(cur.end)-nowM}m)`+(nxt?` • ⏭ ${nxt.title} (${nxt.start})`:'');
+    document.getElementById('nowTaskSub').textContent=`⏰ ${cur.start} - ${cur.end} (${toMin(cur.end)-nowM}m)`+(nxtToday?` • ⏭ ${nxtToday.title} (${nxtToday.start})`:'');
     document.getElementById('nowActionRow').innerHTML=!restCur?`<button class="btn-sm btn-glow" onclick="startTimer('${cur.id}')">${t('startNow')}</button><button class="btn-sm btn-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.35)" onclick="openLogModal('${cur.id}')">${t('logBtn')}</button>`:'';
   }else{
-    card.classList.remove('has-active');document.getElementById('nowLiveLabel').textContent=t('nowFree');
-    document.getElementById('nowTaskTitle').textContent=nxt?`${nxt.title}`:'🎉';
-    document.getElementById('nowTaskSub').textContent=nxt?`⏰ ${nxt.start}`:'';document.getElementById('nowActionRow').innerHTML='';
+    card.classList.remove('has-active');
+    document.getElementById('nowLiveLabel').textContent=hasTodaySlots?t('nowFree'):`${lang()==='en'?'Today is':'امروز'} ${todayDayName}`;
+    if(upcomingSlot){
+      const upDay=upcomingSlot.dayName||getWeekdayName(upcomingSlot.date);
+      document.getElementById('nowTaskTitle').textContent=hasTodaySlots?upcomingSlot.title:`${lang()==='en'?'First scheduled task':'اولین پارت برنامه'}: ${upcomingSlot.title}`;
+      document.getElementById('nowTaskSub').textContent=hasTodaySlots?`⏰ ${upcomingSlot.start}`:`📅 ${upDay} ${upcomingSlot.date} | ⏰ ${upcomingSlot.start}`;
+    }else{
+      document.getElementById('nowTaskTitle').textContent=lang()==='en'?'No active task':'بدون پارت فعال';
+      document.getElementById('nowTaskSub').textContent=`${todayDayName} ${jToday}`;
+    }
+    document.getElementById('nowActionRow').innerHTML='';
   }
 }
 
@@ -920,7 +977,7 @@ function renderPlanner(){
   document.getElementById('weekFilterRow').innerHTML=`<button class="chip ${selectedWeek==='all'?'active':''}" onclick="selectWeek('all')">${t('allWeeks')}</button>`+weeks.map(w=>`<button class="chip ${selectedWeek===w.id?'active':''}" onclick="selectWeek('${w.id}')">${w.label}</button>`).join('');
   const wObj=weeks.find(w=>w.id===selectedWeek),visDates=selectedWeek==='all'?[...new Set(appState.slots.map(s=>s.date))].sort():(wObj?wObj.dates:[]);
   if(selectedDate!=='all'&&!visDates.includes(selectedDate))selectedDate='all';
-  document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=(appState.slots.find(s=>s.date===dt)||{}).dayName||dt;return`<button class="chip day-chip ${selectedDate===dt?'active':''}" onclick="selectDate('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${ds.reduce((a,b)=>a+(Number(b.actualHours)||0),0).toFixed(1)}/${ds.reduce((a,b)=>a+(Number(b.plannedHours)||0),0).toFixed(1)}</small></button>`}).join('');
+  document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=(appState.slots.find(s=>s.date===dt)||{}).dayName||getWeekdayName(dt);return`<button class="chip day-chip ${selectedDate===dt?'active':''}" onclick="selectDate('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${ds.reduce((a,b)=>a+(Number(b.actualHours)||0),0).toFixed(1)}/${ds.reduce((a,b)=>a+(Number(b.plannedHours)||0),0).toFixed(1)}</small></button>`}).join('');
   document.getElementById('subjectFilterRow').innerHTML=`<button class="chip ${selectedSubject==='all'?'active':''}" onclick="selectSubject('all')">${t('allSubj')}</button>`+Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([k,v])=>`<button class="chip" style="${selectedSubject===k?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="selectSubject('${k}')">● ${esc(v.name)}</button>`).join('');
 
   const jToday=getTodayStr(nowDate()),nowM=nowDate().getHours()*60+nowDate().getMinutes(),datesToRender=selectedDate==='all'?visDates:[selectedDate];
@@ -928,7 +985,7 @@ function renderPlanner(){
   for(const dt of datesToRender){
     const allDay=appState.slots.filter(s=>s.date===dt).sort((a,b)=>toMin(a.start)-toMin(b.start)),filt=selectedSubject==='all'?allDay:allDay.filter(s=>s.subject===selectedSubject);
     if(!filt.length)continue;
-    const dn=allDay[0].dayName,stSlots=allDay.filter(s=>!isRestSlot(s)),hasSh=allDay.some(s=>s.originalStart);
+    const dn=allDay[0].dayName||getWeekdayName(dt),stSlots=allDay.filter(s=>!isRestSlot(s)),hasSh=allDay.some(s=>s.originalStart);
     html+=`<div class="day-block"><div class="day-header"><h3>📅 ${esc(dn)} — ${esc(dt)}</h3><div class="chip-row"><span class="stat-pill">⏱️ ${stSlots.reduce((a,b)=>a+(Number(b.actualHours)||0),0).toFixed(2)} / ${stSlots.reduce((a,b)=>a+(Number(b.plannedHours)||0),0).toFixed(1)}</span>${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}</div></div><div class="slots-grid">`;
     for(const slot of filt){
       const isRest=isRestSlot(slot);
@@ -1015,10 +1072,41 @@ function saveLogModal(){
 }
 
 function populateSubjectSelect(){document.getElementById('editSubject').innerHTML=Object.entries(appState.subjects).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}
-function openAddSlotModal(){populateSubjectSelect();document.getElementById('editSlotId').value='';document.getElementById('editModalTitle').textContent=t('addSlot');document.getElementById('editTitle').value='';document.getElementById('editSubtitle').value='';document.getElementById('editDate').value=selectedDate!=='all'?selectedDate:getTodayStr(nowDate());document.getElementById('editDayName').value=lang()==='en'?'Sat':'شنبه';document.getElementById('editStart').value='08:00';document.getElementById('editEnd').value='10:00';document.getElementById('editPlannedHours').value=2;document.getElementById('btnDeleteSlot').style.display='none';document.getElementById('editModal').classList.add('open')}
-function openEditModal(id){populateSubjectSelect();const s=appState.slots.find(x=>x.id===id);if(!s)return;document.getElementById('editSlotId').value=s.id;document.getElementById('editModalTitle').textContent=t('editBtn');document.getElementById('editTitle').value=s.title;document.getElementById('editSubtitle').value=s.subtitle||'';document.getElementById('editSubject').value=s.subject;document.getElementById('editDate').value=s.date;document.getElementById('editDayName').value=s.dayName||'';document.getElementById('editStart').value=s.start;document.getElementById('editEnd').value=s.end;document.getElementById('editPlannedHours').value=s.plannedHours;document.getElementById('btnDeleteSlot').style.display='inline-block';document.getElementById('editModal').classList.add('open')}
+function openAddSlotModal(){
+  populateSubjectSelect();
+  const defDate=selectedDate!=='all'?selectedDate:getTodayStr(nowDate());
+  document.getElementById('editSlotId').value='';document.getElementById('editModalTitle').textContent=t('addSlot');
+  document.getElementById('editTitle').value='';document.getElementById('editSubtitle').value='';
+  document.getElementById('editDate').value=defDate;
+  document.getElementById('editDayName').value=getWeekdayName(defDate);
+  document.getElementById('editStart').value='08:00';document.getElementById('editEnd').value='10:00';
+  document.getElementById('editPlannedHours').value=2;document.getElementById('btnDeleteSlot').style.display='none';
+  document.getElementById('editModal').classList.add('open');
+}
+function openEditModal(id){
+  populateSubjectSelect();const s=appState.slots.find(x=>x.id===id);if(!s)return;
+  document.getElementById('editSlotId').value=s.id;document.getElementById('editModalTitle').textContent=t('editBtn');
+  document.getElementById('editTitle').value=s.title;document.getElementById('editSubtitle').value=s.subtitle||'';
+  document.getElementById('editSubject').value=s.subject;document.getElementById('editDate').value=s.date;
+  document.getElementById('editDayName').value=s.dayName||getWeekdayName(s.date);
+  document.getElementById('editStart').value=s.start;document.getElementById('editEnd').value=s.end;
+  document.getElementById('editPlannedHours').value=s.plannedHours;document.getElementById('btnDeleteSlot').style.display='inline-block';
+  document.getElementById('editModal').classList.add('open');
+}
 function closeEditModal(){document.getElementById('editModal').classList.remove('open')}
-function saveEditModal(){const id=document.getElementById('editSlotId').value,title=document.getElementById('editTitle').value.trim(),date=document.getElementById('editDate').value.trim();if(!title||!date)return;let s=id?appState.slots.find(x=>x.id===id):null;if(!s){s=mk('u-'+Date.now(),date,'','','','rest','',0);appState.slots.push(s)}s.title=title;s.subtitle=document.getElementById('editSubtitle').value.trim();s.subject=document.getElementById('editSubject').value;s.date=date;s.dayName=document.getElementById('editDayName').value.trim();s.start=document.getElementById('editStart').value||'08:00';s.end=document.getElementById('editEnd').value||'10:00';s.plannedHours=Math.max(0,Number(document.getElementById('editPlannedHours').value)||0);if(isRestSlot(s)){s.subject='rest';s.plannedHours=0;s.actualHours=0;}saveState();closeEditModal();renderPlanner();tickAtomicClock();showToast('✅ ذخیره شد')}
+function saveEditModal(){
+  const id=document.getElementById('editSlotId').value,title=document.getElementById('editTitle').value.trim(),date=document.getElementById('editDate').value.trim();
+  if(!title||!date)return;
+  let s=id?appState.slots.find(x=>x.id===id):null;
+  if(!s){s=mk('u-'+Date.now(),date,'','','','rest','',0);appState.slots.push(s)}
+  s.title=title;s.subtitle=document.getElementById('editSubtitle').value.trim();
+  s.subject=document.getElementById('editSubject').value;s.date=date;
+  s.dayName=document.getElementById('editDayName').value.trim()||getWeekdayName(date);
+  s.start=document.getElementById('editStart').value||'08:00';s.end=document.getElementById('editEnd').value||'10:00';
+  s.plannedHours=Math.max(0,Number(document.getElementById('editPlannedHours').value)||0);
+  if(isRestSlot(s)){s.subject='rest';s.plannedHours=0;s.actualHours=0;}
+  saveState();closeEditModal();renderPlanner();tickAtomicClock();showToast('✅ ذخیره شد');
+}
 function deleteCurrentSlot(){const id=document.getElementById('editSlotId').value;if(!id||!confirm('حذف شود؟'))return;appState.slots=appState.slots.filter(s=>s.id!==id);saveState();closeEditModal();renderPlanner();tickAtomicClock()}
 
 function switchSetTab(n,b){document.querySelectorAll('.set-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.set-tab').forEach(x=>x.classList.remove('active'));document.getElementById('sp-'+n).classList.add('active');if(b)b.classList.add('active')}
@@ -1032,7 +1120,7 @@ function closeSettingsModal(){document.getElementById('settingsModal').classList
 function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=Math.max(1,Number(document.getElementById('setDailyGoal').value)||10);appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
 function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>☁️ دسترسی در همه حالت‌ها</b>با یک نام کاربری و رمز عبور وارد شو تا داده‌هایت در وب، ویندوز و اندروید همگام و محفوظ بماند.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>☁️ دسترسی در همه حالت‌ها</b>با یک نام کاربری و رمز عبور وارد شو تا داده‌هایت در وب، ویندوز و اندروید همگام و محفوظ بماند.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد و روز هفته به‌صورت تقویمی تشخیص داده می‌شود.</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function renderDashboard(){
