@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.1">
+<meta name="app-version" content="2.2">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -536,7 +536,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.1';
+const APP_VERSION='2.2';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
 // PWA Registration & Install Prompt
@@ -641,7 +641,7 @@ function getWeeksList(){
 }
 
 // CLOUD SYNC (Firebase Realtime DB REST API — Survives Cache Clearing)
-function getCloudUrl(){return(appState&&appState.cloudUrl)||localStorage.getItem('konkoor_cloud_url')||''}
+function getCloudUrl(){return(appState&&appState.cloudUrl)||localStorage.getItem('konkoor_cloud_url')||DEFAULT_CLOUD_URL}
 function saveCloudUrl(){
   const url=document.getElementById('cloudDbUrl').value.trim().replace(/\/+$/,'');
   appState.cloudUrl=url;localStorage.setItem('konkoor_cloud_url',url);
@@ -716,21 +716,47 @@ function setAuthMode(m){
 }
 function showAuthErr(msg){const e=document.getElementById('authErr');e.textContent=msg;e.style.display='block'}
 
-function submitAuth(){
-  const u=document.getElementById('authUser').value.trim().toLowerCase(),p=document.getElementById('authPass').value;
-  if(!u||u.length<2){showAuthErr('نام کاربری حداقل ۲ کاراکتر');return}
-  if(!p||p.length<4){showAuthErr('رمز عبور حداقل ۴ کاراکتر');return}
-  const users=getUsers();
-  if(authMode==='register'){
-    if(users[u]){showAuthErr('این نام کاربری قبلاً ثبت شده');return}
-    users[u]={pass:hashPass(p),created:Date.now()};saveUsers(users);
-    const legacy=localStorage.getItem(LEGACY_KEY);
-    if(legacy&&!localStorage.getItem('konkoor_1406_legacy_migrated')){
-      localStorage.setItem(userDataKey(u),legacy);localStorage.setItem('konkoor_1406_legacy_migrated','1');
-    }else localStorage.setItem(userDataKey(u),JSON.stringify(createFreshState(u,document.getElementById('regMajor').value)));
+function getCloudUrl(){
+  return (appState && appState.cloudUrl) || localStorage.getItem('konkoor_cloud_url') || DEFAULT_CLOUD_URL;
+}
+
+async function submitAuth(){
+  const u = document.getElementById('authUser').value.trim().toLowerCase();
+  const p = document.getElementById('authPass').value;
+  if(!u || u.length < 2){ showAuthErr('نام کاربری حداقل ۲ کاراکتر'); return; }
+  if(!p || p.length < 4){ showAuthErr('رمز عبور حداقل ۴ کاراکتر'); return; }
+
+  const users = getUsers();
+  const passHash = hashPass(p);
+  const dbUrl = getCloudUrl();
+
+  if(authMode === 'register'){
+    if(users[u]){ showAuthErr('این نام کاربری قبلاً ثبت شده'); return; }
+    if(dbUrl && navigator.onLine){
+      try {
+        const chk = await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+        if(chk.ok && await chk.json()){ showAuthErr('این نام کاربری قبلاً در سیستم ثبت شده'); return; }
+        await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`, { method:'PUT', body:JSON.stringify({pass:passHash, created:Date.now()}) });
+      } catch(e){}
+    }
+    users[u] = { pass: passHash, created: Date.now() };
+    saveUsers(users);
+    localStorage.setItem(userDataKey(u), JSON.stringify(createFreshState(u, document.getElementById('regMajor').value)));
     loginSuccess(u);
-  }else{
-    if(!users[u]||users[u].pass!==hashPass(p)){showAuthErr('نام کاربری یا رمز عبور اشتباه است');return}
+  } else {
+    let valid = users[u] && users[u].pass === passHash;
+    if(!valid && dbUrl && navigator.onLine){
+      try {
+        const res = await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+        const remoteUser = res.ok ? await res.json() : null;
+        if(remoteUser && remoteUser.pass === passHash){
+          users[u] = remoteUser;
+          saveUsers(users);
+          valid = true;
+        }
+      } catch(e){}
+    }
+    if(!valid){ showAuthErr('نام کاربری یا رمز عبور اشتباه است'); return; }
     loginSuccess(u);
   }
 }
