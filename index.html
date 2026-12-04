@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.10">
+<meta name="app-version" content="2.11">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -290,7 +290,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.10</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.11</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
@@ -332,7 +332,7 @@ th{background:var(--surface-2);font-weight:800}
 
       <div class="today-card">
         <div class="flex-between"><strong style="font-size:14.5px" data-i18n="todayStatus">⚡ وضعیت مطالعه امروز</strong><span class="stat-pill" id="todayDatePill">—</span></div>
-        <div class="today-nums"><div class="today-big" id="todayHoursBig">0.0</div><span style="font-size:12.5px;font-weight:800;color:var(--text-muted)" id="todayTargetLbl"></span></div>
+        <div class="today-nums"><div class="today-big" id="todayHoursBig">0.00</div><span style="font-size:12.5px;font-weight:800;color:var(--text-muted)" id="todayTargetLbl"></span></div>
         <div class="progress-track"><div class="progress-fill" id="todayProgressFill" style="width:0%"></div></div>
         <div class="flex-between" style="font-size:12px;color:var(--text-muted);font-weight:700"><span id="todayTestsLbl"></span><span id="atomicSourceLbl"></span></div>
       </div>
@@ -417,7 +417,7 @@ th{background:var(--surface-2);font-weight:800}
       </div>
       <div class="panel-box">
         <h3 style="margin-bottom:7px"><span data-i18n="impTitle">📥 وارد کردن JSON</span><span class="help-tip" id="tipImport">؟</span></h3>
-        <div class="field"><textarea id="importJsonText" style="min-height:110px;direction:ltr;text-align:left" placeholder='[{"date":"1405/09/27","dayName":"شنبه","start":"07:45","end":"12:00","subject":"biology","title":"فیلم زیست ۲۰","plannedHours":4}]'></textarea></div>
+        <div class="field"><textarea id="importJsonText" style="min-height:110px;direction:ltr;text-align:left" placeholder='[{"date":"1405/09/27","dayName":"شنبه","start":"07:45","end":"12:00","subject":"biology","title":"فیلم زیست ۲۰","plannedHours":3.50}]'></textarea></div>
         <button class="btn-sm btn-start" style="margin-top:9px" onclick="importWeekJson()" data-i18n="impBtn">✅ افزودن</button>
       </div>
     </section>
@@ -433,7 +433,7 @@ th{background:var(--surface-2);font-weight:800}
       <div class="field"><label data-i18n="status">وضعیت</label>
         <select id="logStatus"><option value="pending">⏳ در انتظار</option><option value="done">✅ انجام شد</option><option value="partial">⚠️ ناقص</option><option value="missed">❌ انجام نشد</option></select>
       </div>
-      <div class="field"><label data-i18n="actHours">مطالعه واقعی (ساعت.دقیقه)</label><input type="number" step="0.01" id="logActualHours" placeholder="مثلاً 1.45 یعنی 1س و 45د" oninput="onHMInputChange(this)"></div>
+      <div class="field"><label data-i18n="actHours">مطالعه واقعی (ساعت.دقیقه)</label><input type="number" step="0.01" id="logActualHours" placeholder="مثلاً 3.50 یعنی 3س و 50د" oninput="onHMInputChange(this)"></div>
       <div class="field"><label data-i18n="tests">تعداد تست</label><input type="number" id="logTestCount"></div>
       <div class="field"><label data-i18n="pct">درصد</label><input type="number" id="logPercentage"></div>
     </div>
@@ -458,7 +458,7 @@ th{background:var(--surface-2);font-weight:800}
       <div class="field"><label data-i18n="date">تاریخ</label><input id="editDate" dir="ltr" onchange="autoFillDayName()"></div>
       <div class="field"><label data-i18n="day">روز هفته</label><input id="editDayName" placeholder="شنبه"></div>
       <div class="field"><label data-i18n="start">شروع</label><input id="editStart" type="time" onchange="syncEndFromStartAndDuration()"></div>
-      <div class="field"><label data-i18n="planH">مدت (ساعت.دقیقه)</label><input id="editPlannedHours" type="number" step="0.01" placeholder="1.45 = 1h45m" oninput="onHMInputChange(this);syncEndFromStartAndDuration()"></div>
+      <div class="field"><label data-i18n="planH">مدت (ساعت.دقیقه)</label><input id="editPlannedHours" type="number" step="0.01" placeholder="3.50 = 3h50m" oninput="onHMInputChange(this);syncEndFromStartAndDuration()"></div>
       <div class="field"><label data-i18n="end">پایان</label><input id="editEnd" type="time" onchange="syncDurationFromStartAndEnd()"></div>
     </div>
     <div class="flex-between">
@@ -551,7 +551,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.10';
+const APP_VERSION='2.11';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -682,7 +682,9 @@ function autoFillDayName(){
   if(dt)document.getElementById('editDayName').value=getWeekdayName(dt);
 }
 
-// Base-60 H.MM helpers: 1.59 + 0.01 => 2.00 | 1.79 => 2.19 | 2.00 - 0.01 (1.99) => 1.59
+// Base-60 H.MM helpers:
+// When fractional minutes reach 59 and 1 minute is added -> becomes .00 and +1 hour
+// When fractional minutes are at .00 and 1 minute is subtracted -> becomes .59 and -1 hour
 function normalizeHM(val){
   const raw=String(val??'').trim();
   if(raw===''||raw==='-'||raw==='.')return val;
@@ -691,13 +693,17 @@ function normalizeHM(val){
   let hrs=Math.floor(n+1e-9);
   let mins=Math.round((n-hrs)*100);
   if(mins===99 && hrs>0){
-    // Decrementing below .00 via spinner (e.g. 2.00 -> 1.99 => 1.59)
     mins=59;
   }else if(mins>=60){
     hrs+=Math.floor(mins/60);
     mins=mins%60;
   }
   return Number((hrs+(mins/100)).toFixed(2));
+}
+
+function applyMinuteDelta(val,deltaMins){
+  const totalMins=Math.max(0,hmToMin(val)+Math.round(Number(deltaMins)||0));
+  return minToHM(totalMins);
 }
 
 function onHMInputChange(el){
@@ -1086,7 +1092,7 @@ function tickAtomicClock(){
   const statSlots=appState.slots.filter(x=>x.date===statDate);
   const studyStat=statSlots.filter(x=>!isRestSlot(x));
   const acSum=sumHM(studyStat,b=>b.actualHours);
-  const goalVal=Number(appState.profile.dailyGoal)||10;
+  const goalVal=normalizeHM(appState.profile.dailyGoal)||10;
   const goalMins=Math.max(1,hmToMin(goalVal));
   const acMins=hmToMin(acSum);
   const tstSum=studyStat.reduce((a,b)=>a+(Number(b.testCount)||0),0);
@@ -1174,6 +1180,7 @@ function renderPlanner(){
       const isNow=(dt===jToday&&nowM>=toMin(slot.start)&&nowM<toMin(slot.end));
       const isPaused=activeTimer&&activeTimer.slotId===slot.id&&activeTimer.paused,isRun=activeTimer&&activeTimer.slotId===slot.id&&!activeTimer.paused;
       const stTxt={pending:'⏳',done:'✅',partial:'⚠️',missed:'❌'}[slot.status]||'';
+      const liveActualHM=isRun?applyMinuteDelta(slot.actualHours,Math.floor(getElapsedSec()/60)):slot.actualHours;
       html+=`<div class="slot-card ${isRest?'is-rest':'status-'+slot.status} ${isNow?'is-now':''} ${isRun?'is-running':''}" style="--subj-color:${subj.color}">
         <div>
           <div class="slot-top">
@@ -1183,7 +1190,7 @@ function renderPlanner(){
           <div class="slot-title" style="margin-top:7px">${esc(slot.title)}</div>
           ${slot.subtitle?`<div class="slot-sub">${esc(slot.subtitle)}</div>`:''}
         </div>
-        ${!isRest?`<div class="slot-stats"><span class="stat-pill">${stTxt} ${fmtHM(slot.actualHours)}/${fmtHM(slot.plannedHours)}h</span>${slot.testCount?`<span class="stat-pill">📝 ${slot.testCount}</span>`:''}${slot.percentage!==null&&slot.percentage!==''?`<span class="stat-pill">🎯 ${slot.percentage}%</span>`:''}${slot.sessionCompleted?`<span class="stat-pill">🎬 ✓</span>`:''}</div>${slot.notes?`<div class="slot-note">📌 ${esc(slot.notes)}</div>`:''}`:''}
+        ${!isRest?`<div class="slot-stats"><span class="stat-pill">${stTxt} ${fmtHM(liveActualHM)}/${fmtHM(slot.plannedHours)}h</span>${slot.testCount?`<span class="stat-pill">📝 ${slot.testCount}</span>`:''}${slot.percentage!==null&&slot.percentage!==''?`<span class="stat-pill">🎯 ${slot.percentage}%</span>`:''}${slot.sessionCompleted?`<span class="stat-pill">🎬 ✓</span>`:''}</div>${slot.notes?`<div class="slot-note">📌 ${esc(slot.notes)}</div>`:''}`:''}
         <div class="slot-actions">
           ${!isRest?(isRun?`<button class="btn-sm btn-danger" onclick="stopAndSaveTimer()">⏹ Running • ${t('stopSave')}</button>`:isPaused?`<button class="btn-sm btn-resume" onclick="resumeTimer()">${t('resume')}</button>`:`<button class="btn-sm btn-start" onclick="startTimer('${slot.id}')">${t('timerBtn')}</button>`):''}
           ${!isRest?`<button class="btn-sm btn-log" onclick="openLogModal('${slot.id}')">${t('logBtn')}</button>`:''}
@@ -1220,7 +1227,7 @@ function stopAndSaveTimer(){
   activeTimer=null;saveActiveTimer();updateTimerUI();
   if(slot){
     const addedMins=Math.round(sec/60);
-    slot.actualHours=minToHM(hmToMin(slot.actualHours)+addedMins);
+    slot.actualHours=applyMinuteDelta(slot.actualHours,addedMins);
     slot.timerSeconds=(slot.timerSeconds||0)+sec;
     slot.actualStart=slot.actualStart||sc;slot.actualEnd=ec;
     slot.timerPauses=[...(slot.timerPauses||[]),...ps];
@@ -1235,7 +1242,15 @@ function updateTimerUI(){
   bar.classList.add('active');document.getElementById('timerTitle').textContent=activeTimer.title;
   document.getElementById('btnPauseTimer').style.display=activeTimer.paused?'none':'inline-block';document.getElementById('btnResumeTimer').style.display=activeTimer.paused?'inline-block':'none';
   const limitSec=(Number(appState.profile.breakMin)||120)*60;
-  const tick=()=>{if(!activeTimer)return;const sec=getElapsedSec();document.getElementById('timerClock').textContent=fmtClock(sec);document.getElementById('timerMeta').textContent=`${activeTimer.startClock} | ⏸ ${(activeTimer.pauses||[]).length}`;if(sec>=limitSec&&!activeTimer.alerted){activeTimer.alerted=true;saveActiveTimer();playBeep();showToast(`⏰ وقت استراحت کوتاه!`)}};
+  let lastMinStep=Math.floor(getElapsedSec()/60);
+  const tick=()=>{
+    if(!activeTimer)return;
+    const sec=getElapsedSec();
+    document.getElementById('timerClock').textContent=fmtClock(sec);
+    document.getElementById('timerMeta').textContent=`${activeTimer.startClock} | ⏸ ${(activeTimer.pauses||[]).length}`;
+    const curMinStep=Math.floor(sec/60);
+    if(curMinStep!==lastMinStep){lastMinStep=curMinStep;renderPlanner();}
+    if(sec>=limitSec&&!activeTimer.alerted){activeTimer.alerted=true;saveActiveTimer();playBeep();showToast(`⏰ وقت استراحت کوتاه!`)}};
   tick();if(!timerInterval)timerInterval=setInterval(tick,1000);
 }
 
@@ -1243,7 +1258,7 @@ function openLogModal(id){
   const s=appState.slots.find(x=>x.id===id);if(!s)return;
   document.getElementById('logSlotId').value=s.id;document.getElementById('logModalTitle').textContent=`📝 ${s.title}`;
   document.getElementById('logStatus').value=s.status;
-  document.getElementById('logActualHours').value=normalizeHM(s.actualHours||s.plannedHours||0).toFixed(2);
+  document.getElementById('logActualHours').value=fmtHM(s.actualHours||s.plannedHours||0);
   document.getElementById('logTestCount').value=s.testCount||0;document.getElementById('logPercentage').value=s.percentage??'';
   document.getElementById('logSessionCompleted').checked=!!s.sessionCompleted;document.getElementById('logNotes').value=s.notes||'';
   document.getElementById('videoCheckWrap').style.display=isVideoSlot(s.subject,s.title)?'flex':'none';
@@ -1287,7 +1302,7 @@ function openEditModal(id){
   document.getElementById('editDayName').value=getWeekdayName(s.date);
   document.getElementById('editStart').value=s.start;
   const normPlan=normalizeHM(s.plannedHours)||0;
-  document.getElementById('editPlannedHours').value=normPlan.toFixed(2);
+  document.getElementById('editPlannedHours').value=fmtHM(normPlan);
   document.getElementById('editEnd').value=s.end||fromMin(toMin(s.start)+hmToMin(normPlan));
   document.getElementById('btnDeleteSlot').style.display='inline-block';
   document.getElementById('editModal').classList.add('open');
@@ -1321,12 +1336,12 @@ function renderSubjectsEditor(){document.getElementById('subjectsEditorList').in
 function applyMajorPreset(m){if(!confirm('تغییر درس‌ها به این رشته؟'))return;appState.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS[m]));renderSubjectsEditor()}
 function addCustomSubject(){const n=document.getElementById('newSubjName').value.trim();if(!n)return;appState.subjects['s_'+Date.now()]={name:n,color:document.getElementById('newSubjColor').value,total:Math.max(0,Number(document.getElementById('newSubjTotal').value)||0),watched:0};document.getElementById('newSubjName').value='';renderSubjectsEditor()}
 function deleteSubject(k){delete appState.subjects[k];renderSubjectsEditor()}
-function openSettingsModal(){document.getElementById('setTitle').value=appState.profile.title;document.getElementById('setSub').value=appState.profile.subtitle;document.getElementById('setTargetDate').value=appState.profile.targetDate||'2027-04-04';document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';document.getElementById('setLang').value=appState.lang||'fa';document.getElementById('setDailyGoal').value=normalizeHM(appState.profile.dailyGoal||10).toFixed(2);document.getElementById('setBreakMin').value=appState.profile.breakMin||120;pickAccent(appState.profile.accent||'default');renderSubjectsEditor();document.getElementById('settingsModal').classList.add('open')}
+function openSettingsModal(){document.getElementById('setTitle').value=appState.profile.title;document.getElementById('setSub').value=appState.profile.subtitle;document.getElementById('setTargetDate').value=appState.profile.targetDate||'2027-04-04';document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';document.getElementById('setLang').value=appState.lang||'fa';document.getElementById('setDailyGoal').value=fmtHM(appState.profile.dailyGoal||10);document.getElementById('setBreakMin').value=appState.profile.breakMin||120;pickAccent(appState.profile.accent||'default');renderSubjectsEditor();document.getElementById('settingsModal').classList.add('open')}
 function closeSettingsModal(){document.getElementById('settingsModal').classList.remove('open')}
 function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||10;appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
 function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>⏱️ فرمت ساعت (ساعت.دقیقه)</b>اعشار دقیقه حداکثر تا 59 است؛ پس از 1.59 خودکار به 2.00 تبدیل می‌شود و ساعت پایان نیز همگام می‌گردد.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد و روز هفته به‌صورت تقویمی تشخیص داده می‌شود.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>⏱️ قانون ساعت و دقیقه (مبنای ۶۰)</b>اعشار نشان‌دهنده دقیقه است؛ پس از .59 با افزودن ۱ دقیقه به .00 تبدیل می‌شود و ۱ واحد به ساعت اضافه می‌گردد.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه</b>هر تاریخ با برچسب «شنبه» یک هفته جدید تا جمعه می‌سازد و روز هفته به‌صورت تقویمی تشخیص داده می‌شود.</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function renderDashboard(){
