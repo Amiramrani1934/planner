@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.14">
+<meta name="app-version" content="2.15">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,6 +43,9 @@ button:active{transform:scale(.96)}
 .update-banner{display:none;background:linear-gradient(90deg,#059669,#0d9488,#0284c7);color:#fff;padding:10px 18px;text-align:center;font-size:13px;font-weight:800;position:relative;z-index:120}
 .update-banner.show{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .update-btn{background:#fde047;color:#0f172a;padding:6px 14px;border-radius:10px;font-weight:900;font-size:12px}
+
+.alarm-ring-banner{display:none;background:linear-gradient(90deg,#e11d48,#be123c,#9f1239);color:#fff;padding:12px 18px;text-align:center;font-size:13px;font-weight:900;position:sticky;top:70px;z-index:115;box-shadow:0 10px 25px rgba(225,29,72,.45)}
+.alarm-ring-banner.show{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 .help-tip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--primary) 16%,var(--surface-2));color:var(--primary);font-size:11px;font-weight:900;cursor:help;margin:0 4px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);position:relative;vertical-align:middle}
 .help-tip:hover::after{content:attr(data-tip);position:absolute;bottom:135%;right:50%;transform:translateX(50%);background:#0f172a;color:#f8fafc;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:600;width:240px;line-height:1.5;z-index:400;box-shadow:0 10px 25px rgba(0,0,0,.35);pointer-events:none;text-align:start;white-space:normal}
@@ -134,13 +137,13 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .quote-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:5px 11px;font-size:11.5px;font-weight:800}
 .switch-wrap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
 .switch-wrap input{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
-.secondary-options-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);opacity:.88;font-size:11.5px}
+.secondary-options-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);opacity:.9;font-size:11.5px}
 
 /* Pro 24-Hour Timeline & Drag and Drop */
 .timeline-24h{background:var(--surface-2);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:14px;direction:ltr}
 .timeline-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;direction:rtl}
-.timeline-track{position:relative;height:44px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--primary) 16%,transparent) 0 1px,transparent 1px calc(100% / 24)),color-mix(in srgb,var(--primary) 5%,var(--surface-solid));border-radius:11px;border:1px solid var(--border);overflow:hidden}
-.timeline-block{position:absolute;top:4px;bottom:4px;border-radius:8px;background:var(--b-color,#4f46e5);color:#fff;font-size:10px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3)}
+.timeline-track{position:relative;height:46px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--primary) 16%,transparent) 0 1px,transparent 1px calc(100% / 24)),color-mix(in srgb,var(--primary) 5%,var(--surface-solid));border-radius:11px;border:1px solid var(--border);overflow:hidden}
+.timeline-block{position:absolute;top:4px;bottom:4px;border-radius:8px;background:var(--b-color,#4f46e5);color:#fff;font-size:10px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.35)}
 .timeline-block:active{cursor:grabbing;z-index:20}
 .timeline-ticks{display:grid;grid-template-columns:repeat(9,1fr);font-size:9.5px;color:var(--text-muted);font-weight:800;margin-top:5px;text-align:center}
 .drop-zone-active{outline:2px dashed #10b981;background:color-mix(in srgb,#10b981 10%,var(--surface-solid))!important}
@@ -162,9 +165,8 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .cal-cell.has-plan:hover .cal-dot,.cal-cell.is-selected .cal-dot{background:#fde047}
 
 /* Comparison Grid */
-.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:10px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
 .comp-card{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px}
-.comp-card h4{font-size:13px;font-weight:900;margin-bottom:6px;color:var(--primary)}
 .comp-row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
 .delta-up{color:#059669;font-weight:900}
 .delta-down{color:#e11d48;font-weight:900}
@@ -269,7 +271,7 @@ th{background:var(--surface-2);font-weight:800}
 
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(5px);z-index:260;align-items:center;justify-content:center;padding:15px}
 .modal-backdrop.open{display:flex}
-.modal{background:var(--surface-solid);color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:610px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow-lg)}
+.modal{background:var(--surface-solid);color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:620px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow-lg)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .guide-item{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-size:12.5px}
 .guide-item b{color:var(--primary);display:block;margin-bottom:2px}
@@ -282,6 +284,13 @@ th{background:var(--surface-2);font-weight:800}
 <div class="update-banner" id="updateBanner">
   <span id="updateBannerText">🚀 نسخه جدید پلنر منتشر شده است!</span>
   <button class="update-btn" onclick="applyAppUpdate()">⚡ آپدیت خودکار</button>
+</div>
+
+<div class="alarm-ring-banner" id="alarmRingBanner">
+  <span id="alarmRingText">🔔 زمان شروع پارت فرا رسید!</span>
+  <div class="chip-row">
+    <button class="update-btn" onclick="stopSlotAlarm()">🔕 خاموش کردن آلارم</button>
+  </div>
 </div>
 
 <!-- AUTH SCREEN -->
@@ -348,8 +357,8 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.14</small></div>
-    <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.15</small></div>
+    <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openBackupModal()"><span data-i18n="backupMenu">☁️ وضعیت ابری و پشتیبان</span><span>›</span></button>
@@ -412,7 +421,7 @@ th{background:var(--surface-2);font-weight:800}
       <div class="panel-box">
         <div class="flex-between" style="margin-bottom:10px;gap:8px">
           <div class="chip-row">
-            <button class="btn-sm btn-log" onclick="openCalendarModal()">📅 تقویم</button>
+            <button class="btn-sm btn-log" onclick="openCalendarModal()" data-i18n="calBtn">📅 تقویم</button>
             <div class="chip-row" id="weekFilterRow"></div>
           </div>
           <div class="chip-row">
@@ -429,16 +438,21 @@ th{background:var(--surface-2);font-weight:800}
           <div class="chip-row" style="gap:14px">
             <div class="switch-wrap">
               <input type="checkbox" id="autoShiftToggle" checked onchange="toggleAutoShift()">
-              <label for="autoShiftToggle">جابه‌جایی خودکار</label>
-              <span class="help-tip" data-tip="اگر تایم یک پارت تغییر کند، پارت‌های بعدی همان روز خودکار تنظیم می‌شوند.">؟</span>
+              <label for="autoShiftToggle" data-i18n="autoShift">جابه‌جایی خودکار</label>
+              <span class="help-tip" id="tipAutoShift">؟</span>
             </div>
             <div class="switch-wrap">
               <input type="checkbox" id="autoEndNowToggle" checked onchange="toggleAutoEndNow()">
-              <label for="autoEndNowToggle">پایان خودکار و خروج از NOW</label>
-              <span class="help-tip" data-tip="پس از ثبت عملکرد، پایان پارت به‌روز شده و وضعیت NOW به پارت بعدی منتقل می‌شود.">؟</span>
+              <label for="autoEndNowToggle" data-i18n="autoEndNowLbl">پایان خودکار و خروج از NOW</label>
+              <span class="help-tip" id="tipAutoEndNow">؟</span>
+            </div>
+            <div class="switch-wrap">
+              <input type="checkbox" id="syncSlotsOnChangeToggle" checked onchange="toggleSyncSlotsOnChange()">
+              <label for="syncSlotsOnChangeToggle" data-i18n="syncSlotsLbl">هماهنگ‌سازی ساعات پارت‌ها</label>
+              <span class="help-tip" id="tipSyncSlots">؟</span>
             </div>
           </div>
-          <span style="color:var(--text-muted);font-weight:700">✋ Drag & Drop (دقت ۱ دقیقه)</span>
+          <span style="color:var(--text-muted);font-weight:700" data-i18n="dragHint">✋ Drag & Drop (دقت ۱ دقیقه)</span>
         </div>
       </div>
 
@@ -447,29 +461,49 @@ th{background:var(--surface-2);font-weight:800}
 
     <section id="tab-dashboard" class="tab-panel">
       <div class="kpi-grid" id="kpiGrid"></div>
+
+      <!-- Comparison Section (Clean) -->
       <div class="panel-box">
-        <h3 style="margin-bottom:8px;font-size:15.5px">⚖️ مقایسه پیشرفت (روز، هفته، ماه و بازه دلخواه)</h3>
+        <h3 style="margin-bottom:8px;font-size:15.5px" data-i18n="compTitle">⚖️ مقایسه پیشرفت</h3>
         <div class="form-grid" style="margin-top:8px">
-          <div class="field"><label>از تاریخ دلخواه</label><input id="compCustomFrom" dir="ltr" placeholder="1405/09/10" onchange="renderDashboard()"></div>
-          <div class="field"><label>تا تاریخ دلخواه</label><input id="compCustomTo" dir="ltr" placeholder="1405/09/20" onchange="renderDashboard()"></div>
+          <div class="field"><label data-i18n="fromDate">از تاریخ</label><input id="compCustomFrom" dir="ltr" placeholder="1405/09/10" onchange="renderDashboard()"></div>
+          <div class="field"><label data-i18n="toDate">تا تاریخ</label><input id="compCustomTo" dir="ltr" placeholder="1405/09/20" onchange="renderDashboard()"></div>
         </div>
         <div class="comp-grid" id="comparisonGrid"></div>
       </div>
 
-      <div class="panel-box"><h3 style="margin-bottom:12px;font-size:15.5px" data-i18n="courseProg">📚 پیشرفت دوره‌ها</h3><div id="courseProgressList"></div></div>
-
+      <!-- Subject Selector + Chart (Line / Bar) -->
       <div class="panel-box">
         <div class="flex-between" style="margin-bottom:8px">
-          <h3 style="font-size:15px">📚 روند پیشرفت هر درس در روزها</h3>
+          <h3 style="font-size:15px" data-i18n="subjTrendTitle">📚 نمودار پیشرفت درس‌ها</h3>
           <div class="chip-row">
-            <button class="chip active" id="subjChartMode-line" onclick="setSubjTrendMode('line')">📈 خطی</button>
-            <button class="chip" id="subjChartMode-bar" onclick="setSubjTrendMode('bar')">📊 ستونی</button>
+            <button class="chip active" id="subjChartMode-line" onclick="setSubjTrendMode('line')" data-i18n="lineChart">📈 خطی</button>
+            <button class="chip" id="subjChartMode-bar" onclick="setSubjTrendMode('bar')" data-i18n="barChart">📊 ستونی</button>
           </div>
         </div>
+        <div class="chip-row" id="chartSubjectPicker" style="margin-bottom:10px"></div>
         <div class="svg-chart-box" id="subjectDailyTrendChart"></div>
         <div class="legend-row" id="subjectTrendLegend"></div>
       </div>
 
+      <!-- Correct / Wrong / Unanswered Percentage Calculator -->
+      <div class="panel-box">
+        <h3 style="margin-bottom:10px;font-size:15px" data-i18n="pctCalcTitle">🧮 محاسبه درصد (درست / نادرست / نزده)</h3>
+        <div class="form-grid">
+          <div class="field"><label data-i18n="correctCnt">تعداد درست</label><input id="calcCorrect" type="number" min="0" value="0" oninput="calcExamPercentage()"></div>
+          <div class="field"><label data-i18n="wrongCnt">تعداد نادرست</label><input id="calcWrong" type="number" min="0" value="0" oninput="calcExamPercentage()"></div>
+          <div class="field"><label data-i18n="unansweredCnt">تعداد نزده</label><input id="calcUnanswered" type="number" min="0" value="0" oninput="calcExamPercentage()"></div>
+          <div class="field"><label data-i18n="negModeLbl">حالت نمره منفی</label>
+            <select id="calcNegMode" onchange="calcExamPercentage()">
+              <option value="none" data-i18n="noNegOpt">بدون نمره منفی</option>
+              <option value="third" data-i18n="withNegOpt">با نمره منفی (۱ به ۳)</option>
+            </select>
+          </div>
+        </div>
+        <div class="target-box" id="calcResultBox">درصد محاسبه‌شده: 0.0%</div>
+      </div>
+
+      <div class="panel-box"><h3 style="margin-bottom:12px;font-size:15.5px" data-i18n="courseProg">📚 پیشرفت دوره‌ها</h3><div id="courseProgressList"></div></div>
       <div class="slots-grid">
         <div class="panel-box"><h3 style="margin-bottom:8px;font-size:14.5px" data-i18n="dailyChart">⏱️ مطالعه روزانه</h3><div class="chart-wrap" id="dailyHoursChart"></div></div>
         <div class="panel-box"><h3 style="margin-bottom:8px;font-size:14.5px" data-i18n="subjChart">🎨 سهم هر درس</h3><div class="chart-wrap" id="subjectShareChart"></div></div>
@@ -493,8 +527,8 @@ th{background:var(--surface-2);font-weight:800}
         <div class="flex-between" style="margin-bottom:11px">
           <h3 data-i18n="examsTitle">🏆 ثبت آزمون‌ها</h3>
           <div class="chip-row">
-            <button class="chip active" id="examChartMode-bar" onclick="setExamChartMode('bar')">📊 ستونی</button>
-            <button class="chip" id="examChartMode-line" onclick="setExamChartMode('line')">📈 خطی</button>
+            <button class="chip active" id="examChartMode-bar" onclick="setExamChartMode('bar')" data-i18n="barChart">📊 ستونی</button>
+            <button class="chip" id="examChartMode-line" onclick="setExamChartMode('line')" data-i18n="lineChart">📈 خطی</button>
           </div>
         </div>
         <div class="form-grid">
@@ -527,18 +561,17 @@ th{background:var(--surface-2);font-weight:800}
         <div class="flex-between" style="margin-bottom:8px">
           <h3><span data-i18n="impTitle">📥 وارد کردن JSON</span><span class="help-tip" id="tipImport">؟</span></h3>
           <div class="chip-row">
-            <button class="btn-sm btn-outline" onclick="insertSampleJson()">📄 درج نمونه JSON</button>
-            <button class="btn-sm btn-outline" onclick="copyAiPromptTemplate()">🤖 کپی پرامپت برای هوش مصنوعی</button>
+            <button class="btn-sm btn-outline" onclick="insertSampleJson()" data-i18n="sampleJsonBtn">📄 درج نمونه JSON</button>
+            <button class="btn-sm btn-outline" onclick="copyAiPromptTemplate()" data-i18n="copyPromptBtn">🤖 کپی پرامپت هوش مصنوعی</button>
           </div>
         </div>
 
-        <!-- Visual Guide for JSON Import -->
         <div class="visual-guide-card">
-          <div style="font-size:12px;font-weight:900;color:var(--primary)">🖼️ راهنمای تصویری و گام‌به‌گام وارد کردن برنامه (JSON)</div>
+          <div style="font-size:12px;font-weight:900;color:var(--primary)" data-i18n="visGuideTitle">🖼️ راهنمای تصویری و گام‌به‌گام وارد کردن برنامه (JSON)</div>
           <div class="visual-steps">
-            <div class="v-step"><b>۱. درخواست خروجی JSON</b>به هوش مصنوعی بگو برنامه را دقیقاً با کلیدهای <code>date</code>، <code>start</code>، <code>end</code>، <code>subject</code> و <code>title</code> بدهد.</div>
-            <div class="v-step"><b>۲. پیست در کادر پایین</b>آرایه JSON را در کادر زیر پیست کن (کد <code>subject</code> را با درس‌های رشته‌ات هماهنگ کن).</div>
-            <div class="v-step"><b>۳. زدن دکمه افزودن</b>با زدن «✅ افزودن»، پارت‌ها بدون پاک شدن داده‌های قبلی به برنامه اضافه می‌شوند.</div>
+            <div class="v-step"><b data-i18n="vStep1Title">۱. درخواست خروجی JSON</b><span data-i18n="vStep1Desc">به هوش مصنوعی بگو برنامه را با کلیدهای date، start، end، subject، title و plannedHours بدهد.</span></div>
+            <div class="v-step"><b data-i18n="vStep2Title">۲. پیست در کادر پایین</b><span data-i18n="vStep2Desc">کد JSON را در کادر زیر پیست کن و کد درس (subject) را با درس‌های خودت هماهنگ کن.</span></div>
+            <div class="v-step"><b data-i18n="vStep3Title">۳. افزودن به برنامه</b><span data-i18n="vStep3Desc">روی دکمه افزودن بزن تا پارت‌ها بدون پاک شدن اطلاعات قبلی ذخیره شوند.</span></div>
           </div>
         </div>
 
@@ -587,14 +620,33 @@ th{background:var(--surface-2);font-weight:800}
       <div class="field"><label data-i18n="end">پایان</label><input id="editEnd" type="time" onchange="syncDurationFromStartAndEnd()"></div>
     </div>
 
-    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px">
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px">
       <div class="switch-wrap" style="margin-bottom:8px">
         <input type="checkbox" id="editTrackTargets" onchange="toggleTargetFields()">
-        <label for="editTrackTargets">🎯 تعیین هدف و نمایش درصد/تیک پیشرفت این پارت (اختیاری)</label>
+        <label for="editTrackTargets" data-i18n="trackTargetsLbl">🎯 تعیین هدف و نمایش درصد/تیک پیشرفت این پارت (اختیاری)</label>
       </div>
       <div class="form-grid" id="targetFieldsWrap" style="display:none;margin-bottom:0">
-        <div class="field"><label>ساعت هدف (ساعت.دقیقه)</label><input id="editTargetHours" type="number" step="0.01" oninput="onHMInputChange(this)"></div>
-        <div class="field"><label>تعداد تست هدف</label><input id="editTargetTests" type="number"></div>
+        <div class="field"><label data-i18n="targetHoursLbl">ساعت هدف (ساعت.دقیقه)</label><input id="editTargetHours" type="number" step="0.01" oninput="onHMInputChange(this)"></div>
+        <div class="field"><label data-i18n="targetTestsLbl">تعداد تست هدف</label><input id="editTargetTests" type="number"></div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px">
+      <div class="switch-wrap" style="margin-bottom:8px">
+        <input type="checkbox" id="editSlotReminderEnabled" checked onchange="toggleSlotReminderFields()">
+        <label for="editSlotReminderEnabled" data-i18n="slotAlarmLbl">🔔 یادآوری و آلارم در سررسید این پارت (اختیاری)</label>
+      </div>
+      <div class="form-grid" id="slotReminderFieldsWrap" style="margin-bottom:0">
+        <div class="field"><label data-i18n="alarmTimeLbl">ساعت یادآوری</label><input id="editSlotAlarmTime" type="time"></div>
+        <div class="field"><label data-i18n="alarmMusicLbl">آهنگ / ملودی آلارم</label>
+          <select id="editSlotAlarmMelody">
+            <option value="bell">زنگ کلاسیک (Bell)</option>
+            <option value="chime">ملودی ملایم (Chime)</option>
+            <option value="pulse">هشدار پرانرژی (Pulse)</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="alarmVolLbl">بلندی صدا (۰ تا ۱۰۰)</label><input id="editSlotAlarmVol" type="number" min="0" max="100" value="80"></div>
+        <div class="field"><label data-i18n="alarmRepeatLbl">تعداد تکرار</label><input id="editSlotAlarmRepeat" type="number" min="1" max="20" value="3"></div>
       </div>
     </div>
 
@@ -626,7 +678,14 @@ th{background:var(--surface-2);font-weight:800}
       <div class="form-grid">
         <div class="field"><label data-i18n="plannerTitle">عنوان</label><input id="setTitle"></div>
         <div class="field"><label data-i18n="plannerSub">زیرعنوان</label><input id="setSub"></div>
-        <div class="field"><label data-i18n="targetDate">تاریخ هدف</label><input id="setTargetDate" type="date"></div>
+        <div class="field"><label data-i18n="targetDate">تاریخ هدف (شمسی)</label>
+          <div style="display:flex;gap:6px">
+            <select id="setTargetJY" onchange="syncTargetJalaliToIso()" style="flex:1"></select>
+            <select id="setTargetJM" onchange="syncTargetJalaliToIso()" style="flex:1"></select>
+            <select id="setTargetJD" onchange="syncTargetJalaliToIso()" style="flex:1"></select>
+          </div>
+          <input id="setTargetDate" type="hidden">
+        </div>
         <div class="field"><label data-i18n="targetLbl">متن شمارش</label><input id="setTargetLabel"></div>
         <div class="field"><label data-i18n="langLbl">زبان</label><select id="setLang"><option value="fa">فارسی</option><option value="en">English</option></select></div>
       </div>
@@ -670,11 +729,11 @@ th{background:var(--surface-2);font-weight:800}
   <div class="modal">
     <div class="modal-head"><h3 data-i18n="backupTitle">☁️ وضعیت ابری و پشتیبان‌گیری</h3><button class="btn-sm btn-outline" onclick="closeBackupModal()">✕</button></div>
     <div class="guide-item">
-      <b>☁️ همگام‌سازی خودکار در همه دستگاه‌ها</b>
-      <span>اطلاعات حساب کاربری تو در فضای ابری ذخیره می‌شود تا در وب، ویندوز و اندروید قابل مشاهده و بازیابی باشد.</span>
+      <b data-i18n="cloudSyncHead">☁️ همگام‌سازی خودکار در همه دستگاه‌ها</b>
+      <span data-i18n="cloudSyncBody">اطلاعات حساب کاربری تو در فضای ابری ذخیره می‌شود تا در وب، ویندوز و اندروید قابل مشاهده و بازیابی باشد.</span>
       <div class="chip-row" style="margin-top:8px">
-        <button class="btn-sm btn-log" onclick="syncToCloud(true)">⬆️ همگام‌سازی به ابر</button>
-        <button class="btn-sm btn-outline" onclick="pullFromCloud(true)">⬇️ بازیابی از ابر</button>
+        <button class="btn-sm btn-log" onclick="syncToCloud(true)" data-i18n="syncUpBtn">⬆️ همگام‌سازی به ابر</button>
+        <button class="btn-sm btn-outline" onclick="pullFromCloud(true)" data-i18n="syncDownBtn">⬇️ بازیابی از ابر</button>
       </div>
     </div>
     <p style="font-size:12px;color:var(--text-muted);margin:10px 0" data-i18n="backupDesc"></p>
@@ -688,19 +747,19 @@ th{background:var(--surface-2);font-weight:800}
 <!-- MODAL 6: JALALI CALENDAR -->
 <div class="modal-backdrop" id="calendarModal">
   <div class="modal">
-    <div class="modal-head"><h3>📅 تقویم شمسی برنامه</h3><button class="btn-sm btn-outline" onclick="closeCalendarModal()">✕</button></div>
+    <div class="modal-head"><h3 data-i18n="calModalTitle">📅 تقویم شمسی برنامه</h3><button class="btn-sm btn-outline" onclick="closeCalendarModal()">✕</button></div>
     <div class="cal-nav">
       <div class="chip-row">
-        <button class="btn-sm btn-outline" onclick="shiftCalendarYear(-1)">سال قبل</button>
-        <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(-1)">◀ ماه قبل</button>
+        <button class="btn-sm btn-outline" onclick="shiftCalendarYear(-1)" data-i18n="prevYear">سال قبل</button>
+        <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(-1)" data-i18n="prevMonth">◀ ماه قبل</button>
       </div>
       <div class="chip-row">
         <select id="calYearSel" onchange="onCalYearMonthChange()" style="padding:5px 8px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800"></select>
         <select id="calMonthSel" onchange="onCalYearMonthChange()" style="padding:5px 8px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800"></select>
       </div>
       <div class="chip-row">
-        <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(1)">ماه بعد ▶</button>
-        <button class="btn-sm btn-outline" onclick="shiftCalendarYear(1)">سال بعد</button>
+        <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(1)" data-i18n="nextMonth">ماه بعد ▶</button>
+        <button class="btn-sm btn-outline" onclick="shiftCalendarYear(1)" data-i18n="nextYear">سال بعد</button>
       </div>
     </div>
     <div class="cal-weekdays">
@@ -709,13 +768,13 @@ th{background:var(--surface-2);font-weight:800}
     <div class="cal-grid" id="calDaysGrid"></div>
     <div class="flex-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-muted);gap:8px">
       <div class="chip-row">
-        <span style="color:#e11d48;font-weight:800">🔴 تعطیل رسمی</span>
+        <span style="color:#e11d48;font-weight:800" data-i18n="holLegend">🔴 تعطیل رسمی</span>
         <span>•</span>
-        <span>🟢 دارای برنامه</span>
+        <span data-i18n="planLegend">🟢 دارای برنامه</span>
       </div>
       <div class="chip-row">
-        <button class="btn-sm btn-danger" id="btnDeleteCalDay" onclick="deleteSelectedDateFromCal()">🗑️ حذف روز انتخابی</button>
-        <button class="btn-sm btn-outline" onclick="selectAllDatesFromCal()">همه روزها</button>
+        <button class="btn-sm btn-danger" id="btnDeleteCalDay" onclick="deleteSelectedDateFromCal()" data-i18n="delDayBtn">🗑️ حذف روز انتخابی</button>
+        <button class="btn-sm btn-outline" onclick="selectAllDatesFromCal()" data-i18n="allDays">همه روزها</button>
       </div>
     </div>
   </div>
@@ -735,13 +794,13 @@ th{background:var(--surface-2);font-weight:800}
     <div class="modal-head"><h3 id="moveSlotTitle">🔀 انتقال پارت به زمان یا روز دیگر</h3><button class="btn-sm btn-outline" onclick="closeMoveSlotModal()">✕</button></div>
     <input type="hidden" id="moveSlotId">
     <div class="form-grid">
-      <div class="field"><label>تاریخ مقصد</label><input id="moveTargetDate" dir="ltr"></div>
-      <div class="field"><label>ساعت شروع جدید</label><input id="moveTargetStart" type="time" onchange="syncMoveEnd()"></div>
-      <div class="field"><label>ساعت پایان جدید</label><input id="moveTargetEnd" type="time"></div>
+      <div class="field"><label data-i18n="targetDateLbl">تاریخ مقصد</label><input id="moveTargetDate" dir="ltr"></div>
+      <div class="field"><label data-i18n="newStartLbl">ساعت شروع جدید</label><input id="moveTargetStart" type="time" onchange="syncMoveEnd()"></div>
+      <div class="field"><label data-i18n="newEndLbl">ساعت پایان جدید</label><input id="moveTargetEnd" type="time"></div>
     </div>
     <div class="chip-row">
-      <button class="btn-sm btn-start" onclick="saveMoveSlot()">✅ انتقال پارت</button>
-      <button class="btn-sm btn-outline" onclick="closeMoveSlotModal()">انصراف</button>
+      <button class="btn-sm btn-start" onclick="saveMoveSlot()" data-i18n="confirmMoveBtn">✅ انتقال پارت</button>
+      <button class="btn-sm btn-outline" onclick="closeMoveSlotModal()" data-i18n="cancel">انصراف</button>
     </div>
   </div>
 </div>
@@ -749,7 +808,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.14';
+const APP_VERSION='2.15';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -767,7 +826,6 @@ async function installPWA(){
   deferredPrompt=null;document.getElementById('btnInstallApp').style.display='none';
 }
 
-// 1000 Clean Motivational & Educational Quotes (No hashtags or counters)
 const QUOTE_SEEDS=[
   '⏱️ مدیریت زمان یعنی انتخاب آگاهانه آنچه امروز بیشترین اثر را دارد.',
   '⏳ زمان از دست‌رفته برنمی‌گردد؛ اما تمرکز همین لحظه آینده را می‌سازد.',
@@ -783,7 +841,6 @@ const QUOTE_SEEDS=[
 const QUOTES_FA=Array.from({length:1000},(_,idx)=>QUOTE_SEEDS[idx%QUOTE_SEEDS.length]);
 const QUOTES_EN=Array.from({length:1000},()=>'✨ Focus on time management, consistency, and daily effort — small wins compound into major success.');
 
-// Official Iranian Holidays (MM/DD) + Fridays
 const OFFICIAL_HOLIDAY_MD=new Set([
   '01/01','01/02','01/03','01/04','01/12','01/13',
   '03/14','03/15','11/22','12/29'
@@ -797,11 +854,14 @@ const I18N={
     recDesc:'نام کاربری خود را وارد کنید تا حساب بررسی و رمز عبور جدید تنظیم شود:',
     secHintCheckLbl:'کد / کلمه بازیابی (اگر موقع ثبت‌نام وارد کرده‌اید)',newPassLbl:'رمز عبور جدید',
     recBtn:'🔄 بازیابی و تنظیم رمز جدید',enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',menuTitle:'☰ منو',
+    installApp:'📲 نصب اپلیکیشن (ویندوز/اندروید)',
     addSlot:'➕ افزودن پارت جدید',addShort:'➕ پارت جدید',settingsMenu:'🎨 شخصی‌سازی و رشته',
     guideMenu:'📖 راهنما',backupMenu:'☁️ وضعیت ابری و پشتیبان',checkUpd:'🔄 بررسی آپدیت',logoutMenu:'🚪 خروج از حساب',
     pause:'⏸ توقف',resume:'▶ ادامه',stopSave:'⏹ پایان و ثبت',cancel:'انصراف',save:'💾 ذخیره',
     todayStatus:'⚡ وضعیت مطالعه امروز',tabPlanner:'📅 برنامه من',tabDash:'📊 داشبورد',tabNote:'📝 اشتباهات و آزمون',
     tabGemini:'🤖 هوش مصنوعی',nextQuote:'🔄 بعدی',delWeek:'🗑️ حذف هفته',autoShift:'جابه‌جایی خودکار',
+    autoEndNowLbl:'پایان خودکار و خروج از NOW',syncSlotsLbl:'هماهنگ‌سازی ساعات پارت‌ها',
+    dragHint:'✋ Drag & Drop (دقت ۱ دقیقه)',
     courseProg:'📚 پیشرفت دوره‌ها',dailyChart:'⏱️ مطالعه روزانه',subjChart:'🎨 سهم هر درس',pctChart:'📈 میانگین درصد',
     mistakesTitle:'❌ دفترچه اشتباهات',all:'همه',unrev:'مرور نشده',rev:'مرور شده ✓',examsTitle:'🏆 ثبت آزمون‌ها',
     inst:'مؤسسه',examName:'نام / تاریخ',taraz:'تراز',avgPct:'میانگین %',addExam:'➕ ثبت آزمون',
@@ -810,7 +870,7 @@ const I18N={
     pct:'درصد',vidDone:'🎬 فیلم کامل دیده شد',notesLbl:'ایرادات و یادداشت',title:'عنوان',sub:'توضیح کوتاه',
     subject:'درس',date:'تاریخ',day:'روز هفته',start:'شروع',end:'پایان',planH:'مدت (ساعت.دقیقه)',delSlot:'🗑️ حذف',
     settingsTitle:'🎨 شخصی‌سازی',stGen:'ظاهر و عمومی',stSubj:'رشته و درس‌ها',stGoal:'اهداف و تایمر',
-    pickTheme:'تم رنگی:',plannerTitle:'عنوان',plannerSub:'زیرعنوان',targetDate:'تاریخ هدف',targetLbl:'متن شمارش',
+    pickTheme:'تم رنگی:',plannerTitle:'عنوان',plannerSub:'زیرعنوان',targetDate:'تاریخ هدف (شمسی)',targetLbl:'متن شمارش',
     langLbl:'زبان',dailyGoal:'هدف روزانه (ساعت.دقیقه)',breakMin:'هشدار استراحت (دقیقه)',clearAll:'🧹 خالی کردن کل برنامه',
     guideTitle:'📖 راهنمای سریع',backupTitle:'☁️ وضعیت ابری و پشتیبان‌گیری',
     backupDesc:'علاوه بر ذخیره ابری خودکار، می‌توانید نسخه پشتیبان JSON را دانلود و در هر زمان بازیابی کنید:',
@@ -818,8 +878,34 @@ const I18N={
     allWeeks:'همه هفته‌ها',allDays:'همه روزها',allSubj:'🎨 همه درس‌ها',nowActive:'🔥 الان دقیقاً نوبت این کاره',
     nowRunning:'⏱️ در حال اجرا (Running)',nowFree:'☕ تایم آزاد / بدون پارت فعال',
     startNow:'▶ شروع تایمر همین پارت',logBtn:'📝 ثبت عملکرد',editBtn:'✏️ ویرایش',timerBtn:'▶ تایمر',
-    restLabel:'استراحت',
-    tipAutoShift:'اگر یک پارت بیشتر یا کمتر طول بکشد، ساعات پارت‌های بعدی همان روز خودکار جابه‌جا می‌شوند.',
+    restLabel:'استراحت',calBtn:'📅 تقویم',calModalTitle:'📅 تقویم شمسی برنامه',
+    prevYear:'سال قبل',nextYear:'سال بعد',prevMonth:'◀ ماه قبل',nextMonth:'ماه بعد ▶',
+    holLegend:'🔴 تعطیل رسمی',planLegend:'🟢 دارای برنامه',delDayBtn:'🗑️ حذف روز انتخابی',
+    compTitle:'⚖️ مقایسه پیشرفت',subjTrendTitle:'📚 نمودار پیشرفت درس‌ها',
+    lineChart:'📈 خطی',barChart:'📊 ستونی',
+    pctCalcTitle:'🧮 محاسبه درصد (درست / نادرست / نزده)',
+    correctCnt:'تعداد درست',wrongCnt:'تعداد نادرست',unansweredCnt:'تعداد نزده',
+    negModeLbl:'حالت نمره منفی',noNegOpt:'بدون نمره منفی',withNegOpt:'با نمره منفی (۱ به ۳)',
+    sampleJsonBtn:'📄 درج نمونه JSON',copyPromptBtn:'🤖 کپی پرامپت هوش مصنوعی',
+    visGuideTitle:'🖼️ راهنمای تصویری و گام‌به‌گام وارد کردن برنامه (JSON)',
+    vStep1Title:'۱. درخواست خروجی JSON',
+    vStep1Desc:'به هوش مصنوعی بگو برنامه را با کلیدهای date، start، end، subject، title و plannedHours بدهد.',
+    vStep2Title:'۲. پیست در کادر پایین',
+    vStep2Desc:'کد JSON را در کادر زیر پیست کن و کد درس (subject) را با درس‌های خودت هماهنگ کن.',
+    vStep3Title:'۳. افزودن به برنامه',
+    vStep3Desc:'روی دکمه افزودن بزن تا پارت‌ها بدون پاک شدن اطلاعات قبلی ذخیره شوند.',
+    trackTargetsLbl:'🎯 تعیین هدف و نمایش درصد/تیک پیشرفت این پارت (اختیاری)',
+    targetHoursLbl:'ساعت هدف (ساعت.دقیقه)',targetTestsLbl:'تعداد تست هدف',
+    slotAlarmLbl:'🔔 یادآوری و آلارم در سررسید این پارت (اختیاری)',
+    alarmTimeLbl:'ساعت یادآوری',alarmMusicLbl:'آهنگ / ملودی آلارم',
+    alarmVolLbl:'بلندی صدا (۰ تا ۱۰۰)',alarmRepeatLbl:'تعداد تکرار',
+    cloudSyncHead:'☁️ همگام‌سازی خودکار در همه دستگاه‌ها',
+    cloudSyncBody:'اطلاعات حساب کاربری تو در فضای ابری ذخیره می‌شود تا در وب، ویندوز و اندروید قابل مشاهده و بازیابی باشد.',
+    syncUpBtn:'⬆️ همگام‌سازی به ابر',syncDownBtn:'⬇️ بازیابی از ابر',
+    targetDateLbl:'تاریخ هدف',newStartLbl:'ساعت شروع جدید',newEndLbl:'ساعت پایان جدید',confirmMoveBtn:'✅ انتقال پارت',
+    tipAutoShift:'اگر تایم یک پارت تغییر کند، پارت‌های بعدی همان روز خودکار تنظیم می‌شوند.',
+    tipAutoEndNow:'پس از ثبت عملکرد، پایان پارت به‌روز شده و وضعیت NOW به پارت بعدی منتقل می‌شود.',
+    tipSyncSlots:'هنگام افزودن یا حذف پارت، تداخل و ترتیب ساعات پارت‌های روز را هماهنگ می‌کند.',
     tipMistakes:'ایراداتی که در بخش ثبت عملکرد می‌نویسی خودکار اینجا جمع می‌شوند.',
     tipReport:'عملکردت را خلاصه می‌کند تا برای تحلیل به هوش مصنوعی بدهی.',
     tipImport:'کد JSON برنامه هفته جدید را اینجا پیست کن تا بدون پاک شدن اطلاعات قبلی اضافه شود.'
@@ -831,11 +917,14 @@ const I18N={
     recDesc:'Enter your username to verify the account and set a new password:',
     secHintCheckLbl:'Recovery code / word (if set during registration)',newPassLbl:'New Password',
     recBtn:'🔄 Recover & Set New Password',enterBtn:'Sign In',regBtn:'Create Account',menuTitle:'☰ Menu',
+    installApp:'📲 Install App (Windows/Android)',
     addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Subjects',
     guideMenu:'📖 Guide',backupMenu:'☁️ Cloud & Backup',checkUpd:'🔄 Check Updates',logoutMenu:'🚪 Logout',
     pause:'⏸ Pause',resume:'▶ Resume',stopSave:'⏹ Stop & Save',cancel:'Cancel',save:'💾 Save',
     todayStatus:'⚡ Today\'s Study Status',tabPlanner:'📅 Planner',tabDash:'📊 Dashboard',tabNote:'📝 Mistakes & Exams',
     tabGemini:'🤖 AI Report',nextQuote:'🔄 Next',delWeek:'🗑️ Delete Week',autoShift:'Auto-shift',
+    autoEndNowLbl:'Auto-end & exit NOW',syncSlotsLbl:'Sync slot times on add/delete',
+    dragHint:'✋ Drag & Drop (1-min precision)',
     courseProg:'📚 Course Progress',dailyChart:'⏱️ Daily Hours',subjChart:'🎨 By Subject',pctChart:'📈 Avg Accuracy',
     mistakesTitle:'❌ Mistakes Notebook',all:'All',unrev:'Unreviewed',rev:'Reviewed ✓',examsTitle:'🏆 Mock Exams',
     inst:'Institute',examName:'Exam / Date',taraz:'Score',avgPct:'Avg %',addExam:'➕ Add Exam',
@@ -844,7 +933,7 @@ const I18N={
     pct:'Accuracy %',vidDone:'🎬 Video completed',notesLbl:'Mistakes & Notes',title:'Title',sub:'Subtitle',
     subject:'Subject',date:'Date',day:'Day Name',start:'Start',end:'End',planH:'Duration (H.MM)',delSlot:'🗑️ Delete',
     settingsTitle:'🎨 Settings',stGen:'General',stSubj:'Subjects',stGoal:'Goals & Timer',
-    pickTheme:'Accent:',plannerTitle:'Title',plannerSub:'Subtitle',targetDate:'Goal Date',targetLbl:'Label',
+    pickTheme:'Accent:',plannerTitle:'Title',plannerSub:'Subtitle',targetDate:'Goal Date (Jalali)',targetLbl:'Countdown Label',
     langLbl:'Language',dailyGoal:'Daily Goal (H.MM)',breakMin:'Break Alert (min)',clearAll:'🧹 Clear All',
     guideTitle:'📖 Quick Guide',backupTitle:'☁️ Cloud Sync & Backup',
     backupDesc:'In addition to automatic cloud sync, you can download or restore a JSON backup anytime:',
@@ -852,8 +941,34 @@ const I18N={
     allWeeks:'All Weeks',allDays:'All Days',allSubj:'🎨 All Subjects',nowActive:'🔥 Active Task Now',
     nowRunning:'⏱️ Running Now',nowFree:'☕ Free Time / No Active Task',
     startNow:'▶ Start Timer Now',logBtn:'📝 Log',editBtn:'✏️ Edit',timerBtn:'▶ Timer',
-    restLabel:'Break / Rest',
-    tipAutoShift:'Pending tasks shift automatically when a task takes more/less time.',
+    restLabel:'Break / Rest',calBtn:'📅 Calendar',calModalTitle:'📅 Jalali Calendar',
+    prevYear:'Prev Year',nextYear:'Next Year',prevMonth:'◀ Prev Month',nextMonth:'Next Month ▶',
+    holLegend:'🔴 Official Holiday',planLegend:'🟢 Has Tasks',delDayBtn:'🗑️ Delete Selected Day',
+    compTitle:'⚖️ Progress Comparison',subjTrendTitle:'📚 Subject Progress Chart',
+    lineChart:'📈 Line',barChart:'📊 Bar',
+    pctCalcTitle:'🧮 Score % Calculator (Correct / Wrong / Unanswered)',
+    correctCnt:'Correct',wrongCnt:'Wrong',unansweredCnt:'Unanswered',
+    negModeLbl:'Negative Marking',noNegOpt:'Without Negative Marking',withNegOpt:'With Negative Marking (1 in 3)',
+    sampleJsonBtn:'📄 Insert Sample JSON',copyPromptBtn:'🤖 Copy AI Prompt',
+    visGuideTitle:'🖼️ Visual Step-by-Step JSON Import Guide',
+    vStep1Title:'1. Request JSON Output',
+    vStep1Desc:'Ask AI to output a JSON array with date, start, end, subject, title, and plannedHours.',
+    vStep2Title:'2. Paste Below',
+    vStep2Desc:'Paste the JSON array in the box below and match subject keys with your track.',
+    vStep3Title:'3. Import Tasks',
+    vStep3Desc:'Click Add to append tasks safely without losing existing data.',
+    trackTargetsLbl:'🎯 Set optional target & progress %/check for this slot',
+    targetHoursLbl:'Target Hours (H.MM)',targetTestsLbl:'Target Questions',
+    slotAlarmLbl:'🔔 Optional reminder alarm at slot start time',
+    alarmTimeLbl:'Alarm Time',alarmMusicLbl:'Alarm Melody',
+    alarmVolLbl:'Volume (0-100)',alarmRepeatLbl:'Repeat Count',
+    cloudSyncHead:'☁️ Automatic Multi-Device Cloud Sync',
+    cloudSyncBody:'Your account data syncs to the cloud so you can access it across web, Windows, and Android.',
+    syncUpBtn:'⬆️ Sync to Cloud',syncDownBtn:'⬇️ Pull from Cloud',
+    targetDateLbl:'Target Date',newStartLbl:'New Start Time',newEndLbl:'New End Time',confirmMoveBtn:'✅ Move Slot',
+    tipAutoShift:'Shifts later pending slots automatically when a slot duration changes.',
+    tipAutoEndNow:'Updates slot end time on log and moves NOW status to the next task.',
+    tipSyncSlots:'Syncs slot times when adding or deleting a slot.',
     tipMistakes:'Notes logged in tasks appear here for review.',
     tipReport:'Generates a summary for AI tutors.',
     tipImport:'Paste a JSON array of tasks to append them safely.'
@@ -877,6 +992,31 @@ function jalaliToJDN(jy,jm,jd){
   return jd+(jm<=7?(jm-1)*31:(jm-1)*30+6)+Math.floor((epyear*682-110)/2816)+(epyear-1)*365+Math.floor(epbase/2820)*1029983+1948320;
 }
 
+function jdnToGregorianISO(jdn){
+  const a=jdn+32044,b=Math.floor((4*a+3)/146097),c=a-Math.floor((146097*b)/4);
+  const d=Math.floor((4*c+3)/1461),e=c-Math.floor((1461*d)/4),m=Math.floor((5*e+2)/153);
+  const day=e-Math.floor((153*m+2)/5)+1;
+  const month=m+3-12*Math.floor(m/10);
+  const year=100*b+d-4800+Math.floor(m/10);
+  return `${String(year).padStart(4,'0')}-${String(month).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+}
+
+function gregorianISOToJalaliParts(isoStr){
+  if(!isoStr || !isoStr.includes('-'))return [1406,1,15];
+  const[y,m,d]=isoStr.split('-').map(Number);
+  const dt=new Date(y,(m||1)-1,d||1);
+  try{
+    const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(dt);
+    return [
+      Number(pts.find(x=>x.type==='year').value)||1406,
+      Number(pts.find(x=>x.type==='month').value)||1,
+      Number(pts.find(x=>x.type==='day').value)||1
+    ];
+  }catch(e){
+    return [1406,1,15];
+  }
+}
+
 function isJalaliLeap(jy){
   const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
   let bl=breaks.length,gy=jy+621,leapJ=-14,jp=breaks[0],jm,jump,leap,n,i;
@@ -897,7 +1037,6 @@ function getJalaliMonthLength(jy,jm){
   return isJalaliLeap(jy)?30:29;
 }
 
-// 0=Saturday ... 6=Friday
 function getWeekdayIndex(dateStr){
   if(!dateStr)return 0;
   if(dateStr.includes('/')){
@@ -913,7 +1052,7 @@ function getWeekdayIndex(dateStr){
 
 function isOfficialHoliday(dateStr){
   if(!dateStr)return false;
-  if(getWeekdayIndex(dateStr)===6)return true; // Friday
+  if(getWeekdayIndex(dateStr)===6)return true;
   const sep=dateStr.includes('/')?'/':'-';
   const parts=dateStr.split(sep);
   if(parts.length>=3){
@@ -926,6 +1065,13 @@ function isOfficialHoliday(dateStr){
 function getWeekdayName(dateStr,locale){
   const idx=getWeekdayIndex(dateStr);
   return (locale||lang())==='en'?WEEKDAY_NAMES_EN[idx]:WEEKDAY_NAMES_FA[idx];
+}
+
+function getMonthKey(dateStr){
+  if(!dateStr)return '';
+  const sep=dateStr.includes('/')?'/':'-';
+  const parts=dateStr.split(sep);
+  return parts.length>=2?`${parts[0]}${sep}${parts[1].padStart(2,'0')}`:dateStr;
 }
 
 function autoFillDayName(){
@@ -1011,6 +1157,10 @@ function toggleTargetFields(){
   const chk=document.getElementById('editTrackTargets');
   document.getElementById('targetFieldsWrap').style.display=chk&&chk.checked?'grid':'none';
 }
+function toggleSlotReminderFields(){
+  const chk=document.getElementById('editSlotReminderEnabled');
+  document.getElementById('slotReminderFieldsWrap').style.display=chk&&chk.checked?'grid':'none';
+}
 
 function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
   const resolvedDay=getWeekdayName(date,'fa');
@@ -1020,7 +1170,9 @@ function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
     status:subject==='rest'?'done':'pending',actualHours:0,testCount:0,percentage:null,
     sessionCompleted:false,notes:'',noteReviewed:false,timerSeconds:0,timerLogs:[],
     timerPauses:[],actualStart:null,actualEnd:null,originalStart:null,originalEnd:null,
-    shiftMinutes:0,trackTargets:false,targetHours:0,targetTests:0
+    shiftMinutes:0,trackTargets:false,targetHours:0,targetTests:0,
+    reminderEnabled:subject!=='rest',reminderTime:start||'08:00',reminderMelody:'bell',
+    reminderVolume:80,reminderRepeat:3
   };
 }
 
@@ -1095,24 +1247,24 @@ async function pullFromCloud(manual=false){
 }
 
 async function checkForUpdates(manual=false){
-  if(!navigator.onLine||location.protocol==='file:'){if(manual)showToast('از لینک گیت‌هاب باز کن');return}
+  if(!navigator.onLine||location.protocol==='file:'){if(manual)showToast(lang()==='en'?'Open via GitHub link':'از لینک گیت‌هاب باز کن');return}
   try{
     const res=await fetch(location.pathname+'?vcheck='+Date.now(),{cache:'no-store'});
     const html=await res.text(),m=html.match(/<meta\s+name="app-version"\s+content="([^"]+)"/i);
     if(m&&m[1]!==APP_VERSION){
-      document.getElementById('updateBannerText').textContent=`🚀 نسخه جدید (v${m[1]}) آماده است!`;
+      document.getElementById('updateBannerText').textContent=lang()==='en'?`🚀 New version (v${m[1]}) available!`:`🚀 نسخه جدید (v${m[1]}) آماده است!`;
       document.getElementById('updateBanner').classList.add('show');
-    }else if(manual)showToast(`✅ برنامه به‌روز است (v${APP_VERSION})`);
+    }else if(manual)showToast(lang()==='en'?`✅ Up to date (v${APP_VERSION})`:`✅ برنامه به‌روز است (v${APP_VERSION})`);
   }catch(e){}
 }
 function applyAppUpdate(){if('caches' in window)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));location.replace(location.pathname+'?u='+Date.now())}
 
 let authMode='login',authLang='fa',currentUser=null,appState=null,activeTimer=null;
 let selectedWeek='all',selectedDate='all',selectedSubject='all',mistakeFilter='all';
-let subjTrendMode='line',examChartMode='bar';
-let quoteIndex=new Date().getDate()%QUOTES_FA.length,timerInterval=null,quoteInterval=null,lastShiftSnapshot=null;
+let subjTrendMode='line',examChartMode='bar',selectedChartSubjects=[];
+let quoteIndex=new Date().getDate()%QUOTES_FA.length,timerInterval=null,quoteInterval=null,alarmLoopTimer=null,lastShiftSnapshot=null;
 let atomicOffsetMs=0,atomicSynced=false,clockInterval=null,draggedSlotId=null;
-let calViewYear=1405,calViewMonth=9;
+let calViewYear=1405,calViewMonth=9,triggeredAlarms=new Set();
 
 function lang(){return appState?(appState.lang||'fa'):authLang}
 function t(k){return(I18N[lang()]&&I18N[lang()][k])||I18N.fa[k]||k}
@@ -1122,7 +1274,7 @@ function applyLanguage(){
   document.getElementById('authLangBtn').textContent=l==='fa'?'🌐 English':'🌐 فارسی';
   document.getElementById('authSubmitBtn').textContent=authMode==='login'?t('enterBtn'):t('regBtn');
   if(document.getElementById('drawerLangLbl'))document.getElementById('drawerLangLbl').textContent=l==='fa'?'🌐 Switch to English':'🌐 فارسی';
-  ['tipAutoShift','tipMistakes','tipReport','tipImport'].forEach(id=>{const el=document.getElementById(id);if(el)el.setAttribute('data-tip',t(id))});
+  ['tipAutoShift','tipAutoEndNow','tipSyncSlots','tipMistakes','tipReport','tipImport'].forEach(id=>{const el=document.getElementById(id);if(el)el.setAttribute('data-tip',t(id))});
 }
 function toggleAuthLang(){authLang=authLang==='fa'?'en':'fa';applyLanguage()}
 function toggleLang(){appState.lang=appState.lang==='en'?'fa':'en';saveState();applyLanguage();applyTheme();applyMuteUI();updateNetworkBadge();renderQuote();renderPlanner();tickAtomicClock()}
@@ -1261,7 +1413,7 @@ function createFreshState(username,major='tajrobi'){
     lang:authLang,
     profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی مطالعه',targetDate:'2027-04-04',targetLabel:'تا هدف',dailyGoal:10,breakMin:120,accent:'default'},
     subjects:JSON.parse(JSON.stringify(MAJOR_PRESETS[major]||MAJOR_PRESETS.tajrobi)),
-    slots:[],exams:[],autoShift:true,autoEndNow:true,muted:false,theme:'light',updatedAt:Date.now()
+    slots:[],exams:[],autoShift:true,autoEndNow:true,syncSlotsOnChange:true,muted:false,theme:'light',updatedAt:Date.now()
   };
 }
 
@@ -1281,6 +1433,7 @@ function normalizeState(p,u){
   if(!p.profile)p.profile={title:`🎯 ${u}`,subtitle:'',targetDate:'2027-04-04',targetLabel:'',dailyGoal:10,breakMin:120,accent:'default'};
   p.profile.dailyGoal=normalizeHM(p.profile.dailyGoal)||10;
   if(typeof p.autoEndNow!=='boolean')p.autoEndNow=true;
+  if(typeof p.syncSlotsOnChange!=='boolean')p.syncSlotsOnChange=true;
   if(!p.subjects){p.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS.tajrobi));if(p.courses){for(const k of Object.keys(p.courses)){if(p.subjects[k]){p.subjects[k].watched=p.courses[k].watched;p.subjects[k].total=p.courses[k].total}}}}
   if(!p.subjects.rest)p.subjects.rest={name:'استراحت',color:'#64748b',total:0,watched:0};
   if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
@@ -1293,7 +1446,9 @@ function normalizeState(p,u){
     const hasTargets=Boolean(s.trackTargets && (hmToMin(tHours)>0 || tTests>0));
     const item={
       timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,
-      originalStart:null,originalEnd:null,shiftMinutes:0,...s,
+      originalStart:null,originalEnd:null,shiftMinutes:0,
+      reminderEnabled:s.subject!=='rest',reminderTime:s.start||'08:00',
+      reminderMelody:'bell',reminderVolume:80,reminderRepeat:3,...s,
       dayName:resolvedDay,plannedHours:normPlan,actualHours:normAct,
       trackTargets:hasTargets,targetHours:tHours,targetTests:tTests
     };
@@ -1301,6 +1456,7 @@ function normalizeState(p,u){
     return item;
   });
   p.slots=autoCompletePastSlots(p.slots,getJalaliTodayStr(new Date()));
+  selectedChartSubjects=Object.keys(p.subjects).filter(k=>k!=='rest');
   return p;
 }
 
@@ -1319,7 +1475,7 @@ function loginSuccess(u){
   if(!clockInterval)clockInterval=setInterval(tickAtomicClock,1000);
   if(!quoteInterval)quoteInterval=setInterval(()=>{if(appState){quoteIndex=(quoteIndex+1)%QUOTES_FA.length;renderQuote();}},30000);
 }
-function logoutUser(){toggleDrawer(false);localStorage.removeItem(SESSION_KEY);currentUser=null;appState=null;clearInterval(timerInterval);timerInterval=null;document.getElementById('appShell').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('authPass').value=''}
+function logoutUser(){toggleDrawer(false);stopSlotAlarm();localStorage.removeItem(SESSION_KEY);currentUser=null;appState=null;clearInterval(timerInterval);timerInterval=null;document.getElementById('appShell').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('authPass').value=''}
 
 function loadUserState(u){
   let p=null;try{const r=localStorage.getItem(userDataKey(u));if(r)p=JSON.parse(r)}catch(e){}
@@ -1341,9 +1497,75 @@ function nowHHMM(){const d=nowDate();return`${String(d.getHours()).padStart(2,'0
 function fmtClock(sec){return`${String(Math.floor(sec/3600)).padStart(2,'0')}:${String(Math.floor((sec%3600)/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
 function isVideoSlot(k,title){const s=getSubj(k);if(!s||!s.total||k==='rest')return false;const x=title||'';if(/تست|آزمون|تحلیل|مرور|ناهار|استراحت|exam|test|review|lunch|break|rest/i.test(x)&&!/فیلم|جلسه|video/i.test(x))return false;return /فیلم|کلاس|جلسه|ویدیو|video|lecture/i.test(x)}
 function showToast(msg,undo=false){const b=document.getElementById('toastBox');document.getElementById('toastMsg').textContent=msg;document.getElementById('toastUndoBtn').style.display=undo?'inline-block':'none';b.classList.add('show');clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove('show'),undo?8000:3500)}
-function playBeep(){if(appState.muted)return;try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.value=.12;o.start();setTimeout(()=>{o.stop();c.close()},350)}catch(e){}}
 
-function updateNetworkBadge(){const on=navigator.onLine,b=document.getElementById('netBadge'),tx=document.getElementById('netText');b.classList.toggle('net-online',on);b.classList.toggle('net-offline',!on);tx.textContent=on?t('online'):t('offline');if(on&&!atomicSynced)syncAtomicClock(false)}
+// Customizable Alarm Melody & Volume
+function playMelodyTone(melody='bell',volPct=80){
+  if(appState && appState.muted)return;
+  const gainLevel=Math.max(0,Math.min(1,(Number(volPct)||80)/100))*0.25;
+  if(gainLevel<=0)return;
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const notes=melody==='chime'?[523.25,659.25,783.99]:(melody==='pulse'?[880,440,880]:[784,988,784]);
+    notes.forEach((freq,idx)=>{
+      const osc=ctx.createOscillator();
+      const g=ctx.createGain();
+      osc.type=melody==='pulse'?'square':'sine';
+      osc.frequency.value=freq;
+      g.gain.value=gainLevel;
+      osc.connect(g);g.connect(ctx.destination);
+      const startAt=ctx.currentTime + idx*0.22;
+      osc.start(startAt);
+      osc.stop(startAt+0.18);
+    });
+    setTimeout(()=>ctx.close().catch(()=>{}),1000);
+  }catch(e){}
+}
+
+function triggerSlotAlarm(slot){
+  const banner=document.getElementById('alarmRingBanner');
+  document.getElementById('alarmRingText').textContent=`🔔 یادآوری پارت: ${slot.title} (${slot.reminderTime||slot.start})`;
+  banner.classList.add('show');
+  const maxRepeats=Math.max(1,Number(slot.reminderRepeat)||3);
+  const vol=Number(slot.reminderVolume ?? 80);
+  const mel=slot.reminderMelody || 'bell';
+  let count=0;
+  stopSlotAlarm(false);
+  playMelodyTone(mel,vol);
+  count++;
+  if(count<maxRepeats){
+    alarmLoopTimer=setInterval(()=>{
+      playMelodyTone(mel,vol);
+      count++;
+      if(count>=maxRepeats)stopSlotAlarm(false);
+    },1800);
+  }
+}
+
+function stopSlotAlarm(hideBanner=true){
+  if(alarmLoopTimer){clearInterval(alarmLoopTimer);alarmLoopTimer=null;}
+  if(hideBanner)document.getElementById('alarmRingBanner').classList.remove('show');
+}
+
+function checkScheduledSlotAlarms(d){
+  if(!appState || !Array.isArray(appState.slots))return;
+  const todayJ=getJalaliTodayStr(d);
+  const curHM=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  for(const s of appState.slots){
+    if(isRestSlot(s) || !s.reminderEnabled || s.status!=='pending')continue;
+    if(s.date!==todayJ)continue;
+    const targetHM=s.reminderTime||s.start;
+    if(targetHM===curHM){
+      const key=`${s.id}_${todayJ}_${curHM}`;
+      if(!triggeredAlarms.has(key)){
+        triggeredAlarms.add(key);
+        triggerSlotAlarm(s);
+        break;
+      }
+    }
+  }
+}
+
+function updateNetworkBadge(){const on=navigator.onLine,b=document.getElementById('netBadge'),tx=document.getElementById('netText');b.classList.toggle('net-online',on);b.classList.toggle('net-offline',!on);tx.textContent=on?t('online'):t('offline');if(on){syncAtomicClock(false);checkForUpdates(false);}}
 window.addEventListener('online',()=>{
   updateNetworkBadge();syncAtomicClock(false);checkForUpdates(false);
   if(currentUser&&localStorage.getItem('konkoor_pending_sync_'+currentUser)==='1'){
@@ -1385,10 +1607,13 @@ function updateCountdownBadge(d){
 }
 
 function tickAtomicClock(){
-  if(!appState)return;const d=nowDate();
+  if(!appState)return;
+  const scrollY=window.scrollY;
+  const d=nowDate();
+  checkScheduledSlotAlarms(d);
   updateCountdownBadge(d);
   document.getElementById('atomicClock').textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
-  document.getElementById('atomicSourceLbl').textContent=atomicSynced?'🕒 ساعت زنده سیستم':'💻 ساعت سیستم';
+  document.getElementById('atomicSourceLbl').textContent=atomicSynced?(lang()==='en'?'🕒 Live Clock':'🕒 ساعت زنده سیستم'):(lang()==='en'?'💻 System Clock':'💻 ساعت سیستم');
 
   const jToday=getTodayStr(d);
   const todayDayName=getWeekdayName(jToday);
@@ -1447,24 +1672,77 @@ function tickAtomicClock(){
     }
     document.getElementById('nowActionRow').innerHTML='';
   }
+
+  if(Math.abs(window.scrollY - scrollY) > 2){
+    window.scrollTo({top:scrollY,behavior:'instant'});
+  }
 }
 
 function toggleDrawer(f){const d=document.getElementById('mainDrawer'),bg=document.getElementById('drawerBackdrop'),o=typeof f==='boolean'?f:!d.classList.contains('open');d.classList.toggle('open',o);bg.classList.toggle('open',o)}
 function applyProfile(){document.getElementById('appTitle').textContent=appState.profile.title;document.getElementById('appSubtitle').textContent=appState.profile.subtitle;updateCountdownBadge(nowDate())}
 function applyAccent(){document.body.classList.remove('accent-emerald','accent-ocean','accent-rose','accent-amber');if(appState.profile.accent&&appState.profile.accent!=='default')document.body.classList.add('accent-'+appState.profile.accent)}
-function applyMuteUI(){document.getElementById('drawerMuteLbl').textContent=appState.muted?'🔇 هشدار: بی‌صدا':'🔊 هشدار: روشن';const tb=document.getElementById('timerMuteBtn');if(tb)tb.textContent=appState.muted?'🔇':'🔊'}
+function applyMuteUI(){document.getElementById('drawerMuteLbl').textContent=appState.muted?(lang()==='en'?'🔇 Alarm: Muted':'🔇 هشدار: بی‌صدا'):(lang()==='en'?'🔊 Alarm: On':'🔊 هشدار: روشن');const tb=document.getElementById('timerMuteBtn');if(tb)tb.textContent=appState.muted?'🔇':'🔊'}
 function toggleMute(){appState.muted=!appState.muted;saveState();applyMuteUI()}
-function applyTheme(){const dk=appState.theme==='dark';document.body.classList.toggle('dark',dk);document.getElementById('drawerThemeLbl').textContent=dk?'☀️ حالت روز':'🌙 حالت شب'}
+function applyTheme(){const dk=appState.theme==='dark';document.body.classList.toggle('dark',dk);document.getElementById('drawerThemeLbl').textContent=dk?(lang()==='en'?'☀️ Light Mode':'☀️ حالت روز'):(lang()==='en'?'🌙 Dark Mode':'🌙 حالت شب')}
 function toggleTheme(){appState.theme=appState.theme==='dark'?'light':'dark';saveState();applyTheme()}
 function renderQuote(){const arr=lang()==='en'?QUOTES_EN:QUOTES_FA;document.getElementById('quoteText').textContent=arr[quoteIndex%arr.length]}
 function nextQuote(){quoteIndex=(quoteIndex+1)%QUOTES_FA.length;renderQuote()}
 function switchTab(name,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');if(btn)btn.classList.add('active');if(name==='dashboard')renderDashboard();if(name==='notebook')renderNotebook();if(name==='gemini')renderGeminiTab()}
 
-function deleteSelectedWeek(){const w=getWeeksList().find(x=>x.id===selectedWeek);if(!w||!confirm(`Delete ${w.label}?`))return;const set=new Set(w.dates);appState.slots=appState.slots.filter(s=>!set.has(s.date));selectedWeek='all';selectedDate='all';saveState();renderPlanner();tickAtomicClock()}
+function deleteSelectedWeek(){
+  const w=getWeeksList().find(x=>x.id===selectedWeek);if(!w||!confirm(`Delete ${w.label}?`))return;
+  const set=new Set(w.dates);appState.slots=appState.slots.filter(s=>!set.has(s.date));
+  selectedWeek='all';selectedDate='all';
+  if(appState.syncSlotsOnChange)normalizeDaySchedule(nowDate());
+  saveState();renderPlanner();tickAtomicClock();
+}
 function toggleAutoShift(){appState.autoShift=document.getElementById('autoShiftToggle').checked;saveState()}
 function toggleAutoEndNow(){appState.autoEndNow=document.getElementById('autoEndNowToggle').checked;saveState()}
+function toggleSyncSlotsOnChange(){appState.syncSlotsOnChange=document.getElementById('syncSlotsOnChangeToggle').checked;saveState()}
 
-// Real Jalali Calendar Modal with Year/Month Switcher, Official Holidays in Red, and Delete Day
+function normalizeDaySchedule(dt){
+  if(!dt)return;
+  const daySlots=appState.slots.filter(s=>s.date===dt).sort((a,b)=>toMin(a.start)-toMin(b.start));
+  for(let i=1;i<daySlots.length;i++){
+    const prev=daySlots[i-1],cur=daySlots[i];
+    if(cur.status==='pending' && toMin(cur.start)<toMin(prev.end)){
+      const dur=Math.max(15,toMin(cur.end)-toMin(cur.start));
+      cur.start=fromMin(toMin(prev.end));
+      cur.end=fromMin(toMin(cur.start)+dur);
+    }
+  }
+}
+
+// Jalali Target Date Picker in Settings
+function populateTargetJalaliSelectors(isoStr){
+  const[jy,jm,jd]=gregorianISOToJalaliParts(isoStr||'2027-04-04');
+  const ySel=document.getElementById('setTargetJY');
+  const mSel=document.getElementById('setTargetJM');
+  const dSel=document.getElementById('setTargetJD');
+  const years=[];for(let y=1403;y<=1412;y++)years.push(y);
+  ySel.innerHTML=years.map(y=>`<option value="${y}" ${y===jy?'selected':''}>${y}</option>`).join('');
+  mSel.innerHTML=JALALI_MONTHS_FA.map((name,idx)=>`<option value="${idx+1}" ${(idx+1)===jm?'selected':''}>${name}</option>`).join('');
+  const maxD=getJalaliMonthLength(jy,jm);
+  const safeD=Math.min(jd,maxD);
+  const days=[];for(let d=1;d<=maxD;d++)days.push(d);
+  dSel.innerHTML=days.map(d=>`<option value="${d}" ${d===safeD?'selected':''}>${d}</option>`).join('');
+  syncTargetJalaliToIso();
+}
+function syncTargetJalaliToIso(){
+  const jy=Number(document.getElementById('setTargetJY').value)||1406;
+  const jm=Number(document.getElementById('setTargetJM').value)||1;
+  const jd=Number(document.getElementById('setTargetJD').value)||1;
+  const maxD=getJalaliMonthLength(jy,jm);
+  const dSel=document.getElementById('setTargetJD');
+  if(jd>maxD){
+    dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}" ${i+1===maxD?'selected':''}>${i+1}</option>`).join('');
+  }
+  const finalD=Math.min(jd,maxD);
+  const jdn=jalaliToJDN(jy,jm,finalD);
+  document.getElementById('setTargetDate').value=jdnToGregorianISO(jdn);
+}
+
+// Jalali Calendar Modal with Year/Month Switcher, Official Holidays in Red, and Delete Day
 function openCalendarModal(){
   if(selectedDate!=='all' && selectedDate.includes('/')){
     const[y,m]=selectedDate.split('/').map(Number);
@@ -1506,7 +1784,7 @@ function shiftCalendarYear(delta){
 }
 function renderCalendarGrid(){
   const firstDayStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/01`;
-  const startOffset=getWeekdayIndex(firstDayStr); // 0=Sat .. 6=Fri
+  const startOffset=getWeekdayIndex(firstDayStr);
   const daysInMonth=getJalaliMonthLength(calViewYear,calViewMonth);
   const plannedDates=new Set(appState.slots.map(s=>s.date));
   const todayJ=getJalaliTodayStr(nowDate());
@@ -1542,6 +1820,7 @@ function deleteSelectedDateFromCal(){
   if(!selectedDate || selectedDate==='all')return;
   if(!confirm(`حذف همه پارت‌های روز ${selectedDate}؟`))return;
   appState.slots=appState.slots.filter(s=>s.date!==selectedDate);
+  if(appState.syncSlotsOnChange)normalizeDaySchedule(selectedDate);
   selectedDate='all';
   saveState();
   renderCalendarGrid();
@@ -1567,17 +1846,17 @@ function openDayDetailsModal(dt){
   const avgPct=pctList.length?(pctList.reduce((a,b)=>a+Number(b.percentage),0)/pctList.length).toFixed(1):'—';
   const doneCnt=st.filter(s=>s.status==='done').length;
 
-  document.getElementById('dayDetailsTitle').textContent=`📌 جزئیات ${getWeekdayName(dt)} — ${dt}`;
+  document.getElementById('dayDetailsTitle').textContent=`📌 ${getWeekdayName(dt)} — ${dt}`;
   document.getElementById('dayDetailsBody').innerHTML=`
     <div class="comp-card" style="margin-bottom:10px">
-      <div class="comp-row"><span>ساعات مطالعه (واقعی / برنامه‌ریزی):</span><b>${fmtHM(hSum)} / ${fmtHM(pSum)}h</b></div>
-      <div class="comp-row"><span>تعداد تست:</span><b>${tSum}</b></div>
-      <div class="comp-row"><span>میانگین درصد:</span><b>${avgPct}${avgPct!=='—'?'%':''}</b></div>
-      <div class="comp-row"><span>پارت‌های انجام‌شده:</span><b>${doneCnt} از ${st.length}</b></div>
+      <div class="comp-row"><span>${lang()==='en'?'Study (Actual / Planned)':'مطالعه (واقعی / برنامه‌ریزی)'}:</span><b>${fmtHM(hSum)} / ${fmtHM(pSum)}h</b></div>
+      <div class="comp-row"><span>${lang()==='en'?'Questions':'تعداد تست'}:</span><b>${tSum}</b></div>
+      <div class="comp-row"><span>${lang()==='en'?'Avg Accuracy':'میانگین درصد'}:</span><b>${avgPct}${avgPct!=='—'?'%':''}</b></div>
+      <div class="comp-row"><span>${lang()==='en'?'Completed':'پارت‌های انجام‌شده'}:</span><b>${doneCnt} / ${st.length}</b></div>
     </div>
-    ${st.map(s=>`<div class="guide-item"><b>${esc(s.title)} (${esc(s.start)} - ${esc(s.end)})</b><span>وضعیت: ${s.status} | ساعت: ${fmtHM(s.actualHours)}h | تست: ${s.testCount||0}</span></div>`).join('')||'<div class="guide-item">پارت مطالعاتی ثبت نشده است.</div>'}
+    ${st.map(s=>`<div class="guide-item"><b>${esc(s.title)} (${esc(s.start)} - ${esc(s.end)})</b><span>${s.status} | ${fmtHM(s.actualHours)}h | ${s.testCount||0}</span></div>`).join('')||'<div class="guide-item">—</div>'}
     <div class="chip-row" style="margin-top:12px">
-      <button class="btn-sm btn-start" onclick="closeDayDetailsModal()">بستن</button>
+      <button class="btn-sm btn-start" onclick="closeDayDetailsModal()" data-i18n="cancel">بستن</button>
     </div>`;
   document.getElementById('dayDetailsModal').classList.add('open');
 }
@@ -1587,7 +1866,7 @@ function closeDayDetailsModal(){document.getElementById('dayDetailsModal').class
 function openMoveSlotModal(slotId){
   const s=appState.slots.find(x=>x.id===slotId);if(!s)return;
   document.getElementById('moveSlotId').value=s.id;
-  document.getElementById('moveSlotTitle').textContent=`🔀 انتقال: ${s.title}`;
+  document.getElementById('moveSlotTitle').textContent=`🔀 ${s.title}`;
   document.getElementById('moveTargetDate').value=s.date;
   document.getElementById('moveTargetStart').value=s.start;
   document.getElementById('moveTargetEnd').value=s.end;
@@ -1612,11 +1891,12 @@ function saveMoveSlot(){
   s.start=ns;s.end=ne;
   const diff=toMin(ne)-toMin(ns);
   if(diff>0 && !isRestSlot(s))s.plannedHours=minToHM(diff);
+  if(appState.syncSlotsOnChange)normalizeDaySchedule(nd);
   saveState();closeMoveSlotModal();renderPlanner();tickAtomicClock();
-  showToast(`🔀 پارت به ${nd} (${ns} - ${ne}) منتقل شد`);
+  showToast(`🔀 ${nd} (${ns} - ${ne})`);
 }
 
-// Pro 24-Hour Timeline with 1-Minute Precision
+// Pro 24-Hour Timeline with Exact 1-Minute Precision
 function render24hTimeline(dt,daySlots){
   const blocks=daySlots.map(s=>{
     const st=Math.max(0,Math.min(1440,toMin(s.start)));
@@ -1624,27 +1904,29 @@ function render24hTimeline(dt,daySlots){
     const leftPct=(st/1440)*100;
     const widthPct=Math.max(1.0,((en-st)/1440)*100);
     const col=isRestSlot(s)?'#64748b':getSubj(s.subject).color;
-    return `<div class="timeline-block" draggable="true" ondragstart="onSlotDragStart(event,'${s.id}')" style="left:${leftPct}%;width:${widthPct}%;--b-color:${col}" title="${esc(s.title)} | ${esc(s.start)} - ${esc(s.end)}"><span>${esc(s.title)}</span><small style="font-size:8.5px;opacity:.9">${esc(s.start)}-${esc(s.end)}</small></div>`;
+    return `<div class="timeline-block" draggable="true" ondragstart="onSlotDragStart(event,'${s.id}')" style="left:${leftPct}%;width:${widthPct}%;--b-color:${col}" title="${esc(s.title)} | ${esc(s.start)} - ${esc(s.end)}"><span>${esc(s.title)}</span><small style="font-size:8.5px;opacity:.92">${esc(s.start)}-${esc(s.end)}</small></div>`;
   }).join('');
   return `
     <div class="timeline-24h" ondragover="onTimelineDragOver(event)" ondragleave="onTimelineDragLeave(event)" ondrop="onTimelineDrop(event,'${dt}')">
-      <div class="timeline-head"><span>تایم‌لاین ۲۴ ساعته (دقیق تا ۱ دقیقه)</span><span>${daySlots.length} پارت</span></div>
+      <div class="timeline-head"><span>${lang()==='en'?'24h Timeline (1-min precision)':'تایم‌لاین ۲۴ ساعته (دقیق تا ۱ دقیقه)'}</span><span>${daySlots.length}</span></div>
       <div class="timeline-track">${blocks}</div>
       <div class="timeline-ticks"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
     </div>`;
 }
 
 function getStatusBadgeHtml(status){
-  if(status==='done')return `<span class="status-bold-pill st-pill-done">✅ انجام شد</span>`;
-  if(status==='partial')return `<span class="status-bold-pill st-pill-partial">⚠️ ناقص</span>`;
-  if(status==='missed')return `<span class="status-bold-pill st-pill-missed">❌ انجام نشد</span>`;
-  return `<span class="status-bold-pill st-pill-pending">⏳ در انتظار</span>`;
+  if(status==='done')return `<span class="status-bold-pill st-pill-done">✅ ${lang()==='en'?'Done':'انجام شد'}</span>`;
+  if(status==='partial')return `<span class="status-bold-pill st-pill-partial">⚠️ ${lang()==='en'?'Partial':'ناقص'}</span>`;
+  if(status==='missed')return `<span class="status-bold-pill st-pill-missed">❌ ${lang()==='en'?'Missed':'انجام نشد'}</span>`;
+  return `<span class="status-bold-pill st-pill-pending">⏳ ${lang()==='en'?'Pending':'در انتظار'}</span>`;
 }
 
 function renderPlanner(){
+  const scrollY=window.scrollY;
   appState.slots=autoCompletePastSlots(appState.slots,getJalaliTodayStr(nowDate()));
   document.getElementById('autoShiftToggle').checked=appState.autoShift;
   document.getElementById('autoEndNowToggle').checked=appState.autoEndNow;
+  document.getElementById('syncSlotsOnChangeToggle').checked=appState.syncSlotsOnChange;
 
   const allDates=[...new Set(appState.slots.map(s=>s.date))].sort();
   const weeks=getWeeksList();
@@ -1675,7 +1957,7 @@ function renderPlanner(){
         <h3>📅 ${esc(dn)} — ${esc(dt)}</h3>
         <div class="chip-row">
           <span class="stat-pill">⏱️ ${fmtHM(sumHM(stSlots,b=>b.actualHours))} / ${fmtHM(sumHM(stSlots,b=>b.plannedHours))}</span>
-          <button class="btn-sm btn-outline" onclick="openDayDetailsModal('${dt}')">🔍 جزئیات روز</button>
+          <button class="btn-sm btn-outline" onclick="openDayDetailsModal('${dt}')">🔍 ${lang()==='en'?'Details':'جزئیات'}</button>
           ${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}
         </div>
       </div>
@@ -1695,14 +1977,14 @@ function renderPlanner(){
         if(hmToMin(slot.targetHours)>0){
           const pH=Math.min(100,Math.round((hmToMin(liveActualHM)/hmToMin(slot.targetHours))*100));
           const doneH=hmToMin(liveActualHM)>=hmToMin(slot.targetHours);
-          parts.push(`⏱️ هدف ${fmtHM(slot.targetHours)}h: ${pH}% ${doneH?'✓':''}`);
+          parts.push(`⏱️ ${fmtHM(liveActualHM)}/${fmtHM(slot.targetHours)}h (${pH}%) ${doneH?'✓':''}`);
         }
         if(Number(slot.targetTests)>0){
           const pT=Math.min(100,Math.round(((Number(slot.testCount)||0)/Number(slot.targetTests))*100));
           const doneT=(Number(slot.testCount)||0)>=Number(slot.targetTests);
-          parts.push(`📝 هدف ${slot.targetTests} تست: ${pT}% ${doneT?'✓':''}`);
+          parts.push(`📝 ${Number(slot.testCount)||0}/${slot.targetTests} (${pT}%) ${doneT?'✓':''}`);
         }
-        targetHtml=`<div class="target-box">${parts.join(' | ')} ${slot.status==='done'?'✅ تیک تکمیل':''}</div>`;
+        targetHtml=`<div class="target-box">${parts.join(' • ')} ${slot.status==='done'?'✅ ✓':''}</div>`;
       }
 
       html+=`<div class="slot-card ${isRest?'is-rest':'status-'+slot.status} ${isNow?'is-now':''} ${isRun?'is-running':''}" style="--subj-color:${subj.color}" draggable="true" ondragstart="onSlotDragStart(event,'${slot.id}')" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDropOnSlot(event,'${slot.id}')">
@@ -1721,14 +2003,15 @@ function renderPlanner(){
         <div class="slot-actions">
           ${!isRest?(isRun?`<button class="btn-sm btn-danger" onclick="stopAndSaveTimer()">⏹ Running • ${t('stopSave')}</button>`:isPaused?`<button class="btn-sm btn-resume" onclick="resumeTimer()">${t('resume')}</button>`:`<button class="btn-sm btn-start" onclick="startTimer('${slot.id}')">${t('timerBtn')}</button>`):''}
           ${!isRest?`<button class="btn-sm btn-log" onclick="openLogModal('${slot.id}')">${t('logBtn')}</button>`:''}
-          <button class="btn-sm btn-outline" onclick="openMoveSlotModal('${slot.id}')">🔀 انتقال</button>
+          <button class="btn-sm btn-outline" onclick="openMoveSlotModal('${slot.id}')">🔀 ${lang()==='en'?'Move':'انتقال'}</button>
           <button class="btn-sm btn-outline" onclick="openEditModal('${slot.id}')">${t('editBtn')}</button>
         </div>
       </div>`;
     }
     html+=`</div></div>`;
   }
-  document.getElementById('plannerContent').innerHTML=html||`<div class="panel-box">برنامه‌ای ثبت نشده است. روی «➕ پارت جدید» بزن!</div>`;
+  document.getElementById('plannerContent').innerHTML=html||`<div class="panel-box">${lang()==='en'?'No tasks scheduled yet.':'برنامه‌ای ثبت نشده است. روی «➕ پارت جدید» بزن!'}</div>`;
+  window.scrollTo({top:scrollY,behavior:'instant'});
 }
 
 function onDayChipClick(dt){
@@ -1755,8 +2038,9 @@ function onDayDrop(e,targetDate){
   const s=appState.slots.find(x=>x.id===id);
   if(!s||!targetDate)return;
   s.date=targetDate;s.dayName=getWeekdayName(targetDate);
+  if(appState.syncSlotsOnChange)normalizeDaySchedule(targetDate);
   saveState();renderPlanner();tickAtomicClock();
-  showToast(`📅 پارت به ${getWeekdayName(targetDate)} (${targetDate}) منتقل شد`);
+  showToast(`📅 ${getWeekdayName(targetDate)} (${targetDate})`);
 }
 function onSlotDragOver(e){e.preventDefault();e.currentTarget.classList.add('drop-zone-active');}
 function onSlotDragLeave(e){e.currentTarget.classList.remove('drop-zone-active');}
@@ -1771,7 +2055,7 @@ function onSlotDropOnSlot(e,targetSlotId){
   src.start=dst.start;src.end=dst.end;src.date=dst.date;src.dayName=getWeekdayName(dst.date);
   dst.start=tmpStart;dst.end=tmpEnd;dst.date=tmpDate;dst.dayName=getWeekdayName(tmpDate);
   saveState();renderPlanner();tickAtomicClock();
-  showToast('🔄 زمان پارت‌ها جابه‌جا شد');
+  showToast('🔄 OK');
 }
 function onTimelineDragOver(e){e.preventDefault();e.currentTarget.classList.add('drop-zone-active');}
 function onTimelineDragLeave(e){e.currentTarget.classList.remove('drop-zone-active');}
@@ -1787,7 +2071,7 @@ function onTimelineDrop(e,targetDate){
   s.date=targetDate;s.dayName=getWeekdayName(targetDate);
   s.start=fromMin(exactMin);s.end=fromMin(exactMin+durMin);
   saveState();renderPlanner();tickAtomicClock();
-  showToast(`⏱️ زمان دقیق جدید: ${s.start} - ${s.end}`);
+  showToast(`⏱️ ${s.start} - ${s.end}`);
 }
 
 function selectWeek(w){selectedWeek=w;selectedDate='all';renderPlanner()}
@@ -1800,7 +2084,7 @@ function applyAutoShift(changed,diff){
   if(!sameDay.length)return;
   lastShiftSnapshot=sameDay.map(s=>({id:s.id,start:s.start,end:s.end,originalStart:s.originalStart,originalEnd:s.originalEnd,shiftMinutes:s.shiftMinutes}));
   for(const s of sameDay){if(!s.originalStart){s.originalStart=s.start;s.originalEnd=s.end}s.start=fromMin(toMin(s.start)+diff);s.end=fromMin(toMin(s.end)+diff);s.shiftMinutes=(s.shiftMinutes||0)+diff}
-  saveState();showToast(`${sameDay.length} پارت جابه‌جا شد (${diff>0?'+':''}${diff}د)`,true);
+  saveState();showToast(`${sameDay.length} (${diff>0?'+':''}${diff}m)`,true);
 }
 function undoLastShift(){if(!lastShiftSnapshot)return;for(const x of lastShiftSnapshot){const s=appState.slots.find(k=>k.id===x.id);if(s)Object.assign(s,x)}lastShiftSnapshot=null;saveState();renderPlanner()}
 function resetDayTimes(dt){for(const s of appState.slots.filter(x=>x.date===dt)){if(s.originalStart){s.start=s.originalStart;s.end=s.originalEnd;s.originalStart=null;s.originalEnd=null;s.shiftMinutes=0}}saveState();renderPlanner()}
@@ -1838,7 +2122,7 @@ function updateTimerUI(){
     document.getElementById('timerMeta').textContent=`${activeTimer.startClock} | ⏸ ${(activeTimer.pauses||[]).length}`;
     const curMinStep=Math.floor(sec/60);
     if(curMinStep!==lastMinStep){lastMinStep=curMinStep;renderPlanner();}
-    if(sec>=limitSec&&!activeTimer.alerted){activeTimer.alerted=true;saveActiveTimer();playBeep();showToast(`⏰ وقت استراحت کوتاه!`)}};
+    if(sec>=limitSec&&!activeTimer.alerted){activeTimer.alerted=true;saveActiveTimer();playMelodyTone('chime',80);showToast(`⏰ ${lang()==='en'?'Break time!':'وقت استراحت کوتاه!'}`)}};
   tick();if(!timerInterval)timerInterval=setInterval(tick,1000);
 }
 
@@ -1876,7 +2160,7 @@ function saveLogModal(){
 
   saveState();closeLogModal();
   if(s.actualHours!==prevH&&s.status!=='pending')applyAutoShift(s,hmToMin(s.actualHours)-hmToMin(s.plannedHours));
-  renderPlanner();tickAtomicClock();showToast('✅ عملکرد ثبت شد');
+  renderPlanner();tickAtomicClock();showToast('✅ OK');
 }
 
 function populateSubjectSelect(){document.getElementById('editSubject').innerHTML=Object.entries(appState.subjects).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}
@@ -1894,6 +2178,12 @@ function openAddSlotModal(){
   document.getElementById('editTargetHours').value='';
   document.getElementById('editTargetTests').value='';
   toggleTargetFields();
+  document.getElementById('editSlotReminderEnabled').checked=true;
+  document.getElementById('editSlotAlarmTime').value='08:00';
+  document.getElementById('editSlotAlarmMelody').value='bell';
+  document.getElementById('editSlotAlarmVol').value=80;
+  document.getElementById('editSlotAlarmRepeat').value=3;
+  toggleSlotReminderFields();
   document.getElementById('btnDeleteSlot').style.display='none';
   document.getElementById('editModal').classList.add('open');
 }
@@ -1911,6 +2201,12 @@ function openEditModal(id){
   document.getElementById('editTargetHours').value=s.targetHours?fmtHM(s.targetHours):'';
   document.getElementById('editTargetTests').value=s.targetTests||'';
   toggleTargetFields();
+  document.getElementById('editSlotReminderEnabled').checked=s.reminderEnabled!==false;
+  document.getElementById('editSlotAlarmTime').value=s.reminderTime||s.start||'08:00';
+  document.getElementById('editSlotAlarmMelody').value=s.reminderMelody||'bell';
+  document.getElementById('editSlotAlarmVol').value=s.reminderVolume ?? 80;
+  document.getElementById('editSlotAlarmRepeat').value=s.reminderRepeat ?? 3;
+  toggleSlotReminderFields();
   document.getElementById('btnDeleteSlot').style.display='inline-block';
   document.getElementById('editModal').classList.add('open');
 }
@@ -1940,23 +2236,58 @@ function saveEditModal(){
   s.targetHours=s.trackTargets?tH:0;
   s.targetTests=s.trackTargets?tT:0;
 
-  if(isRestSlot(s)){s.subject='rest';s.plannedHours=0;s.actualHours=0;s.trackTargets=false;}
-  saveState();closeEditModal();renderPlanner();tickAtomicClock();showToast('✅ ذخیره شد');
+  s.reminderEnabled=!isRestSlot(s) && Boolean(document.getElementById('editSlotReminderEnabled')?.checked);
+  s.reminderTime=document.getElementById('editSlotAlarmTime')?.value||s.start;
+  s.reminderMelody=document.getElementById('editSlotAlarmMelody')?.value||'bell';
+  s.reminderVolume=Math.max(0,Math.min(100,Number(document.getElementById('editSlotAlarmVol')?.value ?? 80)));
+  s.reminderRepeat=Math.max(1,Math.min(20,Number(document.getElementById('editSlotAlarmRepeat')?.value ?? 3)));
+
+  if(isRestSlot(s)){s.subject='rest';s.plannedHours=0;s.actualHours=0;s.trackTargets=false;s.reminderEnabled=false;}
+  if(appState.syncSlotsOnChange)normalizeDaySchedule(date);
+  saveState();closeEditModal();renderPlanner();tickAtomicClock();showToast('✅ OK');
 }
-function deleteCurrentSlot(){const id=document.getElementById('editSlotId').value;if(!id||!confirm('حذف شود؟'))return;appState.slots=appState.slots.filter(s=>s.id!==id);saveState();closeEditModal();renderPlanner();tickAtomicClock()}
+function deleteCurrentSlot(){
+  const id=document.getElementById('editSlotId').value;if(!id||!confirm('Delete?'))return;
+  const target=appState.slots.find(s=>s.id===id);
+  const dt=target?target.date:null;
+  appState.slots=appState.slots.filter(s=>s.id!==id);
+  if(dt && appState.syncSlotsOnChange)normalizeDaySchedule(dt);
+  saveState();closeEditModal();renderPlanner();tickAtomicClock();
+}
 
 function switchSetTab(n,b){document.querySelectorAll('.set-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.set-tab').forEach(x=>x.classList.remove('active'));document.getElementById('sp-'+n).classList.add('active');if(b)b.classList.add('active')}
 function pickAccent(a){appState.profile.accent=a;applyAccent();document.querySelectorAll('#swatchRow .swatch').forEach(el=>el.classList.toggle('active',el.dataset.accent===a))}
 function renderSubjectsEditor(){document.getElementById('subjectsEditorList').innerHTML=Object.entries(appState.subjects).map(([k,v])=>`<div class="subj-edit-row"><input value="${esc(v.name)}" onchange="appState.subjects['${k}'].name=this.value"><input type="color" value="${v.color}" onchange="appState.subjects['${k}'].color=this.value"><input type="number" value="${v.total||0}" onchange="appState.subjects['${k}'].total=Math.max(0,Number(this.value)||0)">${k==='rest'?'':`<button class="btn-sm btn-danger" onclick="deleteSubject('${k}')">✕</button>`}</div>`).join('')}
-function applyMajorPreset(m){if(!confirm('تغییر درس‌ها به این رشته؟'))return;appState.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS[m]));renderSubjectsEditor()}
-function addCustomSubject(){const n=document.getElementById('newSubjName').value.trim();if(!n)return;appState.subjects['s_'+Date.now()]={name:n,color:document.getElementById('newSubjColor').value,total:Math.max(0,Number(document.getElementById('newSubjTotal').value)||0),watched:0};document.getElementById('newSubjName').value='';renderSubjectsEditor()}
-function deleteSubject(k){delete appState.subjects[k];renderSubjectsEditor()}
-function openSettingsModal(){document.getElementById('setTitle').value=appState.profile.title;document.getElementById('setSub').value=appState.profile.subtitle;document.getElementById('setTargetDate').value=appState.profile.targetDate||'2027-04-04';document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';document.getElementById('setLang').value=appState.lang||'fa';document.getElementById('setDailyGoal').value=fmtHM(appState.profile.dailyGoal||10);document.getElementById('setBreakMin').value=appState.profile.breakMin||120;pickAccent(appState.profile.accent||'default');renderSubjectsEditor();document.getElementById('settingsModal').classList.add('open')}
+function applyMajorPreset(m){if(!confirm('Apply track subjects?'))return;appState.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS[m]));selectedChartSubjects=Object.keys(appState.subjects).filter(k=>k!=='rest');renderSubjectsEditor()}
+function addCustomSubject(){const n=document.getElementById('newSubjName').value.trim();if(!n)return;const key='s_'+Date.now();appState.subjects[key]={name:n,color:document.getElementById('newSubjColor').value,total:Math.max(0,Number(document.getElementById('newSubjTotal').value)||0),watched:0};selectedChartSubjects.push(key);document.getElementById('newSubjName').value='';renderSubjectsEditor()}
+function deleteSubject(k){delete appState.subjects[k];selectedChartSubjects=selectedChartSubjects.filter(x=>x!==k);renderSubjectsEditor()}
+function openSettingsModal(){
+  document.getElementById('setTitle').value=appState.profile.title;
+  document.getElementById('setSub').value=appState.profile.subtitle;
+  populateTargetJalaliSelectors(appState.profile.targetDate||'2027-04-04');
+  document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';
+  document.getElementById('setLang').value=appState.lang||'fa';
+  document.getElementById('setDailyGoal').value=fmtHM(appState.profile.dailyGoal||10);
+  document.getElementById('setBreakMin').value=appState.profile.breakMin||120;
+  pickAccent(appState.profile.accent||'default');
+  renderSubjectsEditor();
+  document.getElementById('settingsModal').classList.add('open');
+}
 function closeSettingsModal(){document.getElementById('settingsModal').classList.remove('open')}
-function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||10;appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
-function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
+function saveSettings(){
+  syncTargetJalaliToIso();
+  appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';
+  appState.profile.subtitle=document.getElementById('setSub').value.trim();
+  appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';
+  appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();
+  appState.lang=document.getElementById('setLang').value;
+  appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||10;
+  appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);
+  saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ OK');
+}
+function clearAllSlots(){if(!confirm('Clear all tasks?'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>📅 تقویم شمسی پیشرفته</b>سال و ماه را تغییر بده، تعطیلات رسمی قرمز را ببین و با زدن روی روزهای دارای برنامه وارد همان روز شو.</div><div class="guide-item"><b>⏱️ تایم‌لاین ۲۴ ساعته با دقت ۱ دقیقه</b>پارت‌ها را با دقت ۱ دقیقه روی نوار تایم‌لاین ۲۴ ساعته یا روی روزها جابه‌جا کن.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 PWA</b>${t('installApp')}</div><div class="guide-item"><b>📅 ${t('calModalTitle')}</b>${t('holLegend')} • ${t('planLegend')}</div><div class="guide-item"><b>⏱️ ${t('dragHint')}</b>${t('tipAutoShift')}</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function calcPeriodMetrics(slots){
@@ -1977,13 +2308,6 @@ function fmtDelta(cur,prev,isHM=false){
   return `<span class="${cls}">${valStr} (${sign}${pct}%)</span>`;
 }
 
-function getMonthKey(dateStr){
-  if(!dateStr)return '';
-  const sep=dateStr.includes('/')?'/':'-';
-  const parts=dateStr.split(sep);
-  return parts.length>=2?`${parts[0]}${sep}${parts[1].padStart(2,'0')}`:dateStr;
-}
-
 function renderComparisonSection(st){
   const dates=[...new Set(st.map(s=>s.date))].sort();
   const lastDate=dates.length?dates[dates.length-1]:'';
@@ -1996,28 +2320,47 @@ function renderComparisonSection(st){
   const wPrevList=weeks.length>1?st.filter(s=>weeks[weeks.length-2].dates.includes(s.date)):[];
   const wCur=calcPeriodMetrics(wCurList),wPrev=calcPeriodMetrics(wPrevList);
 
-  const months=[...new Set(dates.map(getMonthKey).filter(Boolean))].sort();
-  const mCurList=months.length?st.filter(s=>getMonthKey(s.date)===months[months.length-1]):[];
-  const mPrevList=months.length>1?st.filter(s=>getMonthKey(s.date)===months[months.length-2]):[];
-  const mCur=calcPeriodMetrics(mCurList),mPrev=calcPeriodMetrics(mPrevList);
-
   const cFrom=(document.getElementById('compCustomFrom')?.value||'').trim()||(dates[0]||'');
   const cTo=(document.getElementById('compCustomTo')?.value||'').trim()||(dates[dates.length-1]||'');
   const cCur=calcPeriodMetrics(st.filter(s=>s.date>=cFrom && s.date<=cTo));
 
+  const lblHours=lang()==='en'?'Hours':'ساعت';
+  const lblTests=lang()==='en'?'Tests':'تست';
+  const lblPct=lang()==='en'?'Avg %':'درصد';
+
   const makeCard=(title,c,p)=>`
     <div class="comp-card">
-      <h4>${title}</h4>
-      <div class="comp-row"><span>ساعت مطالعه:</span>${p?fmtDelta(c.mins,p.mins,true):`<b>${fmtHM(minToHM(c.mins))}h</b>`}</div>
-      <div class="comp-row"><span>تعداد تست:</span>${p?fmtDelta(c.tests,p.tests,false):`<b>${c.tests}</b>`}</div>
-      <div class="comp-row"><span>میانگین درصد:</span>${p?fmtDelta(c.avgPct,p.avgPct,false):`<b>${c.avgPct}%</b>`}</div>
+      <div class="comp-row" style="margin-bottom:8px"><b>${title}</b></div>
+      <div class="comp-row"><span>${lblHours}:</span>${p?fmtDelta(c.mins,p.mins,true):`<b>${fmtHM(minToHM(c.mins))}h</b>`}</div>
+      <div class="comp-row"><span>${lblTests}:</span>${p?fmtDelta(c.tests,p.tests,false):`<b>${c.tests}</b>`}</div>
+      <div class="comp-row"><span>${lblPct}:</span>${p?fmtDelta(c.avgPct,p.avgPct,false):`<b>${c.avgPct}%</b>`}</div>
     </div>`;
 
   document.getElementById('comparisonGrid').innerHTML=
-    makeCard(`نسبت به روز قبل (${lastDate||'—'})`,dCur,dPrev)+
-    makeCard(`نسبت به هفته قبل`,wCur,wPrev)+
-    makeCard(`نسبت به ماه قبل`,mCur,mPrev)+
-    makeCard(`بازه دلخواه (${cFrom||'—'} تا ${cTo||'—'})`,cCur,null);
+    makeCard(`${lastDate||'—'}`,dCur,dPrev)+
+    makeCard(`${weeks.length?weeks[weeks.length-1].label:'—'}`,wCur,wPrev)+
+    makeCard(`${cFrom||'—'} → ${cTo||'—'}`,cCur,null);
+}
+
+function renderChartSubjectPicker(){
+  const allSubjKeys=Object.keys(appState.subjects).filter(k=>k!=='rest');
+  if(!selectedChartSubjects.length && allSubjKeys.length){
+    selectedChartSubjects=[...allSubjKeys];
+  }
+  document.getElementById('chartSubjectPicker').innerHTML=allSubjKeys.map(k=>{
+    const v=appState.subjects[k];
+    const active=selectedChartSubjects.includes(k);
+    return `<button class="chip" style="${active?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="toggleChartSubject('${k}')">${active?'✓ ':'+ '}${esc(v.name)}</button>`;
+  }).join('');
+}
+function toggleChartSubject(k){
+  if(selectedChartSubjects.includes(k)){
+    selectedChartSubjects=selectedChartSubjects.filter(x=>x!==k);
+  }else{
+    selectedChartSubjects.push(k);
+  }
+  renderChartSubjectPicker();
+  renderSubjectDailyTrend();
 }
 
 function setSubjTrendMode(mode){
@@ -2029,7 +2372,7 @@ function setSubjTrendMode(mode){
 function renderSubjectDailyTrend(){
   const st=appState.slots.filter(s=>!isRestSlot(s));
   const dates=[...new Set(st.map(s=>s.date))].sort().slice(-10);
-  const subKeys=Object.keys(appState.subjects).filter(k=>k!=='rest');
+  const subKeys=selectedChartSubjects.filter(k=>Boolean(appState.subjects[k]));
   const box=document.getElementById('subjectDailyTrendChart');
   const leg=document.getElementById('subjectTrendLegend');
   if(!dates.length||!subKeys.length){box.innerHTML='—';leg.innerHTML='';return;}
@@ -2054,7 +2397,7 @@ function renderSubjectDailyTrend(){
 
   const stepX=plotW/Math.max(1,dates.length);
   dates.forEach((d,i)=>{
-    const cx=padL+i*stepX+(subjTrendMode==='line'?stepX/2:stepX/2);
+    const cx=padL+i*stepX+stepX/2;
     svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${d.slice(5)}</text>`;
   });
 
@@ -2084,6 +2427,26 @@ function renderSubjectDailyTrend(){
   }
   svg+=`</svg>`;
   box.innerHTML=svg;
+}
+
+function calcExamPercentage(){
+  const c=Math.max(0,Number(document.getElementById('calcCorrect')?.value)||0);
+  const w=Math.max(0,Number(document.getElementById('calcWrong')?.value)||0);
+  const u=Math.max(0,Number(document.getElementById('calcUnanswered')?.value)||0);
+  const mode=document.getElementById('calcNegMode')?.value||'none';
+  const totalQ=c+w+u;
+  if(totalQ<=0){
+    document.getElementById('calcResultBox').textContent=lang()==='en'?'Calculated %: 0.0%':'درصد محاسبه‌شده: 0.0%';
+    return;
+  }
+  let pct=0;
+  if(mode==='third'){
+    pct=((3*c - w) / (3*totalQ))*100;
+  }else{
+    pct=(c / totalQ)*100;
+  }
+  const clamped=Math.max(-100,Math.min(100,Number(pct.toFixed(1))));
+  document.getElementById('calcResultBox').textContent=(lang()==='en'?`Calculated %: ${clamped}%`:`درصد محاسبه‌شده: ${clamped}%`);
 }
 
 function setExamChartMode(mode){
@@ -2129,9 +2492,11 @@ function renderExamChart(){
 function renderDashboard(){
   const st=appState.slots.filter(s=>!isRestSlot(s)),th=sumHM(st,b=>b.actualHours),tt=st.reduce((a,b)=>a+(Number(b.testCount)||0),0);
   const pa=st.filter(s=>s.percentage!==null&&s.percentage!==''),ap=pa.length?(pa.reduce((a,b)=>a+Number(b.percentage),0)/pa.length).toFixed(1):'—',dc=st.filter(s=>s.status==='done').length;
-  document.getElementById('kpiGrid').innerHTML=`<div class="kpi-card" style="--kpi-c:#4f46e5"><div class="lbl">⏱️ کل مطالعه</div><div class="val">${fmtHM(th)}h</div></div><div class="kpi-card" style="--kpi-c:#059669"><div class="lbl">📝 تست‌ها</div><div class="val">${tt}</div></div><div class="kpi-card" style="--kpi-c:#ea580c"><div class="lbl">🎯 میانگین درصد</div><div class="val">${ap}${ap!=='—'?'%':''}</div></div><div class="kpi-card" style="--kpi-c:#e11d48"><div class="lbl">✅ تکمیل‌شده</div><div class="val">${dc}/${st.length}</div></div>`;
+  document.getElementById('kpiGrid').innerHTML=`<div class="kpi-card" style="--kpi-c:#4f46e5"><div class="lbl">${lang()==='en'?'Total Study':'کل مطالعه'}</div><div class="val">${fmtHM(th)}h</div></div><div class="kpi-card" style="--kpi-c:#059669"><div class="lbl">${lang()==='en'?'Questions':'تست‌ها'}</div><div class="val">${tt}</div></div><div class="kpi-card" style="--kpi-c:#ea580c"><div class="lbl">${lang()==='en'?'Avg Accuracy':'میانگین درصد'}</div><div class="val">${ap}${ap!=='—'?'%':''}</div></div><div class="kpi-card" style="--kpi-c:#e11d48"><div class="lbl">${lang()==='en'?'Completed':'تکمیل‌شده'}</div><div class="val">${dc}/${st.length}</div></div>`;
   renderComparisonSection(st);
+  renderChartSubjectPicker();
   renderSubjectDailyTrend();
+  calcExamPercentage();
   document.getElementById('courseProgressList').innerHTML=Object.entries(appState.subjects).filter(([k,v])=>k!=='rest'&&v.total>0).map(([k,c])=>{const pct=Math.min(100,Math.round(((c.watched||0)/c.total)*100));return`<div class="progress-row"><div class="progress-head"><span>${esc(c.name)}</span><div class="chip-row"><span>${c.watched||0}/${c.total} (${pct}%)</span><button class="btn-sm btn-outline" onclick="adjustCourse('${k}',-1)">-</button><button class="btn-sm btn-outline" onclick="adjustCourse('${k}',1)">+</button></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${c.color}"></div></div></div>`}).join('')||'—';
   const dates=[...new Set(st.map(s=>s.date))].sort().slice(-14),dd=dates.map(d=>{const h=sumHM(st.filter(s=>s.date===d),b=>b.actualHours);return{l:d.slice(5),v:h,m:hmToMin(h)}}),md=Math.max(600,...dd.map(x=>x.m));
   document.getElementById('dailyHoursChart').innerHTML=dd.map(d=>`<div class="bar-col"><div class="bar-val">${fmtHM(d.v)}</div><div class="bar-stick" style="height:${Math.round((d.m/md)*115)}px;background:var(--primary-grad)"></div><div class="bar-lbl">${d.l}</div></div>`).join('');
@@ -2157,7 +2522,7 @@ function deleteExam(i){appState.exams.splice(i,1);saveState();renderNotebook()}
 
 function renderGeminiTab(){const dates=[...new Set(appState.slots.map(s=>s.date))].sort(),o=dates.map(d=>`<option value="${d}">${d}</option>`).join('');document.getElementById('repFrom').innerHTML=o;document.getElementById('repTo').innerHTML=o;if(dates.length){document.getElementById('repFrom').value=dates[0];document.getElementById('repTo').value=dates[dates.length-1]}generateGeminiReport()}
 function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})\n⏱️ ${fmtHM(sumHM(list,b=>b.actualHours))}h | 📝 ${list.reduce((a,b)=>a+(Number(b.testCount)||0),0)}\n\n`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(s.actualHours)}h | Q:${s.testCount} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'\n'}document.getElementById('geminiReportText').value=txt}
-function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 کپی شد'))}
+function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 OK'))}
 
 function insertSampleJson(){
   const sample=[
@@ -2165,20 +2530,20 @@ function insertSampleJson(){
     {date:'1405/09/15',dayName:'یکشنبه',start:'10:15',end:'11:45',subject:'chemistry',title:'تست شیمی — مسائل استوکیومتری',plannedHours:1.30}
   ];
   document.getElementById('importJsonText').value=JSON.stringify(sample,null,2);
-  showToast('📄 نمونه JSON درج شد');
+  showToast('📄 OK');
 }
 function copyAiPromptTemplate(){
   const subList=Object.keys(appState.subjects).join(', ');
-  const prompt=`لطفاً برنامه درسی را فقط به صورت یک آرایه JSON معتبر با فیلدهای date, dayName, start, end, subject, title, plannedHours تحویل بده. مقدار subject فقط از این لیست انتخاب شود: [${subList}]. فرمت ساعت‌ها HH:MM و مدت‌ها ساعت.دقیقه (مبنای ۶۰) باشد.`;
-  navigator.clipboard.writeText(prompt).then(()=>showToast('🤖 پرامپت هوش مصنوعی کپی شد'));
+  const prompt=`Return ONLY a valid JSON array of study slots with keys: date, dayName, start, end, subject, title, plannedHours. Allowed subject keys: [${subList}]. Use HH:MM for start/end and H.MM (base-60) for plannedHours.`;
+  navigator.clipboard.writeText(prompt).then(()=>showToast('🤖 OK'));
 }
 
-function importWeekJson(){try{const arr=JSON.parse(document.getElementById('importJsonText').value.trim());if(!Array.isArray(arr))throw 0;const ex=new Set(appState.slots.map(s=>`${s.date}|${s.originalStart||s.start}`));let n=0;for(const it of arr){if(!it.date||!it.start||!it.title)continue;const k=`${it.date}|${it.start}`;if(!ex.has(k)){const sl=mk('imp-'+Date.now()+'-'+n,it.date,it.dayName||'',it.start,it.end||'',appState.subjects[it.subject]?it.subject:Object.keys(appState.subjects)[0],it.title,Number(it.plannedHours)||0,it.subtitle||'');if(isRestSlot(sl)){sl.subject='rest';sl.plannedHours=0;sl.status='done';}appState.slots.push(sl);ex.add(k);n++}}saveState();document.getElementById('importJsonText').value='';renderPlanner();showToast(`✅ +${n}`)}catch(e){showToast('❌ فرمت JSON نامعتبر')}}
+function importWeekJson(){try{const arr=JSON.parse(document.getElementById('importJsonText').value.trim());if(!Array.isArray(arr))throw 0;const ex=new Set(appState.slots.map(s=>`${s.date}|${s.originalStart||s.start}`));let n=0;for(const it of arr){if(!it.date||!it.start||!it.title)continue;const k=`${it.date}|${it.start}`;if(!ex.has(k)){const sl=mk('imp-'+Date.now()+'-'+n,it.date,it.dayName||'',it.start,it.end||'',appState.subjects[it.subject]?it.subject:Object.keys(appState.subjects)[0],it.title,Number(it.plannedHours)||0,it.subtitle||'');if(isRestSlot(sl)){sl.subject='rest';sl.plannedHours=0;sl.status='done';}appState.slots.push(sl);ex.add(k);n++}}saveState();document.getElementById('importJsonText').value='';renderPlanner();showToast(`✅ +${n}`)}catch(e){showToast('❌ JSON')}}
 
 function openBackupModal(){document.getElementById('backupModal').classList.add('open')}
 function closeBackupModal(){document.getElementById('backupModal').classList.remove('open')}
-function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(appState,null,2)],{type:'application/json'}));a.download=`planner-${currentUser}-${new Date().toISOString().slice(0,10)}.json`;a.click();showToast('⬇️ دانلود شد')}
-function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.slots)throw 0;appState=normalizeState(d,currentUser);saveState();closeBackupModal();applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();showToast('✅ بازیابی شد')}catch(err){showToast('❌ فایل نامعتبر')}};r.readAsText(f)}
+function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(appState,null,2)],{type:'application/json'}));a.download=`planner-${currentUser}-${new Date().toISOString().slice(0,10)}.json`;a.click();showToast('⬇️ OK')}
+function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.slots)throw 0;appState=normalizeState(d,currentUser);saveState();closeBackupModal();applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();showToast('✅ OK')}catch(err){showToast('❌ JSON')}};r.readAsText(f)}
 
 (function init(){
   applyLanguage();
