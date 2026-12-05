@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.13">
+<meta name="app-version" content="2.14">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,7 +45,7 @@ button:active{transform:scale(.96)}
 .update-btn{background:#fde047;color:#0f172a;padding:6px 14px;border-radius:10px;font-weight:900;font-size:12px}
 
 .help-tip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--primary) 16%,var(--surface-2));color:var(--primary);font-size:11px;font-weight:900;cursor:help;margin:0 4px;border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);position:relative;vertical-align:middle}
-.help-tip:hover::after{content:attr(data-tip);position:absolute;bottom:135%;right:50%;transform:translateX(50%);background:#0f172a;color:#f8fafc;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:600;width:230px;line-height:1.5;z-index:400;box-shadow:0 10px 25px rgba(0,0,0,.35);pointer-events:none;text-align:start;white-space:normal}
+.help-tip:hover::after{content:attr(data-tip);position:absolute;bottom:135%;right:50%;transform:translateX(50%);background:#0f172a;color:#f8fafc;padding:8px 11px;border-radius:10px;font-size:11.5px;font-weight:600;width:240px;line-height:1.5;z-index:400;box-shadow:0 10px 25px rgba(0,0,0,.35);pointer-events:none;text-align:start;white-space:normal}
 html[dir="ltr"] .help-tip:hover::after{right:auto;left:50%;transform:translateX(-50%)}
 
 .auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 20% 20%,#4f46e5 0%,#1e1b4b 45%,#0f172a 100%)}
@@ -134,23 +134,27 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .quote-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:5px 11px;font-size:11.5px;font-weight:800}
 .switch-wrap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
 .switch-wrap input{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
-.secondary-options-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);opacity:.86;font-size:11.5px}
+.secondary-options-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);opacity:.88;font-size:11.5px}
 
-/* 24-Hour Timeline & Drag and Drop */
-.timeline-24h{background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:12px;direction:ltr}
-.timeline-track{position:relative;height:36px;background:color-mix(in srgb,var(--primary) 8%,var(--surface-solid));border-radius:10px;border:1px solid var(--border);overflow:hidden}
-.timeline-block{position:absolute;top:4px;bottom:4px;border-radius:7px;background:var(--b-color,#4f46e5);color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.timeline-block:active{cursor:grabbing}
-.timeline-ticks{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text-muted);font-weight:700;margin-top:4px}
+/* Pro 24-Hour Timeline & Drag and Drop */
+.timeline-24h{background:var(--surface-2);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:14px;direction:ltr}
+.timeline-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;direction:rtl}
+.timeline-track{position:relative;height:44px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--primary) 16%,transparent) 0 1px,transparent 1px calc(100% / 24)),color-mix(in srgb,var(--primary) 5%,var(--surface-solid));border-radius:11px;border:1px solid var(--border);overflow:hidden}
+.timeline-block{position:absolute;top:4px;bottom:4px;border-radius:8px;background:var(--b-color,#4f46e5);color:#fff;font-size:10px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:grab;box-shadow:0 4px 10px rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3)}
+.timeline-block:active{cursor:grabbing;z-index:20}
+.timeline-ticks{display:grid;grid-template-columns:repeat(9,1fr);font-size:9.5px;color:var(--text-muted);font-weight:800;margin-top:5px;text-align:center}
 .drop-zone-active{outline:2px dashed #10b981;background:color-mix(in srgb,#10b981 10%,var(--surface-solid))!important}
 
 /* Real Jalali Calendar Grid */
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11.5px;font-weight:900;color:var(--text-muted);margin-bottom:6px}
+.cal-weekdays span.hol-col{color:#e11d48}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cal-cell{aspect-ratio:1/1;min-height:46px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:13px;position:relative;color:var(--text-muted);cursor:default}
 .cal-cell.empty{background:transparent;border-color:transparent}
+.cal-cell.is-holiday{border-color:rgba(225,29,72,.45);color:#e11d48;background:color-mix(in srgb,#e11d48 8%,var(--surface-2))}
 .cal-cell.has-plan{background:color-mix(in srgb,var(--primary) 12%,var(--surface-solid));border-color:var(--primary);color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm)}
+.cal-cell.is-holiday.has-plan{color:#e11d48;border-color:#e11d48}
 .cal-cell.has-plan:hover{background:var(--primary);color:#fff}
 .cal-cell.is-selected{background:var(--primary-grad);color:#fff;border-color:transparent}
 .cal-cell.is-today{box-shadow:0 0 0 2px #f59e0b}
@@ -158,12 +162,25 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .cal-cell.has-plan:hover .cal-dot,.cal-cell.is-selected .cal-dot{background:#fde047}
 
 /* Comparison Grid */
-.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:12px;margin-top:10px}
 .comp-card{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px}
 .comp-card h4{font-size:13px;font-weight:900;margin-bottom:6px;color:var(--primary)}
 .comp-row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
 .delta-up{color:#059669;font-weight:900}
 .delta-down{color:#e11d48;font-weight:900}
+
+/* Custom SVG Line / Column Charts */
+.svg-chart-box{width:100%;overflow-x:auto;padding-top:6px}
+.svg-chart-box svg{width:100%;min-width:420px;height:210px;display:block}
+.legend-row{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;font-weight:800;margin-top:8px}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+
+/* Visual Guide Mockup */
+.visual-guide-card{background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
+.visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
+.v-step{background:var(--surface-solid);border:1px solid var(--border);border-radius:11px;padding:9px;font-size:11.5px}
+.v-step b{display:block;color:var(--primary);margin-bottom:3px}
 
 .day-block{margin-bottom:22px}
 .day-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding:11px 15px;background:var(--surface);border-radius:14px;border:1px solid var(--border);border-inline-start:6px solid var(--primary);box-shadow:var(--shadow-sm)}
@@ -189,6 +206,15 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 
 .slot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
 .subj-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:9px;font-size:11.5px;font-weight:800;color:#fff;background:var(--subj-color,#4f46e5)}
+.status-bold-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:8px;font-size:11.5px;font-weight:900}
+.st-pill-done{background:rgba(16,185,129,.16);color:#047857;border:1px solid rgba(16,185,129,.4)}
+.st-pill-partial{background:rgba(245,158,11,.18);color:#b45309;border:1px solid rgba(245,158,11,.45)}
+.st-pill-missed{background:rgba(239,68,68,.16);color:#b91c1c;border:1px solid rgba(239,68,68,.4)}
+.st-pill-pending{background:rgba(99,102,241,.14);color:var(--primary);border:1px solid rgba(99,102,241,.35)}
+body.dark .st-pill-done{color:#34d399}
+body.dark .st-pill-partial{color:#fbbf24}
+body.dark .st-pill-missed{color:#f87171}
+
 .now-pill{background:#facc15;color:#0f172a;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:900;margin-inline-start:4px}
 .run-pill{background:#10b981;color:#fff;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:900;margin-inline-start:4px}
 .time-badge{font-size:12px;font-weight:800;color:var(--text);background:var(--surface-2);padding:4px 9px;border-radius:9px;border:1px solid var(--border);direction:ltr}
@@ -197,7 +223,7 @@ body.dark .shift-pill{background:#78350f;color:#fde68a}
 .old-time{text-decoration:line-through;opacity:.55;font-size:10.5px;margin-inline-end:4px}
 .slot-title{font-size:15px;font-weight:900}
 .slot-sub{font-size:12px;color:var(--text-muted);margin-top:2px}
-.slot-stats{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px}
+.slot-stats{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;align-items:center}
 .stat-pill{background:var(--surface-2);border:1px solid var(--border);padding:3px 8px;border-radius:8px;font-weight:800}
 .target-box{background:color-mix(in srgb,var(--primary) 8%,var(--surface-2));border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border));border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:800}
 .slot-note{font-size:12px;background:color-mix(in srgb,#f43f5e 11%,var(--surface-2));border-inline-start:3.5px solid #f43f5e;padding:6px 9px;border-radius:8px}
@@ -243,7 +269,7 @@ th{background:var(--surface-2);font-weight:800}
 
 .modal-backdrop{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);backdrop-filter:blur(5px);z-index:260;align-items:center;justify-content:center;padding:15px}
 .modal-backdrop.open{display:flex}
-.modal{background:var(--surface-solid);color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:590px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow-lg)}
+.modal{background:var(--surface-solid);color:var(--text);border:1px solid var(--border);border-radius:20px;max-width:610px;width:100%;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:var(--shadow-lg)}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .guide-item{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-size:12.5px}
 .guide-item b{color:var(--primary);display:block;margin-bottom:2px}
@@ -322,7 +348,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.13</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.14</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
@@ -397,23 +423,22 @@ th{background:var(--surface-2);font-weight:800}
 
         <div class="chip-row" id="dayFilterRow" style="margin-bottom:11px"></div>
         <div class="chip-row" id="subjectFilterRow"></div>
-        <div id="selectedDaySummaryBox" style="margin-top:11px"></div>
 
         <!-- Low-priority secondary switches bar on main page -->
         <div class="secondary-options-bar">
           <div class="chip-row" style="gap:14px">
             <div class="switch-wrap">
               <input type="checkbox" id="autoShiftToggle" checked onchange="toggleAutoShift()">
-              <label for="autoShiftToggle" data-i18n="autoShift">جابه‌جایی خودکار</label>
-              <span class="help-tip" id="tipAutoShift">؟</span>
+              <label for="autoShiftToggle">جابه‌جایی خودکار</label>
+              <span class="help-tip" data-tip="اگر تایم یک پارت تغییر کند، پارت‌های بعدی همان روز خودکار تنظیم می‌شوند.">؟</span>
             </div>
             <div class="switch-wrap">
               <input type="checkbox" id="autoEndNowToggle" checked onchange="toggleAutoEndNow()">
-              <label for="autoEndNowToggle">پایان و خروج خودکار از NOW</label>
-              <span class="help-tip" data-tip="با ثبت عملکرد، ساعت پایان بر اساس مدت واقعی تنظیم می‌شود، وضعیت NOW برداشته شده و پارت بعدی در اولویت قرار می‌گیرد.">؟</span>
+              <label for="autoEndNowToggle">پایان خودکار و خروج از NOW</label>
+              <span class="help-tip" data-tip="پس از ثبت عملکرد، پایان پارت به‌روز شده و وضعیت NOW به پارت بعدی منتقل می‌شود.">؟</span>
             </div>
           </div>
-          <span style="color:var(--text-muted);font-weight:700">✋ Drag & Drop فعال</span>
+          <span style="color:var(--text-muted);font-weight:700">✋ Drag & Drop (دقت ۱ دقیقه)</span>
         </div>
       </div>
 
@@ -423,10 +448,28 @@ th{background:var(--surface-2);font-weight:800}
     <section id="tab-dashboard" class="tab-panel">
       <div class="kpi-grid" id="kpiGrid"></div>
       <div class="panel-box">
-        <h3 style="margin-bottom:8px;font-size:15.5px">⚖️ مقایسه پیشرفت نسبت به روز، هفته و ماه قبل</h3>
+        <h3 style="margin-bottom:8px;font-size:15.5px">⚖️ مقایسه پیشرفت (روز، هفته، ماه و بازه دلخواه)</h3>
+        <div class="form-grid" style="margin-top:8px">
+          <div class="field"><label>از تاریخ دلخواه</label><input id="compCustomFrom" dir="ltr" placeholder="1405/09/10" onchange="renderDashboard()"></div>
+          <div class="field"><label>تا تاریخ دلخواه</label><input id="compCustomTo" dir="ltr" placeholder="1405/09/20" onchange="renderDashboard()"></div>
+        </div>
         <div class="comp-grid" id="comparisonGrid"></div>
       </div>
+
       <div class="panel-box"><h3 style="margin-bottom:12px;font-size:15.5px" data-i18n="courseProg">📚 پیشرفت دوره‌ها</h3><div id="courseProgressList"></div></div>
+
+      <div class="panel-box">
+        <div class="flex-between" style="margin-bottom:8px">
+          <h3 style="font-size:15px">📚 روند پیشرفت هر درس در روزها</h3>
+          <div class="chip-row">
+            <button class="chip active" id="subjChartMode-line" onclick="setSubjTrendMode('line')">📈 خطی</button>
+            <button class="chip" id="subjChartMode-bar" onclick="setSubjTrendMode('bar')">📊 ستونی</button>
+          </div>
+        </div>
+        <div class="svg-chart-box" id="subjectDailyTrendChart"></div>
+        <div class="legend-row" id="subjectTrendLegend"></div>
+      </div>
+
       <div class="slots-grid">
         <div class="panel-box"><h3 style="margin-bottom:8px;font-size:14.5px" data-i18n="dailyChart">⏱️ مطالعه روزانه</h3><div class="chart-wrap" id="dailyHoursChart"></div></div>
         <div class="panel-box"><h3 style="margin-bottom:8px;font-size:14.5px" data-i18n="subjChart">🎨 سهم هر درس</h3><div class="chart-wrap" id="subjectShareChart"></div></div>
@@ -447,7 +490,13 @@ th{background:var(--surface-2);font-weight:800}
         <div id="mistakesList"></div>
       </div>
       <div class="panel-box">
-        <h3 style="margin-bottom:11px" data-i18n="examsTitle">🏆 ثبت آزمون‌ها</h3>
+        <div class="flex-between" style="margin-bottom:11px">
+          <h3 data-i18n="examsTitle">🏆 ثبت آزمون‌ها</h3>
+          <div class="chip-row">
+            <button class="chip active" id="examChartMode-bar" onclick="setExamChartMode('bar')">📊 ستونی</button>
+            <button class="chip" id="examChartMode-line" onclick="setExamChartMode('line')">📈 خطی</button>
+          </div>
+        </div>
         <div class="form-grid">
           <div class="field"><label data-i18n="inst">مؤسسه</label><input id="exInst" placeholder="ماز / قلم‌چی"></div>
           <div class="field"><label data-i18n="examName">نام / تاریخ</label><input id="exTitle"></div>
@@ -456,7 +505,7 @@ th{background:var(--surface-2);font-weight:800}
         </div>
         <button class="btn-sm btn-log" onclick="addExamRecord()" data-i18n="addExam">➕ ثبت آزمون</button>
         <div id="examsTableWrap" style="overflow-x:auto;margin-top:10px"></div>
-        <div class="chart-wrap" id="examTarazChart" style="margin-top:12px"></div>
+        <div class="svg-chart-box" id="examTarazChart" style="margin-top:12px"></div>
       </div>
     </section>
 
@@ -473,9 +522,27 @@ th{background:var(--surface-2);font-weight:800}
         </div>
         <div class="field"><textarea id="geminiReportText" style="min-height:160px;font-size:12px" readonly></textarea></div>
       </div>
+
       <div class="panel-box">
-        <h3 style="margin-bottom:7px"><span data-i18n="impTitle">📥 وارد کردن JSON</span><span class="help-tip" id="tipImport">؟</span></h3>
-        <div class="field"><textarea id="importJsonText" style="min-height:110px;direction:ltr;text-align:left" placeholder='[{"date":"1405/09/27","dayName":"شنبه","start":"07:45","end":"12:00","subject":"biology","title":"فیلم زیست ۲۰","plannedHours":3.50}]'></textarea></div>
+        <div class="flex-between" style="margin-bottom:8px">
+          <h3><span data-i18n="impTitle">📥 وارد کردن JSON</span><span class="help-tip" id="tipImport">؟</span></h3>
+          <div class="chip-row">
+            <button class="btn-sm btn-outline" onclick="insertSampleJson()">📄 درج نمونه JSON</button>
+            <button class="btn-sm btn-outline" onclick="copyAiPromptTemplate()">🤖 کپی پرامپت برای هوش مصنوعی</button>
+          </div>
+        </div>
+
+        <!-- Visual Guide for JSON Import -->
+        <div class="visual-guide-card">
+          <div style="font-size:12px;font-weight:900;color:var(--primary)">🖼️ راهنمای تصویری و گام‌به‌گام وارد کردن برنامه (JSON)</div>
+          <div class="visual-steps">
+            <div class="v-step"><b>۱. درخواست خروجی JSON</b>به هوش مصنوعی بگو برنامه را دقیقاً با کلیدهای <code>date</code>، <code>start</code>، <code>end</code>، <code>subject</code> و <code>title</code> بدهد.</div>
+            <div class="v-step"><b>۲. پیست در کادر پایین</b>آرایه JSON را در کادر زیر پیست کن (کد <code>subject</code> را با درس‌های رشته‌ات هماهنگ کن).</div>
+            <div class="v-step"><b>۳. زدن دکمه افزودن</b>با زدن «✅ افزودن»، پارت‌ها بدون پاک شدن داده‌های قبلی به برنامه اضافه می‌شوند.</div>
+          </div>
+        </div>
+
+        <div class="field"><textarea id="importJsonText" style="min-height:120px;direction:ltr;text-align:left" placeholder='[{"date":"1405/09/14","dayName":"شنبه","start":"07:45","end":"12:00","subject":"biology","title":"فیلم زیست ۲۰","plannedHours":4.15}]'></textarea></div>
         <button class="btn-sm btn-start" style="margin-top:9px" onclick="importWeekJson()" data-i18n="impBtn">✅ افزودن</button>
       </div>
     </section>
@@ -623,17 +690,58 @@ th{background:var(--surface-2);font-weight:800}
   <div class="modal">
     <div class="modal-head"><h3>📅 تقویم شمسی برنامه</h3><button class="btn-sm btn-outline" onclick="closeCalendarModal()">✕</button></div>
     <div class="cal-nav">
-      <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(-1)">◀ ماه قبل</button>
-      <strong id="calMonthYearTitle" style="font-size:15px">—</strong>
-      <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(1)">ماه بعد ▶</button>
+      <div class="chip-row">
+        <button class="btn-sm btn-outline" onclick="shiftCalendarYear(-1)">سال قبل</button>
+        <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(-1)">◀ ماه قبل</button>
+      </div>
+      <div class="chip-row">
+        <select id="calYearSel" onchange="onCalYearMonthChange()" style="padding:5px 8px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800"></select>
+        <select id="calMonthSel" onchange="onCalYearMonthChange()" style="padding:5px 8px;border-radius:9px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800"></select>
+      </div>
+      <div class="chip-row">
+        <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(1)">ماه بعد ▶</button>
+        <button class="btn-sm btn-outline" onclick="shiftCalendarYear(1)">سال بعد</button>
+      </div>
     </div>
     <div class="cal-weekdays">
-      <span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span>
+      <span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span class="hol-col">جمعه</span>
     </div>
     <div class="cal-grid" id="calDaysGrid"></div>
-    <div class="flex-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-muted)">
-      <span>🟢 نقطه سبز = دارای برنامه (با کلیک باز می‌شود)</span>
-      <button class="btn-sm btn-outline" onclick="selectAllDatesFromCal()">نمایش همه روزها</button>
+    <div class="flex-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-muted);gap:8px">
+      <div class="chip-row">
+        <span style="color:#e11d48;font-weight:800">🔴 تعطیل رسمی</span>
+        <span>•</span>
+        <span>🟢 دارای برنامه</span>
+      </div>
+      <div class="chip-row">
+        <button class="btn-sm btn-danger" id="btnDeleteCalDay" onclick="deleteSelectedDateFromCal()">🗑️ حذف روز انتخابی</button>
+        <button class="btn-sm btn-outline" onclick="selectAllDatesFromCal()">همه روزها</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 7: DAY DETAILS POPUP -->
+<div class="modal-backdrop" id="dayDetailsModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="dayDetailsTitle">📌 جزئیات روز</h3><button class="btn-sm btn-outline" onclick="closeDayDetailsModal()">✕</button></div>
+    <div id="dayDetailsBody"></div>
+  </div>
+</div>
+
+<!-- MODAL 8: MOVE / TRANSFER SLOT -->
+<div class="modal-backdrop" id="moveSlotModal">
+  <div class="modal">
+    <div class="modal-head"><h3 id="moveSlotTitle">🔀 انتقال پارت به زمان یا روز دیگر</h3><button class="btn-sm btn-outline" onclick="closeMoveSlotModal()">✕</button></div>
+    <input type="hidden" id="moveSlotId">
+    <div class="form-grid">
+      <div class="field"><label>تاریخ مقصد</label><input id="moveTargetDate" dir="ltr"></div>
+      <div class="field"><label>ساعت شروع جدید</label><input id="moveTargetStart" type="time" onchange="syncMoveEnd()"></div>
+      <div class="field"><label>ساعت پایان جدید</label><input id="moveTargetEnd" type="time"></div>
+    </div>
+    <div class="chip-row">
+      <button class="btn-sm btn-start" onclick="saveMoveSlot()">✅ انتقال پارت</button>
+      <button class="btn-sm btn-outline" onclick="closeMoveSlotModal()">انصراف</button>
     </div>
   </div>
 </div>
@@ -641,7 +749,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.13';
+const APP_VERSION='2.14';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -674,6 +782,12 @@ const QUOTE_SEEDS=[
 ];
 const QUOTES_FA=Array.from({length:1000},(_,idx)=>QUOTE_SEEDS[idx%QUOTE_SEEDS.length]);
 const QUOTES_EN=Array.from({length:1000},()=>'✨ Focus on time management, consistency, and daily effort — small wins compound into major success.');
+
+// Official Iranian Holidays (MM/DD) + Fridays
+const OFFICIAL_HOLIDAY_MD=new Set([
+  '01/01','01/02','01/03','01/04','01/12','01/13',
+  '03/14','03/15','11/22','12/29'
+]);
 
 const I18N={
   fa:{
@@ -797,24 +911,21 @@ function getWeekdayIndex(dateStr){
   return 0;
 }
 
+function isOfficialHoliday(dateStr){
+  if(!dateStr)return false;
+  if(getWeekdayIndex(dateStr)===6)return true; // Friday
+  const sep=dateStr.includes('/')?'/':'-';
+  const parts=dateStr.split(sep);
+  if(parts.length>=3){
+    const md=`${String(parts[1]).padStart(2,'0')}/${String(parts[2]).padStart(2,'0')}`;
+    if(OFFICIAL_HOLIDAY_MD.has(md))return true;
+  }
+  return false;
+}
+
 function getWeekdayName(dateStr,locale){
   const idx=getWeekdayIndex(dateStr);
   return (locale||lang())==='en'?WEEKDAY_NAMES_EN[idx]:WEEKDAY_NAMES_FA[idx];
-}
-
-function getMonthKey(dateStr){
-  if(!dateStr)return '';
-  const sep=dateStr.includes('/')?'/':'-';
-  const parts=dateStr.split(sep);
-  return parts.length>=2?`${parts[0]}${sep}${parts[1].padStart(2,'0')}`:dateStr;
-}
-function getMonthLabel(ym){
-  if(!ym)return '';
-  const sep=ym.includes('/')?'/':'-';
-  const[y,m]=ym.split(sep);
-  const mNum=Number(m);
-  if(sep==='/' && mNum>=1 && mNum<=12)return `${JALALI_MONTHS_FA[mNum-1]} ${y}`;
-  return ym;
 }
 
 function autoFillDayName(){
@@ -998,6 +1109,7 @@ function applyAppUpdate(){if('caches' in window)caches.keys().then(ks=>ks.forEac
 
 let authMode='login',authLang='fa',currentUser=null,appState=null,activeTimer=null;
 let selectedWeek='all',selectedDate='all',selectedSubject='all',mistakeFilter='all';
+let subjTrendMode='line',examChartMode='bar';
 let quoteIndex=new Date().getDate()%QUOTES_FA.length,timerInterval=null,quoteInterval=null,lastShiftSnapshot=null;
 let atomicOffsetMs=0,atomicSynced=false,clockInterval=null,draggedSlotId=null;
 let calViewYear=1405,calViewMonth=9;
@@ -1153,6 +1265,16 @@ function createFreshState(username,major='tajrobi'){
   };
 }
 
+function autoCompletePastSlots(slots,todayStr){
+  if(!todayStr)return slots;
+  return slots.map(s=>{
+    if(!isRestSlot(s) && s.status==='pending' && s.date && s.date < todayStr){
+      return {...s,status:'done'};
+    }
+    return s;
+  });
+}
+
 function normalizeState(p,u){
   if(!p||typeof p!=='object')p=createFreshState(u,'tajrobi');
   if(!p.lang)p.lang='fa';
@@ -1178,6 +1300,7 @@ function normalizeState(p,u){
     if(isRestSlot(item)){item.subject='rest';item.actualHours=0;item.testCount=0;item.trackTargets=false;}
     return item;
   });
+  p.slots=autoCompletePastSlots(p.slots,getJalaliTodayStr(new Date()));
   return p;
 }
 
@@ -1341,7 +1464,7 @@ function deleteSelectedWeek(){const w=getWeeksList().find(x=>x.id===selectedWeek
 function toggleAutoShift(){appState.autoShift=document.getElementById('autoShiftToggle').checked;saveState()}
 function toggleAutoEndNow(){appState.autoEndNow=document.getElementById('autoEndNowToggle').checked;saveState()}
 
-// Real Jalali Calendar Modal
+// Real Jalali Calendar Modal with Year/Month Switcher, Official Holidays in Red, and Delete Day
 function openCalendarModal(){
   if(selectedDate!=='all' && selectedDate.includes('/')){
     const[y,m]=selectedDate.split('/').map(Number);
@@ -1351,18 +1474,37 @@ function openCalendarModal(){
     const[y,m]=todayJ.split('/').map(Number);
     if(y&&m){calViewYear=y;calViewMonth=m;}
   }
+  populateCalSelectors();
   renderCalendarGrid();
   document.getElementById('calendarModal').classList.add('open');
 }
 function closeCalendarModal(){document.getElementById('calendarModal').classList.remove('open')}
+function populateCalSelectors(){
+  const ySel=document.getElementById('calYearSel');
+  const mSel=document.getElementById('calMonthSel');
+  const years=[];
+  for(let y=calViewYear-3;y<=calViewYear+3;y++)years.push(y);
+  ySel.innerHTML=years.map(y=>`<option value="${y}" ${y===calViewYear?'selected':''}>${y}</option>`).join('');
+  mSel.innerHTML=JALALI_MONTHS_FA.map((name,idx)=>`<option value="${idx+1}" ${(idx+1)===calViewMonth?'selected':''}>${name}</option>`).join('');
+}
+function onCalYearMonthChange(){
+  calViewYear=Number(document.getElementById('calYearSel').value)||1405;
+  calViewMonth=Number(document.getElementById('calMonthSel').value)||1;
+  renderCalendarGrid();
+}
 function shiftCalendarMonth(delta){
   calViewMonth+=delta;
   if(calViewMonth>12){calViewMonth=1;calViewYear++;}
   if(calViewMonth<1){calViewMonth=12;calViewYear--;}
+  populateCalSelectors();
+  renderCalendarGrid();
+}
+function shiftCalendarYear(delta){
+  calViewYear+=delta;
+  populateCalSelectors();
   renderCalendarGrid();
 }
 function renderCalendarGrid(){
-  document.getElementById('calMonthYearTitle').textContent=`${JALALI_MONTHS_FA[calViewMonth-1]} ${calViewYear}`;
   const firstDayStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/01`;
   const startOffset=getWeekdayIndex(firstDayStr); // 0=Sat .. 6=Fri
   const daysInMonth=getJalaliMonthLength(calViewYear,calViewMonth);
@@ -1378,11 +1520,14 @@ function renderCalendarGrid(){
     const hasPlan=plannedDates.has(dtStr);
     const isSel=(selectedDate===dtStr);
     const isToday=(todayJ===dtStr);
-    const cls=`cal-cell ${hasPlan?'has-plan':''} ${isSel?'is-selected':''} ${isToday?'is-today':''}`;
+    const isHol=isOfficialHoliday(dtStr);
+    const cls=`cal-cell ${isHol?'is-holiday':''} ${hasPlan?'has-plan':''} ${isSel?'is-selected':''} ${isToday?'is-today':''}`;
     const clickAttr=hasPlan?`onclick="pickCalendarDate('${dtStr}')"` : '';
     cells+=`<div class="${cls}" ${clickAttr}><span>${d}</span>${hasPlan?'<span class="cal-dot"></span>':''}</div>`;
   }
   document.getElementById('calDaysGrid').innerHTML=cells;
+  const delBtn=document.getElementById('btnDeleteCalDay');
+  delBtn.style.display=(selectedDate!=='all' && plannedDates.has(selectedDate))?'inline-block':'none';
 }
 function pickCalendarDate(dtStr){
   if(!appState.slots.some(s=>s.date===dtStr))return;
@@ -1391,6 +1536,18 @@ function pickCalendarDate(dtStr){
   closeCalendarModal();
   renderPlanner();
   tickAtomicClock();
+  openDayDetailsModal(dtStr);
+}
+function deleteSelectedDateFromCal(){
+  if(!selectedDate || selectedDate==='all')return;
+  if(!confirm(`حذف همه پارت‌های روز ${selectedDate}؟`))return;
+  appState.slots=appState.slots.filter(s=>s.date!==selectedDate);
+  selectedDate='all';
+  saveState();
+  renderCalendarGrid();
+  renderPlanner();
+  tickAtomicClock();
+  showToast('🗑️ برنامه روز حذف شد');
 }
 function selectAllDatesFromCal(){
   selectedDate='all';
@@ -1399,44 +1556,93 @@ function selectAllDatesFromCal(){
   tickAtomicClock();
 }
 
-// 24-Hour Timeline with 1-Minute Precision Drag and Drop
+// Day Details Modal
+function openDayDetailsModal(dt){
+  const ds=appState.slots.filter(s=>s.date===dt).sort((a,b)=>toMin(a.start)-toMin(b.start));
+  const st=ds.filter(s=>!isRestSlot(s));
+  const hSum=sumHM(st,b=>b.actualHours);
+  const pSum=sumHM(st,b=>b.plannedHours);
+  const tSum=st.reduce((a,b)=>a+(Number(b.testCount)||0),0);
+  const pctList=st.filter(s=>s.percentage!==null && s.percentage!=='');
+  const avgPct=pctList.length?(pctList.reduce((a,b)=>a+Number(b.percentage),0)/pctList.length).toFixed(1):'—';
+  const doneCnt=st.filter(s=>s.status==='done').length;
+
+  document.getElementById('dayDetailsTitle').textContent=`📌 جزئیات ${getWeekdayName(dt)} — ${dt}`;
+  document.getElementById('dayDetailsBody').innerHTML=`
+    <div class="comp-card" style="margin-bottom:10px">
+      <div class="comp-row"><span>ساعات مطالعه (واقعی / برنامه‌ریزی):</span><b>${fmtHM(hSum)} / ${fmtHM(pSum)}h</b></div>
+      <div class="comp-row"><span>تعداد تست:</span><b>${tSum}</b></div>
+      <div class="comp-row"><span>میانگین درصد:</span><b>${avgPct}${avgPct!=='—'?'%':''}</b></div>
+      <div class="comp-row"><span>پارت‌های انجام‌شده:</span><b>${doneCnt} از ${st.length}</b></div>
+    </div>
+    ${st.map(s=>`<div class="guide-item"><b>${esc(s.title)} (${esc(s.start)} - ${esc(s.end)})</b><span>وضعیت: ${s.status} | ساعت: ${fmtHM(s.actualHours)}h | تست: ${s.testCount||0}</span></div>`).join('')||'<div class="guide-item">پارت مطالعاتی ثبت نشده است.</div>'}
+    <div class="chip-row" style="margin-top:12px">
+      <button class="btn-sm btn-start" onclick="closeDayDetailsModal()">بستن</button>
+    </div>`;
+  document.getElementById('dayDetailsModal').classList.add('open');
+}
+function closeDayDetailsModal(){document.getElementById('dayDetailsModal').classList.remove('open')}
+
+// Move / Transfer Slot Modal
+function openMoveSlotModal(slotId){
+  const s=appState.slots.find(x=>x.id===slotId);if(!s)return;
+  document.getElementById('moveSlotId').value=s.id;
+  document.getElementById('moveSlotTitle').textContent=`🔀 انتقال: ${s.title}`;
+  document.getElementById('moveTargetDate').value=s.date;
+  document.getElementById('moveTargetStart').value=s.start;
+  document.getElementById('moveTargetEnd').value=s.end;
+  document.getElementById('moveSlotModal').classList.add('open');
+}
+function closeMoveSlotModal(){document.getElementById('moveSlotModal').classList.remove('open')}
+function syncMoveEnd(){
+  const id=document.getElementById('moveSlotId').value;
+  const s=appState.slots.find(x=>x.id===id);if(!s)return;
+  const st=document.getElementById('moveTargetStart').value;if(!st)return;
+  const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
+  document.getElementById('moveTargetEnd').value=fromMin(toMin(st)+durMin);
+}
+function saveMoveSlot(){
+  const id=document.getElementById('moveSlotId').value;
+  const s=appState.slots.find(x=>x.id===id);if(!s)return;
+  const nd=document.getElementById('moveTargetDate').value.trim();
+  const ns=document.getElementById('moveTargetStart').value;
+  const ne=document.getElementById('moveTargetEnd').value;
+  if(!nd||!ns||!ne)return;
+  s.date=nd;s.dayName=getWeekdayName(nd);
+  s.start=ns;s.end=ne;
+  const diff=toMin(ne)-toMin(ns);
+  if(diff>0 && !isRestSlot(s))s.plannedHours=minToHM(diff);
+  saveState();closeMoveSlotModal();renderPlanner();tickAtomicClock();
+  showToast(`🔀 پارت به ${nd} (${ns} - ${ne}) منتقل شد`);
+}
+
+// Pro 24-Hour Timeline with 1-Minute Precision
 function render24hTimeline(dt,daySlots){
   const blocks=daySlots.map(s=>{
     const st=Math.max(0,Math.min(1440,toMin(s.start)));
-    const en=Math.max(st+5,Math.min(1440,toMin(s.end)));
+    const en=Math.max(st+1,Math.min(1440,toMin(s.end)));
     const leftPct=(st/1440)*100;
-    const widthPct=Math.max(1.2,((en-st)/1440)*100);
+    const widthPct=Math.max(1.0,((en-st)/1440)*100);
     const col=isRestSlot(s)?'#64748b':getSubj(s.subject).color;
-    return `<div class="timeline-block" draggable="true" ondragstart="onSlotDragStart(event,'${s.id}')" style="left:${leftPct}%;width:${widthPct}%;--b-color:${col}" title="${esc(s.title)} (${esc(s.start)}-${esc(s.end)})">${esc(s.title)}</div>`;
+    return `<div class="timeline-block" draggable="true" ondragstart="onSlotDragStart(event,'${s.id}')" style="left:${leftPct}%;width:${widthPct}%;--b-color:${col}" title="${esc(s.title)} | ${esc(s.start)} - ${esc(s.end)}"><span>${esc(s.title)}</span><small style="font-size:8.5px;opacity:.9">${esc(s.start)}-${esc(s.end)}</small></div>`;
   }).join('');
   return `
     <div class="timeline-24h" ondragover="onTimelineDragOver(event)" ondragleave="onTimelineDragLeave(event)" ondrop="onTimelineDrop(event,'${dt}')">
+      <div class="timeline-head"><span>تایم‌لاین ۲۴ ساعته (دقیق تا ۱ دقیقه)</span><span>${daySlots.length} پارت</span></div>
       <div class="timeline-track">${blocks}</div>
-      <div class="timeline-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+      <div class="timeline-ticks"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
     </div>`;
 }
 
-function renderSelectedDaySummary(dt){
-  const box=document.getElementById('selectedDaySummaryBox');
-  if(!dt || dt==='all'){box.innerHTML='';return;}
-  const ds=appState.slots.filter(s=>s.date===dt && !isRestSlot(s));
-  const hSum=sumHM(ds,b=>b.actualHours);
-  const pSum=sumHM(ds,b=>b.plannedHours);
-  const tSum=ds.reduce((a,b)=>a+(Number(b.testCount)||0),0);
-  const pctList=ds.filter(s=>s.percentage!==null && s.percentage!=='');
-  const avgPct=pctList.length?(pctList.reduce((a,b)=>a+Number(b.percentage),0)/pctList.length).toFixed(1):'—';
-  const doneCnt=ds.filter(s=>s.status==='done').length;
-  box.innerHTML=`
-    <div class="comp-card">
-      <h4>📌 جزئیات روز ${getWeekdayName(dt)} — ${esc(dt)}</h4>
-      <div class="comp-row"><span>ساعات مطالعه (واقعی / برنامه‌ریزی):</span><b>${fmtHM(hSum)} / ${fmtHM(pSum)}h</b></div>
-      <div class="comp-row"><span>تعداد تست زده‌شده:</span><b>${tSum}</b></div>
-      <div class="comp-row"><span>میانگین درصد:</span><b>${avgPct}${avgPct!=='—'?'%':''}</b></div>
-      <div class="comp-row"><span>وضعیت پارت‌ها:</span><b>${doneCnt} انجام‌شده از ${ds.length} پارت</b></div>
-    </div>`;
+function getStatusBadgeHtml(status){
+  if(status==='done')return `<span class="status-bold-pill st-pill-done">✅ انجام شد</span>`;
+  if(status==='partial')return `<span class="status-bold-pill st-pill-partial">⚠️ ناقص</span>`;
+  if(status==='missed')return `<span class="status-bold-pill st-pill-missed">❌ انجام نشد</span>`;
+  return `<span class="status-bold-pill st-pill-pending">⏳ در انتظار</span>`;
 }
 
 function renderPlanner(){
+  appState.slots=autoCompletePastSlots(appState.slots,getJalaliTodayStr(nowDate()));
   document.getElementById('autoShiftToggle').checked=appState.autoShift;
   document.getElementById('autoEndNowToggle').checked=appState.autoEndNow;
 
@@ -1452,12 +1658,11 @@ function renderPlanner(){
 
   document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{
     const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=getWeekdayName(dt);
-    return`<button class="chip day-chip ${selectedDate===dt?'active':''}" onclick="selectDate('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${fmtHM(sumHM(ds,b=>b.actualHours))}/${fmtHM(sumHM(ds,b=>b.plannedHours))}</small></button>`;
+    const isAct=selectedDate===dt;
+    return`<button class="chip day-chip ${isAct?'active':''}" onclick="onDayChipClick('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${fmtHM(sumHM(ds,b=>b.actualHours))}/${fmtHM(sumHM(ds,b=>b.plannedHours))}</small></button>`;
   }).join('');
 
   document.getElementById('subjectFilterRow').innerHTML=`<button class="chip ${selectedSubject==='all'?'active':''}" onclick="selectSubject('all')">${t('allSubj')}</button>`+Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([k,v])=>`<button class="chip" style="${selectedSubject===k?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="selectSubject('${k}')">● ${esc(v.name)}</button>`).join('');
-
-  renderSelectedDaySummary(selectedDate);
 
   const jToday=getTodayStr(nowDate()),nowM=nowDate().getHours()*60+nowDate().getMinutes(),datesToRender=selectedDate==='all'?visDates:[selectedDate];
   let html='';
@@ -1466,7 +1671,14 @@ function renderPlanner(){
     if(!filt.length)continue;
     const dn=getWeekdayName(dt),stSlots=allDay.filter(s=>!isRestSlot(s)),hasSh=allDay.some(s=>s.originalStart);
     html+=`<div class="day-block" ondragover="onDayDragOver(event)" ondragleave="onDayDragLeave(event)" ondrop="onDayDrop(event,'${dt}')">
-      <div class="day-header"><h3>📅 ${esc(dn)} — ${esc(dt)}</h3><div class="chip-row"><span class="stat-pill">⏱️ ${fmtHM(sumHM(stSlots,b=>b.actualHours))} / ${fmtHM(sumHM(stSlots,b=>b.plannedHours))}</span>${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}</div></div>
+      <div class="day-header">
+        <h3>📅 ${esc(dn)} — ${esc(dt)}</h3>
+        <div class="chip-row">
+          <span class="stat-pill">⏱️ ${fmtHM(sumHM(stSlots,b=>b.actualHours))} / ${fmtHM(sumHM(stSlots,b=>b.plannedHours))}</span>
+          <button class="btn-sm btn-outline" onclick="openDayDetailsModal('${dt}')">🔍 جزئیات روز</button>
+          ${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}
+        </div>
+      </div>
       ${render24hTimeline(dt,allDay)}
       <div class="slots-grid">`;
 
@@ -1475,7 +1687,6 @@ function renderPlanner(){
       const subj=isRest?{name:t('restLabel'),color:'#64748b'}:getSubj(slot.subject);
       const isPaused=activeTimer&&activeTimer.slotId===slot.id&&activeTimer.paused,isRun=activeTimer&&activeTimer.slotId===slot.id&&!activeTimer.paused;
       const isNow=(!isRun && slot.status==='pending' && dt===jToday && nowM>=toMin(slot.start) && nowM<toMin(slot.end));
-      const stTxt={pending:'⏳',done:'✅',partial:'⚠️',missed:'❌'}[slot.status]||'';
       const liveActualHM=isRun?applyMinuteDelta(slot.actualHours,Math.floor(getElapsedSec()/60)):slot.actualHours;
 
       let targetHtml='';
@@ -1497,16 +1708,20 @@ function renderPlanner(){
       html+=`<div class="slot-card ${isRest?'is-rest':'status-'+slot.status} ${isNow?'is-now':''} ${isRun?'is-running':''}" style="--subj-color:${subj.color}" draggable="true" ondragstart="onSlotDragStart(event,'${slot.id}')" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDropOnSlot(event,'${slot.id}')">
         <div>
           <div class="slot-top">
-            <span class="subj-badge">${esc(subj.name)}${isRun?'<span class="run-pill">RUNNING</span>':(isNow?'<span class="now-pill">NOW</span>':'')}</span>
+            <div class="chip-row">
+              <span class="subj-badge">${esc(subj.name)}${isRun?'<span class="run-pill">RUNNING</span>':(isNow?'<span class="now-pill">NOW</span>':'')}</span>
+              ${!isRest?getStatusBadgeHtml(slot.status):''}
+            </div>
             <div class="time-badge">${slot.originalStart?`<span class="old-time">${esc(slot.originalStart)}-${esc(slot.originalEnd)}</span>`:''}${esc(slot.start)} - ${esc(slot.end)}${slot.shiftMinutes?`<span class="shift-pill">${slot.shiftMinutes>0?'+':''}${slot.shiftMinutes}m</span>`:''}</div>
           </div>
           <div class="slot-title" style="margin-top:7px">${esc(slot.title)}</div>
           ${slot.subtitle?`<div class="slot-sub">${esc(slot.subtitle)}</div>`:''}
         </div>
-        ${!isRest?`<div class="slot-stats"><span class="stat-pill">${stTxt} ${fmtHM(liveActualHM)}/${fmtHM(slot.plannedHours)}h</span>${slot.testCount?`<span class="stat-pill">📝 ${slot.testCount}</span>`:''}${slot.percentage!==null&&slot.percentage!==''?`<span class="stat-pill">🎯 ${slot.percentage}%</span>`:''}${slot.sessionCompleted?`<span class="stat-pill">🎬 ✓</span>`:''}</div>${targetHtml}${slot.notes?`<div class="slot-note">📌 ${esc(slot.notes)}</div>`:''}`:''}
+        ${!isRest?`<div class="slot-stats"><span class="stat-pill">⏱️ ${fmtHM(liveActualHM)}/${fmtHM(slot.plannedHours)}h</span>${slot.testCount?`<span class="stat-pill">📝 ${slot.testCount}</span>`:''}${slot.percentage!==null&&slot.percentage!==''?`<span class="stat-pill">🎯 ${slot.percentage}%</span>`:''}${slot.sessionCompleted?`<span class="stat-pill">🎬 ✓</span>`:''}</div>${targetHtml}${slot.notes?`<div class="slot-note">📌 ${esc(slot.notes)}</div>`:''}`:''}
         <div class="slot-actions">
           ${!isRest?(isRun?`<button class="btn-sm btn-danger" onclick="stopAndSaveTimer()">⏹ Running • ${t('stopSave')}</button>`:isPaused?`<button class="btn-sm btn-resume" onclick="resumeTimer()">${t('resume')}</button>`:`<button class="btn-sm btn-start" onclick="startTimer('${slot.id}')">${t('timerBtn')}</button>`):''}
           ${!isRest?`<button class="btn-sm btn-log" onclick="openLogModal('${slot.id}')">${t('logBtn')}</button>`:''}
+          <button class="btn-sm btn-outline" onclick="openMoveSlotModal('${slot.id}')">🔀 انتقال</button>
           <button class="btn-sm btn-outline" onclick="openEditModal('${slot.id}')">${t('editBtn')}</button>
         </div>
       </div>`;
@@ -1516,7 +1731,17 @@ function renderPlanner(){
   document.getElementById('plannerContent').innerHTML=html||`<div class="panel-box">برنامه‌ای ثبت نشده است. روی «➕ پارت جدید» بزن!</div>`;
 }
 
-// Drag and Drop Handlers (1-minute precision on 24h timeline)
+function onDayChipClick(dt){
+  if(selectedDate===dt){
+    openDayDetailsModal(dt);
+    return;
+  }
+  selectedDate=dt;
+  renderPlanner();
+  tickAtomicClock();
+}
+
+// Drag and Drop Handlers (Exact 1-minute precision)
 function onSlotDragStart(e,slotId){
   draggedSlotId=slotId;
   e.dataTransfer.setData('text/plain',slotId);
@@ -1557,12 +1782,12 @@ function onTimelineDrop(e,targetDate){
   if(!s)return;
   const rect=e.currentTarget.querySelector('.timeline-track').getBoundingClientRect();
   const ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width)));
-  const rawMin=Math.round(ratio*1440); // Exact 1-minute precision
+  const exactMin=Math.max(0,Math.min(1439,Math.round(ratio*1440)));
   const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
   s.date=targetDate;s.dayName=getWeekdayName(targetDate);
-  s.start=fromMin(rawMin);s.end=fromMin(rawMin+durMin);
+  s.start=fromMin(exactMin);s.end=fromMin(exactMin+durMin);
   saveState();renderPlanner();tickAtomicClock();
-  showToast(`⏱️ زمان جدید: ${s.start} - ${s.end}`);
+  showToast(`⏱️ زمان دقیق جدید: ${s.start} - ${s.end}`);
 }
 
 function selectWeek(w){selectedWeek=w;selectedDate='all';renderPlanner()}
@@ -1731,7 +1956,7 @@ function closeSettingsModal(){document.getElementById('settingsModal').classList
 function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||10;appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
 function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>📅 تقویم شمسی واقعی</b>با زدن دکمه «📅 تقویم» روزهای دارای برنامه با نقطه سبز مشخص می‌شوند و با کلیک روی هر روز دارای برنامه مستقیماً به همان روز می‌روید.</div><div class="guide-item"><b>⏱️ تایم‌لاین ۲۴ ساعته و Drag & Drop</b>پارت‌ها را می‌توانید با دقت ۱ دقیقه روی نوار تایم‌لاین ۲۴ ساعته یا روی روزها جابه‌جا کنید.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>📅 تقویم شمسی پیشرفته</b>سال و ماه را تغییر بده، تعطیلات رسمی قرمز را ببین و با زدن روی روزهای دارای برنامه وارد همان روز شو.</div><div class="guide-item"><b>⏱️ تایم‌لاین ۲۴ ساعته با دقت ۱ دقیقه</b>پارت‌ها را با دقت ۱ دقیقه روی نوار تایم‌لاین ۲۴ ساعته یا روی روزها جابه‌جا کن.</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function calcPeriodMetrics(slots){
@@ -1752,6 +1977,13 @@ function fmtDelta(cur,prev,isHM=false){
   return `<span class="${cls}">${valStr} (${sign}${pct}%)</span>`;
 }
 
+function getMonthKey(dateStr){
+  if(!dateStr)return '';
+  const sep=dateStr.includes('/')?'/':'-';
+  const parts=dateStr.split(sep);
+  return parts.length>=2?`${parts[0]}${sep}${parts[1].padStart(2,'0')}`:dateStr;
+}
+
 function renderComparisonSection(st){
   const dates=[...new Set(st.map(s=>s.date))].sort();
   const lastDate=dates.length?dates[dates.length-1]:'';
@@ -1769,18 +2001,129 @@ function renderComparisonSection(st){
   const mPrevList=months.length>1?st.filter(s=>getMonthKey(s.date)===months[months.length-2]):[];
   const mCur=calcPeriodMetrics(mCurList),mPrev=calcPeriodMetrics(mPrevList);
 
+  const cFrom=(document.getElementById('compCustomFrom')?.value||'').trim()||(dates[0]||'');
+  const cTo=(document.getElementById('compCustomTo')?.value||'').trim()||(dates[dates.length-1]||'');
+  const cCur=calcPeriodMetrics(st.filter(s=>s.date>=cFrom && s.date<=cTo));
+
   const makeCard=(title,c,p)=>`
     <div class="comp-card">
       <h4>${title}</h4>
-      <div class="comp-row"><span>ساعت مطالعه:</span>${fmtDelta(c.mins,p.mins,true)}</div>
-      <div class="comp-row"><span>تعداد تست:</span>${fmtDelta(c.tests,p.tests,false)}</div>
-      <div class="comp-row"><span>میانگین درصد:</span>${fmtDelta(c.avgPct,p.avgPct,false)}</div>
+      <div class="comp-row"><span>ساعت مطالعه:</span>${p?fmtDelta(c.mins,p.mins,true):`<b>${fmtHM(minToHM(c.mins))}h</b>`}</div>
+      <div class="comp-row"><span>تعداد تست:</span>${p?fmtDelta(c.tests,p.tests,false):`<b>${c.tests}</b>`}</div>
+      <div class="comp-row"><span>میانگین درصد:</span>${p?fmtDelta(c.avgPct,p.avgPct,false):`<b>${c.avgPct}%</b>`}</div>
     </div>`;
 
   document.getElementById('comparisonGrid').innerHTML=
     makeCard(`نسبت به روز قبل (${lastDate||'—'})`,dCur,dPrev)+
     makeCard(`نسبت به هفته قبل`,wCur,wPrev)+
-    makeCard(`نسبت به ماه قبل (${months.length?getMonthLabel(months[months.length-1]):'—'})`,mCur,mPrev);
+    makeCard(`نسبت به ماه قبل`,mCur,mPrev)+
+    makeCard(`بازه دلخواه (${cFrom||'—'} تا ${cTo||'—'})`,cCur,null);
+}
+
+function setSubjTrendMode(mode){
+  subjTrendMode=mode;
+  document.getElementById('subjChartMode-line').classList.toggle('active',mode==='line');
+  document.getElementById('subjChartMode-bar').classList.toggle('active',mode==='bar');
+  renderSubjectDailyTrend();
+}
+function renderSubjectDailyTrend(){
+  const st=appState.slots.filter(s=>!isRestSlot(s));
+  const dates=[...new Set(st.map(s=>s.date))].sort().slice(-10);
+  const subKeys=Object.keys(appState.subjects).filter(k=>k!=='rest');
+  const box=document.getElementById('subjectDailyTrendChart');
+  const leg=document.getElementById('subjectTrendLegend');
+  if(!dates.length||!subKeys.length){box.innerHTML='—';leg.innerHTML='';return;}
+
+  leg.innerHTML=subKeys.map(k=>`<span class="legend-item"><span class="legend-dot" style="background:${appState.subjects[k].color}"></span>${esc(appState.subjects[k].name)}</span>`).join('');
+
+  const W=680,H=205,padL=36,padR=16,padT=16,padB=28;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const series=subKeys.map(k=>({
+    key:k,
+    color:appState.subjects[k].color,
+    vals:dates.map(d=>st.filter(s=>s.date===d && s.subject===k).reduce((a,b)=>a+hmToMin(b.actualHours),0))
+  }));
+  const maxVal=Math.max(60,...series.flatMap(sr=>sr.vals));
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}">`;
+  for(let g=0;g<=4;g++){
+    const y=padT+(plotH*(1-g/4));
+    svg+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(148,163,184,.22)" stroke-dasharray="3 3"/>`;
+    svg+=`<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="9.5" fill="#94a3b8">${fmtHM(minToHM(Math.round(maxVal*g/4)))}</text>`;
+  }
+
+  const stepX=plotW/Math.max(1,dates.length);
+  dates.forEach((d,i)=>{
+    const cx=padL+i*stepX+(subjTrendMode==='line'?stepX/2:stepX/2);
+    svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${d.slice(5)}</text>`;
+  });
+
+  if(subjTrendMode==='line'){
+    series.forEach(sr=>{
+      const pts=sr.vals.map((v,i)=>{
+        const x=padL+i*stepX+stepX/2;
+        const y=padT+plotH-((v/maxVal)*plotH);
+        return `${x},${y}`;
+      });
+      svg+=`<polyline fill="none" stroke="${sr.color}" stroke-width="2.5" points="${pts.join(' ')}"/>`;
+      pts.forEach(pt=>{
+        const[px,py]=pt.split(',');
+        svg+=`<circle cx="${px}" cy="${py}" r="3.5" fill="${sr.color}"/>`;
+      });
+    });
+  }else{
+    const barW=Math.max(4,Math.min(14,(stepX-8)/Math.max(1,series.length)));
+    series.forEach((sr,sIdx)=>{
+      sr.vals.forEach((v,dIdx)=>{
+        const bh=(v/maxVal)*plotH;
+        const x=padL+dIdx*stepX+4+sIdx*barW;
+        const y=padT+plotH-bh;
+        svg+=`<rect x="${x}" y="${y}" width="${Math.max(2,barW-1)}" height="${Math.max(0,bh)}" rx="2" fill="${sr.color}"/>`;
+      });
+    });
+  }
+  svg+=`</svg>`;
+  box.innerHTML=svg;
+}
+
+function setExamChartMode(mode){
+  examChartMode=mode;
+  document.getElementById('examChartMode-bar').classList.toggle('active',mode==='bar');
+  document.getElementById('examChartMode-line').classList.toggle('active',mode==='line');
+  renderExamChart();
+}
+function renderExamChart(){
+  const ex=appState.exams||[];
+  const box=document.getElementById('examTarazChart');
+  if(!ex.length){box.innerHTML='';return;}
+  const W=620,H=190,padL=42,padR=16,padT=18,padB=28;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const maxT=Math.max(100,...ex.map(e=>Number(e.taraz)||0));
+  const stepX=plotW/Math.max(1,ex.length);
+
+  let svg=`<svg viewBox="0 0 ${W} ${H}">`;
+  ex.forEach((e,i)=>{
+    const v=Number(e.taraz)||0;
+    const cx=padL+i*stepX+stepX/2;
+    const bh=(v/maxT)*plotH;
+    const y=padT+plotH-bh;
+    if(examChartMode==='bar'){
+      const bw=Math.min(34,stepX*0.55);
+      svg+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(2,bh)}" rx="5" fill="#4f46e5"/>`;
+    }
+    svg+=`<text x="${cx}" y="${Math.max(12,y-5)}" text-anchor="middle" font-size="10" font-weight="bold" fill="#4f46e5">${v}</text>`;
+    svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${esc(e.title)}</text>`;
+  });
+  if(examChartMode==='line'){
+    const pts=ex.map((e,i)=>{
+      const v=Number(e.taraz)||0;
+      return `${padL+i*stepX+stepX/2},${padT+plotH-((v/maxT)*plotH)}`;
+    });
+    svg+=`<polyline fill="none" stroke="#ec4899" stroke-width="2.8" points="${pts.join(' ')}"/>`;
+    pts.forEach(pt=>{const[px,py]=pt.split(',');svg+=`<circle cx="${px}" cy="${py}" r="4" fill="#4f46e5"/>`;});
+  }
+  svg+=`</svg>`;
+  box.innerHTML=svg;
 }
 
 function renderDashboard(){
@@ -1788,6 +2131,7 @@ function renderDashboard(){
   const pa=st.filter(s=>s.percentage!==null&&s.percentage!==''),ap=pa.length?(pa.reduce((a,b)=>a+Number(b.percentage),0)/pa.length).toFixed(1):'—',dc=st.filter(s=>s.status==='done').length;
   document.getElementById('kpiGrid').innerHTML=`<div class="kpi-card" style="--kpi-c:#4f46e5"><div class="lbl">⏱️ کل مطالعه</div><div class="val">${fmtHM(th)}h</div></div><div class="kpi-card" style="--kpi-c:#059669"><div class="lbl">📝 تست‌ها</div><div class="val">${tt}</div></div><div class="kpi-card" style="--kpi-c:#ea580c"><div class="lbl">🎯 میانگین درصد</div><div class="val">${ap}${ap!=='—'?'%':''}</div></div><div class="kpi-card" style="--kpi-c:#e11d48"><div class="lbl">✅ تکمیل‌شده</div><div class="val">${dc}/${st.length}</div></div>`;
   renderComparisonSection(st);
+  renderSubjectDailyTrend();
   document.getElementById('courseProgressList').innerHTML=Object.entries(appState.subjects).filter(([k,v])=>k!=='rest'&&v.total>0).map(([k,c])=>{const pct=Math.min(100,Math.round(((c.watched||0)/c.total)*100));return`<div class="progress-row"><div class="progress-head"><span>${esc(c.name)}</span><div class="chip-row"><span>${c.watched||0}/${c.total} (${pct}%)</span><button class="btn-sm btn-outline" onclick="adjustCourse('${k}',-1)">-</button><button class="btn-sm btn-outline" onclick="adjustCourse('${k}',1)">+</button></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${c.color}"></div></div></div>`}).join('')||'—';
   const dates=[...new Set(st.map(s=>s.date))].sort().slice(-14),dd=dates.map(d=>{const h=sumHM(st.filter(s=>s.date===d),b=>b.actualHours);return{l:d.slice(5),v:h,m:hmToMin(h)}}),md=Math.max(600,...dd.map(x=>x.m));
   document.getElementById('dailyHoursChart').innerHTML=dd.map(d=>`<div class="bar-col"><div class="bar-val">${fmtHM(d.v)}</div><div class="bar-stick" style="height:${Math.round((d.m/md)*115)}px;background:var(--primary-grad)"></div><div class="bar-lbl">${d.l}</div></div>`).join('');
@@ -1805,8 +2149,7 @@ function renderNotebook(){
   document.getElementById('mistakesList').innerHTML=ns.length?ns.map(s=>{const sub=getSubj(s.subject);return`<div class="slot-card" style="--subj-color:${sub.color};margin-bottom:9px"><div class="flex-between"><div><span class="subj-badge">${esc(sub.name)}</span> <strong>${esc(s.title)}</strong> <small>(${esc(s.date)})</small></div><button class="btn-sm ${s.noteReviewed?'btn-start':'btn-outline'}" onclick="toggleNoteReview('${s.id}')">${s.noteReviewed?'✅':'⬜'}</button></div><div class="slot-note" style="margin-top:7px">${esc(s.notes)}</div></div>`}).join(''):'—';
   const ex=appState.exams||[];
   document.getElementById('examsTableWrap').innerHTML=ex.length?`<table><thead><tr><th>${t('inst')}</th><th>${t('examName')}</th><th>${t('taraz')}</th><th>${t('avgPct')}</th><th></th></tr></thead><tbody>${ex.map((e,i)=>`<tr><td><b>${esc(e.inst)}</b></td><td>${esc(e.title)}</td><td><b>${e.taraz}</b></td><td>${e.avg??'-'}%</td><td><button class="btn-sm btn-danger" onclick="deleteExam(${i})">✕</button></td></tr>`).join('')}</tbody></table>`:'';
-  const mt=Math.max(100,...ex.map(e=>Number(e.taraz)||0));
-  document.getElementById('examTarazChart').innerHTML=ex.map(e=>`<div class="bar-col"><div class="bar-val">${e.taraz}</div><div class="bar-stick" style="height:${Math.round(((Number(e.taraz)||0)/mt)*115)}px;background:var(--primary-grad)"></div><div class="bar-lbl">${esc(e.title)}</div></div>`).join('');
+  renderExamChart();
 }
 function toggleNoteReview(id){const s=appState.slots.find(x=>x.id===id);if(s){s.noteReviewed=!s.noteReviewed;saveState();renderNotebook()}}
 function addExamRecord(){const title=document.getElementById('exTitle').value.trim(),taraz=Number(document.getElementById('exTaraz').value)||0;if(!title||!taraz)return;appState.exams.push({inst:document.getElementById('exInst').value.trim()||'-',title,taraz,avg:Number(document.getElementById('exAvg').value)||0});saveState();['exTitle','exTaraz','exAvg'].forEach(i=>document.getElementById(i).value='');renderNotebook()}
@@ -1815,6 +2158,21 @@ function deleteExam(i){appState.exams.splice(i,1);saveState();renderNotebook()}
 function renderGeminiTab(){const dates=[...new Set(appState.slots.map(s=>s.date))].sort(),o=dates.map(d=>`<option value="${d}">${d}</option>`).join('');document.getElementById('repFrom').innerHTML=o;document.getElementById('repTo').innerHTML=o;if(dates.length){document.getElementById('repFrom').value=dates[0];document.getElementById('repTo').value=dates[dates.length-1]}generateGeminiReport()}
 function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})\n⏱️ ${fmtHM(sumHM(list,b=>b.actualHours))}h | 📝 ${list.reduce((a,b)=>a+(Number(b.testCount)||0),0)}\n\n`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(s.actualHours)}h | Q:${s.testCount} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'\n'}document.getElementById('geminiReportText').value=txt}
 function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 کپی شد'))}
+
+function insertSampleJson(){
+  const sample=[
+    {date:'1405/09/15',dayName:'یکشنبه',start:'08:00',end:'10:00',subject:'biology',title:'فیلم زیست — گفتار ۱',plannedHours:2.00},
+    {date:'1405/09/15',dayName:'یکشنبه',start:'10:15',end:'11:45',subject:'chemistry',title:'تست شیمی — مسائل استوکیومتری',plannedHours:1.30}
+  ];
+  document.getElementById('importJsonText').value=JSON.stringify(sample,null,2);
+  showToast('📄 نمونه JSON درج شد');
+}
+function copyAiPromptTemplate(){
+  const subList=Object.keys(appState.subjects).join(', ');
+  const prompt=`لطفاً برنامه درسی را فقط به صورت یک آرایه JSON معتبر با فیلدهای date, dayName, start, end, subject, title, plannedHours تحویل بده. مقدار subject فقط از این لیست انتخاب شود: [${subList}]. فرمت ساعت‌ها HH:MM و مدت‌ها ساعت.دقیقه (مبنای ۶۰) باشد.`;
+  navigator.clipboard.writeText(prompt).then(()=>showToast('🤖 پرامپت هوش مصنوعی کپی شد'));
+}
+
 function importWeekJson(){try{const arr=JSON.parse(document.getElementById('importJsonText').value.trim());if(!Array.isArray(arr))throw 0;const ex=new Set(appState.slots.map(s=>`${s.date}|${s.originalStart||s.start}`));let n=0;for(const it of arr){if(!it.date||!it.start||!it.title)continue;const k=`${it.date}|${it.start}`;if(!ex.has(k)){const sl=mk('imp-'+Date.now()+'-'+n,it.date,it.dayName||'',it.start,it.end||'',appState.subjects[it.subject]?it.subject:Object.keys(appState.subjects)[0],it.title,Number(it.plannedHours)||0,it.subtitle||'');if(isRestSlot(sl)){sl.subject='rest';sl.plannedHours=0;sl.status='done';}appState.slots.push(sl);ex.add(k);n++}}saveState();document.getElementById('importJsonText').value='';renderPlanner();showToast(`✅ +${n}`)}catch(e){showToast('❌ فرمت JSON نامعتبر')}}
 
 function openBackupModal(){document.getElementById('backupModal').classList.add('open')}
