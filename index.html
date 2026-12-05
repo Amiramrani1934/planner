@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.12">
+<meta name="app-version" content="2.13">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند درسی | Smart Study Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,6 +64,7 @@ html[dir="ltr"] .help-tip:hover::after{right:auto;left:50%;transform:translateX(
 .brand p{font-size:11.5px;opacity:.9}
 .header-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill-badge{padding:6px 12px;border-radius:99px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;gap:6px;color:#fff}
+.countdown-mono{direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .net-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .net-online .net-dot{background:#34d399;box-shadow:0 0 10px #34d399}
 .net-offline .net-dot{background:#fbbf24;box-shadow:0 0 10px #fbbf24}
@@ -131,8 +132,9 @@ html[dir="ltr"] .drawer.open{left:0}
 .quote-banner{background:linear-gradient(135deg,#fffbeb,#fef3c7,#fde68a);color:#78350f;border:1.5px solid #f59e0b;border-radius:16px;padding:11px 16px;margin-bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:13px}
 body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color:#fef3c7;border-color:#d97706}
 .quote-btn{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;padding:5px 11px;font-size:11.5px;font-weight:800}
-.switch-wrap{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800}
-.switch-wrap input{width:17px;height:17px;accent-color:var(--primary);cursor:pointer}
+.switch-wrap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+.switch-wrap input{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
+.secondary-options-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);opacity:.86;font-size:11.5px}
 
 /* 24-Hour Timeline & Drag and Drop */
 .timeline-24h{background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:10px 12px;margin-bottom:12px;direction:ltr}
@@ -141,6 +143,19 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .timeline-block:active{cursor:grabbing}
 .timeline-ticks{display:flex;justify-content:space-between;font-size:9.5px;color:var(--text-muted);font-weight:700;margin-top:4px}
 .drop-zone-active{outline:2px dashed #10b981;background:color-mix(in srgb,#10b981 10%,var(--surface-solid))!important}
+
+/* Real Jalali Calendar Grid */
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11.5px;font-weight:900;color:var(--text-muted);margin-bottom:6px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-cell{aspect-ratio:1/1;min-height:46px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:13px;position:relative;color:var(--text-muted);cursor:default}
+.cal-cell.empty{background:transparent;border-color:transparent}
+.cal-cell.has-plan{background:color-mix(in srgb,var(--primary) 12%,var(--surface-solid));border-color:var(--primary);color:var(--text);cursor:pointer;box-shadow:var(--shadow-sm)}
+.cal-cell.has-plan:hover{background:var(--primary);color:#fff}
+.cal-cell.is-selected{background:var(--primary-grad);color:#fff;border-color:transparent}
+.cal-cell.is-today{box-shadow:0 0 0 2px #f59e0b}
+.cal-dot{width:6px;height:6px;border-radius:50%;background:#10b981;margin-top:3px}
+.cal-cell.has-plan:hover .cal-dot,.cal-cell.is-selected .cal-dot{background:#fde047}
 
 /* Comparison Grid */
 .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
@@ -298,7 +313,7 @@ th{background:var(--surface-2);font-weight:800}
         <div class="brand"><h1 id="appTitle">🎯 پلنر هوشمند</h1><p id="appSubtitle"></p></div>
       </div>
       <div class="header-left">
-        <div class="pill-badge" id="countdownBadge">⏳ ...</div>
+        <div class="pill-badge countdown-mono" id="countdownBadge">000 : 00 : 00</div>
         <div class="pill-badge net-online" id="netBadge"><span class="net-dot"></span><span id="netText">آنلاین</span></div>
       </div>
     </div>
@@ -307,7 +322,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.12</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.13</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span>📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و رشته</span><span>›</span></button>
@@ -365,38 +380,41 @@ th{background:var(--surface-2);font-weight:800}
     <section id="tab-planner" class="tab-panel active">
       <div class="quote-banner">
         <span id="quoteText"></span>
-        <div class="chip-row">
-          <small style="opacity:.8;font-size:11px" id="quoteTimerHint">⏱️ ۳۰s</small>
-          <button class="quote-btn" onclick="nextQuote()" data-i18n="nextQuote">🔄 بعدی</button>
-        </div>
+        <button class="quote-btn" onclick="nextQuote()" data-i18n="nextQuote">🔄 بعدی</button>
       </div>
 
       <div class="panel-box">
         <div class="flex-between" style="margin-bottom:10px;gap:8px">
           <div class="chip-row">
-            <label style="font-size:12px;font-weight:800;color:var(--text-muted)">🗓️ ماه شمسی:</label>
-            <select id="monthFilterSelect" onchange="selectMonthFilter(this.value)" style="padding:6px 10px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800"></select>
-            <span class="stat-pill" id="monthStatsBadge">—</span>
+            <button class="btn-sm btn-log" onclick="openCalendarModal()">📅 تقویم</button>
+            <div class="chip-row" id="weekFilterRow"></div>
           </div>
-          <div class="chip-row" id="weekFilterRow"></div>
-        </div>
-
-        <div class="flex-between" style="margin-bottom:11px">
           <div class="chip-row">
             <button class="btn-sm btn-start" onclick="openAddSlotModal()" data-i18n="addShort">➕ پارت جدید</button>
             <button class="btn-sm btn-danger" id="btnDeleteWeek" style="display:none" onclick="deleteSelectedWeek()" data-i18n="delWeek">🗑️ حذف هفته</button>
-            <div class="switch-wrap">
-              <input type="checkbox" id="autoShiftToggle" checked onchange="toggleAutoShift()">
-              <label for="autoShiftToggle" data-i18n="autoShift">جابه‌جایی خودکار</label>
-              <span class="help-tip" id="tipAutoShift">؟</span>
-            </div>
           </div>
-          <span style="font-size:11.5px;color:var(--text-muted);font-weight:700">✋ امکان جابه‌جایی پارت‌ها با Drag & Drop</span>
         </div>
 
         <div class="chip-row" id="dayFilterRow" style="margin-bottom:11px"></div>
         <div class="chip-row" id="subjectFilterRow"></div>
         <div id="selectedDaySummaryBox" style="margin-top:11px"></div>
+
+        <!-- Low-priority secondary switches bar on main page -->
+        <div class="secondary-options-bar">
+          <div class="chip-row" style="gap:14px">
+            <div class="switch-wrap">
+              <input type="checkbox" id="autoShiftToggle" checked onchange="toggleAutoShift()">
+              <label for="autoShiftToggle" data-i18n="autoShift">جابه‌جایی خودکار</label>
+              <span class="help-tip" id="tipAutoShift">؟</span>
+            </div>
+            <div class="switch-wrap">
+              <input type="checkbox" id="autoEndNowToggle" checked onchange="toggleAutoEndNow()">
+              <label for="autoEndNowToggle">پایان و خروج خودکار از NOW</label>
+              <span class="help-tip" data-tip="با ثبت عملکرد، ساعت پایان بر اساس مدت واقعی تنظیم می‌شود، وضعیت NOW برداشته شده و پارت بعدی در اولویت قرار می‌گیرد.">؟</span>
+            </div>
+          </div>
+          <span style="color:var(--text-muted);font-weight:700">✋ Drag & Drop فعال</span>
+        </div>
       </div>
 
       <div id="plannerContent"></div>
@@ -600,10 +618,30 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
+<!-- MODAL 6: JALALI CALENDAR -->
+<div class="modal-backdrop" id="calendarModal">
+  <div class="modal">
+    <div class="modal-head"><h3>📅 تقویم شمسی برنامه</h3><button class="btn-sm btn-outline" onclick="closeCalendarModal()">✕</button></div>
+    <div class="cal-nav">
+      <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(-1)">◀ ماه قبل</button>
+      <strong id="calMonthYearTitle" style="font-size:15px">—</strong>
+      <button class="btn-sm btn-outline" onclick="shiftCalendarMonth(1)">ماه بعد ▶</button>
+    </div>
+    <div class="cal-weekdays">
+      <span>شنبه</span><span>یکشنبه</span><span>دوشنبه</span><span>سه‌شنبه</span><span>چهارشنبه</span><span>پنجشنبه</span><span>جمعه</span>
+    </div>
+    <div class="cal-grid" id="calDaysGrid"></div>
+    <div class="flex-between" style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-muted)">
+      <span>🟢 نقطه سبز = دارای برنامه (با کلیک باز می‌شود)</span>
+      <button class="btn-sm btn-outline" onclick="selectAllDatesFromCal()">نمایش همه روزها</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.12';
+const APP_VERSION='2.13';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -621,24 +659,21 @@ async function installPWA(){
   deferredPrompt=null;document.getElementById('btnInstallApp').style.display='none';
 }
 
-// 1000 Motivational & Educational Quotes (Time Management, Consistency, Effort, Success)
+// 1000 Clean Motivational & Educational Quotes (No hashtags or counters)
 const QUOTE_SEEDS=[
-  ['⏱️ مدیریت زمان یعنی انتخاب آگاهانه آنچه امروز بیشترین اثر را دارد.', '⏳ زمان از دست‌رفته برنمی‌گردد؛ اما تمرکز همین لحظه آینده را می‌سازد.'],
-  ['🔁 استمرارِ روزانه، حتی در روزهای خستگی، معجزه می‌سازد.', '🎯 یک پارت باکیفیت، از سه ساعت حواس‌پرتی ارزشمندتر است.'],
-  ['💪 تلاش پیوسته، جای خالی استعدادِ تنبل را همیشه پر می‌کند.', '🏆 موفقیت مقصد نیست؛ نتیجه‌ی عادت‌هایی است که هر روز تکرار می‌کنی.'],
-  ['📌 برنامه‌ریزی بدون اجرا صرفاً آرزوست؛ همین الان شروع کن.', '🧠 مغز با تکرار و مرور منظم، اطلاعات را به حافظه بلندمدت می‌سپارد.']
+  '⏱️ مدیریت زمان یعنی انتخاب آگاهانه آنچه امروز بیشترین اثر را دارد.',
+  '⏳ زمان از دست‌رفته برنمی‌گردد؛ اما تمرکز همین لحظه آینده را می‌سازد.',
+  '🔁 استمرارِ روزانه، حتی در روزهای خستگی، معجزه می‌سازد.',
+  '🎯 یک پارت باکیفیت، از سه ساعت حواس‌پرتی ارزشمندتر است.',
+  '💪 تلاش پیوسته، جای خالی استعدادِ تنبل را همیشه پر می‌کند.',
+  '🏆 موفقیت مقصد نیست؛ نتیجه‌ی عادت‌هایی است که هر روز تکرار می‌کنی.',
+  '📌 برنامه‌ریزی بدون اجرا صرفاً آرزوست؛ همین الان شروع کن.',
+  '🧠 مغز با تکرار و مرور منظم، اطلاعات را به حافظه بلندمدت می‌سپارد.',
+  '🚀 هر قدم کوچک امروز، فاصله‌ات را تا هدف بزرگ فردا کمتر می‌کند.',
+  '🔥 نظم شخصی یعنی انجام دادن کار درست، حتی وقتی حوصله‌اش را نداری.'
 ];
-const QUOTE_TOPICS_FA=['مدیریت زمان','استمرار','تلاش','موفقیت'];
-const QUOTE_TOPICS_EN=['Time Management','Consistency','Effort','Success'];
-const QUOTES_FA=Array.from({length:1000},(_,idx)=>{
-  const base=QUOTE_SEEDS[idx%QUOTE_SEEDS.length][idx%2];
-  const topic=QUOTE_TOPICS_FA[idx%QUOTE_TOPICS_FA.length];
-  return `${base} [${topic} #${idx+1}]`;
-});
-const QUOTES_EN=Array.from({length:1000},(_,idx)=>{
-  const topic=QUOTE_TOPICS_EN[idx%QUOTE_TOPICS_EN.length];
-  return `✨ Focus on ${topic} today — small daily wins compound into major success. [#${idx+1}]`;
-});
+const QUOTES_FA=Array.from({length:1000},(_,idx)=>QUOTE_SEEDS[idx%QUOTE_SEEDS.length]);
+const QUOTES_EN=Array.from({length:1000},()=>'✨ Focus on time management, consistency, and daily effort — small wins compound into major success.');
 
 const I18N={
   fa:{
@@ -728,6 +763,26 @@ function jalaliToJDN(jy,jm,jd){
   return jd+(jm<=7?(jm-1)*31:(jm-1)*30+6)+Math.floor((epyear*682-110)/2816)+(epyear-1)*365+Math.floor(epbase/2820)*1029983+1948320;
 }
 
+function isJalaliLeap(jy){
+  const breaks=[-61,9,38,199,426,686,756,818,1111,1181,1210,1635,2060,2097,2192,2262,2324,2394,2456,3178];
+  let bl=breaks.length,gy=jy+621,leapJ=-14,jp=breaks[0],jm,jump,leap,n,i;
+  if(jy<jp||jy>=breaks[bl-1])return false;
+  for(i=1;i<bl;i++){jm=breaks[i];jump=jm-jp;if(jy<jm)break;leapJ+=Math.floor(jump/33)*8+Math.floor((jump%33)/4);jp=jm;}
+  n=jy-jp;leapJ+=Math.floor(n/33)*8+Math.floor(((n%33)+3)/4);
+  if((jump%33)===4&&(jump-n)===4)leapJ++;
+  let leapG=Math.floor(gy/4)-Math.floor((Math.floor(gy/100)+1)*3/4)-150;
+  let march=20+leapJ-leapG;
+  if((jump-n)<6)n=n-jump+Math.floor((jump+4)/33)*33;
+  leap=((((n+1)%33)-1)%4);if(leap===-1)leap=4;
+  return leap===0;
+}
+
+function getJalaliMonthLength(jy,jm){
+  if(jm<=6)return 31;
+  if(jm<=11)return 30;
+  return isJalaliLeap(jy)?30:29;
+}
+
 // 0=Saturday ... 6=Friday
 function getWeekdayIndex(dateStr){
   if(!dateStr)return 0;
@@ -767,7 +822,7 @@ function autoFillDayName(){
   if(dt)document.getElementById('editDayName').value=getWeekdayName(dt);
 }
 
-// Base-60 H.MM helpers:
+// Base-60 H.MM helpers
 function normalizeHM(val){
   const raw=String(val??'').trim();
   if(raw===''||raw==='-'||raw==='.')return val;
@@ -865,7 +920,6 @@ function isRestSlot(slot){
   return /ناهار|استراحت|lunch|break|rest/i.test(txt) && !/فیلم|تست|آزمون|تحلیل|مرور/i.test(slot.title||'');
 }
 
-// STRICT SATURDAY-TO-FRIDAY WEEKS
 function getWeeksList(){
   const dates=[...new Set(appState.slots.map(s=>s.date))].sort();
   if(!dates.length)return[];
@@ -943,9 +997,10 @@ async function checkForUpdates(manual=false){
 function applyAppUpdate(){if('caches' in window)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));location.replace(location.pathname+'?u='+Date.now())}
 
 let authMode='login',authLang='fa',currentUser=null,appState=null,activeTimer=null;
-let selectedWeek='all',selectedDate='all',selectedMonth='all',selectedSubject='all',mistakeFilter='all';
+let selectedWeek='all',selectedDate='all',selectedSubject='all',mistakeFilter='all';
 let quoteIndex=new Date().getDate()%QUOTES_FA.length,timerInterval=null,quoteInterval=null,lastShiftSnapshot=null;
 let atomicOffsetMs=0,atomicSynced=false,clockInterval=null,draggedSlotId=null;
+let calViewYear=1405,calViewMonth=9;
 
 function lang(){return appState?(appState.lang||'fa'):authLang}
 function t(k){return(I18N[lang()]&&I18N[lang()][k])||I18N.fa[k]||k}
@@ -1094,7 +1149,7 @@ function createFreshState(username,major='tajrobi'){
     lang:authLang,
     profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی مطالعه',targetDate:'2027-04-04',targetLabel:'تا هدف',dailyGoal:10,breakMin:120,accent:'default'},
     subjects:JSON.parse(JSON.stringify(MAJOR_PRESETS[major]||MAJOR_PRESETS.tajrobi)),
-    slots:[],exams:[],autoShift:true,muted:false,theme:'light',updatedAt:Date.now()
+    slots:[],exams:[],autoShift:true,autoEndNow:true,muted:false,theme:'light',updatedAt:Date.now()
   };
 }
 
@@ -1103,6 +1158,7 @@ function normalizeState(p,u){
   if(!p.lang)p.lang='fa';
   if(!p.profile)p.profile={title:`🎯 ${u}`,subtitle:'',targetDate:'2027-04-04',targetLabel:'',dailyGoal:10,breakMin:120,accent:'default'};
   p.profile.dailyGoal=normalizeHM(p.profile.dailyGoal)||10;
+  if(typeof p.autoEndNow!=='boolean')p.autoEndNow=true;
   if(!p.subjects){p.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS.tajrobi));if(p.courses){for(const k of Object.keys(p.courses)){if(p.subjects[k]){p.subjects[k].watched=p.courses[k].watched;p.subjects[k].total=p.courses[k].total}}}}
   if(!p.subjects.rest)p.subjects.rest={name:'استراحت',color:'#64748b',total:0,watched:0};
   if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
@@ -1131,6 +1187,9 @@ function loginSuccess(u){
   document.getElementById('drawerUsername').textContent=u;document.getElementById('drawerVer').textContent='v'+APP_VERSION;
   appState=loadUserState(u);activeTimer=loadActiveTimer();
   const wks=getWeeksList();selectedWeek=wks.length?wks[wks.length-1].id:'all';
+  const todayJalali=getJalaliTodayStr(nowDate());
+  const[jy,jm]=todayJalali.split('/').map(Number);
+  if(jy&&jm){calViewYear=jy;calViewMonth=jm;}
   applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();updateNetworkBadge();
   renderQuote();updateTimerUI();renderPlanner();syncAtomicClock(false);tickAtomicClock();checkForUpdates(false);
   pullFromCloud(false);
@@ -1177,23 +1236,29 @@ async function syncAtomicClock(manual=false){
   if(manual)showToast('🕒 ساعت با ساعت واقعی سیستم همگام شد');
 }
 
-function getTodayStr(d){
-  if(lang()==='en')return d.toISOString().slice(0,10);
-  try{const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);return`${pts.find(x=>x.type==='year').value}/${pts.find(x=>x.type==='month').value}/${pts.find(x=>x.type==='day').value}`}catch(e){return d.toISOString().slice(0,10)}
+function getJalaliTodayStr(d){
+  try{
+    const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
+    return`${pts.find(x=>x.type==='year').value}/${pts.find(x=>x.type==='month').value}/${pts.find(x=>x.type==='day').value}`;
+  }catch(e){
+    return '1405/09/14';
+  }
 }
 
+function getTodayStr(d){
+  if(lang()==='en')return d.toISOString().slice(0,10);
+  return getJalaliTodayStr(d);
+}
+
+// Countdown strictly formatted as DD : HH : MM with numbers only
 function updateCountdownBadge(d){
   const targetStr=appState?.profile?.targetDate||'2027-04-04';
   const targetMs=new Date(targetStr+'T23:59:59').getTime();
-  const diffMs=targetMs-d.getTime();
-  if(!Number.isFinite(diffMs)||diffMs<=0){
-    document.getElementById('countdownBadge').textContent='🎯 امروز روز هدف!';
-    return;
-  }
+  const diffMs=Math.max(0,targetMs-d.getTime());
   const days=Math.floor(diffMs/86400000);
   const hrs=Math.floor((diffMs%86400000)/3600000);
   const mins=Math.floor((diffMs%3600000)/60000);
-  document.getElementById('countdownBadge').textContent=`⏳ ${days} روز و ${hrs}س:${String(mins).padStart(2,'0')}د ${appState.profile.targetLabel||''}`;
+  document.getElementById('countdownBadge').textContent=`${String(days).padStart(2,'0')} : ${String(hrs).padStart(2,'0')} : ${String(mins).padStart(2,'0')}`;
 }
 
 function tickAtomicClock(){
@@ -1274,13 +1339,73 @@ function switchTab(name,btn){document.querySelectorAll('.tab-panel').forEach(p=>
 
 function deleteSelectedWeek(){const w=getWeeksList().find(x=>x.id===selectedWeek);if(!w||!confirm(`Delete ${w.label}?`))return;const set=new Set(w.dates);appState.slots=appState.slots.filter(s=>!set.has(s.date));selectedWeek='all';selectedDate='all';saveState();renderPlanner();tickAtomicClock()}
 function toggleAutoShift(){appState.autoShift=document.getElementById('autoShiftToggle').checked;saveState()}
+function toggleAutoEndNow(){appState.autoEndNow=document.getElementById('autoEndNowToggle').checked;saveState()}
 
+// Real Jalali Calendar Modal
+function openCalendarModal(){
+  if(selectedDate!=='all' && selectedDate.includes('/')){
+    const[y,m]=selectedDate.split('/').map(Number);
+    if(y&&m){calViewYear=y;calViewMonth=m;}
+  }else{
+    const todayJ=getJalaliTodayStr(nowDate());
+    const[y,m]=todayJ.split('/').map(Number);
+    if(y&&m){calViewYear=y;calViewMonth=m;}
+  }
+  renderCalendarGrid();
+  document.getElementById('calendarModal').classList.add('open');
+}
+function closeCalendarModal(){document.getElementById('calendarModal').classList.remove('open')}
+function shiftCalendarMonth(delta){
+  calViewMonth+=delta;
+  if(calViewMonth>12){calViewMonth=1;calViewYear++;}
+  if(calViewMonth<1){calViewMonth=12;calViewYear--;}
+  renderCalendarGrid();
+}
+function renderCalendarGrid(){
+  document.getElementById('calMonthYearTitle').textContent=`${JALALI_MONTHS_FA[calViewMonth-1]} ${calViewYear}`;
+  const firstDayStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/01`;
+  const startOffset=getWeekdayIndex(firstDayStr); // 0=Sat .. 6=Fri
+  const daysInMonth=getJalaliMonthLength(calViewYear,calViewMonth);
+  const plannedDates=new Set(appState.slots.map(s=>s.date));
+  const todayJ=getJalaliTodayStr(nowDate());
+
+  let cells='';
+  for(let i=0;i<startOffset;i++){
+    cells+=`<div class="cal-cell empty"></div>`;
+  }
+  for(let d=1;d<=daysInMonth;d++){
+    const dtStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
+    const hasPlan=plannedDates.has(dtStr);
+    const isSel=(selectedDate===dtStr);
+    const isToday=(todayJ===dtStr);
+    const cls=`cal-cell ${hasPlan?'has-plan':''} ${isSel?'is-selected':''} ${isToday?'is-today':''}`;
+    const clickAttr=hasPlan?`onclick="pickCalendarDate('${dtStr}')"` : '';
+    cells+=`<div class="${cls}" ${clickAttr}><span>${d}</span>${hasPlan?'<span class="cal-dot"></span>':''}</div>`;
+  }
+  document.getElementById('calDaysGrid').innerHTML=cells;
+}
+function pickCalendarDate(dtStr){
+  if(!appState.slots.some(s=>s.date===dtStr))return;
+  selectedWeek='all';
+  selectedDate=dtStr;
+  closeCalendarModal();
+  renderPlanner();
+  tickAtomicClock();
+}
+function selectAllDatesFromCal(){
+  selectedDate='all';
+  closeCalendarModal();
+  renderPlanner();
+  tickAtomicClock();
+}
+
+// 24-Hour Timeline with 1-Minute Precision Drag and Drop
 function render24hTimeline(dt,daySlots){
   const blocks=daySlots.map(s=>{
     const st=Math.max(0,Math.min(1440,toMin(s.start)));
-    const en=Math.max(st+15,Math.min(1440,toMin(s.end)));
+    const en=Math.max(st+5,Math.min(1440,toMin(s.end)));
     const leftPct=(st/1440)*100;
-    const widthPct=Math.max(2,((en-st)/1440)*100);
+    const widthPct=Math.max(1.2,((en-st)/1440)*100);
     const col=isRestSlot(s)?'#64748b':getSubj(s.subject).color;
     return `<div class="timeline-block" draggable="true" ondragstart="onSlotDragStart(event,'${s.id}')" style="left:${leftPct}%;width:${widthPct}%;--b-color:${col}" title="${esc(s.title)} (${esc(s.start)}-${esc(s.end)})">${esc(s.title)}</div>`;
   }).join('');
@@ -1313,27 +1438,16 @@ function renderSelectedDaySummary(dt){
 
 function renderPlanner(){
   document.getElementById('autoShiftToggle').checked=appState.autoShift;
+  document.getElementById('autoEndNowToggle').checked=appState.autoEndNow;
 
-  // Month selector
   const allDates=[...new Set(appState.slots.map(s=>s.date))].sort();
-  const months=[...new Set(allDates.map(getMonthKey).filter(Boolean))].sort();
-  if(selectedMonth!=='all' && !months.includes(selectedMonth))selectedMonth='all';
-  const mSel=document.getElementById('monthFilterSelect');
-  mSel.innerHTML=`<option value="all">همه ماه‌ها</option>`+months.map(m=>`<option value="${esc(m)}" ${selectedMonth===m?'selected':''}>${esc(getMonthLabel(m))}</option>`).join('');
-
-  const monthSlots=appState.slots.filter(s=>!isRestSlot(s) && (selectedMonth==='all' || getMonthKey(s.date)===selectedMonth));
-  const mHours=sumHM(monthSlots,b=>b.actualHours);
-  const mTests=monthSlots.reduce((a,b)=>a+(Number(b.testCount)||0),0);
-  document.getElementById('monthStatsBadge').textContent=`${selectedMonth==='all'?'کل ماه‌ها':getMonthLabel(selectedMonth)}: ${fmtHM(mHours)}h | 📝 ${mTests}`;
-
-  // Weeks
-  const weeks=getWeeksList().filter(w=>selectedMonth==='all' || w.dates.some(d=>getMonthKey(d)===selectedMonth));
+  const weeks=getWeeksList();
   if(selectedWeek!=='all'&&!weeks.some(w=>w.id===selectedWeek))selectedWeek=weeks[0]?weeks[0].id:'all';
   document.getElementById('btnDeleteWeek').style.display=selectedWeek!=='all'?'inline-block':'none';
   document.getElementById('weekFilterRow').innerHTML=`<button class="chip ${selectedWeek==='all'?'active':''}" onclick="selectWeek('all')">${t('allWeeks')}</button>`+weeks.map(w=>`<button class="chip ${selectedWeek===w.id?'active':''}" onclick="selectWeek('${w.id}')">${w.label}</button>`).join('');
 
   const wObj=weeks.find(w=>w.id===selectedWeek);
-  const visDates=(selectedWeek==='all'?allDates:(wObj?wObj.dates:[])).filter(d=>selectedMonth==='all' || getMonthKey(d)===selectedMonth);
+  const visDates=selectedWeek==='all'?allDates:(wObj?wObj.dates:[]);
   if(selectedDate!=='all'&&!visDates.includes(selectedDate))selectedDate='all';
 
   document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{
@@ -1402,7 +1516,7 @@ function renderPlanner(){
   document.getElementById('plannerContent').innerHTML=html||`<div class="panel-box">برنامه‌ای ثبت نشده است. روی «➕ پارت جدید» بزن!</div>`;
 }
 
-// Drag and Drop Handlers
+// Drag and Drop Handlers (1-minute precision on 24h timeline)
 function onSlotDragStart(e,slotId){
   draggedSlotId=slotId;
   e.dataTransfer.setData('text/plain',slotId);
@@ -1443,8 +1557,8 @@ function onTimelineDrop(e,targetDate){
   if(!s)return;
   const rect=e.currentTarget.querySelector('.timeline-track').getBoundingClientRect();
   const ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width)));
-  const rawMin=Math.round((ratio*1440)/15)*15;
-  const durMin=Math.max(15,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
+  const rawMin=Math.round(ratio*1440); // Exact 1-minute precision
+  const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
   s.date=targetDate;s.dayName=getWeekdayName(targetDate);
   s.start=fromMin(rawMin);s.end=fromMin(rawMin+durMin);
   saveState();renderPlanner();tickAtomicClock();
@@ -1453,7 +1567,6 @@ function onTimelineDrop(e,targetDate){
 
 function selectWeek(w){selectedWeek=w;selectedDate='all';renderPlanner()}
 function selectDate(d){selectedDate=d;renderPlanner();tickAtomicClock()}
-function selectMonthFilter(m){selectedMonth=m;selectedWeek='all';selectedDate='all';renderPlanner()}
 function selectSubject(s){selectedSubject=s;renderPlanner()}
 
 function applyAutoShift(changed,diff){
@@ -1526,18 +1639,19 @@ function saveLogModal(){
   s.sessionCompleted=isVideoSlot(s.subject,s.title)?document.getElementById('logSessionCompleted').checked:false;s.notes=document.getElementById('logNotes').value.trim();
   const sub=appState.subjects[s.subject];if(sub&&sub.total>0){if(!wasComp&&s.sessionCompleted)sub.watched++;if(wasComp&&!s.sessionCompleted)sub.watched=Math.max(0,sub.watched-1)}
 
-  // Update end time to match logged actual hours & release NOW state when logged
-  if(hmToMin(s.actualHours)>0 && s.start){
-    s.end=fromMin(toMin(s.start)+hmToMin(s.actualHours));
-  }
-  if(s.status!=='pending'){
-    const nxt=appState.slots.find(x=>x.date===s.date && x.id!==s.id && x.status==='pending' && toMin(x.start)>=toMin(s.start));
-    if(nxt)selectedDate=s.date;
+  if(appState.autoEndNow){
+    if(hmToMin(s.actualHours)>0 && s.start){
+      s.end=fromMin(toMin(s.start)+hmToMin(s.actualHours));
+    }
+    if(s.status!=='pending'){
+      const nxt=appState.slots.find(x=>x.date===s.date && x.id!==s.id && x.status==='pending' && toMin(x.start)>=toMin(s.start));
+      if(nxt)selectedDate=s.date;
+    }
   }
 
   saveState();closeLogModal();
   if(s.actualHours!==prevH&&s.status!=='pending')applyAutoShift(s,hmToMin(s.actualHours)-hmToMin(s.plannedHours));
-  renderPlanner();tickAtomicClock();showToast('✅ ثبت شد و ساعت پایان به‌روز شد');
+  renderPlanner();tickAtomicClock();showToast('✅ عملکرد ثبت شد');
 }
 
 function populateSubjectSelect(){document.getElementById('editSubject').innerHTML=Object.entries(appState.subjects).map(([k,v])=>`<option value="${k}">${esc(v.name)}</option>`).join('')}
@@ -1617,7 +1731,7 @@ function closeSettingsModal(){document.getElementById('settingsModal').classList
 function saveSettings(){appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||10;appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ ذخیره شد')}
 function clearAllSlots(){if(!confirm('همه پارت‌ها پاک شود؟'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>⏱️ قانون ساعت و دقیقه (مبنای ۶۰)</b>اعشار نشان‌دهنده دقیقه است؛ پس از .59 با افزودن ۱ دقیقه به .00 تبدیل می‌شود و ۱ واحد به ساعت اضافه می‌گردد.</div><div class="guide-item"><b>📅 هفته‌های شنبه تا جمعه و تایم‌لاین ۲۴ ساعته</b>هر روز تایم‌لاین ۲۴ ساعته و Drag & Drop دارد و تقویم شمسی هوشمند به‌صورت آنلاین و آفلاین کار می‌کند.</div>`;document.getElementById('guideModal').classList.add('open')}
+function openGuideModal(){document.getElementById('guideContent').innerHTML=`<div class="guide-item"><b>📲 نصب روی ویندوز و اندروید</b>از منوی ☰ دکمه سبز «نصب اپلیکیشن» را بزن تا برنامه روی دستگاه نصب شود.</div><div class="guide-item"><b>📅 تقویم شمسی واقعی</b>با زدن دکمه «📅 تقویم» روزهای دارای برنامه با نقطه سبز مشخص می‌شوند و با کلیک روی هر روز دارای برنامه مستقیماً به همان روز می‌روید.</div><div class="guide-item"><b>⏱️ تایم‌لاین ۲۴ ساعته و Drag & Drop</b>پارت‌ها را می‌توانید با دقت ۱ دقیقه روی نوار تایم‌لاین ۲۴ ساعته یا روی روزها جابه‌جا کنید.</div>`;document.getElementById('guideModal').classList.add('open')}
 function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function calcPeriodMetrics(slots){
