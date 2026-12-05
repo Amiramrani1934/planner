@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.17">
+<meta name="app-version" content="2.18">
 <link rel="manifest" href="manifest.json">
-<title>پلنر هوشمند درسی | Smart Study Planner</title>
+<title>پلنر هوشمند | Smart Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -178,8 +178,22 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 @media(max-width:720px){.nb-notes-grid{grid-template-columns:1fr}}
 .nb-note-card{background:var(--surface-solid);border:1.5px solid var(--border);border-inline-start:6px solid var(--nb-c,var(--primary));border-radius:16px;padding:13px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:8px}
 .nb-tag-chip{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:800;background:color-mix(in srgb,var(--primary) 14%,var(--surface-2));color:var(--primary)}
-.nb-editor-area{min-height:220px;line-height:1.85;padding:12px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);outline:none;overflow-y:auto}
-.nb-toolbar{display:flex;flex-wrap:wrap;gap:5px;padding:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;margin-bottom:8px}
+.nb-editor-modal{max-width:780px}
+.nb-editor-area{min-height:260px;max-height:52vh;line-height:1.9;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);outline:none;overflow-y:auto;font-size:14px}
+.nb-editor-area blockquote{border-inline-start:4px solid var(--primary);padding:4px 12px;margin:8px 0;opacity:.9;background:color-mix(in srgb,var(--primary) 6%,transparent);border-radius:8px}
+.nb-editor-area pre{background:#0f172a;color:#f8fafc;padding:10px 12px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left;margin:8px 0;font-size:12px}
+.nb-editor-area table{width:100%;border-collapse:collapse;margin:8px 0}
+.nb-editor-area td,.nb-editor-area th{border:1px solid var(--border);padding:6px 8px;min-width:60px}
+.nb-toolbar{display:flex;flex-direction:column;gap:7px;padding:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;margin-bottom:10px}
+.nb-toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.nb-color-pick{width:28px;height:28px;padding:0;border-radius:7px;border:1px solid var(--border);cursor:pointer;background:none}
+
+/* Visual Detail Mini Cards */
+.detail-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.detail-mini-card{background:var(--surface-2);border:1.5px solid var(--border);border-radius:13px;padding:10px;text-align:center}
+.detail-mini-card small{display:block;font-size:11px;color:var(--text-muted);font-weight:800}
+.detail-mini-card strong{display:block;font-size:16px;font-weight:900;color:var(--primary);margin-top:3px}
+.detail-slot-item{background:var(--surface-2);border:1px solid var(--border);border-inline-start:5px solid var(--d-color,var(--primary));border-radius:12px;padding:9px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
 
 /* Comparison Grid */
 .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
@@ -385,7 +399,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.17</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.18</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -495,7 +509,7 @@ th{background:var(--surface-2);font-weight:800}
         <div class="flex-between" style="margin-bottom:10px;gap:8px">
           <div>
             <h3 style="font-size:16px;font-weight:900">📓 دفترچه یادداشت هوشمند</h3>
-            <small style="color:var(--text-muted)">مدیریت یادداشت‌ها، پوشه‌ها، برچسب‌ها، آرشیو و سطل زباله</small>
+            <small style="color:var(--text-muted)">ویرایشگر پیشرفته، قالب‌های آماده، پوشه‌بندی، برچسب، آرشیو و سطل زباله</small>
           </div>
           <div class="chip-row">
             <button class="btn-sm btn-start" onclick="openNoteModal()">➕ یادداشت جدید</button>
@@ -666,9 +680,9 @@ th{background:var(--surface-2);font-weight:800}
   </main>
 </div>
 
-<!-- NOTEBOOK EDITOR MODAL -->
+<!-- ADVANCED NOTEBOOK EDITOR MODAL (PHASE 1 + PHASE 2) -->
 <div class="modal-backdrop" id="noteEditorModal">
-  <div class="modal">
+  <div class="modal nb-editor-modal">
     <div class="modal-head">
       <h3 id="nbEditorModalTitle">📓 ویرایشگر یادداشت</h3>
       <button class="btn-sm btn-outline" onclick="closeNoteModal()">✕</button>
@@ -689,18 +703,44 @@ th{background:var(--surface-2);font-weight:800}
     </div>
 
     <div class="nb-toolbar">
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('bold')"><b>B</b></button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('italic')"><i>I</i></button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('underline')"><u>U</u></button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('insertUnorderedList')">• لیست</button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('insertOrderedList')">1. لیست</button>
-      <button type="button" class="btn-sm btn-outline" onclick="insertNbChecklistItem()">☑ چک‌لیست</button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('justifyRight')">→ راست</button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('justifyCenter')">↔ وسط</button>
-      <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('justifyLeft')">← چپ</button>
+      <div class="nb-toolbar-row">
+        <select onchange="applyHeadingBlock(this.value)" style="padding:5px 8px;border-radius:9px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:800">
+          <option value="P">متن عادی</option>
+          <option value="H1">تیتر بزرگ (H1)</option>
+          <option value="H2">تیتر متوسط (H2)</option>
+          <option value="H3">تیتر کوچک (H3)</option>
+        </select>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('bold')"><b>B</b></button>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('italic')"><i>I</i></button>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('underline')"><u>U</u></button>
+        <label style="font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:3px">رنگ <input type="color" class="nb-color-pick" value="#4f46e5" onchange="execNbCmd('foreColor',this.value)"></label>
+        <label style="font-size:11px;font-weight:800;display:inline-flex;align-items:center;gap:3px">هایلایت <input type="color" class="nb-color-pick" value="#fde047" onchange="execNbCmd('hiliteColor',this.value)"></label>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('insertUnorderedList')">• لیست</button>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('insertOrderedList')">1. لیست</button>
+        <button type="button" class="btn-sm btn-outline" onclick="insertNbChecklistItem()">☑ چک‌لیست</button>
+      </div>
+      <div class="nb-toolbar-row">
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('justifyRight')">→ راست‌چین</button>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('justifyCenter')">↔ وسط‌چین</button>
+        <button type="button" class="btn-sm btn-outline" onclick="execNbCmd('justifyLeft')">← چپ‌چین</button>
+        <button type="button" class="btn-sm btn-outline" onclick="insertNbQuote()">❝ نقل‌قول</button>
+        <button type="button" class="btn-sm btn-outline" onclick="insertNbCode()">&lt;/&gt; کد</button>
+        <button type="button" class="btn-sm btn-outline" onclick="insertNbFormula()">∑ فرمول</button>
+        <button type="button" class="btn-sm btn-outline" onclick="insertNbTable()">▦ جدول</button>
+        <button type="button" class="btn-sm btn-outline" onclick="insertNbLink()">🔗 لینک</button>
+        <label class="btn-sm btn-outline" style="cursor:pointer">🖼️ تصویر<input type="file" accept="image/*" style="display:none" onchange="insertNbImage(event)"></label>
+        <label class="btn-sm btn-outline" style="cursor:pointer">📄 PDF<input type="file" accept="application/pdf" style="display:none" onchange="insertNbPdf(event)"></label>
+        <select onchange="applyNoteTemplate(this.value);this.value=''" style="padding:5px 8px;border-radius:9px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:800">
+          <option value="">📋 قالب آماده...</option>
+          <option value="summary">خلاصه‌نویسی</option>
+          <option value="testTips">نکات تستی</option>
+          <option value="examReview">تحلیل آزمون</option>
+          <option value="studyPlan">برنامه‌ریزی</option>
+        </select>
+      </div>
     </div>
 
-    <div id="nbRichEditor" class="nb-editor-area" contenteditable="true" oninput="updateNbWordCount()"></div>
+    <div id="nbRichEditor" class="nb-editor-area" contenteditable="true" oninput="onNbEditorInput()"></div>
 
     <div class="flex-between" style="margin-top:8px;font-size:11.5px;color:var(--text-muted)">
       <span id="nbWordCountLbl">۰ کلمه • ۰ حرف</span>
@@ -717,7 +757,7 @@ th{background:var(--surface-2);font-weight:800}
         <button class="btn-sm btn-start" onclick="saveNoteModal()">💾 ذخیره یادداشت</button>
         <button class="btn-sm btn-outline" onclick="exportSingleNote('md')">⬇ MD</button>
         <button class="btn-sm btn-outline" onclick="exportSingleNote('txt')">⬇ TXT</button>
-        <button class="btn-sm btn-outline" onclick="printSingleNote()">🖨️ چاپ</button>
+        <button class="btn-sm btn-outline" onclick="printSingleNote()">🖨️ PDF / چاپ</button>
       </div>
       <button class="btn-sm btn-outline" onclick="closeNoteModal()">بستن</button>
     </div>
@@ -952,7 +992,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.17';
+const APP_VERSION='2.18';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -1870,7 +1910,7 @@ function renderQuote(){const arr=lang()==='en'?QUOTES_EN:QUOTES_FA;document.getE
 function nextQuote(){quoteIndex=(quoteIndex+1)%QUOTES_FA.length;renderQuote()}
 function switchTab(name,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');if(btn)btn.classList.add('active');if(name==='nbSection')renderNotebookModule();if(name==='dashboard')renderDashboard();if(name==='notebook')renderNotebook();if(name==='gemini')renderGeminiTab()}
 
-// Notebook Module Logic (Phase 1)
+// Notebook Module Logic (Phase 1 + Phase 2)
 function setNbSection(sec){
   nbSection=sec;nbFolderId='all';
   ['home','all','starred','today','draft','archived','trash'].forEach(k=>{
@@ -1919,20 +1959,17 @@ function renderNotebookModule(){
     <div class="kpi-card" style="--kpi-c:#059669"><div class="lbl">امروز</div><div class="val">${todayList.length}</div></div>
     <div class="kpi-card" style="--kpi-c:#64748b"><div class="lbl">آرشیو / سطل زباله</div><div class="val">${archList.length} / ${trashList.length}</div></div>`;
 
-  // Folders list
   document.getElementById('nbFoldersList').innerHTML=(appState.folders||[]).map(f=>{
     const cnt=allActive.filter(n=>n.folderId===f.id).length;
     return `<div class="nb-folder-item ${nbFolderId===f.id?'active':''}" onclick="selectNbFolder('${f.id}')"><span><span style="color:${f.color}">●</span> ${esc(f.name)}</span><span>${cnt}</span></div>`;
   }).join('');
 
-  // Tags filter options
   const tagSet=new Set();
   allActive.forEach(n=>(n.tags||[]).forEach(tg=>tagSet.add(tg)));
   const tagSel=document.getElementById('nbTagFilter');
   const curTag=tagSel.value;
   tagSel.innerHTML=`<option value="all">همه برچسب‌ها</option>`+[...tagSet].map(tg=>`<option value="${esc(tg)}" ${curTag===tg?'selected':''}>#${esc(tg)}</option>`).join('');
 
-  // Home highlights
   const homeBox=document.getElementById('nbHomeHighlights');
   if(nbSection==='home' && nbFolderId==='all'){
     const recent=[...allActive].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0)).slice(0,4);
@@ -2018,7 +2055,7 @@ function openNoteModal(noteId=null,prefillSubj='',prefillTitle=''){
     document.getElementById('nbDateInput').value=n.date||getJalaliTodayStr(nowDate());
     document.getElementById('nbTagsInput').value=(n.tags||[]).join('، ');
     document.getElementById('nbStatusSelect').value=n.status||'published';
-    document.getElementById('nbRichEditor').innerHTML=n.html||'';
+    document.getElementById('nbRichEditor').innerHTML=n.html||'<p><br></p>';
     document.getElementById('nbMetaTimeLbl').textContent=`ایجاد: ${new Date(n.createdAt||Date.now()).toLocaleDateString('fa-IR')} • آخرین ویرایش: ${new Date(n.updatedAt||Date.now()).toLocaleTimeString('fa-IR')}`;
     const vWrap=document.getElementById('nbVersionsWrap');
     const vList=document.getElementById('nbVersionsList');
@@ -2037,19 +2074,103 @@ function openNoteModal(noteId=null,prefillSubj='',prefillTitle=''){
     document.getElementById('nbDateInput').value=getJalaliTodayStr(nowDate());
     document.getElementById('nbTagsInput').value='';
     document.getElementById('nbStatusSelect').value='published';
-    document.getElementById('nbRichEditor').innerHTML='';
-    document.getElementById('nbMetaTimeLbl').textContent='';
+    const draftSaved=localStorage.getItem('konkoor_nb_autosave_'+currentUser);
+    document.getElementById('nbRichEditor').innerHTML=draftSaved || '<p><br></p>';
+    document.getElementById('nbMetaTimeLbl').textContent='ذخیره خودکار فعال';
     document.getElementById('nbVersionsWrap').style.display='none';
   }
   updateNbWordCount();
   document.getElementById('noteEditorModal').classList.add('open');
+  setTimeout(()=>document.getElementById('nbRichEditor')?.focus(),50);
 }
 function closeNoteModal(){document.getElementById('noteEditorModal').classList.remove('open')}
-function execNbCmd(cmd){document.execCommand(cmd,false,null);updateNbWordCount();}
+function execNbCmd(cmd,val=null){document.execCommand(cmd,false,val);onNbEditorInput();}
+function applyHeadingBlock(tag){
+  if(!tag)return;
+  document.execCommand('formatBlock',false,tag);
+  onNbEditorInput();
+}
 function insertNbChecklistItem(){
   const ed=document.getElementById('nbRichEditor');
-  ed.innerHTML+=`<div><input type="checkbox"> مورد چک‌لیست</div>`;
+  const div=document.createElement('div');
+  div.innerHTML=`<input type="checkbox"> <span>مورد چک‌لیست</span>`;
+  ed.appendChild(div);
+  onNbEditorInput();
+}
+function insertNbQuote(){
+  document.execCommand('formatBlock',false,'BLOCKQUOTE');
+  onNbEditorInput();
+}
+function insertNbCode(){
+  const codeTxt=prompt('کد یا متن کد را وارد کن:','console.log("hello");');
+  if(codeTxt===null)return;
+  const pre=document.createElement('pre');
+  pre.textContent=codeTxt;
+  document.getElementById('nbRichEditor').appendChild(pre);
+  onNbEditorInput();
+}
+function insertNbFormula(){
+  const formula=prompt('فرمول ریاضی را وارد کن:','f(x) = ax^2 + bx + c');
+  if(!formula)return;
+  const span=document.createElement('span');
+  span.style.cssText='font-family:serif;font-weight:900;background:rgba(79,70,229,.12);padding:2px 6px;border-radius:6px;direction:ltr;display:inline-block';
+  span.textContent=`$$ ${formula} $$`;
+  document.getElementById('nbRichEditor').appendChild(span);
+  onNbEditorInput();
+}
+function insertNbTable(){
+  const tbl=document.createElement('table');
+  tbl.innerHTML=`<tbody><tr><td contenteditable="true">ستون ۱</td><td contenteditable="true">ستون ۲</td><td contenteditable="true">ستون ۳</td></tr><tr><td contenteditable="true">مقدار ۱</td><td contenteditable="true">مقدار ۲</td><td contenteditable="true">مقدار ۳</td></tr></tbody>`;
+  document.getElementById('nbRichEditor').appendChild(tbl);
+  onNbEditorInput();
+}
+function insertNbLink(){
+  const url=prompt('آدرس لینک (https://...):','https://');
+  if(!url)return;
+  const label=prompt('متن نمایشی لینک:',url)||url;
+  const a=document.createElement('a');
+  a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;
+  document.getElementById('nbRichEditor').appendChild(a);
+  onNbEditorInput();
+}
+function insertNbImage(e){
+  const f=e.target.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=document.createElement('img');
+    img.src=reader.result;
+    img.style.cssText='max-width:100%;border-radius:10px;margin:8px 0;display:block';
+    document.getElementById('nbRichEditor').appendChild(img);
+    onNbEditorInput();
+  };
+  reader.readAsDataURL(f);
+}
+function insertNbPdf(e){
+  const f=e.target.files[0];if(!f)return;
+  const linkUrl=URL.createObjectURL(f);
+  const box=document.createElement('div');
+  box.style.cssText='padding:8px 10px;border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--surface-solid)';
+  box.innerHTML=`📄 فایل PDF پیوست‌شده: <a href="${linkUrl}" target="_blank" rel="noopener noreferrer"><b>${esc(f.name)}</b></a>`;
+  document.getElementById('nbRichEditor').appendChild(box);
+  onNbEditorInput();
+}
+function applyNoteTemplate(tplKey){
+  if(!tplKey)return;
+  const ed=document.getElementById('nbRichEditor');
+  const templates={
+    summary:`<h3>📌 خلاصه درس</h3><ul><li>مفهوم اصلی: </li><li>نکته کلیدی: </li><li>جمع‌بندی پایانی: </li></ul>`,
+    testTips:`<h3>🎯 نکات تستی</h3><ul><li>دام تستی رایج: </li><li>فرمول یا قانون کاربردی: </li><li>نکته زمان‌بر: </li></ul>`,
+    examReview:`<h3>📊 تحلیل آزمون</h3><ul><li>علت غلط‌ها: </li><li>علت نزده‌ها: </li><li>اقدام اصلاحی هفته آینده: </li></ul>`,
+    studyPlan:`<h3>🗓️ برنامه‌ریزی دقیق</h3><div><input type="checkbox"> گام اول</div><div><input type="checkbox"> گام دوم</div><div><input type="checkbox"> مرور و جمع‌بندی</div>`
+  };
+  ed.innerHTML+=(templates[tplKey]||'');
+  onNbEditorInput();
+}
+function onNbEditorInput(){
   updateNbWordCount();
+  if(currentUser){
+    try{localStorage.setItem('konkoor_nb_autosave_'+currentUser,document.getElementById('nbRichEditor').innerHTML||'');}catch(e){}
+  }
 }
 function updateNbWordCount(){
   const txt=stripHtml(document.getElementById('nbRichEditor')?.innerHTML||'');
@@ -2082,6 +2203,7 @@ function saveNoteModal(){
       createdAt:Date.now(),updatedAt:Date.now()
     });
   }
+  if(currentUser)localStorage.removeItem('konkoor_nb_autosave_'+currentUser);
   saveState();closeNoteModal();renderNotebookModule();showToast('💾 یادداشت ذخیره شد');
 }
 function restoreNoteVersion(noteId,savedAt){
@@ -2089,7 +2211,7 @@ function restoreNoteVersion(noteId,savedAt){
   const ver=n.versions.find(v=>v.savedAt===savedAt);if(!ver)return;
   document.getElementById('nbTitleInput').value=ver.title||n.title;
   document.getElementById('nbRichEditor').innerHTML=ver.html||'';
-  updateNbWordCount();showToast('↺ نسخه قبلی بارگذاری شد');
+  onNbEditorInput();showToast('↺ نسخه قبلی بارگذاری شد');
 }
 function toggleStarNote(id){const n=appState.notes.find(x=>x.id===id);if(n){n.starred=!n.starred;n.updatedAt=Date.now();saveState();renderNotebookModule()}}
 function toggleArchiveNote(id){const n=appState.notes.find(x=>x.id===id);if(n){n.archived=!n.archived;n.updatedAt=Date.now();saveState();renderNotebookModule()}}
