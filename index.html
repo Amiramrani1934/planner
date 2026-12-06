@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="2.20">
+<meta name="app-version" content="2.21">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند | Smart Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -152,7 +152,6 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .switch-wrap input{width:16px;height:16px;accent-color:var(--primary);cursor:pointer}
 .secondary-options-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px dashed var(--border);opacity:.9;font-size:11.5px}
 
-/* Pro 24-Hour Timeline & Live Drag Drop Preview */
 .timeline-24h{background:var(--surface-2);border:1.5px solid var(--border);border-radius:16px;padding:12px 14px;margin-bottom:14px;direction:ltr;position:relative}
 .timeline-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--text-muted);margin-bottom:6px;direction:rtl}
 .timeline-track{position:relative;height:48px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--primary) 16%,transparent) 0 1px,transparent 1px calc(100% / 24)),color-mix(in srgb,var(--primary) 5%,var(--surface-solid));border-radius:11px;border:1px solid var(--border);overflow:visible}
@@ -163,13 +162,14 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .timeline-ticks{display:grid;grid-template-columns:repeat(9,1fr);font-size:9.5px;color:var(--text-muted);font-weight:800;margin-top:5px;text-align:center}
 .drop-zone-active{outline:2px dashed #10b981;background:color-mix(in srgb,#10b981 10%,var(--surface-solid))!important}
 
-/* Split Hour & Minute Input Group */
 .hm-split-row{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .hm-split-box{display:flex;align-items:center;gap:4px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:10px;padding:4px 7px}
 .hm-split-box span{font-size:10.5px;font-weight:800;color:var(--text-muted);white-space:nowrap}
 .hm-split-box input,.hm-split-box select{width:100%;border:none!important;background:transparent!important;padding:3px 4px!important;font-weight:800;text-align:center;direction:ltr}
+.clock24-box{display:flex;align-items:center;gap:4px;background:var(--surface-2);border:1.5px solid var(--border);border-radius:10px;padding:4px 8px;direction:ltr}
+.clock24-box input{width:100%;border:none!important;background:transparent!important;padding:3px 2px!important;font-weight:900;text-align:center;font-variant-numeric:tabular-nums}
+.clock24-box span{font-weight:900;color:var(--text-muted)}
 
-/* Real Jalali Calendar Grid */
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
 .cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:11.5px;font-weight:900;color:var(--text-muted);margin-bottom:6px}
 .cal-weekdays span.hol-col{color:#e11d48}
@@ -185,7 +185,6 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .cal-dot{width:6px;height:6px;border-radius:50%;background:#10b981;margin-top:3px}
 .cal-cell.has-plan:hover .cal-dot,.cal-cell.is-selected .cal-dot{background:#fde047}
 
-/* Notebook Module Styles */
 .notebook-layout{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:start}
 @media(max-width:860px){.notebook-layout{grid-template-columns:1fr}}
 .nb-sidebar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-md)}
@@ -217,32 +216,27 @@ body.dark .quote-banner{background:linear-gradient(135deg,#451a03,#78350f);color
 .nb-toolbar-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .nb-color-pick{width:28px;height:28px;padding:0;border-radius:7px;border:1px solid var(--border);cursor:pointer;background:none}
 
-/* Exam Subject Rows */
 .exam-subj-row{display:grid;grid-template-columns:1.4fr repeat(4,1fr) 36px;gap:6px;align-items:center;margin-bottom:7px;background:var(--surface-2);padding:8px;border-radius:11px;border:1px solid var(--border)}
 @media(max-width:760px){.exam-subj-row{grid-template-columns:1fr 1fr}}
 
-/* Visual Detail Mini Cards */
 .detail-mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
 .detail-mini-card{background:var(--surface-2);border:1.5px solid var(--border);border-radius:13px;padding:10px;text-align:center}
 .detail-mini-card small{display:block;font-size:11px;color:var(--text-muted);font-weight:800}
 .detail-mini-card strong{display:block;font-size:16px;font-weight:900;color:var(--primary);margin-top:3px}
 .detail-slot-item{background:var(--surface-2);border:1px solid var(--border);border-inline-start:5px solid var(--d-color,var(--primary));border-radius:12px;padding:9px 12px;margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
 
-/* Comparison Grid */
 .comp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:10px}
 .comp-card{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:12px}
 .comp-row{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
 .delta-up{color:#059669;font-weight:900}
 .delta-down{color:#e11d48;font-weight:900}
 
-/* Custom SVG Line / Column Charts */
 .svg-chart-box{width:100%;overflow-x:auto;padding-top:6px}
 .svg-chart-box svg{width:100%;min-width:420px;height:210px;display:block}
 .legend-row{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;font-weight:800;margin-top:8px}
 .legend-item{display:inline-flex;align-items:center;gap:5px}
 .legend-dot{width:10px;height:10px;border-radius:50%}
 
-/* Visual Guide Mockup */
 .visual-guide-card{background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px}
 .visual-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:8px}
 .v-step{background:var(--surface-solid);border:1px solid var(--border);border-radius:11px;padding:9px;font-size:11.5px}
@@ -374,7 +368,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- AUTH SCREEN -->
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div style="display:flex;justify-content:flex-end">
@@ -421,7 +414,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </section>
 
-<!-- MAIN APP -->
 <div id="appShell" style="display:none">
   <header class="header">
     <div class="header-inner">
@@ -439,7 +431,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.20</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v2.21</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -450,7 +442,6 @@ th{background:var(--surface-2);font-weight:800}
     <button class="drawer-item" onclick="toggleMute()"><span id="drawerMuteLbl">🔊 هشدار تایمر</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleLang()"><span id="drawerLangLbl">🌐 English</span><span>›</span></button>
     <hr class="drawer-sep">
-    <button class="drawer-item" onclick="toggleDrawer(false);openGuideModal()"><span data-i18n="guideMenu">📖 راهنما</span><span>›</span></button>
     <button class="drawer-item" onclick="checkForUpdates(true)"><span data-i18n="checkUpd">🔄 بررسی آپدیت</span><span>›</span></button>
     <button class="drawer-item drawer-danger" onclick="logoutUser()"><span data-i18n="logoutMenu">🚪 خروج از حساب</span><span>›</span></button>
   </aside>
@@ -552,7 +543,6 @@ th{background:var(--surface-2);font-weight:800}
       <div id="plannerContent"></div>
     </section>
 
-    <!-- NOTEBOOK MODULE TAB -->
     <section id="tab-nbSection" class="tab-panel">
       <div class="panel-box">
         <div class="flex-between" style="margin-bottom:10px;gap:8px">
@@ -642,7 +632,6 @@ th{background:var(--surface-2);font-weight:800}
       <div class="panel-box"><h3 style="margin-bottom:8px;font-size:14.5px" data-i18n="pctChart">📈 میانگین درصد</h3><div class="chart-wrap" id="subjectPercentChart"></div></div>
     </section>
 
-    <!-- EXAM SECTION TAB -->
     <section id="tab-notebook" class="tab-panel">
       <div class="panel-box">
         <div class="flex-between" style="margin-bottom:11px">
@@ -687,7 +676,6 @@ th{background:var(--surface-2);font-weight:800}
         <div class="svg-chart-box" id="examTarazChart" style="margin-top:12px"></div>
       </div>
 
-      <!-- Percentage Calculator -->
       <div class="panel-box">
         <h3 style="margin-bottom:10px;font-size:15px" data-i18n="pctCalcTitle">🧮 محاسبه درصد (درست / نادرست / نزده)</h3>
         <div class="form-grid">
@@ -704,7 +692,6 @@ th{background:var(--surface-2);font-weight:800}
         <div class="target-box" id="calcResultBox">درصد محاسبه‌شده: 0.0%</div>
       </div>
 
-      <!-- Exam-related Notes Only -->
       <div class="panel-box">
         <div class="flex-between" style="margin-bottom:11px">
           <h3><span>📌 یادداشت‌های مرتبط با آزمون</span><span class="help-tip" id="tipMistakes">؟</span></h3>
@@ -757,7 +744,6 @@ th{background:var(--surface-2);font-weight:800}
   </main>
 </div>
 
-<!-- ADVANCED NOTEBOOK EDITOR MODAL -->
 <div class="modal-backdrop" id="noteEditorModal">
   <div class="modal nb-editor-modal" id="nbEditorModalBox">
     <div class="modal-head">
@@ -850,7 +836,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 1: LOG PERFORMANCE (24h Clock + Split H & M) -->
 <div class="modal-backdrop" id="logModal">
   <div class="modal">
     <div class="modal-head"><h3 id="logModalTitle">📝 ثبت عملکرد</h3><button class="btn-sm btn-outline" onclick="closeLogModal()">✕</button></div>
@@ -879,7 +864,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 2: EDIT / ADD (24h Clock + Split H & M) -->
 <div class="modal-backdrop" id="editModal">
   <div class="modal">
     <div class="modal-head"><h3 id="editModalTitle">✏️ ویرایش پارت</h3><button class="btn-sm btn-outline" onclick="closeEditModal()">✕</button></div>
@@ -892,7 +876,9 @@ th{background:var(--surface-2);font-weight:800}
       <div class="field"><label data-i18n="subject">دسته‌بندی / درس</label><select id="editSubject"></select></div>
       <div class="field"><label data-i18n="date">تاریخ</label><input id="editDate" dir="ltr" onchange="autoFillDayName()"></div>
       <div class="field"><label data-i18n="day">روز هفته</label><input id="editDayName" placeholder="شنبه"></div>
-      <div class="field"><label data-i18n="start">شروع (۲۴ ساعته)</label><input id="editStart" type="time" step="60" min="00:00" max="23:59" onchange="syncEndFromStartAndDuration()"></div>
+      <div class="field"><label data-i18n="start">شروع (۲۴ ساعته)</label>
+        <div class="clock24-box"><input id="editStart" placeholder="15.45 یا 15:45" onchange="onClock24Change('editStart');syncEndFromStartAndDuration()"></div>
+      </div>
       <div class="field">
         <label data-i18n="planH">مدت (ساعت و دقیقه)</label>
         <div class="hm-split-row">
@@ -900,7 +886,9 @@ th{background:var(--surface-2);font-weight:800}
           <div class="hm-split-box"><span>دقیقه</span><input type="number" min="0" max="59" id="editPlanM" oninput="onSplitDurationChange()"></div>
         </div>
       </div>
-      <div class="field"><label data-i18n="end">پایان (۲۴ ساعته)</label><input id="editEnd" type="time" step="60" min="00:00" max="23:59" onchange="syncDurationFromStartAndEnd()"></div>
+      <div class="field"><label data-i18n="end">پایان (۲۴ ساعته)</label>
+        <div class="clock24-box"><input id="editEnd" placeholder="17.45 یا 17:45" onchange="onClock24Change('editEnd');syncDurationFromStartAndEnd()"></div>
+      </div>
     </div>
 
     <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:10px">
@@ -926,7 +914,9 @@ th{background:var(--surface-2);font-weight:800}
         <label for="editSlotReminderEnabled" data-i18n="slotAlarmLbl">🔔 یادآوری و آلارم در سررسید این پارت (اختیاری)</label>
       </div>
       <div class="form-grid" id="slotReminderFieldsWrap" style="margin-bottom:0">
-        <div class="field"><label data-i18n="alarmTimeLbl">ساعت یادآوری (۲۴ ساعته)</label><input id="editSlotAlarmTime" type="time" step="60" min="00:00" max="23:59"></div>
+        <div class="field"><label data-i18n="alarmTimeLbl">ساعت یادآوری (۲۴ ساعته)</label>
+          <div class="clock24-box"><input id="editSlotAlarmTime" placeholder="15.45 یا 15:45" onchange="onClock24Change('editSlotAlarmTime')"></div>
+        </div>
         <div class="field"><label data-i18n="alarmMusicLbl">آهنگ / ملودی آلارم</label>
           <select id="editSlotAlarmMelody">
             <option value="bell">زنگ کلاسیک (Bell)</option>
@@ -946,7 +936,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 3: SETTINGS (Split H & M for Daily Goal) -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
     <div class="modal-head"><h3 data-i18n="settingsTitle">🎨 شخصی‌سازی</h3><button class="btn-sm btn-outline" onclick="closeSettingsModal()">✕</button></div>
@@ -1016,12 +1005,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 4: GUIDE -->
-<div class="modal-backdrop" id="guideModal">
-  <div class="modal"><div class="modal-head"><h3 data-i18n="guideTitle">📖 راهنمای استفاده از برنامه</h3><button class="btn-sm btn-outline" onclick="closeGuideModal()">✕</button></div><div id="guideContent"></div></div>
-</div>
-
-<!-- MODAL 5: CLOUD & BACKUP -->
 <div class="modal-backdrop" id="backupModal">
   <div class="modal">
     <div class="modal-head"><h3 data-i18n="backupTitle">☁️ وضعیت ابری و پشتیبان‌گیری</h3><button class="btn-sm btn-outline" onclick="closeBackupModal()">✕</button></div>
@@ -1041,7 +1024,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 6: JALALI CALENDAR -->
 <div class="modal-backdrop" id="calendarModal">
   <div class="modal">
     <div class="modal-head"><h3 data-i18n="calModalTitle">📅 تقویم شمسی برنامه</h3><button class="btn-sm btn-outline" onclick="closeCalendarModal()">✕</button></div>
@@ -1078,7 +1060,6 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 7: DAY & WEEK DETAILS POPUP -->
 <div class="modal-backdrop" id="dayDetailsModal">
   <div class="modal">
     <div class="modal-head"><h3 id="dayDetailsTitle">📌 جزئیات</h3><button class="btn-sm btn-outline" onclick="closeDayDetailsModal()">✕</button></div>
@@ -1086,15 +1067,18 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 8: MOVE / TRANSFER SLOT (24h Clock) -->
 <div class="modal-backdrop" id="moveSlotModal">
   <div class="modal">
     <div class="modal-head"><h3 id="moveSlotTitle">🔀 انتقال پارت به زمان یا روز دیگر</h3><button class="btn-sm btn-outline" onclick="closeMoveSlotModal()">✕</button></div>
     <input type="hidden" id="moveSlotId">
     <div class="form-grid">
       <div class="field"><label data-i18n="targetDateLbl">تاریخ مقصد</label><input id="moveTargetDate" dir="ltr"></div>
-      <div class="field"><label data-i18n="newStartLbl">ساعت شروع جدید (۲۴ ساعته)</label><input id="moveTargetStart" type="time" step="60" min="00:00" max="23:59" onchange="syncMoveEnd()"></div>
-      <div class="field"><label data-i18n="newEndLbl">ساعت پایان جدید (۲۴ ساعته)</label><input id="moveTargetEnd" type="time" step="60" min="00:00" max="23:59"></div>
+      <div class="field"><label data-i18n="newStartLbl">ساعت شروع جدید (۲۴ ساعته)</label>
+        <div class="clock24-box"><input id="moveTargetStart" placeholder="15.45 یا 15:45" onchange="onClock24Change('moveTargetStart');syncMoveEnd()"></div>
+      </div>
+      <div class="field"><label data-i18n="newEndLbl">ساعت پایان جدید (۲۴ ساعته)</label>
+        <div class="clock24-box"><input id="moveTargetEnd" placeholder="17.45 یا 17:45" onchange="onClock24Change('moveTargetEnd')"></div>
+      </div>
     </div>
     <div class="chip-row">
       <button class="btn-sm btn-start" onclick="saveMoveSlot()" data-i18n="confirmMoveBtn">✅ انتقال پارت</button>
@@ -1106,7 +1090,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='2.20';
+const APP_VERSION='2.21';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -1161,7 +1145,7 @@ const I18N={
     recBtn:'🔄 بازیابی و تنظیم رمز جدید',enterBtn:'ورود به پلنر',regBtn:'ساخت حساب و ورود',menuTitle:'☰ منو',
     installApp:'📲 نصب اپلیکیشن (ویندوز/اندروید)',
     addSlot:'➕ افزودن پارت جدید',addShort:'➕ پارت جدید',settingsMenu:'🎨 شخصی‌سازی و دسته‌بندی',
-    guideMenu:'📖 راهنما',backupMenu:'☁️ وضعیت ابری و پشتیبان',checkUpd:'🔄 بررسی آپدیت',logoutMenu:'🚪 خروج از حساب',
+    backupMenu:'☁️ وضعیت ابری و پشتیبان',checkUpd:'🔄 بررسی آپدیت',logoutMenu:'🚪 خروج از حساب',
     pause:'⏸ توقف',resume:'▶ ادامه',stopSave:'⏹ پایان و ثبت',cancel:'انصراف',save:'💾 ذخیره',
     todayStatus:'⚡ وضعیت فعالیت امروز',tabPlanner:'📅 برنامه من',tabNotebook:'📓 دفترچه یادداشت',tabDash:'📊 داشبورد',tabNote:'🏆 آزمون',
     tabGemini:'🤖 هوش مصنوعی',nextQuote:'🔄 بعدی',delWeek:'🗑️ حذف هفته',weekDetailsBtn:'📊 جزئیات هفته',autoShift:'جابه‌جایی خودکار',
@@ -1177,7 +1161,7 @@ const I18N={
     settingsTitle:'🎨 شخصی‌سازی',stGen:'ظاهر و عمومی',stSubj:'دسته‌بندی‌ها و علایق',stGoal:'اهداف و تایمر',
     pickTheme:'تم رنگی:',plannerTitle:'عنوان',plannerSub:'زیرعنوان',targetDate:'تاریخ هدف (شمسی)',targetLbl:'متن شمارش',
     langLbl:'زبان',dailyGoal:'هدف روزانه (ساعت و دقیقه)',breakMin:'هشدار استراحت (دقیقه)',clearAll:'🧹 خالی کردن کل برنامه',
-    guideTitle:'📖 راهنمای جامع و خودآموز پلنر هوشمند',backupTitle:'☁️ وضعیت ابری و پشتیبان‌گیری',
+    backupTitle:'☁️ وضعیت ابری و پشتیبان‌گیری',
     backupDesc:'علاوه بر ذخیره ابری خودکار، می‌توانید نسخه پشتیبان JSON را دانلود و در هر زمان بازیابی کنید:',
     dlBackup:'⬇️ دانلود پشتیبان (JSON)',ulBackup:'⬆️ بازیابی از فایل',online:'آنلاین',offline:'آفلاین',
     allWeeks:'همه هفته‌ها',allDays:'همه روزها',allSubj:'🎨 همه بخش‌ها',nowActive:'🔥 الان دقیقاً نوبت این کاره',
@@ -1224,9 +1208,9 @@ const I18N={
     recBtn:'🔄 Recover & Set New Password',enterBtn:'Sign In',regBtn:'Create Account',menuTitle:'☰ Menu',
     installApp:'📲 Install App (Windows/Android)',
     addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Categories',
-    guideMenu:'📖 Guide',backupMenu:'☁️ Cloud & Backup',checkUpd:'🔄 Check Updates',logoutMenu:'🚪 Logout',
+    backupMenu:'☁️ Cloud & Backup',checkUpd:'🔄 Check Updates',logoutMenu:'🚪 Logout',
     pause:'⏸ Pause',resume:'▶ Resume',stopSave:'⏹ Stop & Save',cancel:'Cancel',save:'💾 Save',
-    todayStatus:'⚡ Today\'s Activity',tabPlanner:'📅 Planner',tabNotebook:'📓 Notes',tabDash:'📊 Dashboard',tabNote:'🏆 Exams',
+    todayStatus:'⚡ Today's Activity',tabPlanner:'📅 Planner',tabNotebook:'📓 Notes',tabDash:'📊 Dashboard',tabNote:'🏆 Exams',
     tabGemini:'🤖 AI Report',nextQuote:'🔄 Next',delWeek:'🗑️ Delete Week',weekDetailsBtn:'📊 Week Details',autoShift:'Auto-shift',
     autoEndNowLbl:'Auto-end & exit NOW',syncSlotsLbl:'Sync slot times on add/delete',
     dragHint:'✋ Drag & Drop (1-min precision)',
@@ -1240,7 +1224,7 @@ const I18N={
     settingsTitle:'🎨 Settings',stGen:'General',stSubj:'Categories & Interests',stGoal:'Goals & Timer',
     pickTheme:'Accent:',plannerTitle:'Title',plannerSub:'Subtitle',targetDate:'Goal Date (Jalali)',targetLbl:'Countdown Label',
     langLbl:'Language',dailyGoal:'Daily Goal (Hours & Mins)',breakMin:'Break Alert (min)',clearAll:'🧹 Clear All',
-    guideTitle:'📖 Complete Self-Guided Planner Manual',backupTitle:'☁️ Cloud Sync & Backup',
+    backupTitle:'☁️ Cloud Sync & Backup',
     backupDesc:'In addition to automatic cloud sync, you can download or restore a JSON backup anytime:',
     dlBackup:'⬇️ Download JSON',ulBackup:'⬆️ Restore JSON',online:'Online',offline:'Offline',
     allWeeks:'All Weeks',allDays:'All Days',allSubj:'🎨 All Categories',nowActive:'🔥 Active Task Now',
@@ -1375,7 +1359,37 @@ function autoFillDayName(){
   if(dt)document.getElementById('editDayName').value=getWeekdayName(dt);
 }
 
-// Base-60 H.MM helpers + Split Hours & Minutes helpers
+function normalizeFaDigits(str){
+  const fa='۰۱۲۳۴۵۶۷۸۹',ar='٠١٢٣٤٥٦٧٨٩';
+  return String(str||'').replace(/[۰-۹]/g,d=>String(fa.indexOf(d))).replace(/[٠-٩]/g,d=>String(ar.indexOf(d)));
+}
+function parse24hTime(raw){
+  const s=normalizeFaDigits(String(raw||'').trim());
+  if(!s)return '08:00';
+  let h=0,m=0;
+  if(s.includes(':') || s.includes('.')){
+    const sep=s.includes(':')?':':'.';
+    const parts=s.split(sep);
+    h=parseInt(parts[0],10)||0;
+    m=parseInt((parts[1]||'0').slice(0,2),10)||0;
+  }else if(/^\d{3,4}$/.test(s)){
+    m=parseInt(s.slice(-2),10)||0;
+    h=parseInt(s.slice(0,-2),10)||0;
+  }else{
+    h=parseInt(s,10)||0;
+    m=0;
+  }
+  if(m>=60){h+=Math.floor(m/60);m=m%60;}
+  h=Math.max(0,Math.min(23,h));
+  m=Math.max(0,Math.min(59,m));
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
+}
+function onClock24Change(inputId){
+  const el=document.getElementById(inputId);
+  if(!el)return;
+  el.value=parse24hTime(el.value);
+}
+
 function normalizeHM(val){
   const raw=String(val??'').trim();
   if(raw===''||raw==='-'||raw==='.')return 0;
@@ -1441,15 +1455,16 @@ function onSplitDurationChange(){
   syncEndFromStartAndDuration();
 }
 function syncEndFromStartAndDuration(){
-  const st=document.getElementById('editStart').value;
-  if(!st)return;
+  const st=parse24hTime(document.getElementById('editStart').value);
+  document.getElementById('editStart').value=st;
   const durMins=hmToMin(document.getElementById('editPlannedHours').value);
   document.getElementById('editEnd').value=fromMin(toMin(st)+durMins);
 }
 function syncDurationFromStartAndEnd(){
-  const st=document.getElementById('editStart').value;
-  const en=document.getElementById('editEnd').value;
-  if(!st||!en)return;
+  const st=parse24hTime(document.getElementById('editStart').value);
+  const en=parse24hTime(document.getElementById('editEnd').value);
+  document.getElementById('editStart').value=st;
+  document.getElementById('editEnd').value=en;
   const diff=toMin(en)-toMin(st);
   if(diff>=0){
     setSplitFromHM('editPlanH','editPlanM','editPlannedHours',minToHM(diff));
@@ -1469,12 +1484,12 @@ function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
   const resolvedDay=getWeekdayName(date,'fa');
   const normPlan=normalizeHM(plannedHours)||0;
   return{
-    id,date,dayName:resolvedDay,start,end,subject,title,subtitle,plannedHours:normPlan,
+    id,date,dayName:resolvedDay,start:parse24hTime(start),end:parse24hTime(end),subject,title,subtitle,plannedHours:normPlan,
     status:subject==='rest'?'done':'pending',actualHours:0,testCount:0,percentage:null,
     sessionCompleted:false,notes:'',noteReviewed:false,timerSeconds:0,timerLogs:[],
     timerPauses:[],actualStart:null,actualEnd:null,originalStart:null,originalEnd:null,
     shiftMinutes:0,trackTargets:false,targetHours:0,targetTests:0,
-    reminderEnabled:subject!=='rest',reminderTime:start||'08:00',reminderMelody:'bell',
+    reminderEnabled:subject!=='rest',reminderTime:parse24hTime(start||'08:00'),reminderMelody:'bell',
     reminderVolume:80,reminderRepeat:3
   };
 }
@@ -1769,8 +1784,10 @@ function normalizeState(p,u){
     const item={
       timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,
       originalStart:null,originalEnd:null,shiftMinutes:0,
-      reminderEnabled:s.subject!=='rest',reminderTime:s.start||'08:00',
+      reminderEnabled:s.subject!=='rest',reminderTime:parse24hTime(s.reminderTime||s.start||'08:00'),
       reminderMelody:'bell',reminderVolume:80,reminderRepeat:3,...s,
+      start:parse24hTime(s.start||'08:00'),
+      end:parse24hTime(s.end||'09:00'),
       dayName:resolvedDay,plannedHours:normPlan,actualHours:normAct,
       trackTargets:hasTargets,targetHours:tHours,targetTests:tTests
     };
@@ -1813,7 +1830,7 @@ function saveActiveTimer(){if(!currentUser)return;if(activeTimer)localStorage.se
 function getSubj(k){return(appState&&appState.subjects&&appState.subjects[k])||{name:k,color:'#6366f1',total:0,watched:0}}
 function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function stripHtml(html){const div=document.createElement('div');div.innerHTML=html||'';return(div.textContent||div.innerText||'').trim();}
-function toMin(t){const[h,m]=(t||'00:00').split(':').map(Number);return (h||0)*60+(m||0)}
+function toMin(t){const[h,m]=(parse24hTime(t||'00:00')).split(':').map(Number);return (h||0)*60+(m||0)}
 function fromMin(t){const c=Math.max(0,Math.min(1439,Math.round(t)));return`${String(Math.floor(c/60)).padStart(2,'0')}:${String(c%60).padStart(2,'0')}`}
 
 function nowDate(){return new Date()}
@@ -1881,7 +1898,6 @@ function checkScheduledSlotAlarms(d){
   for(const s of appState.slots){
     if(isRestSlot(s) || s.status!=='pending' || s.date!==todayJ)continue;
 
-    // 5-minute pre-start notification before slot start time
     const startMins=toMin(s.start);
     if(startMins - curMins === 5){
       const pKey=`pre_${s.id}_${todayJ}_${s.start}`;
@@ -1896,7 +1912,6 @@ function checkScheduledSlotAlarms(d){
       }
     }
 
-    // Exact reminder alarm
     if(s.reminderEnabled){
       const targetHM=s.reminderTime||s.start;
       if(targetHM===curHM){
@@ -2048,7 +2063,6 @@ function renderQuote(){const arr=lang()==='en'?QUOTES_EN:QUOTES_FA;document.getE
 function nextQuote(){quoteIndex=(quoteIndex+1)%QUOTES_FA.length;renderQuote()}
 function switchTab(name,btn){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');if(btn)btn.classList.add('active');if(name==='nbSection')renderNotebookModule();if(name==='dashboard')renderDashboard();if(name==='notebook')renderNotebook();if(name==='gemini')renderGeminiTab()}
 
-// Notebook Module Logic
 function toggleEditorFullscreen(){
   const box=document.getElementById('nbEditorModalBox');
   if(box)box.classList.toggle('fullscreen-mode');
@@ -2282,7 +2296,11 @@ function toggleArchiveNote(id){const n=appState.notes.find(x=>x.id===id);if(n){n
 function moveNoteToTrash(id){const n=appState.notes.find(x=>x.id===id);if(n){n.deleted=true;n.updatedAt=Date.now();saveState();renderNotebookModule();showToast('🗑️ به سطل زباله منتقل شد')}}
 function restoreNoteFromTrash(id){const n=appState.notes.find(x=>x.id===id);if(n){n.deleted=false;n.updatedAt=Date.now();saveState();renderNotebookModule();showToast('♻️ بازیابی شد')}}
 function deleteNotePermanently(id){if(!confirm('حذف دائمی انجام شود؟'))return;appState.notes=appState.notes.filter(x=>x.id!==id);saveState();renderNotebookModule()}
-function exportSingleNote(ext){const title=(document.getElementById('nbTitleInput').value||'note').trim();const plain=stripHtml(document.getElementById('nbRichEditor').innerHTML||'');const content=ext==='md'?`# ${title}\n\n${plain}`:`${title}\n\n${plain}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=`${title}.${ext}`;a.click();}
+function exportSingleNote(ext){const title=(document.getElementById('nbTitleInput').value||'note').trim();const plain=stripHtml(document.getElementById('nbRichEditor').innerHTML||'');const content=ext==='md'?`# ${title}
+
+${plain}`:`${title}
+
+${plain}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=`${title}.${ext}`;a.click();}
 function printSingleNote(){const title=(document.getElementById('nbTitleInput').value||'یادداشت').trim();const bodyHtml=document.getElementById('nbRichEditor').innerHTML||'';const w=window.open('','_blank');if(!w)return;w.document.write(`<html dir="rtl"><body><h2>${esc(title)}</h2><div>${bodyHtml}</div><script>window.print();<\/script></body></html>`);w.document.close();}
 function downloadNotesBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({notes:appState.notes,folders:appState.folders},null,2)],{type:'application/json'}));a.download=`notes-${currentUser}-${getJalaliTodayStr(nowDate()).replace(/\//g,'-')}.json`;a.click();}
 
@@ -2459,21 +2477,21 @@ function openSelectedWeekDetails(){
 }
 function closeDayDetailsModal(){document.getElementById('dayDetailsModal').classList.remove('open')}
 
-// Move / Transfer Slot Modal
 function openMoveSlotModal(slotId){
   const s=appState.slots.find(x=>x.id===slotId);if(!s)return;
   document.getElementById('moveSlotId').value=s.id;
   document.getElementById('moveSlotTitle').textContent=`🔀 ${s.title}`;
   document.getElementById('moveTargetDate').value=s.date;
-  document.getElementById('moveTargetStart').value=s.start;
-  document.getElementById('moveTargetEnd').value=s.end;
+  document.getElementById('moveTargetStart').value=parse24hTime(s.start);
+  document.getElementById('moveTargetEnd').value=parse24hTime(s.end);
   document.getElementById('moveSlotModal').classList.add('open');
 }
 function closeMoveSlotModal(){document.getElementById('moveSlotModal').classList.remove('open')}
 function syncMoveEnd(){
   const id=document.getElementById('moveSlotId').value;
   const s=appState.slots.find(x=>x.id===id);if(!s)return;
-  const st=document.getElementById('moveTargetStart').value;if(!st)return;
+  const st=parse24hTime(document.getElementById('moveTargetStart').value);
+  document.getElementById('moveTargetStart').value=st;
   const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
   document.getElementById('moveTargetEnd').value=fromMin(toMin(st)+durMin);
 }
@@ -2481,8 +2499,8 @@ function saveMoveSlot(){
   const id=document.getElementById('moveSlotId').value;
   const s=appState.slots.find(x=>x.id===id);if(!s)return;
   const nd=document.getElementById('moveTargetDate').value.trim();
-  const ns=document.getElementById('moveTargetStart').value;
-  const ne=document.getElementById('moveTargetEnd').value;
+  const ns=parse24hTime(document.getElementById('moveTargetStart').value);
+  const ne=parse24hTime(document.getElementById('moveTargetEnd').value);
   if(!nd||!ns||!ne)return;
   s.date=nd;s.dayName=getWeekdayName(nd);
   s.start=ns;s.end=ne;
@@ -2494,7 +2512,6 @@ function saveMoveSlot(){
   showToast(`🔀 ${nd} (${ns} - ${ne})`);
 }
 
-// Pro 24-Hour Timeline with Live Drag Ghost Tooltip
 function render24hTimeline(dt,daySlots){
   const blocks=daySlots.map(s=>{
     const st=Math.max(0,Math.min(1440,toMin(s.start)));
@@ -2840,16 +2857,16 @@ function openEditModal(id){
   document.getElementById('editTitle').value=s.title;document.getElementById('editSubtitle').value=s.subtitle||'';
   document.getElementById('editSubject').value=s.subject;document.getElementById('editDate').value=s.date;
   document.getElementById('editDayName').value=getWeekdayName(s.date);
-  document.getElementById('editStart').value=s.start;
+  document.getElementById('editStart').value=parse24hTime(s.start);
   const normPlan=normalizeHM(s.plannedHours)||0;
   setSplitFromHM('editPlanH','editPlanM','editPlannedHours',normPlan);
-  document.getElementById('editEnd').value=s.end||fromMin(toMin(s.start)+hmToMin(normPlan));
+  document.getElementById('editEnd').value=parse24hTime(s.end||fromMin(toMin(s.start)+hmToMin(normPlan)));
   document.getElementById('editTrackTargets').checked=Boolean(s.trackTargets);
   setSplitFromHM('editTargH','editTargM','editTargetHours',s.targetHours||0);
   document.getElementById('editTargetTests').value=s.targetTests||'';
   toggleTargetFields();
   document.getElementById('editSlotReminderEnabled').checked=s.reminderEnabled!==false;
-  document.getElementById('editSlotAlarmTime').value=s.reminderTime||s.start||'08:00';
+  document.getElementById('editSlotAlarmTime').value=parse24hTime(s.reminderTime||s.start||'08:00');
   document.getElementById('editSlotAlarmMelody').value=s.reminderMelody||'bell';
   document.getElementById('editSlotAlarmVol').value=s.reminderVolume ?? 80;
   document.getElementById('editSlotAlarmRepeat').value=s.reminderRepeat ?? 3;
@@ -2868,15 +2885,20 @@ function saveEditModal(){
   s.title=title;s.subtitle=document.getElementById('editSubtitle').value.trim();
   s.subject=document.getElementById('editSubject').value;s.date=date;
   s.dayName=getWeekdayName(date);
-  s.start=document.getElementById('editStart').value||'08:00';
+  s.start=parse24hTime(document.getElementById('editStart').value||'08:00');
   let planVal=normalizeHM(document.getElementById('editPlannedHours').value)||0;
-  const endInput=document.getElementById('editEnd').value;
-  if(endInput&&document.activeElement===document.getElementById('editEnd')){
-    const diff=toMin(endInput)-toMin(s.start);
-    if(diff>=0)planVal=minToHM(diff);
+  const endInput=document.getElementById('editEnd').value.trim();
+  if(endInput){
+    const normEnd=parse24hTime(endInput);
+    const diff=toMin(normEnd)-toMin(s.start);
+    if(document.activeElement===document.getElementById('editEnd') && diff>=0){
+      planVal=minToHM(diff);
+    }
+    s.end=normEnd;
+  }else{
+    s.end=fromMin(toMin(s.start)+hmToMin(planVal));
   }
   s.plannedHours=planVal;
-  s.end=endInput||fromMin(toMin(s.start)+hmToMin(planVal));
 
   const trackT=Boolean(document.getElementById('editTrackTargets')?.checked);
   const tH=normalizeHM(document.getElementById('editTargetHours')?.value)||0;
@@ -2886,7 +2908,7 @@ function saveEditModal(){
   s.targetTests=s.trackTargets?tT:0;
 
   s.reminderEnabled=!isRestSlot(s) && Boolean(document.getElementById('editSlotReminderEnabled')?.checked);
-  s.reminderTime=document.getElementById('editSlotAlarmTime')?.value||s.start;
+  s.reminderTime=parse24hTime(document.getElementById('editSlotAlarmTime')?.value||s.start);
   s.reminderMelody=document.getElementById('editSlotAlarmMelody')?.value||'bell';
   s.reminderVolume=Math.max(0,Math.min(100,Number(document.getElementById('editSlotAlarmVol')?.value ?? 80)));
   s.reminderRepeat=Math.max(1,Math.min(20,Number(document.getElementById('editSlotAlarmRepeat')?.value ?? 3)));
@@ -2936,15 +2958,6 @@ function saveSettings(){
   saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ OK');
 }
 function clearAllSlots(){if(!confirm('Clear all tasks?'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
-
-function openGuideModal(){
-  document.getElementById('guideContent').innerHTML=`
-    <div class="guide-item"><b>۱. تایمر، درصد پیشرفت و هشدار ۵ دقیقه قبل</b>در هر پارت با زدن «▶ تایمر»، نوار بالای صفحه فعال می‌شود و درصد پیشرفت واقعی (حتی بالای ۱۰۰٪) را لحظه‌به‌لحظه نشان می‌دهد. ۵ دقیقه قبل از شروع هر پارت هم هشدار یادآوری نمایش داده می‌شود.</div>
-    <div class="guide-item"><b>۲. ساعت ۲۴ ساعته، جداسازی ساعت/دقیقه و تایم‌لاین زنده</b>تمام ساعت‌ها به فرمت ۲۴ ساعته هستند و مدت‌ها در دو کادر جداگانه «ساعت» و «دقیقه» تنظیم می‌شوند. هنگام کشیدن پارت روی تایم‌لاین ۲۴ ساعته، کادر شناور ساعت و دقیقه مقصد را دقیق نشان می‌دهد.</div>
-    <div class="guide-item"><b>۳. استخراج کارنامه آزمون و دفترچه یادداشت</b>در تب «آزمون» با زدن «استخراج از عکس کارنامه»، متن فارسی/انگلیسی و اعداد و جداول کارنامه خوانده و در فیلدها وارد می‌شوند. در «دفترچه یادداشت» هم ویرایشگر غنی، تمام‌صفحه، انواع کاغذ، پوشه‌ها و پشتیبان‌گیری ابری و JSON در دسترس است.</div>`;
-  document.getElementById('guideModal').classList.add('open');
-}
-function closeGuideModal(){document.getElementById('guideModal').classList.remove('open')}
 
 function calcPeriodMetrics(slots){
   const study=slots.filter(s=>!isRestSlot(s));
@@ -3104,26 +3117,23 @@ function renderExamSubjectsEditor(){
     </div>`).join('');
 }
 
-function normalizeFaDigits(str){
-  const fa='۰۱۲۳۴۵۶۷۸۹',ar='٠١٢٣٤٥٦٧٨٩';
-  return String(str||'').replace(/[۰-۹]/g,d=>String(fa.indexOf(d))).replace(/[٠-٩]/g,d=>String(ar.indexOf(d)));
-}
-
 function parseScoreSheetText(rawText,fileName){
-  const clean=normalizeFaDigits(rawText||'').replace(/\r/g,'\n');
-  const lines=clean.split('\n').map(l=>l.trim()).filter(Boolean);
+  const clean=normalizeFaDigits(rawText||'').replace(/
+/g,'
+');
+  const lines=clean.split('
+').map(l=>l.trim()).filter(Boolean);
 
-  // Detect institute / title
   let inst='';
   if(/ماز|maz/i.test(clean))inst='ماز';
   else if(/قلم‌?چی|kanoon/i.test(clean))inst='قلم‌چی';
   else if(/گزینه\s*۲|gozine2/i.test(clean))inst='گزینه ۲';
   else if(/سنجش/i.test(clean))inst='سنجش';
 
-  const titleMatch=clean.match(/(?:آزمون|exam|کارنامه)[^\n]{0,35}/i);
+  const titleMatch=clean.match(/(?:آزمون|exam|کارنامه)[^
+]{0,35}/i);
   const title=(titleMatch?titleMatch[0].trim():'') || (fileName||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
 
-  // Detect Taraz (4 to 5 digit score) & overall average percentage
   let taraz=0;
   const tarazMatch=clean.match(/(?:تراز|score|rank|total)[^\d\-]{0,20}(\d{3,5})/i);
   if(tarazMatch)taraz=Number(tarazMatch[1]);
@@ -3137,7 +3147,6 @@ function parseScoreSheetText(rawText,fileName){
   const avgMatch=clean.match(/(?:میانگین|کل|average|avg|percent)[^\d\-]{0,20}(-?\d{1,3}(?:\.\d+)?)\s*%?/i);
   if(avgMatch)avgPct=Number(avgMatch[1]);
 
-  // Match lines with subject names & numbers (Persian, Arabic, English + table rows)
   const subjectCatalog=[
     {key:'زیست',re:/زیست|biology/i},
     {key:'شیمی',re:/شیمی|chemistry/i},
@@ -3327,7 +3336,11 @@ function addExamRecord(){
 function deleteExam(i){appState.exams.splice(i,1);saveState();renderNotebook()}
 
 function renderGeminiTab(){const dates=[...new Set(appState.slots.map(s=>s.date))].sort(),o=dates.map(d=>`<option value="${d}">${d}</option>`).join('');document.getElementById('repFrom').innerHTML=o;document.getElementById('repTo').innerHTML=o;if(dates.length){document.getElementById('repFrom').value=dates[0];document.getElementById('repTo').value=dates[dates.length-1]}generateGeminiReport()}
-function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})\n⏱️ ${fmtHM(sumHM(list,b=>getEffectiveSlotHours(b)))}h | 📝 ${list.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0)}\n\n`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(getEffectiveSlotHours(s))}h | Q:${s.status==='missed'?0:(s.testCount||0)} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'\n'}document.getElementById('geminiReportText').value=txt}
+function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})
+⏱️ ${fmtHM(sumHM(list,b=>getEffectiveSlotHours(b)))}h | 📝 ${list.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0)}
+
+`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(getEffectiveSlotHours(s))}h | Q:${s.status==='missed'?0:(s.testCount||0)} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'
+'}document.getElementById('geminiReportText').value=txt}
 function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 OK'))}
 
 function insertSampleJson(){
