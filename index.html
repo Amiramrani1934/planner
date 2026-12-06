@@ -1210,7 +1210,7 @@ const I18N={
     addSlot:'➕ Add New Task',addShort:'➕ New Task',settingsMenu:'🎨 Customize & Categories',
     backupMenu:'☁️ Cloud & Backup',checkUpd:'🔄 Check Updates',logoutMenu:'🚪 Logout',
     pause:'⏸ Pause',resume:'▶ Resume',stopSave:'⏹ Stop & Save',cancel:'Cancel',save:'💾 Save',
-    todayStatus:'⚡ Today's Activity',tabPlanner:'📅 Planner',tabNotebook:'📓 Notes',tabDash:'📊 Dashboard',tabNote:'🏆 Exams',
+    todayStatus:'⚡ Today\'s Activity',tabPlanner:'📅 Planner',tabNotebook:'📓 Notes',tabDash:'📊 Dashboard',tabNote:'🏆 Exams',
     tabGemini:'🤖 AI Report',nextQuote:'🔄 Next',delWeek:'🗑️ Delete Week',weekDetailsBtn:'📊 Week Details',autoShift:'Auto-shift',
     autoEndNowLbl:'Auto-end & exit NOW',syncSlotsLbl:'Sync slot times on add/delete',
     dragHint:'✋ Drag & Drop (1-min precision)',
@@ -2296,11 +2296,7 @@ function toggleArchiveNote(id){const n=appState.notes.find(x=>x.id===id);if(n){n
 function moveNoteToTrash(id){const n=appState.notes.find(x=>x.id===id);if(n){n.deleted=true;n.updatedAt=Date.now();saveState();renderNotebookModule();showToast('🗑️ به سطل زباله منتقل شد')}}
 function restoreNoteFromTrash(id){const n=appState.notes.find(x=>x.id===id);if(n){n.deleted=false;n.updatedAt=Date.now();saveState();renderNotebookModule();showToast('♻️ بازیابی شد')}}
 function deleteNotePermanently(id){if(!confirm('حذف دائمی انجام شود؟'))return;appState.notes=appState.notes.filter(x=>x.id!==id);saveState();renderNotebookModule()}
-function exportSingleNote(ext){const title=(document.getElementById('nbTitleInput').value||'note').trim();const plain=stripHtml(document.getElementById('nbRichEditor').innerHTML||'');const content=ext==='md'?`# ${title}
-
-${plain}`:`${title}
-
-${plain}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=`${title}.${ext}`;a.click();}
+function exportSingleNote(ext){const title=(document.getElementById('nbTitleInput').value||'note').trim();const plain=stripHtml(document.getElementById('nbRichEditor').innerHTML||'');const content=ext==='md'?`# ${title}\n\n${plain}`:`${title}\n\n${plain}`;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));a.download=`${title}.${ext}`;a.click();}
 function printSingleNote(){const title=(document.getElementById('nbTitleInput').value||'یادداشت').trim();const bodyHtml=document.getElementById('nbRichEditor').innerHTML||'';const w=window.open('','_blank');if(!w)return;w.document.write(`<html dir="rtl"><body><h2>${esc(title)}</h2><div>${bodyHtml}</div><script>window.print();<\/script></body></html>`);w.document.close();}
 function downloadNotesBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({notes:appState.notes,folders:appState.folders},null,2)],{type:'application/json'}));a.download=`notes-${currentUser}-${getJalaliTodayStr(nowDate()).replace(/\//g,'-')}.json`;a.click();}
 
@@ -3118,11 +3114,8 @@ function renderExamSubjectsEditor(){
 }
 
 function parseScoreSheetText(rawText,fileName){
-  const clean=normalizeFaDigits(rawText||'').replace(/
-/g,'
-');
-  const lines=clean.split('
-').map(l=>l.trim()).filter(Boolean);
+  const clean=normalizeFaDigits(rawText||'').replace(/\r/g,'\n');
+  const lines=clean.split('\n').map(l=>l.trim()).filter(Boolean);
 
   let inst='';
   if(/ماز|maz/i.test(clean))inst='ماز';
@@ -3130,8 +3123,7 @@ function parseScoreSheetText(rawText,fileName){
   else if(/گزینه\s*۲|gozine2/i.test(clean))inst='گزینه ۲';
   else if(/سنجش/i.test(clean))inst='سنجش';
 
-  const titleMatch=clean.match(/(?:آزمون|exam|کارنامه)[^
-]{0,35}/i);
+  const titleMatch=clean.match(/(?:آزمون|exam|کارنامه)[^\n]{0,35}/i);
   const title=(titleMatch?titleMatch[0].trim():'') || (fileName||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
 
   let taraz=0;
@@ -3336,11 +3328,7 @@ function addExamRecord(){
 function deleteExam(i){appState.exams.splice(i,1);saveState();renderNotebook()}
 
 function renderGeminiTab(){const dates=[...new Set(appState.slots.map(s=>s.date))].sort(),o=dates.map(d=>`<option value="${d}">${d}</option>`).join('');document.getElementById('repFrom').innerHTML=o;document.getElementById('repTo').innerHTML=o;if(dates.length){document.getElementById('repFrom').value=dates[0];document.getElementById('repTo').value=dates[dates.length-1]}generateGeminiReport()}
-function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})
-⏱️ ${fmtHM(sumHM(list,b=>getEffectiveSlotHours(b)))}h | 📝 ${list.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0)}
-
-`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(getEffectiveSlotHours(s))}h | Q:${s.status==='missed'?0:(s.testCount||0)} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'
-'}document.getElementById('geminiReportText').value=txt}
+function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})\n⏱️ ${fmtHM(sumHM(list,b=>getEffectiveSlotHours(b)))}h | 📝 ${list.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0)}\n\n`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(getEffectiveSlotHours(s))}h | Q:${s.status==='missed'?0:(s.testCount||0)} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'\n'}document.getElementById('geminiReportText').value=txt}
 function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 OK'))}
 
 function insertSampleJson(){
