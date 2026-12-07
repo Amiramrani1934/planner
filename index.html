@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.0">
+<meta name="app-version" content="3.1">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -386,6 +386,30 @@ th{background:var(--surface-2);font-weight:800}
 .char-choice-card{border:2px solid var(--border);background:var(--surface-2);border-radius:14px;padding:10px;text-align:center;cursor:pointer;font-weight:800;font-size:12.5px;transition:all .18s ease}
 .char-choice-card.active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,var(--surface-solid));box-shadow:var(--shadow-sm)}
 .customizer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+
+/* V3.1 Ultimate Assistant UX: Quick Chips, Inline Actions, Typing Indicator, Focus Mode & Confetti */
+.ai-quick-chips{display:flex;gap:5px;padding:6px 10px;overflow-x:auto;background:var(--surface-solid);border-top:1px solid var(--border);scrollbar-width:none}
+.ai-quick-chips::-webkit-scrollbar{display:none}
+.ai-qchip{flex-shrink:0;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--primary) 11%,var(--surface-2));color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 28%,var(--border));transition:all .15s ease;white-space:nowrap}
+.ai-qchip:hover{background:var(--primary);color:#fff;border-color:transparent;transform:translateY(-1px)}
+.ai-qchip-undo{background:color-mix(in srgb,#f59e0b 16%,var(--surface-2));color:#b45309;border-color:rgba(245,158,11,.45)}
+body.dark .ai-qchip-undo{color:#fbbf24}
+.ai-inline-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;padding-top:6px;border-top:1px dashed var(--border)}
+.ai-inline-btn{padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800;background:color-mix(in srgb,var(--primary) 14%,var(--surface-2));color:var(--primary);border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.ai-inline-btn:hover{background:var(--primary);color:#fff}
+.ai-typing-bubble{display:none;align-self:flex-start;background:var(--surface-solid);border:1px solid var(--border);padding:8px 13px;border-radius:14px;border-bottom-right-radius:4px;gap:4px;align-items:center}
+.ai-typing-bubble.show{display:inline-flex}
+.ai-typing-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:aiDotBounce 1.1s infinite ease-in-out}
+.ai-typing-dot:nth-child(2){animation-delay:.18s}
+.ai-typing-dot:nth-child(3){animation-delay:.36s}
+@keyframes aiDotBounce{0%,80%,100%{transform:scale(.65);opacity:.45}40%{transform:scale(1.15);opacity:1}}
+.ai-kbd-hint{font-size:10px;opacity:.75;background:var(--surface-2);border:1px solid var(--border);padding:1px 5px;border-radius:5px;direction:ltr;font-family:monospace}
+body.zen-focus-mode .tabs,body.zen-focus-mode .quote-banner,body.zen-focus-mode .today-card{opacity:.28;filter:grayscale(.4);transition:opacity .25s ease}
+body.zen-focus-mode .tabs:hover,body.zen-focus-mode .today-card:hover{opacity:1;filter:none}
+.ai-confetti-layer{position:fixed;bottom:90px;left:50px;width:1px;height:1px;pointer-events:none;z-index:260}
+.ai-confetti-bit{position:absolute;width:7px;height:7px;border-radius:2px;animation:aiConfettiPop .95s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes aiConfettiPop{0%{transform:translate(0,0) rotate(0deg) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(320deg) scale(.4);opacity:0}}
+
 </style>
 </head>
 <body>
@@ -474,7 +498,7 @@ th{background:var(--surface-2);font-weight:800}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.0</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.1</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -803,6 +827,7 @@ th{background:var(--surface-2);font-weight:800}
         </select>
         <button class="ai-icon-btn" id="btnAiTtsToggle" onclick="TextToSpeechModule.toggleMute()" title="قطع/وصل صدا">🔊</button>
         <button class="ai-icon-btn" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])" title="تنظیمات کاراکتر و هوش مصنوعی">⚙️</button>
+        <button class="ai-icon-btn" id="btnZenFocusToggle" onclick="toggleZenFocusMode()" title="حالت تمرکز (Zen Mode)">🎯</button>
         <button class="ai-icon-btn" onclick="ConversationManager.clearHistory()" title="پاک کردن تاریخچه چت">🧹</button>
         <button class="ai-icon-btn" onclick="toggleMascotSize()" title="کوچک/بزرگ کردن کاراکتر">◱</button>
         <button class="ai-icon-btn" onclick="toggleAssistantPanel(false)" title="بستن">✕</button>
@@ -814,7 +839,11 @@ th{background:var(--surface-2);font-weight:800}
       <button type="button" class="btn-sm btn-outline" style="padding:2px 8px;font-size:10.5px" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])">🔑 اتصال هوش مصنوعی (درسی و آزاد)</button>
     </div>
 
-    <div class="ai-chat-msgs" id="aiChatMsgs"></div>
+    <div class="ai-chat-msgs" id="aiChatMsgs">
+      <div class="ai-typing-bubble" id="aiTypingBubble"><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span></div>
+    </div>
+    <!-- Context-Aware Quick Action Chips -->
+    <div class="ai-quick-chips" id="aiQuickChips"></div>
 
     <!-- Editable Voice Transcript Review Before Execution -->
     <div class="ai-voice-review-box" id="aiVoiceReviewBox">
@@ -839,7 +868,7 @@ th{background:var(--surface-2);font-weight:800}
 
     <div class="ai-chat-controls">
       <div class="ai-voice-status">
-        <span id="aiMicStatusLbl">آماده دریافت فرمان یا سؤال درسی</span>
+        <span id="aiMicStatusLbl">آماده دریافت فرمان <span class="ai-kbd-hint">Alt+P</span></span>
         <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
           <input type="checkbox" id="wakeWordToggle" onchange="SpeechRecognitionModule.toggleWakeWord()">
           <span>بیدارباش «پلنر»</span>
@@ -854,6 +883,7 @@ th{background:var(--surface-2);font-weight:800}
     </div>
   </div>
 
+  <div class="ai-confetti-layer" id="aiConfettiLayer"></div>
   <div class="ai-walk-stage" id="aiMascotDock">
     <div class="ai-walker-actor" id="aiWalkerActor" onclick="toggleAssistantPanel()" title="دستیار هوشمند پلنر">
       <div class="ai-walker-bubble" id="mascotBubble">سلام! من دستیار هوشمند پلنرم 👋</div>
@@ -1302,7 +1332,7 @@ th{background:var(--surface-2);font-weight:800}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.0';
+const APP_VERSION='3.1';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -2345,13 +2375,13 @@ function undoLastShift(){if(!lastShiftSnapshot)return;for(const x of lastShiftSn
 function resetDayTimes(dt){for(const s of appState.slots.filter(x=>x.date===dt)){if(s.originalStart){s.start=s.originalStart;s.end=s.originalEnd;s.originalStart=null;s.originalEnd=null;s.shiftMinutes=0}}saveState();renderPlanner()}
 
 function getElapsedSec(){if(!activeTimer)return 0;let s=activeTimer.accumulatedSec||0;if(!activeTimer.paused&&activeTimer.lastStartTs)s+=Math.floor((Date.now()-activeTimer.lastStartTs)/1000);return s}
-function startTimer(id){if(activeTimer&&activeTimer.slotId!==id&&!confirm('Replace active timer?'))return;const slot=appState.slots.find(s=>s.id===id);if(!slot)return;activeTimer={slotId:id,title:slot.title,startClock:nowHHMM(),lastStartTs:Date.now(),accumulatedSec:0,paused:false,pauses:[],currentPauseStart:null,alerted:false};document.body.classList.add('timer-running-pad');saveActiveTimer();updateTimerUI();renderPlanner();tickAtomicClock()}
-function pauseTimer(){if(!activeTimer||activeTimer.paused)return;activeTimer.accumulatedSec=getElapsedSec();activeTimer.paused=true;activeTimer.lastStartTs=null;activeTimer.currentPauseStart={ts:Date.now(),clock:nowHHMM()};saveActiveTimer();updateTimerUI();renderPlanner();tickAtomicClock()}
-function resumeTimer(){if(!activeTimer||!activeTimer.paused)return;if(activeTimer.currentPauseStart){activeTimer.pauses.push({pausedAt:activeTimer.currentPauseStart.clock,resumedAt:nowHHMM(),durationSec:Math.floor((Date.now()-activeTimer.currentPauseStart.ts)/1000)});activeTimer.currentPauseStart=null}activeTimer.paused=false;activeTimer.lastStartTs=Date.now();saveActiveTimer();updateTimerUI();renderPlanner();tickAtomicClock()}
-function cancelTimer(){if(!confirm('Cancel timer?'))return;activeTimer=null;document.body.classList.remove('timer-running-pad');saveActiveTimer();updateTimerUI();renderPlanner();tickAtomicClock()}
+function startTimer(id){if(activeTimer&&activeTimer.slotId!==id&&!confirm('Replace active timer?'))return;const slot=appState.slots.find(s=>s.id===id);if(!slot)return;activeTimer={slotId:id,title:slot.title,startClock:nowHHMM(),lastStartTs:Date.now(),accumulatedSec:0,paused:false,pauses:[],currentPauseStart:null,alerted:false};document.body.classList.add('timer-running-pad');saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
+function pauseTimer(){if(!activeTimer||activeTimer.paused)return;activeTimer.accumulatedSec=getElapsedSec();activeTimer.paused=true;activeTimer.lastStartTs=null;activeTimer.currentPauseStart={ts:Date.now(),clock:nowHHMM()};saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
+function resumeTimer(){if(!activeTimer||!activeTimer.paused)return;if(activeTimer.currentPauseStart){activeTimer.pauses.push({pausedAt:activeTimer.currentPauseStart.clock,resumedAt:nowHHMM(),durationSec:Math.floor((Date.now()-activeTimer.currentPauseStart.ts)/1000)});activeTimer.currentPauseStart=null}activeTimer.paused=false;activeTimer.lastStartTs=Date.now();saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
+function cancelTimer(){if(!confirm('Cancel timer?'))return;activeTimer=null;document.body.classList.remove('timer-running-pad');saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
 function stopAndSaveTimer(){
   if(!activeTimer)return;const sec=getElapsedSec(),slot=appState.slots.find(s=>s.id===activeTimer.slotId),sc=activeTimer.startClock,ec=nowHHMM(),ps=activeTimer.pauses||[];
-  activeTimer=null;document.body.classList.remove('timer-running-pad');saveActiveTimer();updateTimerUI();
+  activeTimer=null;document.body.classList.remove('timer-running-pad');saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();
   if(slot){const addedMins=Math.round(sec/60);if(slot.status!=='missed')slot.actualHours=applyMinuteDelta(slot.actualHours,addedMins);slot.timerSeconds=(slot.timerSeconds||0)+sec;slot.actualStart=slot.actualStart||sc;slot.actualEnd=ec;slot.timerPauses=[...(slot.timerPauses||[]),...ps];if(slot.status==='pending')slot.status='done';saveState();applyAutoShift(slot,hmToMin(getEffectiveSlotHours(slot))-hmToMin(slot.plannedHours));renderPlanner();tickAtomicClock();openLogModal(slot.id);}
 }
 function syncTimerProgressDisplay(slot,sec){
@@ -2978,7 +3008,19 @@ const Character3DEngine={
 
     root.add(headPivot);
     root.position.y=-1.04;
-    return {root,headPivot,leftEyeGroup:eL.g,rightEyeGroup:eR.g,pupilL:eL.pupil,pupilR:eR.pupil,browL,browR,mouth,leftArmPivot,rightArmPivot,leftLegPivot,rightLegPivot,tasselPivot};
+    // 3D Mini Study Book Prop (appears smoothly in 'studying' mode)
+    const studyBook=new THREE.Group();
+    const coverMat=new THREE.MeshStandardMaterial({color:0x0ea5e9,roughness:0.35});
+    const pageMat=new THREE.MeshStandardMaterial({color:0xfefce8,roughness:0.7});
+    const bookCover=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.06,0.34),coverMat);
+    const bookPages=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.05,0.30),pageMat);
+    bookPages.position.y=0.03;
+    studyBook.add(bookCover,bookPages);
+    studyBook.position.set(0,0.86,0.52);
+    studyBook.rotation.x=0.35;
+    studyBook.visible=false;
+    root.add(studyBook);
+    return {root,headPivot,leftEyeGroup:eL.g,rightEyeGroup:eR.g,pupilL:eL.pupil,pupilR:eR.pupil,browL,browR,mouth,leftArmPivot,rightArmPivot,leftLegPivot,rightLegPivot,tasselPivot,studyBook};
   },
   render2DFallback(wrap,cfg){
     const col=cfg.outfitColor||'#1e3a8a';
@@ -3108,7 +3150,9 @@ const AnimationController={
     error:'خطا ⚠️',sleeping:'استراحت 💤',offline:'آفلاین 📴'
   },
   setState(newState,bubbleText=''){
+    const prev=this.state;
     this.state=newState||'idle';
+    if(this.state==='celebrating' && prev!=='celebrating')spawnAssistantConfetti();
     const pill=document.getElementById('aiStatePill');
     if(pill)pill.textContent=this.stateLabels[this.state]||'دستیار هوشمند';
     const bubble=document.getElementById('mascotBubble');
@@ -3139,7 +3183,8 @@ const AnimationController={
     else if(this.state==='listening'){hZ=0.14+(this.audioLevel*0.16);}
     else if(this.state==='thinking'||this.state==='confused'){hZ=-0.15;rArmX=-1.05;}
     else if(this.state==='error'||this.state==='sadMild'){rootY=Math.sin(t*14)*0.09;}
-    else if(this.state==='studying'){hZ=0.06;rArmX=-0.55;}
+    else if(this.state==='studying'){hZ=0.04;rArmX=-0.95;if(rig.leftArmPivot)rig.leftArmPivot.rotation.x+=(-0.95-rig.leftArmPivot.rotation.x)*0.15;}
+    if(rig.studyBook)rig.studyBook.visible=(this.state==='studying');
 
     rig.root.position.y+=(ty-rig.root.position.y)*0.15;
     rig.root.rotation.y+=(rootY-rig.root.rotation.y)*0.12;
@@ -3428,6 +3473,14 @@ const IntentRecognition={
     const scores={};
     const add=(intent,pts)=>{scores[intent]=(scores[intent]||0)+pts;};
 
+    // Undo last assistant change
+    if(/برگردون|بازگردانی|undo|آن‌?دو|به\s*حالت\s*قبل/.test(norm))add('UNDO_LAST_ACTION',12);
+    // Smart Daily Briefing
+    if(/خلاصه\s*هوشمند|گزارش\s*صبحگاهی|وضعیت\s*کلی\s*امروز|بریفینگ/.test(norm))add('SMART_BRIEFING',12);
+    // Zen Focus Mode
+    if(/حالت\s*تمرکز|مود\s*تمرکز|زن\s*مود|zen/.test(norm))add('TOGGLE_ZEN_FOCUS',12);
+    // Pomodoro 25/5
+    if(/پومودورو/.test(norm))add('START_POMODORO',12);
     // Correction / Learning
     if(/منظورم\s*این\s*نبود|اشتباه\s*متوجه|وقتی\s*می‌?گم.*یعنی|منظورم.*بود/.test(norm))add('USER_CORRECTION',10);
     // Destructive Delete
@@ -3501,15 +3554,31 @@ const ConversationContextManager={
   lastDisplayedSlots:[],
   lastDate:null,
   lastActionSummary:'',
-  addMessage(sender,text){
+  addMessage(sender,text,actions=[]){
     this.history.push({role:sender==='user'?'user':'assistant',content:text});
     if(this.history.length>20)this.history=this.history.slice(-20);
     const box=document.getElementById('aiChatMsgs');if(!box)return;
-    const div=document.createElement('div');div.className='ai-msg '+sender;div.textContent=text;
-    box.appendChild(div);box.scrollTop=box.scrollHeight;
+    const div=document.createElement('div');div.className='ai-msg '+sender;
+    const txtNode=document.createElement('div');txtNode.textContent=text;
+    div.appendChild(txtNode);
+    if(Array.isArray(actions)&&actions.length){
+      const actWrap=document.createElement('div');actWrap.className='ai-inline-actions';
+      actions.forEach(a=>{
+        const b=document.createElement('button');b.type='button';b.className='ai-inline-btn';b.textContent=a.label;
+        b.onclick=()=>{if(typeof a.onClick==='function')a.onClick();else if(a.command)CommandPlanner.processUserTurn(a.command,false);};
+        actWrap.appendChild(b);
+      });
+      div.appendChild(actWrap);
+    }
+    const typingEl=document.getElementById('aiTypingBubble');
+    if(typingEl && typingEl.parentNode===box)box.insertBefore(div,typingEl);
+    else box.appendChild(div);
+    box.scrollTop=box.scrollHeight;
+    renderQuickActionChips();
   },
   clearHistory(){
-    const box=document.getElementById('aiChatMsgs');if(box)box.innerHTML='';
+    const box=document.getElementById('aiChatMsgs');
+    if(box)box.innerHTML='<div class="ai-typing-bubble" id="aiTypingBubble"><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span></div>';
     this.history=[];this.wizard=null;this.lastDisplayedSlots=[];
     this.addMessage('bot','تاریخچه مکالمه پاک شد. چطور می‌توانم کمکت کنم؟');
   },
@@ -3559,9 +3628,10 @@ const ConfirmationManager={
 
 // 16. ResponseGenerator
 const ResponseGenerator={
-  reply(text,animState='happy',bubble=''){
+  reply(text,animState='happy',bubble='',actions=[]){
+    setAiTyping(false);
     AnimationController.setState(animState,bubble||text.slice(0,36));
-    ConversationContextManager.addMessage('bot',text);
+    ConversationContextManager.addMessage('bot',text,actions);
     TextToSpeechModule.speak(text);
   }
 };
@@ -3610,6 +3680,131 @@ const OfflineAssistant={
 };
 
 // 14. PlannerActionController (Real verified execution layer — NEVER reports success without verification!)
+
+// V3.1 Pro Assistant Helpers: Undo Snapshot, Quick Chips, Daily Briefing, Pomodoro 25/5, Zen Focus Mode, Confetti & Shortcuts
+const AssistantUndoManager={
+  snapshots:[],
+  capture(label='آخرین تغییر'){
+    if(!appState)return;
+    this.snapshots.push({label,slots:JSON.parse(JSON.stringify(appState.slots||[]))});
+    if(this.snapshots.length>8)this.snapshots.shift();
+    renderQuickActionChips();
+  },
+  canUndo(){return this.snapshots.length>0;},
+  undo(){
+    if(!this.snapshots.length)return {ok:false,text:'تغییری برای بازگردانی وجود ندارد.'};
+    const snap=this.snapshots.pop();
+    appState.slots=snap.slots;
+    saveState();renderPlanner();tickAtomicClock();renderQuickActionChips();
+    return {ok:true,text:`↺ تغییر «${snap.label}» با موفقیت به حالت قبل برگردانده شد.`};
+  }
+};
+
+function setAiTyping(show){
+  const el=document.getElementById('aiTypingBubble');
+  const box=document.getElementById('aiChatMsgs');
+  if(el)el.classList.toggle('show',Boolean(show));
+  if(show && box)box.scrollTop=box.scrollHeight;
+}
+
+function spawnAssistantConfetti(){
+  const layer=document.getElementById('aiConfettiLayer');if(!layer)return;
+  const colors=['#4f46e5','#10b981','#f59e0b','#ec4899','#38bdf8','#facc15'];
+  for(let i=0;i<16;i++){
+    const bit=document.createElement('span');
+    bit.className='ai-confetti-bit';
+    bit.style.background=colors[i%colors.length];
+    const tx=Math.round((Math.random()-0.25)*130)+'px';
+    const ty=Math.round(-40-Math.random()*95)+'px';
+    bit.style.setProperty('--tx',tx);
+    bit.style.setProperty('--ty',ty);
+    layer.appendChild(bit);
+    setTimeout(()=>bit.remove(),1000);
+  }
+}
+
+function toggleZenFocusMode(force){
+  const active=typeof force==='boolean'?force:!document.body.classList.contains('zen-focus-mode');
+  document.body.classList.toggle('zen-focus-mode',active);
+  const btn=document.getElementById('btnZenFocusToggle');
+  if(btn)btn.style.background=active?'rgba(16,185,129,.55)':'rgba(255,255,255,.18)';
+  if(active)AnimationController.setState('studying','حالت تمرکز فعال شد 🎯');
+  else AnimationController.setState('idle','حالت عادی');
+  showToast(active?'🎯 حالت تمرکز (Zen Mode) فعال شد':'حالت تمرکز غیرفعال شد');
+  renderQuickActionChips();
+}
+
+function buildSmartDailyBriefing(){
+  const todayJ=getJalaliTodayStr(nowDate());
+  const todaySlots=appState.slots.filter(s=>s.date===todayJ&&!isRestSlot(s)).sort((a,b)=>toMin(a.start)-toMin(b.start));
+  const pending=todaySlots.filter(s=>s.status==='pending');
+  const doneH=sumHM(todaySlots,b=>getEffectiveSlotHours(b));
+  const goalH=normalizeHM(appState.profile.dailyGoal)||8;
+  const remMins=Math.max(0,hmToMin(goalH)-hmToMin(doneH));
+  const least=PlannerActionController.getLeastStudiedSubject();
+  let txt=`☀️ خلاصه هوشمند امروز (${getWeekdayName(todayJ)} ${todayJ}):\n`;
+  txt+=`• پارت‌های باقی‌مانده: ${pending.length} از ${todaySlots.length}\n`;
+  txt+=`• مطالعه ثبت‌شده: ${fmtHM(doneH)} از ${fmtHM(goalH)} ساعت (${remMins>0?fmtHM(minToHM(remMins))+' ساعت تا هدف':'هدف امروز تکمیل شد 🎉'})\n`;
+  if(pending.length)txt+=`• پارت بعدی: «${pending[0].title}» (${pending[0].start} تا ${pending[0].end})\n`;
+  txt+=`• ${least.text.replace('📉 ','')}`;
+  const actions=[];
+  if(pending.length)actions.push({label:`▶ شروع «${pending[0].title.slice(0,16)}»`,onClick:()=>{startTimer(pending[0].id);AnimationController.setState('studying','تمرکز و مطالعه 📚');showToast('▶️ تایمر شروع شد');renderQuickActionChips();}});
+  actions.push({label:'⚡ پومودورو ۲۵ دقیقه',command:'شروع پومودورو'});
+  actions.push({label:'🎯 حالت تمرکز',onClick:()=>toggleZenFocusMode()});
+  return {text:txt,actions};
+}
+
+function startPomodoroSession(){
+  const todayJ=getJalaliTodayStr(nowDate());
+  const cand=appState.slots.find(s=>s.date===todayJ&&!isRestSlot(s)&&s.status==='pending')||appState.slots.find(s=>!isRestSlot(s)&&s.status==='pending');
+  if(!cand){
+    ResponseGenerator.reply('هیچ پارت در انتظاری برای شروع پومودورو پیدا نشد. می‌خواهی الان یک پارت جدید اضافه کنم؟','confused','',[{label:'➕ افزودن پارت جدید',onClick:()=>openAddSlotModal()}]);
+    return;
+  }
+  appState.profile.breakMin=25;
+  saveState();
+  startTimer(cand.id);
+  toggleZenFocusMode(true);
+  ResponseGenerator.reply(`🍅 چرخه پومودورو (۲۵ دقیقه تمرکز + ۵ دقیقه استراحت) برای «${cand.title}» شروع شد!`,'studying','پومودورو ۲۵ دقیقه‌ای 🍅',[
+    {label:'⏸ توقف تایمر',command:'توقف تایمر'},
+    {label:'⏹ پایان و ثبت',command:'پایان تایمر'}
+  ]);
+}
+
+function renderQuickActionChips(){
+  const bar=document.getElementById('aiQuickChips');if(!bar||!appState)return;
+  const chips=[];
+  if(AssistantUndoManager.canUndo()){
+    chips.push({label:'↺ برگرداندن آخرین تغییر',cls:'ai-qchip ai-qchip-undo',onClick:()=>{const r=AssistantUndoManager.undo();ResponseGenerator.reply(r.text,r.ok?'happy':'idle');}});
+  }
+  if(activeTimer){
+    if(activeTimer.paused)chips.push({label:'▶ ادامه تایمر',cmd:'ادامه تایمر'});
+    else chips.push({label:'⏸ توقف تایمر',cmd:'توقف تایمر'});
+    chips.push({label:'⏹ پایان و ثبت',cmd:'پایان تایمر'});
+  }else{
+    chips.push({label:'☀️ خلاصه امروز',cmd:'خلاصه هوشمند امروز'});
+    chips.push({label:'📅 برنامه امروز',cmd:'برنامه امروز رو نشون بده'});
+    chips.push({label:'🍅 پومودورو ۲۵د',cmd:'شروع پومودورو'});
+    chips.push({label:'🕒 زمان آزاد',cmd:'زمان خالی امروز کی هست؟'});
+    chips.push({label:'📊 گزارش هفته',cmd:'این هفته چند ساعت درس خوندم؟'});
+  }
+  chips.push({label:document.body.classList.contains('zen-focus-mode')?'👁️ خروج از تمرکز':'🎯 حالت تمرکز',onClick:()=>toggleZenFocusMode()});
+  bar.innerHTML='';
+  chips.forEach(c=>{
+    const b=document.createElement('button');b.type='button';b.className=c.cls||'ai-qchip';b.textContent=c.label;
+    b.onclick=()=>{if(c.onClick)c.onClick();else if(c.cmd)CommandPlanner.processUserTurn(c.cmd,false);};
+    bar.appendChild(b);
+  });
+}
+
+// Global Keyboard Shortcut: Alt+P toggles assistant cleanly
+window.addEventListener('keydown',e=>{
+  if(e.altKey && (e.key.toLowerCase()==='p' || e.code==='KeyP')){
+    e.preventDefault();
+    if(currentUser)toggleAssistantPanel();
+  }
+});
+
 const PlannerActionController={
   findFreeWindow(dateStr,durationMins,prefStartMin=480,prefEndMin=1320){
     const daySlots=appState.slots.filter(s=>s.date===dateStr).sort((a,b)=>toMin(a.start)-toMin(b.start));
@@ -3651,9 +3846,13 @@ const PlannerActionController={
     ConversationContextManager.lastDisplayedSlots=list.map(x=>x.id);
     if(!list.length)return {ok:true,anim:'idle',text:`برای ${getWeekdayName(target)} (${target}) هنوز پارتی ثبت نشده است.`};
     const lines=list.map((s,i)=>`${i+1}. ${s.title} (${s.start} تا ${s.end}) — ${s.status==='done'?'✅ انجام شد':'⏳ در انتظار'}`).join('\n');
-    return {ok:true,anim:'encouraging',text:`📅 برنامه ${getWeekdayName(target)} (${target}):\n${lines}`};
+    const firstPend=list.find(x=>x.status==='pending');
+    const inlineActs=firstPend?[{label:`▶ شروع «${firstPend.title.slice(0,16)}»`,onClick:()=>{startTimer(firstPend.id);AnimationController.setState('studying','در حال مطالعه 📚');renderQuickActionChips();}},{label:'🔍 جزئیات روز',onClick:()=>openDayDetailsModal(target)}]:[{label:'🔍 جزئیات روز',onClick:()=>openDayDetailsModal(target)}];
+    ResponseGenerator.reply(`📅 برنامه ${getWeekdayName(target)} (${target}):\n${lines}`,'encouraging','برنامه آماده است',inlineActs);
+    return {stopChain:true};
   },
   addVerifiedSlot(dateStr,startStr,subjKey,title,durHM){
+    AssistantUndoManager.capture('افزودن '+title);
     const st=parse24hTime(startStr),en=fromMin(toMin(st)+hmToMin(durHM)),newId='ai-'+Date.now()+'-'+Math.floor(Math.random()*999);
     const slot=mk(newId,dateStr,getWeekdayName(dateStr),st,en,subjKey,title,durHM,'ثبت‌شده توسط دستیار هوشمند');
     appState.slots.push(slot);
@@ -3666,6 +3865,7 @@ const PlannerActionController={
     return {ok:true,anim:'celebrating',text:`✅ پارت «${verified.title}» برای ${getWeekdayName(dateStr)} (${dateStr}) از ساعت ${verified.start} تا ${verified.end} ثبت شد.${OfflineAssistant.statusNote()}`};
   },
   shiftSlotAndCascade(slot,deltaMins,cascade=true){
+    AssistantUndoManager.capture('جابه‌جایی '+(slot?.title||'پارت'));
     if(!slot||!deltaMins)return {ok:false,anim:'error',text:'پارامتر جابه‌جایی نامعتبر است.'};
     const oldStartMin=toMin(slot.start);
     const sameDay=appState.slots.filter(s=>s.date===slot.date).sort((a,b)=>toMin(a.start)-toMin(b.start));
@@ -3748,6 +3948,7 @@ const RealAiBrain={
 const CommandPlanner={
   async processUserTurn(rawInput,fromVoice=false){
     ConversationContextManager.addMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
+    setAiTyping(true);
     AnimationController.setState('thinking','در حال تحلیل...');
     const normFull=PersianTextNormalizer.normalize(rawInput);
 
@@ -3855,6 +4056,24 @@ const CommandPlanner={
     const {clause,intent,entities:ent}=parsed;
     const todayJ=getJalaliTodayStr(nowDate());
 
+    if(intent==='UNDO_LAST_ACTION'){
+      const r=AssistantUndoManager.undo();
+      return {anim:r.ok?'happy':'idle',text:r.text};
+    }
+    if(intent==='SMART_BRIEFING'){
+      const br=buildSmartDailyBriefing();
+      ResponseGenerator.reply(br.text,'encouraging','خلاصه هوشمند امروز ☀️',br.actions);
+      return {stopChain:true};
+    }
+    if(intent==='TOGGLE_ZEN_FOCUS'){
+      const turnOff=/خروج|غیرفعال|خاموش|عادی/.test(clause);
+      toggleZenFocusMode(!turnOff);
+      return {anim:turnOff?'idle':'studying',text:turnOff?'👁️ از حالت تمرکز خارج شدی.':'🎯 حالت تمرکز فعال شد؛ فقط روی پارت فعلی تمرکز کن!'};
+    }
+    if(intent==='START_POMODORO'){
+      startPomodoroSession();
+      return {stopChain:true};
+    }
     if(intent==='USER_CORRECTION'){
       const learnMatch=rawInput.match(/وقتی\s*می‌?گم\s*(.+?)\s*یعنی\s*(.+)/);
       if(learnMatch){
@@ -4067,6 +4286,7 @@ function initAiAssistantV3(){
   MouseInteractionController.init();
   SettingsManager.syncSettingsUI();
   setTimeout(()=>ThreeDRenderer.init(),150);
+  renderQuickActionChips();
   const box=document.getElementById('aiChatMsgs');
   if(box && !box.children.length){
     ConversationContextManager.addMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار هوشمند پلنر هستم.\nبه فارسی طبیعی و محاوره‌ای هر کاری می‌خواهی بگو (تک‌فرمانه یا چندفرمانه)؛ مثلاً: «امروز چه برنامه‌ای دارم؟»، «فردا ریاضی رو بذار بعدازظهر یه ساعت»، یا «برنامه فردا رو نشون بده، بعدش زمان مطالعه این هفته رو هم حساب کن».`);
