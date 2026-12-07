@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 <style>
 :root{
   --bg-grad:radial-gradient(circle at 10% 10%,#e0e7ff 0%,#f8fafc 45%,#f1f5f9 100%);
@@ -346,55 +347,20 @@ th{background:var(--surface-2);font-weight:800}
 .toast{position:fixed;bottom:18px;left:18px;z-index:300;background:#0f172a;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.35);display:none;align-items:center;gap:10px;font-size:12.5px;font-weight:700;border-inline-start:5px solid #10b981}
 .toast.show{display:flex}
 
-/* V3.0 3D Full-Body Walking Cartoon Student Character & Full-Control Assistant */
-.ai-walk-stage{position:fixed;bottom:10px;left:0;right:0;height:145px;pointer-events:none;z-index:234;overflow:visible}
+/* V3.0 Real 3D Three.js Student Character & Modular Assistant UI */
+.ai-walk-stage{position:fixed;bottom:10px;right:16px;width:155px;height:185px;pointer-events:none;z-index:234;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .ai-walk-stage.hidden-completely{display:none!important}
-.ai-walker-actor{position:absolute;bottom:4px;right:24px;width:110px;height:132px;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:right .12s linear,transform .25s ease;user-select:none}
-.ai-walker-actor.minimized{transform:scale(.68);transform-origin:bottom center}
-.ai-walker-actor.face-left .student-3d-body{transform:scaleX(-1)}
-.ai-walker-bubble{position:absolute;bottom:130px;right:0;background:var(--surface-solid);color:var(--text);border:2px solid var(--primary);padding:7px 12px;border-radius:15px;font-size:11.5px;font-weight:800;box-shadow:var(--shadow-md);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
-.ai-walker-actor.minimized .ai-walker-bubble{transform:scale(1.35);bottom:145px}
-.student-3d-shadow{width:54px;height:12px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,23,42,.38) 0%,rgba(15,23,42,0) 75%);margin-top:-6px;transition:transform .25s ease}
-.student-3d-body{width:96px;height:122px;transition:transform .25s ease;filter:drop-shadow(0 10px 14px rgba(30,27,75,.28))}
+.ai-walker-actor{position:relative;width:150px;height:175px;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .22s ease;user-select:none}
+.ai-walker-actor.minimized{transform:scale(.68);transform-origin:bottom right}
+.ai-walker-bubble{position:absolute;bottom:176px;right:0;background:var(--surface-solid);color:var(--text);border:2px solid var(--primary);padding:7px 12px;border-radius:15px;font-size:11.5px;font-weight:800;box-shadow:var(--shadow-md);white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
+.ai-3d-canvas-wrap{width:148px;height:172px;border-radius:20px;overflow:visible;display:flex;align-items:center;justify-content:center;position:relative}
+.ai-3d-canvas-wrap canvas{width:148px!important;height:172px!important;display:block;pointer-events:none}
+.ai-state-pill{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.82);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.25)}
 
-/* Walking & 7 Emotional/Action Animations for Full-Body 3D Student */
-.ai-walker-actor.is-walking .student-3d-body{animation:walkBounce .48s ease-in-out infinite}
-.ai-walker-actor.is-walking .leg-left{animation:legSwingA .48s ease-in-out infinite;transform-origin:42px 82px}
-.ai-walker-actor.is-walking .leg-right{animation:legSwingB .48s ease-in-out infinite;transform-origin:54px 82px}
-.ai-walker-actor.is-walking .arm-left{animation:armSwingB .48s ease-in-out infinite;transform-origin:33px 56px}
-.ai-walker-actor.is-walking .arm-right{animation:armSwingA .48s ease-in-out infinite;transform-origin:63px 56px}
-.ai-walker-actor.is-walking .student-3d-shadow{animation:shadowPulse .48s ease-in-out infinite}
-
-.mascot-state-idle:not(.is-walking) .student-3d-body{animation:st3dIdle 3s ease-in-out infinite}
-.mascot-state-listening .student-3d-body{animation:st3dListen .95s ease-in-out infinite}
-.mascot-state-thinking .student-3d-body{animation:st3dThink 1.3s ease-in-out infinite}
-.mascot-state-thinking .char-eyes{animation:stEyeShift 1s ease-in-out infinite}
-.mascot-state-speaking .char-mouth{animation:stMouthTalk .3s ease-in-out infinite;transform-origin:center}
-.mascot-state-success .student-3d-body{animation:st3dJump .55s ease 2}
-.mascot-state-success .arm-right{animation:armCheer .55s ease 2;transform-origin:63px 56px}
-.mascot-state-error .student-3d-body{animation:st3dShake .4s ease 2}
-.mascot-state-greeting .arm-right{animation:armWave .65s ease 2;transform-origin:63px 56px}
-
-@keyframes walkBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes legSwingA{0%,100%{transform:rotate(-22deg)}50%{transform:rotate(22deg)}}
-@keyframes legSwingB{0%,100%{transform:rotate(22deg)}50%{transform:rotate(-22deg)}}
-@keyframes armSwingA{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
-@keyframes armSwingB{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
-@keyframes shadowPulse{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.82)}}
-@keyframes st3dIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes st3dListen{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-@keyframes st3dThink{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-@keyframes stEyeShift{0%,100%{transform:translateX(0)}50%{transform:translateX(2.5px)}}
-@keyframes stMouthTalk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.9)}}
-@keyframes st3dJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-@keyframes st3dShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@keyframes armWave{0%,100%{transform:rotate(0deg)}40%{transform:rotate(-125deg)}75%{transform:rotate(-95deg)}}
-@keyframes armCheer{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-140deg)}}
-
-.ai-chat-panel{position:fixed;bottom:152px;right:18px;width:395px;max-width:94vw;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;z-index:238}
+.ai-chat-panel{position:fixed;bottom:195px;right:18px;width:405px;max-width:94vw;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;z-index:238}
 .ai-chat-panel.open{display:flex;animation:fadeTab .2s ease}
-.ai-chat-head{background:var(--header-grad);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ai-chat-msgs{height:245px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+.ai-chat-head{background:var(--header-grad);color:#fff;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ai-chat-msgs{height:240px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
 .ai-msg{padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.55;max-width:88%;white-space:pre-line}
 .ai-msg.bot{background:var(--surface-solid);border:1px solid var(--border);align-self:flex-start;border-bottom-right-radius:4px}
 .ai-msg.user{background:var(--primary-grad);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
@@ -410,6 +376,7 @@ th{background:var(--surface-2);font-weight:800}
 .char-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
 .char-choice-card{border:2px solid var(--border);background:var(--surface-2);border-radius:14px;padding:10px;text-align:center;cursor:pointer;font-weight:800;font-size:12.5px;transition:all .18s ease}
 .char-choice-card.active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,var(--surface-solid));box-shadow:var(--shadow-sm)}
+.customizer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -812,21 +779,22 @@ th{background:var(--surface-2);font-weight:800}
     </section>
   </main>
 
-  <!-- V3.0 3D FULL-BODY WALKING STUDENT ASSISTANT -->
+  <!-- V3.0 REAL 3D THREE.JS STUDENT ASSISTANT -->
   <div class="ai-chat-panel" id="aiChatPanel">
     <div class="ai-chat-head">
       <div style="display:flex;align-items:center;gap:6px">
         <span>🎓</span>
-        <strong style="font-size:13px" id="aiAssistantHeaderName">دستیار دانش‌آموز پلنر</strong>
+        <strong style="font-size:13px" id="aiAssistantHeaderName">دستیار سه‌بعدی پلنر</strong>
       </div>
       <div class="chip-row" style="gap:4px">
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" id="btnWalkToggle" onclick="toggleStudentWalking()" title="راه رفتن در صفحه">🚶</button>
-        <select id="aiVoiceRateSel" onchange="setAiVoiceRate(this.value)" title="سرعت صدای دستیار" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:7px;padding:3px 5px;font-size:10.5px;font-weight:800">
+        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])" title="شخصی‌سازی کاراکتر سه‌بعدی">🎨</button>
+        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="ConversationManager.clearHistory()" title="پاک کردن تاریخچه چت">🧹</button>
+        <select id="aiVoiceRateSel" onchange="SettingsManager.setVoiceRate(this.value)" title="سرعت صدای دستیار" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:7px;padding:3px 5px;font-size:10.5px;font-weight:800">
           <option value="0.85" style="color:#0f172a">۰.۸۵x</option>
           <option value="1.0" selected style="color:#0f172a">۱x</option>
           <option value="1.2" style="color:#0f172a">۱.۲x</option>
         </select>
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" id="btnAiTtsToggle" onclick="toggleAiVoiceOutput()" title="قطع/وصل صدا">🔊</button>
+        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" id="btnAiTtsToggle" onclick="TextToSpeechModule.toggleMute()" title="قطع/وصل صدا">🔊</button>
         <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="toggleMascotSize()" title="کوچک/بزرگ">◱</button>
         <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="toggleAssistantPanel(false)" title="بستن">✕</button>
       </div>
@@ -838,11 +806,11 @@ th{background:var(--surface-2);font-weight:800}
     <div class="ai-voice-review-box" id="aiVoiceReviewBox">
       <div class="flex-between" style="font-size:11px;font-weight:800">
         <span>📝 متن شنیده‌شده (در صورت نیاز اصلاح و تأیید کن):</span>
-        <button class="btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px" onclick="cancelVoiceDraft()">لغو</button>
+        <button class="btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px" onclick="SpeechRecognitionModule.cancelDraft()">لغو</button>
       </div>
       <textarea id="aiVoiceDraftText" placeholder="متن تشخیص داده‌شده..."></textarea>
       <div class="chip-row" style="justify-content:flex-end">
-        <button class="btn-sm btn-start" style="padding:5px 12px;font-size:11.5px" onclick="submitReviewedVoiceCommand()">✅ تحلیل و اجرای فرمان</button>
+        <button class="btn-sm btn-start" style="padding:5px 12px;font-size:11.5px" onclick="SpeechRecognitionModule.submitDraft()">✅ تحلیل و اجرای فرمان</button>
       </div>
     </div>
 
@@ -850,8 +818,8 @@ th{background:var(--surface-2);font-weight:800}
     <div class="ai-confirm-bar" id="aiConfirmBar">
       <span id="aiConfirmText">آیا مطمئن هستید؟</span>
       <div class="chip-row" style="gap:5px">
-        <button class="btn-sm btn-danger" style="padding:4px 10px;font-size:11px" onclick="confirmPendingAiAction(true)">تأیید و اجرا</button>
-        <button class="btn-sm btn-outline" style="padding:4px 10px;font-size:11px" onclick="confirmPendingAiAction(false)">لغو</button>
+        <button class="btn-sm btn-danger" style="padding:4px 10px;font-size:11px" onclick="ConfirmationManager.resolve(true)">تأیید و اجرا</button>
+        <button class="btn-sm btn-outline" style="padding:4px 10px;font-size:11px" onclick="ConfirmationManager.resolve(false)">لغو</button>
       </div>
     </div>
 
@@ -859,13 +827,13 @@ th{background:var(--surface-2);font-weight:800}
       <div class="ai-voice-status">
         <span id="aiMicStatusLbl">آماده دریافت فرمان متنی یا صوتی</span>
         <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
-          <input type="checkbox" id="wakeWordToggle" onchange="toggleWakeWordMode()">
+          <input type="checkbox" id="wakeWordToggle" onchange="SpeechRecognitionModule.toggleWakeWord()">
           <span>بیدارباش «پلنر»</span>
         </label>
       </div>
       <div class="ai-input-row">
-        <button class="btn-sm btn-start" id="aiMicBtn" onclick="toggleAiMicrophone()" title="شروع/پایان صحبت">🎙️</button>
-        <button class="btn-sm btn-danger" id="aiMicStopManualBtn" style="display:none;padding:7px 9px" onclick="finishManualVoiceInput()" title="پایان صحبت">⏹</button>
+        <button class="btn-sm btn-start" id="aiMicBtn" onclick="SpeechRecognitionModule.toggleMic()" title="شروع/پایان صحبت">🎙️</button>
+        <button class="btn-sm btn-danger" id="aiMicStopManualBtn" style="display:none;padding:7px 9px" onclick="SpeechRecognitionModule.finishManual()" title="پایان صحبت">⏹</button>
         <input id="aiTextInput" placeholder="هر کاری در پلنر می‌خواهی بگو..." onkeydown="if(event.key==='Enter')sendAiUserText()">
         <button class="btn-sm btn-log" onclick="sendAiUserText()">ارسال</button>
       </div>
@@ -873,10 +841,10 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 
   <div class="ai-walk-stage" id="aiMascotDock">
-    <div class="ai-walker-actor mascot-state-greeting is-walking" id="aiWalkerActor" onclick="toggleAssistantPanel()" title="کلیک برای باز کردن دستیار دانش‌آموز">
+    <div class="ai-walker-actor" id="aiWalkerActor" onclick="toggleAssistantPanel()" title="کلیک برای باز کردن دستیار سه‌بعدی پلنر">
       <div class="ai-walker-bubble" id="mascotBubble">سلام! بگو «پلنر» یا کلیک کن 👋</div>
-      <div id="mascotCharacterSvgWrap"></div>
-      <div class="student-3d-shadow"></div>
+      <div class="ai-3d-canvas-wrap" id="mascot3dWrap"></div>
+      <div class="ai-state-pill" id="aiStatePill">آماده (3D)</div>
     </div>
   </div>
 </div>
@@ -1139,19 +1107,53 @@ th{background:var(--surface-2);font-weight:800}
       </div>
 
       <div style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px">
-        <strong style="font-size:12.5px">🎓 انتخاب شخصیت دانش‌آموز دستیار هوشمند:</strong>
+        <strong style="font-size:12.5px">🎓 شخصی‌سازی کامل کاراکتر سه‌بعدی دانش‌آموز:</strong>
         <div class="char-choice-grid">
-          <div class="char-choice-card active" id="charOptBoy" onclick="selectStudentCharacter('boy')">
-            <div id="previewCharBoy" style="height:66px;display:flex;align-items:center;justify-content:center"></div>
-            <div>👦 دانش‌آموز پسر</div>
+          <div class="char-choice-card active" id="charOptBoy" onclick="SettingsManager.updateChar({gender:'boy'})">
+            <div>👦 دانش‌آموز پسر (3D)</div>
           </div>
-          <div class="char-choice-card" id="charOptGirl" onclick="selectStudentCharacter('girl')">
-            <div id="previewCharGirl" style="height:66px;display:flex;align-items:center;justify-content:center"></div>
-            <div>👧 دانش‌آموز دختر</div>
+          <div class="char-choice-card" id="charOptGirl" onclick="SettingsManager.updateChar({gender:'girl'})">
+            <div>👧 دانش‌آموز دختر (3D)</div>
           </div>
         </div>
+        <div class="customizer-grid">
+          <div class="field"><label>مدل مو</label>
+            <select id="custHairStyle" onchange="SettingsManager.updateChar({hairStyle:this.value})">
+              <option value="classic">کلاسیک دانش‌آموزی</option>
+              <option value="spiky">فانتزی مدرن</option>
+              <option value="long">بلند / پوشیده</option>
+            </select>
+          </div>
+          <div class="field"><label>رنگ مو</label><input type="color" id="custHairColor" value="#1e1b4b" onchange="SettingsManager.updateChar({hairColor:this.value})"></div>
+          <div class="field"><label>مدل لباس</label>
+            <select id="custOutfitStyle" onchange="SettingsManager.updateChar({outfitStyle:this.value})">
+              <option value="uniform">فرم دانش‌آموزی</option>
+              <option value="hoodie">هودی مدرن</option>
+              <option value="formal">رسمی آموزشی</option>
+            </select>
+          </div>
+          <div class="field"><label>رنگ لباس</label><input type="color" id="custOutfitColor" value="#3b82f6" onchange="SettingsManager.updateChar({outfitColor:this.value})"></div>
+          <div class="field"><label>رنگ چشم</label><input type="color" id="custEyeColor" value="#0f172a" onchange="SettingsManager.updateChar({eyeColor:this.value})"></div>
+          <div class="field"><label>عینک</label>
+            <select id="custGlasses" onchange="SettingsManager.updateChar({glasses:this.value})">
+              <option value="none">بدون عینک</option>
+              <option value="round">گرد فانتزی</option>
+              <option value="square">مستطیلی مدرن</option>
+            </select>
+          </div>
+          <div class="field"><label>رنگ کوله‌پشتی/کیف</label><input type="color" id="custBagColor" value="#7c3aed" onchange="SettingsManager.updateChar({bagColor:this.value})"></div>
+          <div class="field"><label>حالت گرافیکی</label>
+            <select id="custRenderMode" onchange="SettingsManager.updateChar({renderMode:this.value})">
+              <option value="3d">سه‌بعدی واقعی (Three.js)</option>
+              <option value="2d">سبک دوبعدی (دستگاه ضعیف)</option>
+            </select>
+          </div>
+        </div>
+        <div class="chip-row" style="margin-top:10px;gap:14px">
+          <label class="switch-wrap"><input type="checkbox" id="custMouseTrack" checked onchange="SettingsManager.updateChar({mouseTrack:this.checked})"><span>واکنش به ماوس</span></label>
+          <label class="switch-wrap"><input type="checkbox" id="custAudioReact" checked onchange="SettingsManager.updateChar({audioReact:this.checked})"><span>واکنش به صدای محیط</span></label>
+        </div>
       </div>
-
       <button class="btn-sm btn-danger" onclick="clearAllSlots()" data-i18n="clearAll">🧹 خالی کردن کل برنامه</button>
     </div>
     <div class="flex-between" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
@@ -2412,9 +2414,7 @@ function openSettingsModal(){
   const curChar=appState.profile.assistantCharacter||'boy';
   document.getElementById('charOptBoy')?.classList.toggle('active',curChar==='boy');
   document.getElementById('charOptGirl')?.classList.toggle('active',curChar==='girl');
-  const pb=document.getElementById('previewCharBoy'),pg=document.getElementById('previewCharGirl');
-  if(pb)pb.innerHTML=getCartoonStudentSvg('boy',54);
-  if(pg)pg.innerHTML=getCartoonStudentSvg('girl',54);
+  SettingsManager.syncSettingsUI();
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettingsModal(){document.getElementById('settingsModal').classList.remove('open')}
@@ -2557,805 +2557,832 @@ function downloadBackup(){const a=document.createElement('a');a.href=URL.createO
 function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.slots)throw 0;appState=normalizeState(d,currentUser);saveState();closeBackupModal();applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();renderNotebookModule();renderNotebook();tickAtomicClock();showToast('✅ OK')}catch(err){showToast('❌ JSON')}};r.readAsText(f)}
 
 // =========================================================================
-// V3.0 3D FULL-BODY WALKING STUDENT CHARACTER & COMPLETE PLANNER CONTROLLER
+// V3.0 MODULAR 3D STUDENT ASSISTANT ARCHITECTURE (13 INDEPENDENT MODULES)
+// 1. SettingsManager | 2. CharacterEngine | 3. ThreeDRenderer | 4. AnimationController
+// 5. MouseInteraction | 6. AudioInteraction | 7. SpeechRecognitionModule
+// 8. PersianTextProcessor | 9. TextToSpeechModule | 10. CommandParser
+// 11. PlannerActionController | 12. ConfirmationManager | 13. ConversationManager
 // =========================================================================
-function getCartoonStudentSvg(type='boy',size=118){
-  if(type==='girl'){
-    return `<svg class="student-3d-body" style="width:${Math.round(size*0.8)}px;height:${size}px" viewBox="0 0 96 124" fill="none">
-      <defs>
-        <radialGradient id="gFace3d" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="70%" stop-color="#fbd3bd"/><stop offset="100%" stop-color="#e5a98c"/></radialGradient>
-        <linearGradient id="gHair3d" x1="20" y1="8" x2="76" y2="68" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#581c87"/><stop offset="55%" stop-color="#3b0764"/><stop offset="100%" stop-color="#1e1b4b"/></linearGradient>
-        <linearGradient id="gTunic3d" x1="28" y1="48" x2="68" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#db2777"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
-        <linearGradient id="gSkirt3d" x1="30" y1="76" x2="66" y2="96" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#3b0764"/></linearGradient>
-        <linearGradient id="gShoe3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
-      </defs>
-      <!-- Back Hair Volume -->
-      <path d="M24 30 C20 56, 26 70, 34 68 L62 68 C70 70, 76 56, 72 30 Z" fill="url(#gHair3d)"/>
-      <!-- Left & Right Legs (Animated for Walking) -->
-      <g class="leg-left">
-        <rect x="38" y="82" width="7" height="26" rx="3.5" fill="#f5c2a8"/>
-        <path d="M35 105 C35 102, 47 102, 47 107 L47 112 L33 112 C33 108, 34 106, 35 105 Z" fill="url(#gShoe3d)"/>
-      </g>
-      <g class="leg-right">
-        <rect x="51" y="82" width="7" height="26" rx="3.5" fill="#e8ae91"/>
-        <path d="M48 105 C48 102, 60 102, 60 107 L60 112 L46 112 C46 108, 47 106, 48 105 Z" fill="url(#gShoe3d)"/>
-      </g>
-      <!-- Left Arm -->
-      <g class="arm-left">
-        <rect x="26" y="54" width="7" height="24" rx="3.5" fill="#db2777"/>
-        <circle cx="29.5" cy="79" r="3.6" fill="#fbd3bd"/>
-      </g>
-      <!-- Torso & Pleated Skirt -->
-      <path d="M32 50 C32 46, 64 46, 64 50 L67 80 L29 80 Z" fill="url(#gTunic3d)"/>
-      <path d="M29 78 L67 78 L71 91 L25 91 Z" fill="url(#gSkirt3d)"/>
-      <!-- White Collar & Crossbody Bag -->
-      <path d="M41 48 L48 57 L55 48 Z" fill="#ffffff"/>
-      <path d="M34 50 L63 82" stroke="#38bdf8" stroke-width="3.2" stroke-linecap="round"/>
-      <rect x="57" y="77" width="11" height="9" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
-      <!-- Right Arm -->
-      <g class="arm-right">
-        <rect x="63" y="54" width="7" height="24" rx="3.5" fill="#ec4899"/>
-        <circle cx="66.5" cy="79" r="3.6" fill="#fbd3bd"/>
-      </g>
-      <!-- 3D Head -->
-      <circle cx="48" cy="31" r="17" fill="url(#gFace3d)"/>
-      <!-- Bangs & Hairpin -->
-      <path d="M30 29 C30 13, 66 13, 66 29 C60 20, 38 20, 30 29 Z" fill="url(#gHair3d)"/>
-      <rect x="57" y="18" width="8" height="3.8" rx="1.9" fill="#f472b6" transform="rotate(22 57 18)"/>
-      <!-- 3D Eyes -->
-      <g class="char-eyes">
-        <ellipse cx="42" cy="31" rx="2.5" ry="2.9" fill="#1e1b4b"/>
-        <ellipse cx="54" cy="31" rx="2.5" ry="2.9" fill="#1e1b4b"/>
-        <circle cx="42.8" cy="30" r="0.9" fill="#ffffff"/>
-        <circle cx="54.8" cy="30" r="0.9" fill="#ffffff"/>
-      </g>
-      <circle cx="37" cy="35" r="2.2" fill="#f472b6" opacity="0.5"/>
-      <circle cx="59" cy="35" r="2.2" fill="#f472b6" opacity="0.5"/>
-      <ellipse class="char-mouth" cx="48" cy="39" rx="3.2" ry="1.8" fill="#be123c"/>
-    </svg>`;
-  }
-  return `<svg class="student-3d-body" style="width:${Math.round(size*0.8)}px;height:${size}px" viewBox="0 0 96 124" fill="none">
-    <defs>
-      <radialGradient id="bFace3d" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#fff1e6"/><stop offset="70%" stop-color="#fbd3bd"/><stop offset="100%" stop-color="#e5a98c"/></radialGradient>
-      <linearGradient id="bHair3d" x1="24" y1="10" x2="70" y2="40" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
-      <linearGradient id="bJacket3d" x1="28" y1="48" x2="68" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#3b82f6"/><stop offset="55%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#312e81"/></linearGradient>
-      <linearGradient id="bPants3d" x1="34" y1="80" x2="62" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
-      <linearGradient id="bShoe3d" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
-    </defs>
-    <!-- 3D Backpack -->
-    <rect x="26" y="50" width="44" height="30" rx="10" fill="#6d28d9"/>
-    <!-- Left & Right Legs (Animated for Walking) -->
-    <g class="leg-left">
-      <rect x="37" y="82" width="8.5" height="25" rx="4" fill="url(#bPants3d)"/>
-      <path d="M34 105 C34 102, 47 102, 47 107 L47 112 L32 112 C32 108, 33 106, 34 105 Z" fill="url(#bShoe3d)" stroke="#3b82f6" stroke-width="1.2"/>
-    </g>
-    <g class="leg-right">
-      <rect x="50.5" y="82" width="8.5" height="25" rx="4" fill="url(#bPants3d)"/>
-      <path d="M48 105 C48 102, 61 102, 61 107 L61 112 L46 112 C46 108, 47 106, 48 105 Z" fill="url(#bShoe3d)" stroke="#3b82f6" stroke-width="1.2"/>
-    </g>
-    <!-- Left Arm -->
-    <g class="arm-left">
-      <rect x="25" y="53" width="7.5" height="24" rx="3.7" fill="#2563eb"/>
-      <circle cx="28.7" cy="78.5" r="3.7" fill="#fbd3bd"/>
-    </g>
-    <!-- Torso Hoodie/Jacket + White Shirt -->
-    <rect x="31" y="48" width="34" height="36" rx="10" fill="url(#bJacket3d)"/>
-    <path d="M42 48 L48 64 L54 48 Z" fill="#ffffff"/>
-    <!-- Backpack Straps -->
-    <path d="M35 49 L35 79" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M61 49 L61 79" stroke="#a855f7" stroke-width="2.6" stroke-linecap="round"/>
-    <!-- Right Arm -->
-    <g class="arm-right">
-      <rect x="63.5" y="53" width="7.5" height="24" rx="3.7" fill="#4f46e5"/>
-      <circle cx="67.2" cy="78.5" r="3.7" fill="#fbd3bd"/>
-    </g>
-    <!-- 3D Head -->
-    <circle cx="48" cy="31" r="17" fill="url(#bFace3d)"/>
-    <!-- Stylized 3D Hair -->
-    <path d="M30 29 C29 14, 52 10, 64 18 C67 21, 67 26, 65 29 C59 21, 41 20, 30 29 Z" fill="url(#bHair3d)"/>
-    <path d="M42 14 L48 9 L52 15 Z" fill="#312e81"/>
-    <!-- 3D Eyes -->
-    <g class="char-eyes">
-      <ellipse cx="42" cy="31" rx="2.5" ry="2.9" fill="#0f172a"/>
-      <ellipse cx="54" cy="31" rx="2.5" ry="2.9" fill="#0f172a"/>
-      <circle cx="42.8" cy="30" r="0.9" fill="#ffffff"/>
-      <circle cx="54.8" cy="30" r="0.9" fill="#ffffff"/>
-    </g>
-    <ellipse class="char-mouth" cx="48" cy="39" rx="3.4" ry="1.8" fill="#1e1b4b"/>
-  </svg>`;
-}
 
-function renderCartoonStudentAvatar(){
-  const wrap=document.getElementById('mascotCharacterSvgWrap');
-  const hdr=document.getElementById('aiAssistantHeaderName');
-  const charType=(appState?.profile?.assistantCharacter)||'boy';
-  if(wrap)wrap.innerHTML=getCartoonStudentSvg(charType,116);
-  if(hdr)hdr.textContent=charType==='girl'?'دستیار دانش‌آموز دختر (v3.0)':'دستیار دانش‌آموز پسر (v3.0)';
-}
-
-let aiState={
-  panelOpen:false,
-  minimized:false,
-  hidden:false,
-  walkingEnabled:true,
-  walkPosRight:28,
-  walkDir:1,
-  walkTimer:null,
-  ttsEnabled:true,
+const DEFAULT_ASSISTANT_CFG={
+  gender:'boy',
+  hairStyle:'classic',
+  hairColor:'#1e1b4b',
+  outfitStyle:'uniform',
+  outfitColor:'#3b82f6',
+  eyeColor:'#0f172a',
+  glasses:'none',
+  bagColor:'#7c3aed',
+  renderMode:'3d',
+  mouseTrack:true,
+  audioReact:true,
   voiceRate:1.0,
-  micListening:false,
-  wakeWordEnabled:false,
-  recognition:null,
-  silenceTimer:null,
-  voiceBufferText:'',
-  pendingConfirmAction:null,
-  conversationContext:{}
+  voiceVolume:1.0,
+  ttsEnabled:true,
+  silenceDelayMs:1800
 };
 
-function startStudentWalkLoop(){
-  if(aiState.walkTimer)clearInterval(aiState.walkTimer);
-  aiState.walkTimer=setInterval(()=>{
-    const actor=document.getElementById('aiWalkerActor');
-    if(!actor || aiState.hidden)return;
-    const busy=aiState.panelOpen || aiState.micListening || actor.classList.contains('mascot-state-speaking') || actor.classList.contains('mascot-state-thinking');
-    if(!aiState.walkingEnabled || busy){
-      actor.classList.remove('is-walking');
+// 1. SettingsManager
+const SettingsManager={
+  get(){
+    if(!appState)return {...DEFAULT_ASSISTANT_CFG};
+    if(!appState.profile.assistantConfig)appState.profile.assistantConfig={...DEFAULT_ASSISTANT_CFG};
+    return Object.assign({...DEFAULT_ASSISTANT_CFG},appState.profile.assistantConfig);
+  },
+  updateChar(patch){
+    if(!appState)return;
+    const cur=this.get();
+    if(patch.gender && patch.gender!==cur.gender){
+      if(patch.gender==='girl'){
+        if(!patch.outfitColor)patch.outfitColor='#db2777';
+        if(!patch.bagColor)patch.bagColor='#0284c7';
+        if(!patch.hairStyle)patch.hairStyle='long';
+      }else{
+        if(!patch.outfitColor)patch.outfitColor='#3b82f6';
+        if(!patch.bagColor)patch.bagColor='#7c3aed';
+        if(!patch.hairStyle)patch.hairStyle='classic';
+      }
+    }
+    appState.profile.assistantConfig=Object.assign(cur,patch);
+    appState.profile.assistantCharacter=appState.profile.assistantConfig.gender;
+    this.syncSettingsUI();
+    ThreeDRenderer.rebuildCharacter();
+    saveState();
+  },
+  setVoiceRate(val){
+    this.updateChar({voiceRate:Math.max(0.7,Math.min(1.5,Number(val)||1.0))});
+  },
+  syncSettingsUI(){
+    const cfg=this.get();
+    document.getElementById('charOptBoy')?.classList.toggle('active',cfg.gender==='boy');
+    document.getElementById('charOptGirl')?.classList.toggle('active',cfg.gender==='girl');
+    const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
+    const setChk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=Boolean(v);};
+    setVal('custHairStyle',cfg.hairStyle);
+    setVal('custHairColor',cfg.hairColor);
+    setVal('custOutfitStyle',cfg.outfitStyle);
+    setVal('custOutfitColor',cfg.outfitColor);
+    setVal('custEyeColor',cfg.eyeColor);
+    setVal('custGlasses',cfg.glasses);
+    setVal('custBagColor',cfg.bagColor);
+    setVal('custRenderMode',cfg.renderMode);
+    setVal('aiVoiceRateSel',String(cfg.voiceRate));
+    setChk('custMouseTrack',cfg.mouseTrack);
+    setChk('custAudioReact',cfg.audioReact);
+    const hdr=document.getElementById('aiAssistantHeaderName');
+    if(hdr)hdr.textContent=cfg.gender==='girl'?'دستیار سه‌بعدی دانش‌آموز دختر':'دستیار سه‌بعدی دانش‌آموز پسر';
+  }
+};
+
+// 2. CharacterEngine (Procedural 3D Articulated Student Rig + 2D Fallback)
+const CharacterEngine={
+  buildThreeStudentGroup(THREE,cfg){
+    const root=new THREE.Group();
+    const skinMat=new THREE.MeshStandardMaterial({color:0xfbd3bd,roughness:0.55});
+    const hairMat=new THREE.MeshStandardMaterial({color:cfg.hairColor||'#1e1b4b',roughness:0.45});
+    const outfitMat=new THREE.MeshStandardMaterial({color:cfg.outfitColor||'#3b82f6',roughness:0.5});
+    const whiteMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.4});
+    const pantsMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0x4c1d95:0x1e293b,roughness:0.6});
+    const bagMat=new THREE.MeshStandardMaterial({color:cfg.bagColor||'#7c3aed',roughness:0.45});
+    const eyeMat=new THREE.MeshStandardMaterial({color:cfg.eyeColor||'#0f172a',roughness:0.2});
+    const mouthMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0xbe123c:0x9f1239,roughness:0.4});
+
+    // Torso
+    const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.48,1.05,18),outfitMat);
+    torso.position.y=0.95;
+    root.add(torso);
+
+    // Collar
+    const collar=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.34,0.16,14),whiteMat);
+    collar.position.y=1.45;
+    root.add(collar);
+
+    // Skirt or Pants base
+    if(cfg.gender==='girl'){
+      const skirt=new THREE.Mesh(new THREE.ConeGeometry(0.62,0.58,20),pantsMat);
+      skirt.position.y=0.42;
+      root.add(skirt);
+    }
+
+    // Backpack / Bag
+    const bag=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.68,0.28),bagMat);
+    bag.position.set(0,1.02,-0.42);
+    root.add(bag);
+
+    // Legs (Articulated pivots)
+    const leftLegPivot=new THREE.Group();leftLegPivot.position.set(-0.2,0.45,0);
+    const leftLeg=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.42,6,10),cfg.gender==='girl'?skinMat:pantsMat);
+    leftLeg.position.y=-0.28;
+    const leftShoe=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.14,0.34),whiteMat);
+    leftShoe.position.set(0,-0.56,0.06);
+    leftLegPivot.add(leftLeg,leftShoe);
+    root.add(leftLegPivot);
+
+    const rightLegPivot=new THREE.Group();rightLegPivot.position.set(0.2,0.45,0);
+    const rightLeg=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.42,6,10),cfg.gender==='girl'?skinMat:pantsMat);
+    rightLeg.position.y=-0.28;
+    const rightShoe=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.14,0.34),whiteMat);
+    rightShoe.position.set(0,-0.56,0.06);
+    rightLegPivot.add(rightLeg,rightShoe);
+    root.add(rightLegPivot);
+
+    // Arms (Articulated pivots)
+    const leftArmPivot=new THREE.Group();leftArmPivot.position.set(-0.52,1.35,0);
+    const leftArm=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,0.5,6,10),outfitMat);
+    leftArm.position.y=-0.28;
+    const leftHand=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,10),skinMat);
+    leftHand.position.y=-0.58;
+    leftArmPivot.add(leftArm,leftHand);
+    root.add(leftArmPivot);
+
+    const rightArmPivot=new THREE.Group();rightArmPivot.position.set(0.52,1.35,0);
+    const rightArm=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,0.5,6,10),outfitMat);
+    rightArm.position.y=-0.28;
+    const rightHand=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,10),skinMat);
+    rightHand.position.y=-0.58;
+    rightArmPivot.add(rightArm,rightHand);
+    root.add(rightArmPivot);
+
+    // Head Group (LookAtMouse + Nod + Tilt)
+    const headPivot=new THREE.Group();headPivot.position.set(0,1.98,0);
+    const headMesh=new THREE.Mesh(new THREE.SphereGeometry(0.52,22,22),skinMat);
+    headPivot.add(headMesh);
+
+    // Hair based on style
+    const hairCap=new THREE.Mesh(new THREE.SphereGeometry(0.55,20,16,0,Math.PI*2,0,Math.PI*0.62),hairMat);
+    hairCap.position.y=0.04;
+    headPivot.add(hairCap);
+    if(cfg.hairStyle==='long' || cfg.gender==='girl'){
+      const backHair=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.56,0.78,16),hairMat);
+      backHair.position.set(0,-0.32,-0.16);
+      headPivot.add(backHair);
+    }else if(cfg.hairStyle==='spiky'){
+      const tuft=new THREE.Mesh(new THREE.ConeGeometry(0.18,0.34,10),hairMat);
+      tuft.position.set(0,0.62,0.12);
+      headPivot.add(tuft);
+    }
+
+    // Eyes & Eyelids (for blinking & mouse look)
+    const leftEyeGroup=new THREE.Group();leftEyeGroup.position.set(-0.18,0.04,0.45);
+    const rightEyeGroup=new THREE.Group();rightEyeGroup.position.set(0.18,0.04,0.45);
+    const eyeWhiteL=new THREE.Mesh(new THREE.SphereGeometry(0.095,12,12),whiteMat);
+    const eyeWhiteR=new THREE.Mesh(new THREE.SphereGeometry(0.095,12,12),whiteMat);
+    const pupilL=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,10),eyeMat);pupilL.position.z=0.06;
+    const pupilR=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,10),eyeMat);pupilR.position.z=0.06;
+    leftEyeGroup.add(eyeWhiteL,pupilL);
+    rightEyeGroup.add(eyeWhiteR,pupilR);
+    headPivot.add(leftEyeGroup,rightEyeGroup);
+
+    // Glasses (Optional)
+    if(cfg.glasses && cfg.glasses!=='none'){
+      const frameMat=new THREE.MeshStandardMaterial({color:0x1e293b,metalness:0.5,roughness:0.3});
+      const gGeo=cfg.glasses==='round'?new THREE.TorusGeometry(0.13,0.018,8,18):new THREE.BoxGeometry(0.26,0.18,0.02);
+      const glL=new THREE.Mesh(gGeo,frameMat);glL.position.set(-0.18,0.04,0.53);
+      const glR=new THREE.Mesh(gGeo,frameMat);glR.position.set(0.18,0.04,0.53);
+      const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.02,0.02),frameMat);bridge.position.set(0,0.04,0.53);
+      headPivot.add(glL,glR,bridge);
+    }
+
+    // Animated Mouth (Lip-sync)
+    const mouth=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.05,0.06),mouthMat);
+    mouth.position.set(0,-0.2,0.48);
+    headPivot.add(mouth);
+
+    root.add(headPivot);
+    root.position.y=-1.05;
+    return {root,headPivot,leftEyeGroup,rightEyeGroup,pupilL,pupilR,mouth,leftArmPivot,rightArmPivot,leftLegPivot,rightLegPivot};
+  },
+  render2DFallback(wrap,cfg){
+    const col=cfg.outfitColor||'#3b82f6';
+    wrap.innerHTML=`<div style="width:110px;height:130px;border-radius:22px;background:linear-gradient(135deg,${col},#7c3aed);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 12px 24px rgba(0,0,0,.25);border:3px solid #fff"><div style="font-size:44px">${cfg.gender==='girl'?'👧':'👦'}</div><div style="font-size:11px;margin-top:4px">حالت سبک 2D</div></div>`;
+  }
+};
+
+// 3. ThreeDRenderer (WebGL + Automatic 2D Fallback + Pause in Background Tab)
+const ThreeDRenderer={
+  scene:null,camera:null,renderer:null,rig:null,rafId:null,is3D:false,
+  init(){
+    const wrap=document.getElementById('mascot3dWrap');
+    if(!wrap)return;
+    const cfg=SettingsManager.get();
+    const isWeakDevice=(navigator.hardwareConcurrency && navigator.hardwareConcurrency<=2);
+    if(cfg.renderMode==='2d' || !window.THREE || isWeakDevice){
+      this.destroy();
+      CharacterEngine.render2DFallback(wrap,cfg);
+      this.is3D=false;
+      const pill=document.getElementById('aiStatePill');if(pill)pill.textContent='آماده (2D سبک)';
       return;
     }
-    actor.classList.add('is-walking');
-    const maxRight=Math.max(60,window.innerWidth-140);
-    aiState.walkPosRight += aiState.walkDir * 2.2;
-    if(aiState.walkPosRight >= maxRight){
-      aiState.walkPosRight=maxRight;
-      aiState.walkDir=-1;
-      actor.classList.remove('face-left');
-    }else if(aiState.walkPosRight <= 20){
-      aiState.walkPosRight=20;
-      aiState.walkDir=1;
-      actor.classList.add('face-left');
+    try{
+      this.destroy();
+      const THREE=window.THREE;
+      this.scene=new THREE.Scene();
+      this.camera=new THREE.PerspectiveCamera(34,148/172,0.1,50);
+      this.camera.position.set(0,0.45,5.1);
+      this.renderer=new THREE.WebGLRenderer({alpha:true,antialias:window.innerWidth>640,powerPreference:'low-power'});
+      this.renderer.setSize(148,172);
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth>640?2:1.25));
+      wrap.innerHTML='';
+      wrap.appendChild(this.renderer.domElement);
+
+      const amb=new THREE.AmbientLight(0xffffff,0.85);
+      const dir=new THREE.DirectionalLight(0xffffff,0.9);
+      dir.position.set(2.5,4.5,3.5);
+      const rim=new THREE.DirectionalLight(0x818cf8,0.45);
+      rim.position.set(-2.5,2,-2);
+      this.scene.add(amb,dir,rim);
+
+      this.rig=CharacterEngine.buildThreeStudentGroup(THREE,cfg);
+      this.scene.add(this.rig.root);
+      this.is3D=true;
+      const pill=document.getElementById('aiStatePill');if(pill)pill.textContent='آماده (3D)';
+      this.startLoop();
+    }catch(e){
+      this.destroy();
+      CharacterEngine.render2DFallback(wrap,cfg);
+      this.is3D=false;
     }
-    actor.style.right=Math.round(aiState.walkPosRight)+'px';
-  },45);
-}
-
-function toggleStudentWalking(){
-  aiState.walkingEnabled=!aiState.walkingEnabled;
-  const btn=document.getElementById('btnWalkToggle');
-  if(btn)btn.textContent=aiState.walkingEnabled?'🚶':'🧍';
-  const actor=document.getElementById('aiWalkerActor');
-  if(actor && !aiState.walkingEnabled)actor.classList.remove('is-walking');
-  showToast(aiState.walkingEnabled?'🚶 راه رفتن کاراکتر فعال شد':'🧍 کاراکتر در جای خود ایستاد');
-}
-
-function setMascotState(stateName,bubbleText=''){
-  const actor=document.getElementById('aiWalkerActor');
-  const bubble=document.getElementById('mascotBubble');
-  if(!actor)return;
-  actor.classList.remove('mascot-state-idle','mascot-state-listening','mascot-state-thinking','mascot-state-speaking','mascot-state-success','mascot-state-error','mascot-state-greeting');
-  actor.classList.add('mascot-state-'+stateName);
-  if(bubble && bubbleText)bubble.textContent=bubbleText;
-}
-
-function toggleAssistantPanel(forceState){
-  const panel=document.getElementById('aiChatPanel');
-  if(!panel)return;
-  aiState.panelOpen=typeof forceState==='boolean'?forceState:!aiState.panelOpen;
-  panel.classList.toggle('open',aiState.panelOpen);
-  if(aiState.panelOpen){
-    setMascotState('greeting','سلام! هر کاری در پلنر داری بگو');
-    setTimeout(()=>document.getElementById('aiTextInput')?.focus(),60);
-  }else{
-    setMascotState('idle','بگو «پلنر» یا کلیک کن 👋');
+  },
+  rebuildCharacter(){
+    this.init();
+  },
+  startLoop(){
+    if(this.rafId)cancelAnimationFrame(this.rafId);
+    const clock=new window.THREE.Clock();
+    const tick=()=>{
+      this.rafId=requestAnimationFrame(tick);
+      if(document.hidden || !this.renderer || !this.scene || !this.camera)return;
+      const t=clock.getElapsedTime();
+      AnimationController.update(this.rig,t);
+      this.renderer.render(this.scene,this.camera);
+    };
+    tick();
+  },
+  destroy(){
+    if(this.rafId){cancelAnimationFrame(this.rafId);this.rafId=null;}
+    if(this.renderer){try{this.renderer.dispose();}catch(e){}this.renderer=null;}
+    this.scene=null;this.camera=null;this.rig=null;
   }
+};
+
+// 4. AnimationController (18 Composable States: Idle, Blink, LookAtMouse, Greeting, Listening, Thinking, Speaking, Happy, Excited, Sad, Confused, Surprised, Encouraging, Studying, Celebrating, Error, Sleeping, Offline)
+const AnimationController={
+  state:'idle',
+  mouseX:0,mouseY:0,
+  audioLevel:0,
+  isSpeaking:false,
+  lastBlinkTime:0,
+  stateLabels:{
+    idle:'آماده',listening:'در حال گوش دادن...',thinking:'در حال فکر کردن...',speaking:'در حال صحبت...',
+    greeting:'خوش آمدی!',happy:'خوشحال ✨',excited:'پرانرژی 🚀',sad:'ناراحت',confused:'سردرگم 🤔',
+    surprised:'متعجب!',encouraging:'ادامه بده 💪',studying:'در حال مطالعه 📚',celebrating:'آفرین! 🎉',
+    error:'خطا ⚠️',sleeping:'استراحت 💤',offline:'آفلاین 📴'
+  },
+  setState(newState,bubbleText=''){
+    this.state=newState||'idle';
+    const pill=document.getElementById('aiStatePill');
+    if(pill)pill.textContent=this.stateLabels[this.state]||this.state;
+    const bubble=document.getElementById('mascotBubble');
+    if(bubble && bubbleText)bubble.textContent=bubbleText;
+  },
+  update(rig,t){
+    if(!rig)return;
+    const cfg=SettingsManager.get();
+
+    // Composable Layer 1: Natural Blinking every ~3.5s
+    const blinkCycle=t%3.6;
+    const blinkScale=(blinkCycle>3.48)?0.12:1;
+    rig.leftEyeGroup.scale.y=blinkScale;
+    rig.rightEyeGroup.scale.y=blinkScale;
+
+    // Composable Layer 2: LookAtMouse (smoothly follows mouse cursor)
+    const targetHeadY=cfg.mouseTrack?(this.mouseX*0.42):0;
+    const targetHeadX=cfg.mouseTrack?(-this.mouseY*0.26):0;
+    rig.headPivot.rotation.y+=(targetHeadY-rig.headPivot.rotation.y)*0.12;
+    rig.headPivot.rotation.x+=(targetHeadX-rig.headPivot.rotation.x)*0.12;
+    if(cfg.mouseTrack){
+      rig.pupilL.position.x=this.mouseX*0.03;rig.pupilL.position.y=this.mouseY*0.025;
+      rig.pupilR.position.x=this.mouseX*0.03;rig.pupilR.position.y=this.mouseY*0.025;
+    }
+
+    // Composable Layer 3: Lip-Sync when Speaking
+    if(this.isSpeaking || this.state==='speaking'){
+      rig.mouth.scale.y=1+Math.abs(Math.sin(t*16))*2.4;
+    }else if(this.state==='surprised' || this.state==='error'){
+      rig.mouth.scale.y=2.1;
+    }else{
+      rig.mouth.scale.y=1;
+    }
+
+    // Base Body & Limb State Animations
+    rig.root.position.y=-1.05+Math.sin(t*2.2)*0.04;
+    rig.leftArmPivot.rotation.z=0.12;
+    rig.rightArmPivot.rotation.z=-0.12;
+    rig.leftArmPivot.rotation.x=0;
+    rig.rightArmPivot.rotation.x=0;
+    rig.headPivot.rotation.z=0;
+
+    if(this.state==='greeting' || this.state==='encouraging'){
+      rig.rightArmPivot.rotation.z=-2.3+Math.sin(t*10)*0.35;
+    }else if(this.state==='celebrating' || this.state==='happy' || this.state==='excited'){
+      rig.root.position.y=-1.05+Math.abs(Math.sin(t*6))*0.24;
+      rig.leftArmPivot.rotation.z=2.4;
+      rig.rightArmPivot.rotation.z=-2.4;
+    }else if(this.state==='listening'){
+      rig.headPivot.rotation.z=0.14+(this.audioLevel*0.18);
+      rig.root.position.y=-1.02;
+    }else if(this.state==='thinking' || this.state==='confused'){
+      rig.headPivot.rotation.z=-0.18;
+      rig.rightArmPivot.rotation.x=-1.1;
+    }else if(this.state==='error' || this.state==='sad'){
+      rig.headPivot.rotation.x=0.22;
+      rig.root.rotation.y=Math.sin(t*18)*0.12;
+    }else if(this.state==='sleeping' || this.state==='offline'){
+      rig.headPivot.rotation.x=0.35;
+      rig.leftEyeGroup.scale.y=0.12;
+      rig.rightEyeGroup.scale.y=0.12;
+    }else{
+      rig.root.rotation.y=Math.sin(t*0.8)*0.08;
+    }
+  }
+};
+
+// 5. MouseInteraction
+const MouseInteraction={
+  init(){
+    window.addEventListener('mousemove',e=>{
+      const nx=(e.clientX/Math.max(1,window.innerWidth))*2-1;
+      const ny=-((e.clientY/Math.max(1,window.innerHeight))*2-1);
+      AnimationController.mouseX=Math.max(-1,Math.min(1,nx));
+      AnimationController.mouseY=Math.max(-1,Math.min(1,ny));
+    },{passive:true});
+  }
+};
+
+// 6. AudioInteraction (Voice Activity Detection separate from Speech Recognition)
+const AudioInteraction={
+  ctx:null,analyser:null,stream:null,raf:null,
+  async start(){
+    if(!SettingsManager.get().audioReact || this.ctx)return;
+    try{
+      this.stream=await navigator.mediaDevices.getUserMedia({audio:true});
+      this.ctx=new(window.AudioContext||window.webkitAudioContext)();
+      const src=this.ctx.createMediaStreamSource(this.stream);
+      this.analyser=this.ctx.createAnalyser();this.analyser.fftSize=256;
+      src.connect(this.analyser);
+      const data=new Uint8Array(this.analyser.frequencyBinCount);
+      const poll=()=>{
+        if(!this.analyser)return;
+        this.analyser.getByteFrequencyData(data);
+        let sum=0;for(let i=0;i<data.length;i++)sum+=data[i];
+        AnimationController.audioLevel=Math.min(1,(sum/data.length)/90);
+        this.raf=requestAnimationFrame(poll);
+      };
+      poll();
+    }catch(e){}
+  },
+  stop(){
+    if(this.raf){cancelAnimationFrame(this.raf);this.raf=null;}
+    if(this.stream){this.stream.getTracks().forEach(tr=>tr.stop());this.stream=null;}
+    if(this.ctx){this.ctx.close().catch(()=>{});this.ctx=null;}
+    this.analyser=null;AnimationController.audioLevel=0;
+  }
+};
+
+// 7. SpeechRecognitionModule (fa-IR, 1.8s silence buffer, manual finish, editable draft)
+const SpeechRecognitionModule={
+  rec:null,listening:false,wakeWord:false,silenceTimer:null,buffer:'',
+  setup(){
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR)return null;
+    const rec=new SR();
+    rec.lang='fa-IR';rec.interimResults=true;rec.continuous=true;
+    rec.onstart=()=>{
+      this.listening=true;this.buffer='';clearTimeout(this.silenceTimer);
+      AudioInteraction.start();
+      document.getElementById('aiMicStopManualBtn').style.display='inline-block';
+      document.getElementById('aiMicStatusLbl').textContent=this.wakeWord?'🎙️ منتظر کلمه بیدارباش «پلنر»...':'🎙️ در حال گوش دادن... تا پایان صحبت صبر می‌کنم';
+      AnimationController.setState('listening','گوش می‌دهم...');
+    };
+    rec.onresult=(event)=>{
+      let finalChunk='',interim='';
+      for(let i=event.resultIndex;i<event.results.length;i++){
+        const tr=normalizeFaDigits(event.results[i][0].transcript||'');
+        if(event.results[i].isFinal)finalChunk+=tr+' ';
+        else interim+=tr;
+      }
+      if(finalChunk.trim())this.buffer=(this.buffer+' '+finalChunk).trim();
+      const combined=(this.buffer+' '+interim).trim();
+      if(combined)document.getElementById('aiMicStatusLbl').textContent=`🗣️ «${combined.slice(-45)}»`;
+      if(this.wakeWord && !document.getElementById('aiChatPanel').classList.contains('open')){
+        if(combined.includes('پلنر')){
+          this.buffer=combined.replace(/^.*?پلنر[\s،,]*/,'').trim();
+          toggleAssistantPanel(true);
+        }else return;
+      }
+      clearTimeout(this.silenceTimer);
+      if(combined){
+        const delay=SettingsManager.get().silenceDelayMs||1800;
+        this.silenceTimer=setTimeout(()=>this.finishManual(combined),delay);
+      }
+    };
+    rec.onerror=()=>{
+      this.listening=false;clearTimeout(this.silenceTimer);AudioInteraction.stop();
+      document.getElementById('aiMicStopManualBtn').style.display='none';
+      document.getElementById('aiMicStatusLbl').textContent='میکروفون متوقف شد (کادر متنی فعال است)';
+      AnimationController.setState('idle','آماده فرمان متنی');
+    };
+    rec.onend=()=>{
+      this.listening=false;AudioInteraction.stop();
+      document.getElementById('aiMicStopManualBtn').style.display='none';
+      if(this.wakeWord && !document.getElementById('aiChatPanel').classList.contains('open')){
+        try{rec.start();}catch(e){}
+      }else{
+        document.getElementById('aiMicStatusLbl').textContent='آماده دریافت فرمان متنی یا صوتی';
+        if(!document.getElementById('aiVoiceReviewBox').classList.contains('show'))AnimationController.setState('idle','آماده فرمان بعدی');
+      }
+    };
+    return rec;
+  },
+  toggleMic(){
+    if(!this.rec)this.rec=this.setup();
+    if(!this.rec){showToast('مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند؛ از کادر متنی استفاده کنید.');return;}
+    if(this.listening)this.finishManual();
+    else{this.cancelDraft();try{this.rec.start();}catch(e){}}
+  },
+  finishManual(override=''){
+    clearTimeout(this.silenceTimer);
+    const captured=(override||this.buffer||'').replace(/^پلنر[\s،,]*/,'').trim();
+    if(this.rec && this.listening){try{this.rec.stop();}catch(e){}}
+    this.listening=false;AudioInteraction.stop();
+    document.getElementById('aiMicStopManualBtn').style.display='none';
+    if(!captured){AnimationController.setState('idle','صدایی دریافت نشد');return;}
+    const box=document.getElementById('aiVoiceReviewBox'),el=document.getElementById('aiVoiceDraftText');
+    if(box && el){el.value=captured;box.classList.add('show');AnimationController.setState('thinking','متن را بررسی یا اصلاح کن');el.focus();}
+  },
+  cancelDraft(){this.buffer='';document.getElementById('aiVoiceReviewBox')?.classList.remove('show');AnimationController.setState('idle','آماده فرمان بعدی');},
+  submitDraft(){
+    const el=document.getElementById('aiVoiceDraftText'),cmd=(el?.value||'').trim();
+    document.getElementById('aiVoiceReviewBox')?.classList.remove('show');this.buffer='';
+    if(cmd)PlannerActionController.handleUserInput(cmd,true);
+  },
+  toggleWakeWord(){
+    const chk=document.getElementById('wakeWordToggle');
+    this.wakeWord=Boolean(chk&&chk.checked);
+    if(this.wakeWord){if(!this.rec)this.rec=this.setup();if(this.rec&&!this.listening){try{this.rec.start();}catch(e){}}showToast('🎙️ بیدارباش «پلنر» فعال شد');}
+    else if(this.rec&&this.listening){try{this.rec.stop();}catch(e){}}
+  },
+  stopAll(){clearTimeout(this.silenceTimer);AudioInteraction.stop();if(this.rec){try{this.rec.stop();}catch(e){}}this.listening=false;}
+};
+
+// 8. PersianTextProcessor
+const PersianTextProcessor={
+  normalize(raw){return normalizeFaDigits(String(raw||'')).replace(/ي/g,'ی').replace(/ك/g,'ک').trim();},
+  detectSubject(norm){
+    if(!appState||!appState.subjects)return null;
+    for(const[k,v] of Object.entries(appState.subjects)){if(k!=='rest'&&norm.includes(v.name.toLowerCase()))return{key:k,name:v.name};}
+    const aliases=[{re:/زیست/,key:'biology'},{re:/شیمی/,key:'chemistry'},{re:/ریاضی|حسابان/,key:'math'},{re:/فیزیک/,key:'physics'},{re:/کار|پروژه/,key:'work'},{re:/مهارت/,key:'skill'},{re:/ورزش|سلامت/,key:'health'},{re:/مرور|جمع‌بندی/,key:'review'},{re:/آزمون/,key:'exam'}];
+    for(const al of aliases){if(al.re.test(norm)&&appState.subjects[al.key])return{key:al.key,name:appState.subjects[al.key].name};}
+    return null;
+  },
+  extractDurationHM(norm){
+    const numMatch=norm.match(/(\d+(?:\.\d+)?)\s*ساعت/),wordMap={'یک':1,'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6};
+    let hrs=0,mins=0;
+    if(numMatch)hrs=parseFloat(numMatch[1]);else{for(const[w,val] of Object.entries(wordMap)){if(norm.includes(w+' ساعت')){hrs=val;break;}}}
+    const minMatch=norm.match(/(\d+)\s*دقیقه/);if(minMatch)mins=parseInt(minMatch[1],10)||0;
+    if(norm.includes('نیم'))mins+=30;
+    const total=Math.round(hrs*60)+mins;return total>0?minToHM(total):0;
+  },
+  extractStartTime(norm){
+    const m=norm.match(/(?:ساعت|از)\s*(\d{1,2})[:.](\d{2})/);if(m)return parse24hTime(`${m[1]}:${m[2]}`);
+    const hOnly=norm.match(/(?:ساعت|از)\s*(\d{1,2})(?!\s*دقیقه)/);if(hOnly)return parse24hTime(`${hOnly[1]}:00`);
+    return null;
+  },
+  extractDate(norm,todayJ,tomorrowJ){
+    const full=norm.match(/(14\d{2})\/(\d{1,2})\/(\d{1,2})/);
+    if(full)return `${full[1]}/${String(full[2]).padStart(2,'0')}/${String(full[3]).padStart(2,'0')}`;
+    if(/پس‌?فردا/.test(norm))return shiftJalaliDateStr(todayJ,2);
+    if(/دیروز/.test(norm))return shiftJalaliDateStr(todayJ,-1);
+    if(/فردا/.test(norm))return tomorrowJ;
+    if(/امروز/.test(norm))return todayJ;
+    return null;
+  }
+};
+
+// 9. TextToSpeechModule (Gender-matched Persian voice + honest fallback + Lip-sync hook)
+const TextToSpeechModule={
+  toggleMute(){
+    const cfg=SettingsManager.get();
+    SettingsManager.updateChar({ttsEnabled:!cfg.ttsEnabled});
+    const btn=document.getElementById('btnAiTtsToggle');if(btn)btn.textContent=!cfg.ttsEnabled?'🔊':'🔇';
+    if(cfg.ttsEnabled && 'speechSynthesis' in window)window.speechSynthesis.cancel();
+  },
+  formatTTS(text){
+    return String(text||'').replace(/[#*_`•]/g,'').replace(/(\d{1,2}):00/g,'$1').replace(/(\d{1,2}):(\d{2})/g,'$1 و $2 دقیقه').replace(/(\d+)\.(\d{2})\s*ساعت/g,'$1 ساعت و $2 دقیقه').trim();
+  },
+  speak(text){
+    const cfg=SettingsManager.get();
+    if(!cfg.ttsEnabled || !('speechSynthesis' in window))return;
+    try{
+      window.speechSynthesis.cancel();
+      const clean=this.formatTTS(text);if(!clean)return;
+      const utt=new SpeechSynthesisUtterance(clean);
+      utt.lang='fa-IR';utt.rate=cfg.voiceRate||1.0;utt.volume=cfg.voiceVolume||1.0;
+      utt.pitch=cfg.gender==='girl'?1.18:0.92;
+      const voices=window.speechSynthesis.getVoices()||[];
+      const faVoices=voices.filter(v=>/fa|persian/i.test(v.lang||v.name));
+      if(faVoices.length){
+        const preferred=faVoices.find(v=>cfg.gender==='girl'?/female|woman|dilara|sara/i.test(v.name):/male|man|farid|ali/i.test(v.name))||faVoices[0];
+        utt.voice=preferred;
+      }
+      utt.onstart=()=>{AnimationController.isSpeaking=true;AnimationController.setState('speaking','در حال صحبت...');};
+      utt.onend=()=>{AnimationController.isSpeaking=false;AnimationController.setState('idle','آماده فرمان بعدی');};
+      utt.onerror=()=>{AnimationController.isSpeaking=false;AnimationController.setState('idle','آماده فرمان بعدی');};
+      window.speechSynthesis.speak(utt);
+    }catch(e){}
+  },
+  stop(){if('speechSynthesis' in window)window.speechSynthesis.cancel();AnimationController.isSpeaking=false;}
+};
+
+// 12. ConfirmationManager (Tier 3 Explicit Confirmation)
+const ConfirmationManager={
+  pendingFn:null,
+  ask(msg,fn){
+    this.pendingFn=fn;
+    const bar=document.getElementById('aiConfirmBar'),lbl=document.getElementById('aiConfirmText');
+    if(lbl)lbl.textContent=msg;if(bar)bar.classList.add('show');
+    AnimationController.setState('thinking','منتظر تأیید صریح شما...');
+    ConversationManager.addMessage('bot',`⚠️ ${msg}\nلطفاً از نوار پایین تأیید یا لغو کن.`);
+    TextToSpeechModule.speak(msg);
+  },
+  resolve(ok){
+    document.getElementById('aiConfirmBar')?.classList.remove('show');
+    const fn=this.pendingFn;this.pendingFn=null;
+    if(ok && typeof fn==='function')fn();
+    else{AnimationController.setState('idle','عملیات لغو شد');ConversationManager.addMessage('bot','عملیات لغو شد و هیچ تغییری اعمال نشد.');}
+  }
+};
+
+// 13. ConversationManager (History & Context Memory)
+const ConversationManager={
+  context:{},
+  addMessage(sender,text){
+    const box=document.getElementById('aiChatMsgs');if(!box)return;
+    const div=document.createElement('div');div.className='ai-msg '+sender;div.textContent=text;
+    box.appendChild(div);box.scrollTop=box.scrollHeight;
+  },
+  clearHistory(){
+    const box=document.getElementById('aiChatMsgs');if(box)box.innerHTML='';
+    this.context={};
+    this.addMessage('bot','تاریخچه مکالمه پاک شد. چطور کمکت کنم؟');
+  }
+};
+
+// 10 & 11. CommandParser & PlannerActionController
+const PlannerActionController={
+  findSlot(norm,targetDate){
+    const list=appState.slots.filter(s=>!isRestSlot(s)&&(!targetDate||s.date===targetDate));
+    if(!list.length)return null;
+    const subj=PersianTextProcessor.detectSubject(norm);
+    if(subj){const m=list.find(s=>s.subject===subj.key&&s.status==='pending')||list.find(s=>s.subject===subj.key);if(m)return m;}
+    for(const s of list){if(s.title&&norm.includes(s.title.toLowerCase()))return s;}
+    return list.find(s=>s.status==='pending')||list[list.length-1];
+  },
+  continueSlotWizard(ctx){
+    if(!ctx.subjectKey){
+      const names=Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([,v])=>v.name).join('، ');
+      const q=`کدام درس یا دسته‌بندی را می‌خواهید؟ (${names})`;
+      AnimationController.setState('thinking','انتخاب درس...');ConversationManager.addMessage('bot',q);TextToSpeechModule.speak(q);return;
+    }
+    if(!ctx.date){const q='برای کدام تاریخ ثبت شود؟ (مثلاً: امروز، فردا یا 1405/09/20)';AnimationController.setState('thinking','انتخاب تاریخ...');ConversationManager.addMessage('bot',q);TextToSpeechModule.speak(q);return;}
+    if(!ctx.start){const q='از چه ساعتی شروع شود؟ (مثلاً: ساعت 16:00)';AnimationController.setState('thinking','انتخاب ساعت...');ConversationManager.addMessage('bot',q);TextToSpeechModule.speak(q);return;}
+    if(!ctx.durHM){const q=`مدت زمان «${ctx.title}» چقدر باشد؟ (مثلاً: ۲ ساعت)`;AnimationController.setState('thinking','انتخاب مدت...');ConversationManager.addMessage('bot',q);TextToSpeechModule.speak(q);return;}
+    ConversationManager.context={};
+    const startClean=parse24hTime(ctx.start),endClean=fromMin(toMin(startClean)+hmToMin(ctx.durHM)),newId='ai-'+Date.now();
+    const slot=mk(newId,ctx.date,getWeekdayName(ctx.date),startClean,endClean,ctx.subjectKey,ctx.title,ctx.durHM,'ثبت‌شده توسط دستیار سه‌بعدی');
+    appState.slots.push(slot);
+    if(appState.syncSlotsOnChange)normalizeDaySchedule(ctx.date);
+    saveState();selectedDate=ctx.date;renderPlanner();tickAtomicClock();
+    const verified=appState.slots.find(x=>x.id===newId);
+    if(!verified){AnimationController.setState('error','خطا در ثبت');ConversationManager.addMessage('bot','❌ خطا در ذخیره‌سازی پارت.');return;}
+    const msg=`✅ پارت «${verified.title}» برای ${getWeekdayName(ctx.date)} (${ctx.date}) از ساعت ${verified.start} تا ${verified.end} ثبت شد.`;
+    AnimationController.setState('celebrating','پارت ثبت شد 🎉');ConversationManager.addMessage('bot',msg);TextToSpeechModule.speak(`پارت ${verified.title} با موفقیت ثبت شد.`);
+  },
+  handleUserInput(rawInput,fromVoice=false){
+    const norm=PersianTextProcessor.normalize(rawInput);
+    ConversationManager.addMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
+    AnimationController.setState('thinking','در حال تحلیل...');
+    const todayJ=getJalaliTodayStr(nowDate()),tomorrowJ=shiftJalaliDateStr(todayJ,1);
+
+    if(/لغو|بیخیال|ولش\s*کن/.test(norm)){
+      ConversationManager.context={};ConfirmationManager.resolve(false);return;
+    }
+
+    if(ConversationManager.context.mode==='create_slot'){
+      const ctx=ConversationManager.context;
+      if(!ctx.subjectKey){const s=PersianTextProcessor.detectSubject(norm);if(s){ctx.subjectKey=s.key;ctx.title=`مطالعه ${s.name}`;}}
+      if(!ctx.date){const d=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ);if(d)ctx.date=d;}
+      if(!ctx.start){const st=PersianTextProcessor.extractStartTime(norm)||(/^\d{1,2}[:.]\d{2}$/.test(norm)?parse24hTime(norm):null);if(st)ctx.start=st;}
+      if(!ctx.durHM){const dur=PersianTextProcessor.extractDurationHM(norm)||(/^\d+(?:\.\d+)?$/.test(norm)?normalizeHM(parseFloat(norm)):0);if(dur>0)ctx.durHM=dur;}
+      this.continueSlotWizard(ctx);return;
+    }
+
+    // Tier 3: Destructive Actions
+    if(/حذف|پاک\s*کردن|پاک\s*کن/.test(norm)){
+      if(/هفته/.test(norm)){
+        ConfirmationManager.ask('آیا از حذف کل پارت‌های هفته انتخابی مطمئن هستید؟',()=>{
+          const prev=appState.slots.length;deleteSelectedWeek();
+          if(appState.slots.length<prev){AnimationController.setState('happy','هفته حذف شد');ConversationManager.addMessage('bot','✅ پارت‌های هفته انتخابی حذف شدند.');TextToSpeechModule.speak('پارت‌های هفته حذف شدند.');}
+          else{AnimationController.setState('confused','هفته‌ای انتخاب نشده');ConversationManager.addMessage('bot','⚠️ ابتدا یک هفته را انتخاب کنید.');}
+        });return;
+      }
+      if(/یادداشت/.test(norm)){
+        const note=(appState.notes||[]).find(n=>!n.deleted);
+        if(!note){AnimationController.setState('error','یادداشتی نیست');ConversationManager.addMessage('bot','یادداشت فعالی برای حذف پیدا نشد.');return;}
+        ConfirmationManager.ask(`یادداشت «${note.title}» به سطل زباله منتقل شود؟`,()=>{
+          moveNoteToTrash(note.id);AnimationController.setState('happy','یادداشت حذف شد');ConversationManager.addMessage('bot',`✅ یادداشت «${note.title}» حذف شد.`);TextToSpeechModule.speak('یادداشت حذف شد.');
+        });return;
+      }
+      const expDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||todayJ;
+      const slot=this.findSlot(norm,expDate);
+      if(!slot){AnimationController.setState('error','پارتی پیدا نشد');ConversationManager.addMessage('bot','پارتی برای حذف در این تاریخ پیدا نشد.');return;}
+      ConfirmationManager.ask(`پارت «${slot.title}» (${slot.date} ساعت ${slot.start}-${slot.end}) حذف شود؟`,()=>{
+        appState.slots=appState.slots.filter(s=>s.id!==slot.id);if(appState.syncSlotsOnChange)normalizeDaySchedule(slot.date);
+        saveState();renderPlanner();tickAtomicClock();
+        AnimationController.setState('happy','پارت حذف شد');ConversationManager.addMessage('bot',`✅ پارت «${slot.title}» حذف شد.`);TextToSpeechModule.speak('پارت حذف شد.');
+      });return;
+    }
+
+    // Day & Week Details (Strict priority before theme)
+    if(/جزئیات\s*روز|خلاصه\s*روز|وضعیت\s*روز/.test(norm)){
+      const targetDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||(selectedDate!=='all'?selectedDate:todayJ);
+      switchTab('planner',document.querySelector('.tab-btn'));selectedDate=targetDate;renderPlanner();tickAtomicClock();
+      openDayDetailsModal(targetDate);
+      const ds=appState.slots.filter(s=>s.date===targetDate&&!isRestSlot(s));
+      const r=`📌 جزئیات روز ${getWeekdayName(targetDate)} (${targetDate}) باز شد. تعداد پارت‌ها: ${ds.length}.`;
+      AnimationController.setState('happy','جزئیات روز باز شد');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;
+    }
+    if(/جزئیات\s*هفته|خلاصه\s*هفته/.test(norm)){
+      switchTab('planner',document.querySelector('.tab-btn'));
+      const wks=getWeeksList();if(selectedWeek==='all'&&wks.length)selectedWeek=wks[wks.length-1].id;
+      renderPlanner();
+      if(selectedWeek!=='all'){openSelectedWeekDetails();AnimationController.setState('happy','جزئیات هفته باز شد');ConversationManager.addMessage('bot','📊 پنجره جزئیات هفته باز شد.');TextToSpeechModule.speak('جزئیات هفته باز شد.');}
+      else{AnimationController.setState('idle','برنامه‌ای نیست');ConversationManager.addMessage('bot','هنوز هفته‌ای ثبت نشده است.');}
+      return;
+    }
+
+    // Calendar
+    if(/تقویم/.test(norm)){
+      openCalendarModal();if(/امروز/.test(norm))jumpCalendarToToday();
+      AnimationController.setState('happy','تقویم باز شد');ConversationManager.addMessage('bot','📅 تقویم شمسی باز شد.');TextToSpeechModule.speak('تقویم شمسی باز شد.');return;
+    }
+
+    // Schedule Read
+    if(/(برنامه|کارهای|پارت‌های)\s*(امروز|فردا|دیروز|هفته|کل|همه)/.test(norm)||/امروز\s*چی\s*بخونم/.test(norm)){
+      switchTab('planner',document.querySelector('.tab-btn'));
+      if(/هفته|همه|کل/.test(norm)){selectedDate='all';renderPlanner();tickAtomicClock();const r=`📅 نمای کلی برنامه (${appState.slots.filter(s=>!isRestSlot(s)).length} پارت) نمایش داده شد.`;AnimationController.setState('happy','برنامه نمایش داده شد');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;}
+      const targetDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||todayJ;
+      selectedDate=targetDate;renderPlanner();tickAtomicClock();
+      const list=appState.slots.filter(s=>s.date===targetDate&&!isRestSlot(s)).sort((a,b)=>toMin(a.start)-toMin(b.start));
+      if(!list.length){const m=`برای ${getWeekdayName(targetDate)} (${targetDate}) پارتی ثبت نشده است.`;AnimationController.setState('idle','برنامه خالی است');ConversationManager.addMessage('bot',m);TextToSpeechModule.speak(m);return;}
+      const lines=list.map((s,i)=>`${i+1}. ${s.title} (${s.start} تا ${s.end}) — ${s.status==='done'?'انجام شد':'در انتظار'}`).join('\n');
+      const r=`📅 برنامه ${getWeekdayName(targetDate)} (${targetDate}):\n${lines}`;
+      AnimationController.setState('encouraging','آماده مطالعه!');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(`برنامه شامل ${list.length} پارت است.`);return;
+    }
+
+    // Log Performance
+    if(/ثبت\s*عملکرد|انجام\s*شد|تکمیل\s*شد|ناقص|انجام\s*نشد|تست\s*زدم/.test(norm)&&!/آزمون/.test(norm)){
+      const expDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||todayJ;
+      const slot=this.findSlot(norm,expDate);
+      if(!slot){AnimationController.setState('error','پارتی پیدا نشد');ConversationManager.addMessage('bot','پارتی برای ثبت عملکرد پیدا نشد.');return;}
+      if(/انجام\s*شد|تکمیل\s*شد/.test(norm)){
+        slot.status='done';const dur=PersianTextProcessor.extractDurationHM(norm);
+        if(dur>0)slot.actualHours=dur;else if(!slot.actualHours)slot.actualHours=slot.plannedHours;
+        const tm=norm.match(/(\d+)\s*تست/);if(tm)slot.testCount=Number(tm[1])||0;
+        const pm=norm.match(/(\d+(?:\.\d+)?)\s*(?:درصد|%)/);if(pm)slot.percentage=Math.min(100,Math.max(0,Number(pm[1])));
+        saveState();renderPlanner();tickAtomicClock();
+        const r=`✅ پارت «${slot.title}» انجام‌شده ثبت شد (${fmtHM(slot.actualHours)} ساعت).`;
+        AnimationController.setState('celebrating','آفرین! 🎉');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;
+      }
+      openLogModal(slot.id);AnimationController.setState('happy','فرم ثبت باز شد');ConversationManager.addMessage('bot',`📝 فرم ثبت عملکرد برای «${slot.title}» باز شد.`);return;
+    }
+
+    // Move Slot
+    if(/انتقال|جابه‌?جا|تغییر\s*ساعت/.test(norm)&&!/خودکار/.test(norm)){
+      const slot=this.findSlot(norm,todayJ);
+      if(!slot){AnimationController.setState('error','پارتی پیدا نشد');ConversationManager.addMessage('bot','پارتی برای انتقال پیدا نشد.');return;}
+      const ns=PersianTextProcessor.extractStartTime(norm),nd=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ);
+      if(ns||nd){
+        const dm=Math.max(15,hmToMin(slot.plannedHours)||(toMin(slot.end)-toMin(slot.start))||60);
+        if(nd){slot.date=nd;slot.dayName=getWeekdayName(nd);}
+        if(ns){slot.start=ns;slot.end=fromMin(toMin(ns)+dm);}
+        if(appState.syncSlotsOnChange)normalizeDaySchedule(slot.date);
+        saveState();renderPlanner();tickAtomicClock();
+        const r=`🔀 پارت «${slot.title}» به ${slot.date} ساعت ${slot.start} تا ${slot.end} منتقل شد.`;
+        AnimationController.setState('happy','پارت منتقل شد');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;
+      }
+      openMoveSlotModal(slot.id);ConversationManager.addMessage('bot',`🔀 پنجره انتقال برای «${slot.title}» باز شد.`);return;
+    }
+
+    // Timer
+    if(/تایمر|پومودورو/.test(norm)){
+      if(/شروع|استارت|بزن|روشن/.test(norm)){
+        if(activeTimer){AnimationController.setState('studying','تایمر فعال است');ConversationManager.addMessage('bot',`تایمر «${activeTimer.title}» در حال اجراست.`);return;}
+        const cand=this.findSlot(norm,todayJ);
+        if(!cand){AnimationController.setState('error','پارتی نیست');ConversationManager.addMessage('bot','پارتی برای شروع تایمر پیدا نشد.');return;}
+        startTimer(cand.id);const m=`▶️ تایمر «${cand.title}» شروع شد. موفق باشی!`;
+        AnimationController.setState('studying','تمرکز و مطالعه 📚');ConversationManager.addMessage('bot',m);TextToSpeechModule.speak(m);return;
+      }
+      if(/توقف|مکث|پاز/.test(norm)){if(!activeTimer){ConversationManager.addMessage('bot','تایمری فعال نیست.');return;}pauseTimer();AnimationController.setState('idle','تایمر متوقف شد');ConversationManager.addMessage('bot','⏸ تایمر متوقف شد.');TextToSpeechModule.speak('تایمر متوقف شد.');return;}
+      if(/ادامه/.test(norm)){if(!activeTimer){ConversationManager.addMessage('bot','تایمری برای ادامه نیست.');return;}resumeTimer();AnimationController.setState('studying','ادامه مطالعه');ConversationManager.addMessage('bot','▶️ تایمر ادامه پیدا کرد.');TextToSpeechModule.speak('تایمر ادامه پیدا کرد.');return;}
+      if(/پایان|ثبت|خاموش/.test(norm)){if(!activeTimer){ConversationManager.addMessage('bot','تایمری فعال نیست.');return;}stopAndSaveTimer();AnimationController.setState('celebrating','خسته نباشی! 🎉');ConversationManager.addMessage('bot','⏹ تایمر پایان یافت و فرم ثبت عملکرد باز شد.');TextToSpeechModule.speak('تایمر پایان یافت.');return;}
+    }
+
+    // Notebook
+    if(/یادداشت/.test(norm)){
+      switchTab('nbSection',document.querySelectorAll('.tab-btn')[1]);
+      if(/جدید|بنویس|ایجاد|ثبت|بساز/.test(norm)){const s=PersianTextProcessor.detectSubject(norm);openNoteModal(null,s?s.key:'',s?`یادداشت ${s.name}`:'');AnimationController.setState('happy','یادداشت جدید');ConversationManager.addMessage('bot','📓 ویرایشگر یادداشت جدید باز شد.');return;}
+      if(/ستاره/.test(norm))setNbSection('starred');else if(/آرشیو/.test(norm))setNbSection('archived');else if(/زباله/.test(norm))setNbSection('trash');else setNbSection('all');
+      const kw=norm.replace(/پلنر|یادداشت‌های|یادداشت|من|رو|را|پیدا|کن|جستجو|بگرد|نشون|بده|باز|ستاره|آرشیو|زباله/g,'').trim();
+      const inp=document.getElementById('nbSearchInput');if(inp)inp.value=kw;
+      renderNotebookModule();
+      const r=kw?`📓 دفترچه یادداشت باز شد و «${kw}» جست‌وجو شد.`:'📓 دفترچه یادداشت باز شد.';
+      AnimationController.setState('happy','یادداشت‌ها');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;
+    }
+
+    // Dashboard & Reports
+    if(/گزارش|عملکرد|آمار|داشبورد|چقدر\s*.*خوندم|ساعت\s*مطالعه/.test(norm)){
+      if(/کپی|متن\s*گزارش/.test(norm)){switchTab('gemini',document.querySelectorAll('.tab-btn')[4]);renderGeminiTab();AnimationController.setState('happy','گزارش آماده شد');ConversationManager.addMessage('bot','📋 تب گزارش عملکرد باز شد.');return;}
+      switchTab('dashboard',document.querySelectorAll('.tab-btn')[2]);renderDashboard();
+      const td=appState.slots.filter(s=>s.date===todayJ&&!isRestSlot(s)),hT=fmtHM(sumHM(td,b=>getEffectiveSlotHours(b))),all=appState.slots.filter(s=>!isRestSlot(s)),hAll=fmtHM(sumHM(all,b=>getEffectiveSlotHours(b)));
+      const r=`📊 گزارش عملکرد:\n• مطالعه امروز: ${hT} ساعت\n• مجموع کل ساعات ثبت‌شده: ${hAll} ساعت`;
+      AnimationController.setState('encouraging','گزارش آماده شد');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(`امروز ${hT} ساعت مطالعه ثبت شده است.`);return;
+    }
+
+    // Backup & Sync
+    if(/پشتیبان|بکاپ|همگام|ابر/.test(norm)){
+      if(/دانلود/.test(norm)){downloadBackup();AnimationController.setState('happy','پشتیبان دانلود شد');ConversationManager.addMessage('bot','⬇️ فایل پشتیبان JSON دانلود شد.');return;}
+      if(/همگام|ابر/.test(norm)){syncToCloud(true);AnimationController.setState('happy','همگام‌سازی شد');ConversationManager.addMessage('bot','☁️ همگام‌سازی انجام شد.');return;}
+      openBackupModal();ConversationManager.addMessage('bot','☁️ پنجره پشتیبان‌گیری باز شد.');return;
+    }
+
+    // Exams & Percentage Calculator
+    if(/آزمون|کارنامه|درصد\s*بگیر|محاسبه\s*درصد|اشتباهات/.test(norm)){
+      switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);renderNotebook();
+      const cM=norm.match(/(\d+)\s*درست/),wM=norm.match(/(\d+)\s*(?:غلط|نادرست)/),uM=norm.match(/(\d+)\s*نزده/);
+      if(cM||wM||uM){
+        document.getElementById('calcCorrect').value=cM?Number(cM[1]):0;
+        document.getElementById('calcWrong').value=wM?Number(wM[1]):0;
+        document.getElementById('calcUnanswered').value=uM?Number(uM[1]):0;
+        if(/بدون\s*منفی/.test(norm))document.getElementById('calcNegMode').value='none';else if(/منفی/.test(norm))document.getElementById('calcNegMode').value='third';
+        calcExamPercentage();const res=document.getElementById('calcResultBox').textContent;
+        AnimationController.setState('happy','درصد محاسبه شد');ConversationManager.addMessage('bot',`🧮 ${res}`);TextToSpeechModule.speak(res);return;
+      }
+      AnimationController.setState('happy','بخش آزمون');ConversationManager.addMessage('bot','🏆 بخش آزمون و اشتباهات باز شد.');return;
+    }
+
+    // Create Slot (Tier 2 - Zero guesswork)
+    if(/برنامه‌ریزی|اضافه|ثبت\s*کن|بزار|بذار|پارت\s*جدید/.test(norm)){
+      const s=PersianTextProcessor.detectSubject(norm);
+      const ctx={mode:'create_slot',subjectKey:s?s.key:null,title:s?`مطالعه ${s.name}`:'',date:PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ),start:PersianTextProcessor.extractStartTime(norm),durHM:PersianTextProcessor.extractDurationHM(norm)};
+      ConversationManager.context=ctx;this.continueSlotWizard(ctx);return;
+    }
+
+    // Theme, Character & Settings
+    if(/حالت\s*شب|تم\s*تاریک|تاریک\s*کن/.test(norm)){appState.theme='dark';saveState();applyTheme();AnimationController.setState('happy','حالت شب');ConversationManager.addMessage('bot','🌙 حالت شب فعال شد.');TextToSpeechModule.speak('حالت شب فعال شد.');return;}
+    if(/حالت\s*روز|تم\s*روشن|روشن\s*کن/.test(norm)){appState.theme='light';saveState();applyTheme();AnimationController.setState('happy','حالت روز');ConversationManager.addMessage('bot','☀️ حالت روز فعال شد.');TextToSpeechModule.speak('حالت روز فعال شد.');return;}
+    if(/شخصیت\s*دختر|کاراکتر\s*دختر|دختر\s*بشه/.test(norm)){SettingsManager.updateChar({gender:'girl'});AnimationController.setState('greeting','سلام! شخصیت دختر فعال شد');ConversationManager.addMessage('bot','👧 کاراکتر سه‌بعدی به دانش‌آموز دختر تغییر کرد.');TextToSpeechModule.speak('شخصیت دانش‌آموز دختر انتخاب شد.');return;}
+    if(/شخصیت\s*پسر|کاراکتر\s*پسر|پسر\s*بشه/.test(norm)){SettingsManager.updateChar({gender:'boy'});AnimationController.setState('greeting','سلام! شخصیت پسر فعال شد');ConversationManager.addMessage('bot','👦 کاراکتر سه‌بعدی به دانش‌آموز پسر تغییر کرد.');TextToSpeechModule.speak('شخصیت دانش‌آموز پسر انتخاب شد.');return;}
+    if(/تنظیمات|شخصی‌سازی/.test(norm)){openSettingsModal();AnimationController.setState('happy','تنظیمات باز شد');ConversationManager.addMessage('bot','🎨 پنجره تنظیمات باز شد.');return;}
+
+    const help='هر کاری در پلنر بخواهی انجام می‌دهم! مثلاً بگو:\n• «جزئیات روز امروز رو نشون بده» یا «جزئیات هفته»\n• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «عملکرد پارت فیزیک رو انجام شد ثبت کن»\n• «تایمر مطالعه رو شروع کن»\n• «محاسبه درصد ۲۰ درست و ۳ غلط با نمره منفی»\n• «تقویم شمسی رو باز کن» یا «شخصیت دختر / حالت شب»';
+    AnimationController.setState('idle','چطور کمکت کنم؟');ConversationManager.addMessage('bot',help);TextToSpeechModule.speak('لطفاً فرمان خود را بگو تا انجام دهم.');
+  }
+};
+
+// Bridge functions for UI & existing hooks
+function renderCartoonStudentAvatar(){SettingsManager.syncSettingsUI();ThreeDRenderer.rebuildCharacter();}
+function toggleAssistantPanel(forceState){
+  const panel=document.getElementById('aiChatPanel');if(!panel)return;
+  const open=typeof forceState==='boolean'?forceState:!panel.classList.contains('open');
+  panel.classList.toggle('open',open);
+  if(open){AnimationController.setState('greeting','سلام! چطور کمکت کنم؟');setTimeout(()=>document.getElementById('aiTextInput')?.focus(),60);}
+  else AnimationController.setState('idle','بگو «پلنر» یا کلیک کن 👋');
 }
-
-function toggleMascotSize(){
-  const actor=document.getElementById('aiWalkerActor');
-  if(!actor)return;
-  aiState.minimized=!aiState.minimized;
-  actor.classList.toggle('minimized',aiState.minimized);
-}
-
-function toggleMascotVisibility(){
-  const dock=document.getElementById('aiMascotDock');
-  if(!dock)return;
-  aiState.hidden=!aiState.hidden;
-  dock.classList.toggle('hidden-completely',aiState.hidden);
-  if(!aiState.hidden)setMascotState('greeting','دوباره برگشتم! 👋');
-}
-
-function setAiVoiceRate(val){aiState.voiceRate=Math.max(0.7,Math.min(1.5,Number(val)||1.0));}
-
-function toggleAiVoiceOutput(){
-  aiState.ttsEnabled=!aiState.ttsEnabled;
-  const btn=document.getElementById('btnAiTtsToggle');
-  if(btn)btn.textContent=aiState.ttsEnabled?'🔊':'🔇';
-  if(!aiState.ttsEnabled && 'speechSynthesis' in window)window.speechSynthesis.cancel();
-}
-
-function stopAiSpeechAndMic(){
-  clearTimeout(aiState.silenceTimer);
-  if('speechSynthesis' in window)window.speechSynthesis.cancel();
-  if(aiState.recognition){try{aiState.recognition.stop();}catch(e){}}
-  aiState.micListening=false;
-}
-
-function formatTextForPersianTTS(text){
-  let out=String(text||'').replace(/[#*_`•]/g,'').trim();
-  out=out.replace(/(\d{1,2}):00/g,'$1');
-  out=out.replace(/(\d{1,2}):(\d{2})/g,'$1 و $2 دقیقه');
-  out=out.replace(/(\d+)\.(\d{2})\s*ساعت/g,'$1 ساعت و $2 دقیقه');
-  return out;
-}
-
-function speakAiResponse(text){
-  if(!aiState.ttsEnabled || !('speechSynthesis' in window))return;
-  try{
-    window.speechSynthesis.cancel();
-    const clean=formatTextForPersianTTS(text);
-    if(!clean)return;
-    const utt=new SpeechSynthesisUtterance(clean);
-    utt.lang='fa-IR';
-    const voices=window.speechSynthesis.getVoices();
-    const faVoice=voices.find(v=>/fa|persian/i.test(v.lang||v.name));
-    if(faVoice)utt.voice=faVoice;
-    utt.rate=aiState.voiceRate||1.0;
-    utt.onstart=()=>setMascotState('speaking','در حال صحبت...');
-    utt.onend=()=>setMascotState('idle','آماده فرمان بعدی');
-    utt.onerror=()=>setMascotState('idle','آماده فرمان بعدی');
-    window.speechSynthesis.speak(utt);
-  }catch(e){}
-}
-
-function appendAiChatMessage(sender,text){
-  const box=document.getElementById('aiChatMsgs');
-  if(!box)return;
-  const div=document.createElement('div');
-  div.className='ai-msg '+sender;
-  div.textContent=text;
-  box.appendChild(div);
-  box.scrollTop=box.scrollHeight;
-}
-
+function toggleMascotSize(){document.getElementById('aiWalkerActor')?.classList.toggle('minimized');}
+function toggleMascotVisibility(){document.getElementById('aiMascotDock')?.classList.toggle('hidden-completely');}
+function stopAiSpeechAndMic(){TextToSpeechModule.stop();SpeechRecognitionModule.stopAll();}
+function sendAiUserText(){const inp=document.getElementById('aiTextInput');if(!inp)return;const txt=inp.value.trim();if(!txt)return;inp.value='';PlannerActionController.handleUserInput(txt,false);}
 function initAiAssistantV3(){
-  renderCartoonStudentAvatar();
-  startStudentWalkLoop();
+  MouseInteraction.init();
+  SettingsManager.syncSettingsUI();
+  setTimeout(()=>ThreeDRenderer.init(),150);
   const box=document.getElementById('aiChatMsgs');
   if(box && !box.children.length){
-    appendAiChatMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار دانش‌آموز سه‌بعدی پلنر هستم و به تمام بخش‌های سایت مسلطم.\nمی‌تونی ازم بخوای:\n• جزئیات روز یا جزئیات هفته رو باز کنم\n• برنامه امروز/فردا رو نشون بدم یا پارت جدید بسازم\n• عملکرد پارت‌ها (وضعیت، ساعت واقعی، تست، درصد) رو ثبت کنم\n• تایمر رو شروع/توقف/پایان بدم یا پارت‌ها رو جابه‌جا کنم\n• تقویم شمسی، یادداشت‌ها، آزمون‌ها، درصدگیری، گزارش یا پشتیبان‌گیری رو مدیریت کنم\n• ظاهر سایت (شب/روز، تم رنگی، کاراکتر پسر/دختر) رو تغییر بدم.`);
+    ConversationManager.addMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار سه‌بعدی دانش‌آموز پلنر هستم.\nحرفت رو تا انتها گوش می‌دم، به ماوس و صدا واکنش نشون می‌دم و تمام امکانات پلنر رو برات اجرا می‌کنم.`);
   }
-  setMascotState('greeting','سلام! بگو «پلنر» یا کلیک کن 👋');
-  setTimeout(()=>setMascotState('idle','بگو «پلنر» یا کلیک کن 👋'),2800);
-}
-
-// Buffered Voice Input (Continuous Listening + 1.8s Silence Buffer + Editable Review)
-function setupSpeechRecognition(){
-  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return null;
-  const rec=new SR();
-  rec.lang='fa-IR';
-  rec.interimResults=true;
-  rec.continuous=true;
-
-  rec.onstart=()=>{
-    aiState.micListening=true;
-    aiState.voiceBufferText='';
-    clearTimeout(aiState.silenceTimer);
-    document.getElementById('aiMicStopManualBtn').style.display='inline-block';
-    document.getElementById('aiMicStatusLbl').textContent=aiState.wakeWordEnabled?'🎙️ منتظر کلمه بیدارباش «پلنر»...':'🎙️ در حال گوش دادن... تا پایان صحبت صبر می‌کنم';
-    setMascotState('listening','گوش می‌دهم...');
-  };
-
-  rec.onresult=(event)=>{
-    let fullFinal='',interim='';
-    for(let i=event.resultIndex;i<event.results.length;i++){
-      const tr=normalizeFaDigits(event.results[i][0].transcript||'');
-      if(event.results[i].isFinal)fullFinal+=tr+' ';
-      else interim+=tr;
-    }
-    if(fullFinal.trim())aiState.voiceBufferText=(aiState.voiceBufferText+' '+fullFinal).trim();
-    const liveCombined=(aiState.voiceBufferText+' '+interim).trim();
-    if(liveCombined)document.getElementById('aiMicStatusLbl').textContent=`🗣️ «${liveCombined.slice(-45)}»`;
-
-    if(aiState.wakeWordEnabled && !aiState.panelOpen){
-      if(liveCombined.includes('پلنر')){
-        const afterWake=liveCombined.replace(/^.*?پلنر[\s،,]*/,'').trim();
-        aiState.voiceBufferText=afterWake;
-        toggleAssistantPanel(true);
-      }else return;
-    }
-
-    clearTimeout(aiState.silenceTimer);
-    if(liveCombined){
-      aiState.silenceTimer=setTimeout(()=>finishManualVoiceInput(liveCombined),1800);
-    }
-  };
-
-  rec.onerror=()=>{
-    aiState.micListening=false;
-    clearTimeout(aiState.silenceTimer);
-    document.getElementById('aiMicStopManualBtn').style.display='none';
-    document.getElementById('aiMicStatusLbl').textContent='میکروفون متوقف شد (کادر متنی فعال است)';
-    setMascotState('idle','آماده فرمان متنی');
-  };
-
-  rec.onend=()=>{
-    aiState.micListening=false;
-    document.getElementById('aiMicStopManualBtn').style.display='none';
-    if(aiState.wakeWordEnabled && !aiState.panelOpen){
-      try{rec.start();}catch(e){}
-    }else{
-      document.getElementById('aiMicStatusLbl').textContent='آماده دریافت فرمان متنی یا صوتی';
-      if(!document.getElementById('aiVoiceReviewBox').classList.contains('show'))setMascotState('idle','آماده فرمان بعدی');
-    }
-  };
-  return rec;
-}
-
-function finishManualVoiceInput(overrideText=''){
-  clearTimeout(aiState.silenceTimer);
-  const captured=(overrideText || aiState.voiceBufferText || '').replace(/^پلنر[\s،,]*/,'').trim();
-  if(aiState.recognition && aiState.micListening){try{aiState.recognition.stop();}catch(e){}}
-  aiState.micListening=false;
-  document.getElementById('aiMicStopManualBtn').style.display='none';
-  if(!captured){setMascotState('idle','صدایی دریافت نشد');return;}
-  const revBox=document.getElementById('aiVoiceReviewBox'),draftEl=document.getElementById('aiVoiceDraftText');
-  if(revBox && draftEl){
-    draftEl.value=captured;
-    revBox.classList.add('show');
-    setMascotState('thinking','متن را بررسی یا اصلاح کن');
-    draftEl.focus();
-  }
-}
-
-function cancelVoiceDraft(){
-  aiState.voiceBufferText='';
-  document.getElementById('aiVoiceReviewBox')?.classList.remove('show');
-  setMascotState('idle','آماده فرمان بعدی');
-}
-
-function submitReviewedVoiceCommand(){
-  const draftEl=document.getElementById('aiVoiceDraftText');
-  const finalCmd=(draftEl?.value||'').trim();
-  document.getElementById('aiVoiceReviewBox')?.classList.remove('show');
-  aiState.voiceBufferText='';
-  if(!finalCmd)return;
-  processPersianCommand(finalCmd,true);
-}
-
-function toggleAiMicrophone(){
-  if(!aiState.recognition)aiState.recognition=setupSpeechRecognition();
-  if(!aiState.recognition){showToast('مرورگر شما از تشخیص گفتار پشتیبانی نمی‌کند؛ از کادر متنی استفاده کنید.');return;}
-  if(aiState.micListening)finishManualVoiceInput();
-  else{cancelVoiceDraft();try{aiState.recognition.start();}catch(e){}}
-}
-
-function toggleWakeWordMode(){
-  const chk=document.getElementById('wakeWordToggle');
-  aiState.wakeWordEnabled=Boolean(chk && chk.checked);
-  if(aiState.wakeWordEnabled){
-    if(!aiState.recognition)aiState.recognition=setupSpeechRecognition();
-    if(aiState.recognition && !aiState.micListening){try{aiState.recognition.start();}catch(e){}}
-    showToast('🎙️ بیدارباش «پلنر» فعال شد');
-  }else if(aiState.recognition && aiState.micListening){
-    try{aiState.recognition.stop();}catch(e){}
-  }
-}
-
-function sendAiUserText(){
-  const inp=document.getElementById('aiTextInput');
-  if(!inp)return;
-  const txt=inp.value.trim();
-  if(!txt)return;
-  inp.value='';
-  processPersianCommand(txt,false);
-}
-
-// Comprehensive Entity Extraction & Zero-Guesswork Action Engine
-function detectSubjectFromText(normText){
-  if(!appState || !appState.subjects)return null;
-  for(const[k,v] of Object.entries(appState.subjects)){
-    if(k==='rest')continue;
-    if(normText.includes(v.name.toLowerCase()))return {key:k,name:v.name};
-  }
-  const aliases=[
-    {re:/زیست/,key:'biology'},{re:/شیمی/,key:'chemistry'},
-    {re:/ریاضی|حسابان/,key:'math'},{re:/فیزیک/,key:'physics'},
-    {re:/کار|پروژه/,key:'work'},{re:/مهارت/,key:'skill'},
-    {re:/ورزش|سلامت/,key:'health'},{re:/مرور|جمع‌بندی/,key:'review'},
-    {re:/آزمون/,key:'exam'}
-  ];
-  for(const al of aliases){
-    if(al.re.test(normText) && appState.subjects[al.key]){
-      return {key:al.key,name:appState.subjects[al.key].name};
-    }
-  }
-  return null;
-}
-
-function extractDurationHMFromPersian(normText){
-  const numMatch=normText.match(/(\d+(?:\.\d+)?)\s*ساعت/);
-  const wordMap={'یک':1,'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6};
-  let hrs=0,mins=0;
-  if(numMatch)hrs=parseFloat(numMatch[1]);
-  else{for(const[w,val] of Object.entries(wordMap)){if(normText.includes(w+' ساعت')){hrs=val;break;}}}
-  const minMatch=normText.match(/(\d+)\s*دقیقه/);
-  if(minMatch)mins=parseInt(minMatch[1],10)||0;
-  if(normText.includes('نیم'))mins+=30;
-  const totalMins=Math.round(hrs*60)+mins;
-  return totalMins>0?minToHM(totalMins):0;
-}
-
-function extractStartTimeFromPersian(normText){
-  const m=normText.match(/(?:ساعت|از)\s*(\d{1,2})[:.](\d{2})/);
-  if(m)return parse24hTime(`${m[1]}:${m[2]}`);
-  const hOnly=normText.match(/(?:ساعت|از)\s*(\d{1,2})(?!\s*دقیقه)/);
-  if(hOnly)return parse24hTime(`${hOnly[1]}:00`);
-  return null;
-}
-
-function extractExplicitDateFromPersian(normText,todayJ,tomorrowJ){
-  const jalaliFull=normText.match(/(14\d{2})\/(\d{1,2})\/(\d{1,2})/);
-  if(jalaliFull)return `${jalaliFull[1]}/${String(jalaliFull[2]).padStart(2,'0')}/${String(jalaliFull[3]).padStart(2,'0')}`;
-  if(/پس‌?فردا/.test(normText))return shiftJalaliDateStr(todayJ,2);
-  if(/دیروز/.test(normText))return shiftJalaliDateStr(todayJ,-1);
-  if(/فردا/.test(normText))return tomorrowJ;
-  if(/امروز/.test(normText))return todayJ;
-  return null;
-}
-
-function findMatchingSlot(normText,targetDate){
-  const list=appState.slots.filter(s=>!isRestSlot(s) && (!targetDate || s.date===targetDate));
-  if(!list.length)return null;
-  const subj=detectSubjectFromText(normText);
-  if(subj){
-    const bySubj=list.find(s=>s.subject===subj.key && s.status==='pending') || list.find(s=>s.subject===subj.key);
-    if(bySubj)return bySubj;
-  }
-  for(const s of list){
-    if(s.title && normText.includes(s.title.toLowerCase()))return s;
-  }
-  return list.find(s=>s.status==='pending') || list[list.length-1];
-}
-
-function requestDestructiveConfirmation(promptMsg,actionFn){
-  aiState.pendingConfirmAction=actionFn;
-  const bar=document.getElementById('aiConfirmBar'),lbl=document.getElementById('aiConfirmText');
-  if(lbl)lbl.textContent=promptMsg;
-  if(bar)bar.classList.add('show');
-  setMascotState('thinking','منتظر تأیید صریح شما...');
-  appendAiChatMessage('bot',`⚠️ ${promptMsg}\nلطفاً از نوار پایین تأیید یا لغو کن.`);
-  speakAiResponse(promptMsg);
-}
-
-function confirmPendingAiAction(approved){
-  const bar=document.getElementById('aiConfirmBar');
-  if(bar)bar.classList.remove('show');
-  const fn=aiState.pendingConfirmAction;
-  aiState.pendingConfirmAction=null;
-  if(approved && typeof fn==='function')fn();
-  else{setMascotState('idle','عملیات لغو شد');appendAiChatMessage('bot','عملیات لغو شد و هیچ تغییری اعمال نشد.');}
-}
-
-function continueSlotCreationWizard(ctx){
-  if(!ctx.subjectKey){
-    const subNames=Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([,v])=>v.name).join('، ');
-    const q=`کدام درس یا دسته‌بندی را می‌خواهید؟ (${subNames})`;
-    setMascotState('thinking','انتخاب درس...');appendAiChatMessage('bot',q);speakAiResponse(q);return;
-  }
-  if(!ctx.date){
-    const q='برای کدام تاریخ ثبت شود؟ (مثلاً: امروز، فردا یا 1405/09/20)';
-    setMascotState('thinking','انتخاب تاریخ...');appendAiChatMessage('bot',q);speakAiResponse(q);return;
-  }
-  if(!ctx.start){
-    const q='از چه ساعتی شروع شود؟ (مثلاً: ساعت 16:00 یا 16.30)';
-    setMascotState('thinking','انتخاب ساعت شروع...');appendAiChatMessage('bot',q);speakAiResponse(q);return;
-  }
-  if(!ctx.durHM){
-    const q=`مدت زمان «${ctx.title}» چقدر باشد؟ (مثلاً: ۲ ساعت یا ۱ ساعت و ۳۰ دقیقه)`;
-    setMascotState('thinking','انتخاب مدت زمان...');appendAiChatMessage('bot',q);speakAiResponse(q);return;
-  }
-  aiState.conversationContext={};
-  executeAddSlotFromAi(ctx.date,ctx.start,ctx.subjectKey,ctx.title,ctx.durHM);
-}
-
-function processPersianCommand(rawInput,fromVoice=false){
-  const norm=normalizeFaDigits(rawInput).trim();
-  appendAiChatMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
-  setMascotState('thinking','در حال تحلیل دقیق...');
-
-  const todayJ=getJalaliTodayStr(nowDate());
-  const tomorrowJ=shiftJalaliDateStr(todayJ,1);
-
-  // Follow-up wizard continuation
-  if(aiState.conversationContext.mode==='create_slot'){
-    const ctx=aiState.conversationContext;
-    if(!ctx.subjectKey){const s=detectSubjectFromText(norm);if(s){ctx.subjectKey=s.key;ctx.title=`مطالعه ${s.name}`;}}
-    if(!ctx.date){const d=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ);if(d)ctx.date=d;}
-    if(!ctx.start){const st=extractStartTimeFromPersian(norm) || (/^\d{1,2}[:.]\d{2}$/.test(norm)?parse24hTime(norm):null);if(st)ctx.start=st;}
-    if(!ctx.durHM){const dur=extractDurationHMFromPersian(norm) || (/^\d+(?:\.\d+)?$/.test(norm)?normalizeHM(parseFloat(norm)):0);if(dur>0)ctx.durHM=dur;}
-    continueSlotCreationWizard(ctx);
-    return;
-  }
-
-  // 1. DESTRUCTIVE ACTIONS (Explicit confirmation required)
-  if(/حذف|پاک\s*کردن|پاک\s*کن/.test(norm)){
-    if(/هفته/.test(norm)){
-      requestDestructiveConfirmation('آیا از حذف کل پارت‌های هفته انتخابی مطمئن هستید؟',()=>{
-        const prevCount=appState.slots.length;deleteSelectedWeek();
-        if(appState.slots.length<prevCount){setMascotState('success','هفته حذف شد');appendAiChatMessage('bot','✅ پارت‌های هفته انتخابی حذف شدند.');speakAiResponse('پارت‌های هفته حذف شدند.');}
-        else{setMascotState('error','هفته‌ای انتخاب نشده');appendAiChatMessage('bot','⚠️ ابتدا یک هفته را از نوار بالا انتخاب کنید.');}
-      });
-      return;
-    }
-    if(/یادداشت/.test(norm)){
-      const targetNote=(appState.notes||[]).find(n=>!n.deleted);
-      if(!targetNote){setMascotState('error','یادداشتی پیدا نشد');appendAiChatMessage('bot','یادداشت فعالی برای حذف پیدا نشد.');return;}
-      requestDestructiveConfirmation(`یادداشت «${targetNote.title}» به سطل زباله منتقل شود؟`,()=>{
-        moveNoteToTrash(targetNote.id);setMascotState('success','یادداشت حذف شد');appendAiChatMessage('bot',`✅ یادداشت «${targetNote.title}» به سطل زباله منتقل شد.`);speakAiResponse('یادداشت به سطل زباله منتقل شد.');
-      });
-      return;
-    }
-    const expDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ)||todayJ;
-    const targetSlot=findMatchingSlot(norm,expDate);
-    if(!targetSlot){setMascotState('error','پارتی پیدا نشد');appendAiChatMessage('bot','پارتی برای حذف در این تاریخ پیدا نشد.');return;}
-    requestDestructiveConfirmation(`پارت «${targetSlot.title}» (${targetSlot.date} ساعت ${targetSlot.start}-${targetSlot.end}) حذف شود؟`,()=>{
-      appState.slots=appState.slots.filter(s=>s.id!==targetSlot.id);
-      if(appState.syncSlotsOnChange)normalizeDaySchedule(targetSlot.date);
-      saveState();renderPlanner();tickAtomicClock();
-      setMascotState('success','پارت حذف شد');appendAiChatMessage('bot',`✅ پارت «${targetSlot.title}» حذف شد.`);speakAiResponse('پارت مورد نظر حذف شد.');
-    });
-    return;
-  }
-
-  // 2. DAY DETAILS & WEEK DETAILS POPUP (Priority check BEFORE dark/light theme!)
-  if(/جزئیات\s*روز|خلاصه\s*روز|وضعیت\s*روز/.test(norm)){
-    const targetDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ) || (selectedDate!=='all'?selectedDate:todayJ);
-    switchTab('planner',document.querySelector('.tab-btn'));
-    selectedDate=targetDate;renderPlanner();tickAtomicClock();
-    openDayDetailsModal(targetDate);
-    const ds=appState.slots.filter(s=>s.date===targetDate && !isRestSlot(s));
-    const reply=`📌 پنجره جزئیات روز ${getWeekdayName(targetDate)} (${targetDate}) باز شد. تعداد پارت‌ها: ${ds.length} مورد.`;
-    setMascotState('success','جزئیات روز باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-    return;
-  }
-  if(/جزئیات\s*هفته|خلاصه\s*هفته/.test(norm)){
-    switchTab('planner',document.querySelector('.tab-btn'));
-    const wks=getWeeksList();
-    if(selectedWeek==='all' && wks.length)selectedWeek=wks[wks.length-1].id;
-    renderPlanner();
-    if(selectedWeek!=='all'){
-      openSelectedWeekDetails();
-      const reply='📊 پنجره جزئیات هفته باز شد.';
-      setMascotState('success','جزئیات هفته باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-    }else{
-      setMascotState('idle','برنامه‌ای ثبت نشده');appendAiChatMessage('bot','هنوز هفته‌ای در برنامه ثبت نشده است.');
-    }
-    return;
-  }
-
-  // 3. JALALI CALENDAR MODAL
-  if(/تقویم/.test(norm)){
-    openCalendarModal();
-    if(/امروز/.test(norm))jumpCalendarToToday();
-    const reply='📅 تقویم شمسی برنامه باز شد.';
-    setMascotState('success','تقویم باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-    return;
-  }
-
-  // 4. SHOW SCHEDULE / FILTER BY DATE OR SUBJECT
-  if(/(برنامه|کارهای|پارت‌های)\s*(امروز|فردا|دیروز|هفته|کل|همه)/.test(norm) || (/نشون\s*بده|چیه|چی\s*دارم|باز\s*کن/.test(norm) && /برنامه|امروز|فردا|پارت/.test(norm))){
-    switchTab('planner',document.querySelector('.tab-btn'));
-    if(/هفته|همه|کل/.test(norm)){
-      selectedDate='all';renderPlanner();tickAtomicClock();
-      const reply=`📅 نمای کلی برنامه (${appState.slots.filter(s=>!isRestSlot(s)).length} پارت) نمایش داده شد.`;
-      setMascotState('success','برنامه نمایش داده شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-      return;
-    }
-    const targetDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ)||todayJ;
-    selectedDate=targetDate;renderPlanner();tickAtomicClock();
-    const list=appState.slots.filter(s=>s.date===targetDate && !isRestSlot(s)).sort((a,b)=>toMin(a.start)-toMin(b.start));
-    if(!list.length){
-      const msg=`برای ${getWeekdayName(targetDate)} (${targetDate}) هیچ پارتی ثبت نشده است.`;
-      setMascotState('idle','برنامه خالی است');appendAiChatMessage('bot',msg);speakAiResponse(msg);return;
-    }
-    const lines=list.map((s,idx)=>`${idx+1}. ${s.title} (${s.start} تا ${s.end}) — ${s.status==='done'?'انجام شد':'در انتظار'}`).join('\n');
-    const reply=`📅 برنامه ${getWeekdayName(targetDate)} (${targetDate}):\n${lines}`;
-    setMascotState('success','برنامه نمایش داده شد');appendAiChatMessage('bot',reply);speakAiResponse(`برنامه شامل ${list.length} پارت است.`);
-    return;
-  }
-
-  // 5. LOG PERFORMANCE ON A SLOT (ثبت عملکرد / تیک زدن / انجام شد / ناقص / انجام نشد)
-  if(/ثبت\s*عملکرد|انجام\s*شد|تکمیل\s*شد|ناقص|انجام\s*نشد|تست\s*زدم/.test(norm) && !/آزمون/.test(norm)){
-    const expDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ)||todayJ;
-    const slot=findMatchingSlot(norm,expDate);
-    if(!slot){setMascotState('error','پارتی پیدا نشد');appendAiChatMessage('bot','پارتی برای ثبت عملکرد پیدا نشد.');return;}
-    if(/انجام\s*شد|تکمیل\s*شد/.test(norm)){
-      slot.status='done';
-      const dur=extractDurationHMFromPersian(norm);
-      if(dur>0)slot.actualHours=dur;
-      else if(!slot.actualHours)slot.actualHours=slot.plannedHours;
-      const testM=norm.match(/(\d+)\s*تست/);
-      if(testM)slot.testCount=Number(testM[1])||0;
-      const pctM=norm.match(/(\d+(?:\.\d+)?)\s*(?:درصد|%)/);
-      if(pctM)slot.percentage=Math.min(100,Math.max(0,Number(pctM[1])));
-      saveState();renderPlanner();tickAtomicClock();
-      const reply=`✅ عملکرد پارت «${slot.title}» به‌عنوان «انجام شد» (${fmtHM(slot.actualHours)} ساعت) ثبت شد.`;
-      setMascotState('success','عملکرد ثبت شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-      return;
-    }
-    openLogModal(slot.id);
-    const reply=`📝 فرم ثبت عملکرد برای پارت «${slot.title}» باز شد.`;
-    setMascotState('success','فرم ثبت باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-    return;
-  }
-
-  // 6. MOVE / RESCHEDULE SLOT (انتقال پارت)
-  if(/انتقال|جابه‌?جا|عوض\s*کن\s*ساعت|تغییر\s*ساعت/.test(norm) && !/خودکار/.test(norm)){
-    const slot=findMatchingSlot(norm,todayJ);
-    if(!slot){setMascotState('error','پارتی پیدا نشد');appendAiChatMessage('bot','پارتی برای انتقال پیدا نشد.');return;}
-    const newStart=extractStartTimeFromPersian(norm);
-    const newDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ);
-    if(newStart || newDate){
-      const durMin=Math.max(15,hmToMin(slot.plannedHours)||(toMin(slot.end)-toMin(slot.start))||60);
-      if(newDate){slot.date=newDate;slot.dayName=getWeekdayName(newDate);}
-      if(newStart){slot.start=newStart;slot.end=fromMin(toMin(newStart)+durMin);}
-      if(appState.syncSlotsOnChange)normalizeDaySchedule(slot.date);
-      saveState();renderPlanner();tickAtomicClock();
-      const reply=`🔀 پارت «${slot.title}» به ${slot.date} ساعت ${slot.start} تا ${slot.end} منتقل شد.`;
-      setMascotState('success','پارت منتقل شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-      return;
-    }
-    openMoveSlotModal(slot.id);
-    const reply=`🔀 پنجره انتقال برای پارت «${slot.title}» باز شد.`;
-    setMascotState('success','پنجره انتقال باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
-    return;
-  }
-
-  // 7. TIMER CONTROLS
-  if(/تایمر/.test(norm)){
-    if(/شروع|استارت|بزن/.test(norm)){
-      if(activeTimer){setMascotState('idle','تایمر فعال است');appendAiChatMessage('bot',`تایمر «${activeTimer.title}» هم‌اکنون در حال اجراست.`);return;}
-      const nowM=nowDate().getHours()*60+nowDate().getMinutes();
-      const todayPending=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s) && s.status==='pending').sort((a,b)=>toMin(a.start)-toMin(b.start));
-      const candidate=findMatchingSlot(norm,todayJ) || todayPending.find(s=>nowM>=toMin(s.start)&&nowM<toMin(s.end)) || todayPending[0];
-      if(!candidate){setMascotState('error','پارتی برای شروع نیست');appendAiChatMessage('bot','هیچ پارت در انتظاری برای امروز پیدا نشد که تایمرش شروع شود.');return;}
-      startTimer(candidate.id);
-      const msg=`▶️ تایمر پارت «${candidate.title}» شروع شد.`;
-      setMascotState('success','تایمر شروع شد');appendAiChatMessage('bot',msg);speakAiResponse(msg);return;
-    }
-    if(/توقف|مکث|پاز|نگه\s*دار/.test(norm)){
-      if(!activeTimer){setMascotState('error','تایمری فعال نیست');appendAiChatMessage('bot','در حال حاضر تایمر فعالی وجود ندارد.');return;}
-      pauseTimer();setMascotState('success','تایمر متوقف شد');appendAiChatMessage('bot','⏸ تایمر موقتاً متوقف شد.');speakAiResponse('تایمر متوقف شد.');return;
-    }
-    if(/ادامه/.test(norm)){
-      if(!activeTimer){setMascotState('error','تایمری وجود ندارد');appendAiChatMessage('bot','تایمر متوقف‌شده‌ای برای ادامه وجود ندارد.');return;}
-      resumeTimer();setMascotState('success','تایمر ادامه یافت');appendAiChatMessage('bot','▶️ تایمر ادامه پیدا کرد.');speakAiResponse('تایمر ادامه پیدا کرد.');return;
-    }
-    if(/پایان|ثبت|ببند/.test(norm)){
-      if(!activeTimer){setMascotState('error','تایمری فعال نیست');appendAiChatMessage('bot','تایمر فعالی وجود ندارد.');return;}
-      stopAndSaveTimer();setMascotState('success','زمان ثبت شد');appendAiChatMessage('bot','⏹ تایمر پایان یافت و فرم ثبت عملکرد باز شد.');speakAiResponse('تایمر پایان یافت.');return;
-    }
-  }
-
-  // 8. NOTEBOOK: CREATE, SEARCH, OR NAVIGATE
-  if(/یادداشت/.test(norm)){
-    switchTab('nbSection',document.querySelectorAll('.tab-btn')[1]);
-    if(/جدید|بنویس|ایجاد|ثبت|بساز/.test(norm)){
-      const subj=detectSubjectFromText(norm);
-      openNoteModal(null,subj?subj.key:'',subj?`یادداشت ${subj.name}`:'');
-      const reply='📓 ویرایشگر یادداشت جدید باز شد.';
-      setMascotState('success','یادداشت جدید باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);return;
-    }
-    if(/ستاره/.test(norm))setNbSection('starred');
-    else if(/آرشیو/.test(norm))setNbSection('archived');
-    else if(/زباله/.test(norm))setNbSection('trash');
-    else setNbSection('all');
-    const kw=norm.replace(/پلنر|یادداشت‌های|یادداشت|من|رو|را|پیدا|کن|جستجو|بگرد|نشون|بده|باز|ستاره|آرشیو|زباله/g,'').trim();
-    const sInp=document.getElementById('nbSearchInput');if(sInp)sInp.value=kw;
-    renderNotebookModule();
-    const reply=kw?`📓 دفترچه یادداشت باز شد و عبارت «${kw}» جست‌وجو شد.`:'📓 بخش دفترچه یادداشت باز شد.';
-    setMascotState('success','یادداشت‌ها نمایش داده شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);return;
-  }
-
-  // 9. DASHBOARD, REPORTS, BACKUP & CLOUD SYNC
-  if(/گزارش|عملکرد|آمار|داشبورد|چقدر\s*خوندم|ساعت\s*مطالعه/.test(norm)){
-    if(/کپی|متن\s*گزارش/.test(norm)){
-      switchTab('gemini',document.querySelectorAll('.tab-btn')[4]);renderGeminiTab();
-      const reply='📋 تب گزارش عملکرد باز شد و گزارش آماده کپی است.';
-      setMascotState('success','گزارش آماده شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);return;
-    }
-    switchTab('dashboard',document.querySelectorAll('.tab-btn')[2]);renderDashboard();
-    const todaySlots=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s)),hToday=fmtHM(sumHM(todaySlots,b=>getEffectiveSlotHours(b))),allStudy=appState.slots.filter(s=>!isRestSlot(s)),hTotal=fmtHM(sumHM(allStudy,b=>getEffectiveSlotHours(b)));
-    const reply=`📊 داشبورد و گزارش عملکرد:\n• مطالعه امروز: ${hToday} ساعت\n• مجموع کل ساعات ثبت‌شده: ${hTotal} ساعت`;
-    setMascotState('success','داشبورد باز شد');appendAiChatMessage('bot',reply);speakAiResponse(`امروز ${hToday} ساعت مطالعه ثبت شده است.`);return;
-  }
-
-  if(/پشتیبان|بکاپ|همگام|ابر/.test(norm)){
-    if(/دانلود/.test(norm)){downloadBackup();setMascotState('success','پشتیبان دانلود شد');appendAiChatMessage('bot','⬇️ فایل پشتیبان JSON دانلود شد.');return;}
-    if(/همگام|ابر/.test(norm)){syncToCloud(true);setMascotState('success','همگام‌سازی انجام شد');appendAiChatMessage('bot','☁️ همگام‌سازی با فضای ابری انجام شد.');return;}
-    openBackupModal();setMascotState('success','بخش پشتیبان باز شد');appendAiChatMessage('bot','☁️ پنجره پشتیبان‌گیری و همگام‌سازی باز شد.');return;
-  }
-
-  // 10. EXAMS & PERCENTAGE CALCULATOR
-  if(/آزمون|کارنامه|درصد\s*بگیر|محاسبه\s*درصد/.test(norm)){
-    switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);renderNotebook();
-    const cM=norm.match(/(\d+)\s*درست/),wM=norm.match(/(\d+)\s*(?:غلط|نادرست)/),uM=norm.match(/(\d+)\s*نزده/);
-    if(cM || wM || uM){
-      document.getElementById('calcCorrect').value=cM?Number(cM[1]):0;
-      document.getElementById('calcWrong').value=wM?Number(wM[1]):0;
-      document.getElementById('calcUnanswered').value=uM?Number(uM[1]):0;
-      if(/بدون\s*منفی/.test(norm))document.getElementById('calcNegMode').value='none';
-      else if(/منفی/.test(norm))document.getElementById('calcNegMode').value='third';
-      calcExamPercentage();
-      const resTxt=document.getElementById('calcResultBox').textContent;
-      setMascotState('success','درصد محاسبه شد');appendAiChatMessage('bot',`🧮 ${resTxt}`);speakAiResponse(resTxt);return;
-    }
-    const reply='🏆 بخش ثبت و تحلیل آزمون باز شد.';
-    setMascotState('success','بخش آزمون باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);return;
-  }
-
-  // 11. CREATE NEW SLOT (Tier 2 - Strict zero-guesswork wizard)
-  if(/برنامه‌ریزی|اضافه|ثبت\s*کن|بزار|بذار|پارت\s*جدید/.test(norm)){
-    const subj=detectSubjectFromText(norm);
-    const explicitDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ);
-    const explicitStart=extractStartTimeFromPersian(norm);
-    const durHM=extractDurationHMFromPersian(norm);
-    const ctx={
-      mode:'create_slot',
-      subjectKey:subj?subj.key:null,
-      title:subj?`مطالعه ${subj.name}`:'',
-      date:explicitDate,
-      start:explicitStart,
-      durHM:durHM
-    };
-    aiState.conversationContext=ctx;
-    continueSlotCreationWizard(ctx);
-    return;
-  }
-
-  // 12. THEME, CHARACTER, APPEARANCE & SETTINGS (Strict matching so it won't hijack other commands)
-  if(/حالت\s*شب|تم\s*تاریک|تاریک\s*کن/.test(norm)){
-    appState.theme='dark';saveState();applyTheme();setMascotState('success','حالت شب فعال شد');appendAiChatMessage('bot','🌙 حالت شب فعال شد.');speakAiResponse('حالت شب فعال شد.');return;
-  }
-  if(/حالت\s*روز|تم\s*روشن|روشن\s*کن/.test(norm)){
-    appState.theme='light';saveState();applyTheme();setMascotState('success','حالت روز فعال شد');appendAiChatMessage('bot','☀️ حالت روز فعال شد.');speakAiResponse('حالت روز فعال شد.');return;
-  }
-  if(/شخصیت\s*دختر|کاراکتر\s*دختر|دختر\s*بشه/.test(norm)){
-    selectStudentCharacter('girl');saveState();setMascotState('greeting','سلام! شخصیت دختر فعال شد');appendAiChatMessage('bot','👧 شخصیت دستیار به دانش‌آموز دختر تغییر کرد.');speakAiResponse('شخصیت دانش‌آموز دختر انتخاب شد.');return;
-  }
-  if(/شخصیت\s*پسر|کاراکتر\s*پسر|پسر\s*بشه/.test(norm)){
-    selectStudentCharacter('boy');saveState();setMascotState('greeting','سلام! شخصیت پسر فعال شد');appendAiChatMessage('bot','👦 شخصیت دستیار به دانش‌آموز پسر تغییر کرد.');speakAiResponse('شخصیت دانش‌آموز پسر انتخاب شد.');return;
-  }
-  if(/تنظیمات|شخصی‌سازی/.test(norm)){
-    openSettingsModal();setMascotState('success','تنظیمات باز شد');appendAiChatMessage('bot','🎨 پنجره تنظیمات باز شد.');return;
-  }
-
-  const fallback='هر کاری در پلنر بخواهی انجام می‌دهم! مثلاً بگو:\n• «جزئیات روز امروز رو نشون بده» یا «جزئیات هفته رو باز کن»\n• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «عملکرد پارت فیزیک رو انجام شد ثبت کن»\n• «تایمر مطالعه رو شروع کن»\n• «پارت شیمی رو منتقل کن به ساعت 18:00»\n• «محاسبه درصد ۲۰ درست و ۳ غلط با نمره منفی»\n• «تقویم شمسی رو باز کن» یا «حالت شب / شخصیت دختر»';
-  setMascotState('idle','چطور کمکت کنم؟');
-  appendAiChatMessage('bot',fallback);
-  speakAiResponse('لطفاً دستور مورد نظرت را بگو تا انجام دهم.');
-}
-
-function executeAddSlotFromAi(dateStr,startStr,subjKey,title,durHM){
-  const startClean=parse24hTime(startStr);
-  const endClean=fromMin(toMin(startClean)+hmToMin(durHM));
-  const newId='ai-'+Date.now();
-  const slot=mk(newId,dateStr,getWeekdayName(dateStr),startClean,endClean,subjKey,title,durHM,'ثبت‌شده توسط دستیار هوشمند');
-  appState.slots.push(slot);
-  if(appState.syncSlotsOnChange)normalizeDaySchedule(dateStr);
-  saveState();
-  const verified=appState.slots.find(x=>x.id===newId);
-  if(!verified){
-    setMascotState('error','خطا در ثبت پارت');appendAiChatMessage('bot','❌ متأسفانه مشکلی در ذخیره‌سازی پارت پیش آمد.');return;
-  }
-  selectedDate=dateStr;
-  renderPlanner();
-  tickAtomicClock();
-  const msg=`✅ پارت «${verified.title}» برای ${getWeekdayName(dateStr)} (${dateStr}) از ساعت ${verified.start} تا ${verified.end} (${fmtHM(durHM)} ساعت) ثبت شد.`;
-  setMascotState('success','پارت با موفقیت ثبت شد');
-  appendAiChatMessage('bot',msg);
-  speakAiResponse(`پارت ${verified.title} با موفقیت ثبت شد.`);
+  AnimationController.setState('greeting','سلام! بگو «پلنر» یا کلیک کن 👋');
+  setTimeout(()=>AnimationController.setState(navigator.onLine?'idle':'offline',navigator.onLine?'بگو «پلنر» یا کلیک کن 👋':'حالت آفلاین فعال است'),2600);
 }
 
 (function init(){
