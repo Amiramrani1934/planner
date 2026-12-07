@@ -454,7 +454,7 @@ th{background:var(--surface-2);font-weight:800}
 
     <div id="authMainForm">
       <div class="field" style="margin-bottom:10px"><label data-i18n="username">نام کاربری</label><input id="authUser" placeholder="amir"></div>
-      <div class="field" style="margin-bottom:12px"><label data-i18n="password">رمز عبور</label><input id="authPass" type="password" placeholder="••••"></div>
+      <div class="field" style="margin-bottom:12px"><label data-i18n="password">رمز عبور</label><input id="authPass" type="password" placeholder="••••" onkeydown="if(event.key==='Enter')submitAuth()"></div>
       <div id="regExtraWrap" style="display:none;margin-bottom:12px">
         <div class="field" style="margin-bottom:8px"><label data-i18n="chooseMajor">نوع کاربری / دسته‌بندی</label>
           <select id="regMajor">
@@ -1611,6 +1611,19 @@ function getWeeksList(){
 }
 
 function getCloudUrl(){return DEFAULT_CLOUD_URL.replace(/\/+$/,'')}
+async function fetchWithTimeout(url,options={},timeoutMs=2500){
+  const ctrl=new AbortController();
+  const id=setTimeout(()=>ctrl.abort(),timeoutMs);
+  try{
+    const res=await fetch(url,{...options,signal:ctrl.signal});
+    clearTimeout(id);
+    return res;
+  }catch(e){
+    clearTimeout(id);
+    throw e;
+  }
+}
+
 async function syncToCloud(manual=false){
   const url=getCloudUrl();
   if(!url||!currentUser||!navigator.onLine){
@@ -1619,14 +1632,14 @@ async function syncToCloud(manual=false){
     return;
   }
   try{
-    const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...appState,updatedAt:Date.now()})});
+    const res=await fetchWithTimeout(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...appState,updatedAt:Date.now()})});
     if(res.ok){localStorage.removeItem('konkoor_pending_sync_'+currentUser);if(manual)showToast(lang()==='en'?'☁️ Synced to cloud':'☁️ اطلاعات در ابر ذخیره شد');}
   }catch(e){localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');if(manual)showToast(lang()==='en'?'Saved locally':'در حافظه محلی ذخیره شد');}
 }
 async function pullFromCloud(manual=false){
   const url=getCloudUrl();if(!url||!currentUser||!navigator.onLine)return;
   try{
-    const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`);
+    const res=await fetchWithTimeout(`${url}/planners/${encodeURIComponent(currentUser)}.json`);
     if(res.ok){
       const data=await res.json();
       if(data&&typeof data==='object'&&Array.isArray(data.slots)){
@@ -1699,9 +1712,12 @@ function showAuthErr(msg){const e=document.getElementById('authErr'),ok=document
 function showAuthOk(msg){const e=document.getElementById('authErr'),ok=document.getElementById('authOk');e.style.display='none';ok.textContent=msg;ok.style.display='block'}
 
 async function submitAuth(){
+  const btn=document.getElementById('authSubmitBtn');
+  const origTxt=btn?btn.textContent:'';
   try{
-    const u=document.getElementById('authUser').value.trim().toLowerCase();
-    const p=document.getElementById('authPass').value;
+    if(btn){btn.disabled=true;btn.textContent=lang()==='en'?'Signing in...':'⏳ در حال بررسی...';}
+    const u=normalizeFaDigits(document.getElementById('authUser').value).trim().toLowerCase();
+    const p=normalizeFaDigits(document.getElementById('authPass').value);
     if(!u||u.length<2){showAuthErr(lang()==='en'?'Username min 2 chars':'نام کاربری حداقل ۲ کاراکتر');return;}
     if(!p||p.length<4){showAuthErr(lang()==='en'?'Password min 4 chars':'رمز عبور حداقل ۴ کاراکتر');return;}
     const users=getUsers(),passHash=hashPass(p),dbUrl=getCloudUrl();
@@ -1711,9 +1727,9 @@ async function submitAuth(){
       const secHash=secHintVal?hashPass(secHintVal):'';
       if(dbUrl&&navigator.onLine){
         try{
-          const chk=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+          const chk=await fetchWithTimeout(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
           if(chk.ok&&(await chk.json())){showAuthErr(lang()==='en'?'Username taken':'این نام کاربری قبلاً ثبت شده');return;}
-          await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:passHash,secHash,created:Date.now()})});
+          await fetchWithTimeout(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:passHash,secHash,created:Date.now()})});
         }catch(netErr){}
       }
       users[u]={pass:passHash,secHash,created:Date.now()};saveUsers(users);
@@ -1725,30 +1741,40 @@ async function submitAuth(){
       let valid=Boolean(users[u]&&users[u].pass===passHash);
       if(!valid&&dbUrl&&navigator.onLine){
         try{
-          const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
+          const res=await fetchWithTimeout(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
           const remoteUser=res.ok?await res.json():null;
           if(remoteUser&&remoteUser.pass===passHash){users[u]=remoteUser;saveUsers(users);valid=true;}
         }catch(netErr){}
       }
-      if(!valid){showAuthErr(lang()==='en'?'Invalid username or password':'نام کاربری یا رمز عبور اشتباه است');return;}
+      if(!valid){
+        if(!users[u] && dbUrl){
+          showAuthErr(lang()==='en'
+            ?'Account not found locally and cloud server did not respond in time. Check internet/VPN or use "Recover" tab.'
+            :'این نام کاربری در حافظه این مرورگر نیست و سرور ابری پاسخ نداد. اینترنت/فیلترشکن را بررسی کن یا از تب «بازیابی» رمز جدید بگذار.');
+        }else{
+          showAuthErr(lang()==='en'?'Invalid username or password':'نام کاربری یا رمز عبور اشتباه است');
+        }
+        return;
+      }
       loginSuccess(u);
     }
   }catch(err){showAuthErr('خطا: '+err.message);}
+  finally{if(btn){btn.disabled=false;btn.textContent=origTxt;}}
 }
 
 async function recoverAccount(){
   try{
-    const u=document.getElementById('recUser').value.trim().toLowerCase();
+    const u=normalizeFaDigits(document.getElementById('recUser').value).trim().toLowerCase();
     const hint=(document.getElementById('recHint')?.value||'').trim().toLowerCase();
-    const np=document.getElementById('recNewPass').value;
+    const np=normalizeFaDigits(document.getElementById('recNewPass').value);
     if(!u||u.length<2){showAuthErr(lang()==='en'?'Enter username':'نام کاربری را وارد کنید');return;}
     if(!np||np.length<4){showAuthErr(lang()==='en'?'New password min 4 chars':'رمز جدید حداقل ۴ کاراکتر باشد');return;}
     const users=getUsers();let rec=users[u]||null;const dbUrl=getCloudUrl();
-    if(!rec&&dbUrl&&navigator.onLine){try{const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}}catch(e){}}
+    if(!rec&&dbUrl&&navigator.onLine){try{const res=await fetchWithTimeout(`${dbUrl}/users/${encodeURIComponent(u)}.json`);if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}}catch(e){}}
     if(!rec){const allUsers=Object.keys(users);const hintMsg=allUsers.length?` (${lang()==='en'?'Local accounts':'حساب‌های ثبت‌شده روی این دستگاه'}: ${allUsers.join(' , ')})`:'';showAuthErr((lang()==='en'?'Account not found':'حسابی با این نام کاربری یافت نشد')+hintMsg);return;}
     if(rec.secHash){if(!hint||hashPass(hint)!==rec.secHash){showAuthErr(lang()==='en'?'Recovery code does not match':'کد / کلمه بازیابی با مقدار ثبت‌شده مطابقت ندارد');return;}}
     const newHash=hashPass(np);rec.pass=newHash;users[u]=rec;saveUsers(users);
-    if(dbUrl&&navigator.onLine){try{await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});}catch(e){}}
+    if(dbUrl&&navigator.onLine){try{await fetchWithTimeout(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});}catch(e){}}
     showAuthOk(lang()==='en'?`Username "${u}" verified & new password set! You can sign in now.`:`نام کاربری «${u}» تأیید شد و رمز عبور جدید ذخیره شد! اکنون می‌توانید وارد شوید.`);
     document.getElementById('authUser').value=u;document.getElementById('authPass').value=np;
   }catch(err){showAuthErr('خطا در بازیابی: '+err.message);}
@@ -2796,14 +2822,7 @@ function initAiAssistantV3(){
   startStudentWalkLoop();
   const box=document.getElementById('aiChatMsgs');
   if(box && !box.children.length){
-    appendAiChatMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار دانش‌آموز سه‌بعدی پلنر هستم و به تمام بخش‌های سایت مسلطم.
-می‌تونی ازم بخوای:
-• جزئیات روز یا جزئیات هفته رو باز کنم
-• برنامه امروز/فردا رو نشون بدم یا پارت جدید بسازم
-• عملکرد پارت‌ها (وضعیت، ساعت واقعی، تست، درصد) رو ثبت کنم
-• تایمر رو شروع/توقف/پایان بدم یا پارت‌ها رو جابه‌جا کنم
-• تقویم شمسی، یادداشت‌ها، آزمون‌ها، درصدگیری، گزارش یا پشتیبان‌گیری رو مدیریت کنم
-• ظاهر سایت (شب/روز، تم رنگی، کاراکتر پسر/دختر) رو تغییر بدم.`);
+    appendAiChatMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار دانش‌آموز سه‌بعدی پلنر هستم و به تمام بخش‌های سایت مسلطم.\nمی‌تونی ازم بخوای:\n• جزئیات روز یا جزئیات هفته رو باز کنم\n• برنامه امروز/فردا رو نشون بدم یا پارت جدید بسازم\n• عملکرد پارت‌ها (وضعیت، ساعت واقعی، تست، درصد) رو ثبت کنم\n• تایمر رو شروع/توقف/پایان بدم یا پارت‌ها رو جابه‌جا کنم\n• تقویم شمسی، یادداشت‌ها، آزمون‌ها، درصدگیری، گزارش یا پشتیبان‌گیری رو مدیریت کنم\n• ظاهر سایت (شب/روز، تم رنگی، کاراکتر پسر/دختر) رو تغییر بدم.`);
   }
   setMascotState('greeting','سلام! بگو «پلنر» یا کلیک کن 👋');
   setTimeout(()=>setMascotState('idle','بگو «پلنر» یا کلیک کن 👋'),2800);
@@ -3005,8 +3024,7 @@ function requestDestructiveConfirmation(promptMsg,actionFn){
   if(lbl)lbl.textContent=promptMsg;
   if(bar)bar.classList.add('show');
   setMascotState('thinking','منتظر تأیید صریح شما...');
-  appendAiChatMessage('bot',`⚠️ ${promptMsg}
-لطفاً از نوار پایین تأیید یا لغو کن.`);
+  appendAiChatMessage('bot',`⚠️ ${promptMsg}\nلطفاً از نوار پایین تأیید یا لغو کن.`);
   speakAiResponse(promptMsg);
 }
 
@@ -3141,10 +3159,8 @@ function processPersianCommand(rawInput,fromVoice=false){
       const msg=`برای ${getWeekdayName(targetDate)} (${targetDate}) هیچ پارتی ثبت نشده است.`;
       setMascotState('idle','برنامه خالی است');appendAiChatMessage('bot',msg);speakAiResponse(msg);return;
     }
-    const lines=list.map((s,idx)=>`${idx+1}. ${s.title} (${s.start} تا ${s.end}) — ${s.status==='done'?'انجام شد':'در انتظار'}`).join('
-');
-    const reply=`📅 برنامه ${getWeekdayName(targetDate)} (${targetDate}):
-${lines}`;
+    const lines=list.map((s,idx)=>`${idx+1}. ${s.title} (${s.start} تا ${s.end}) — ${s.status==='done'?'انجام شد':'در انتظار'}`).join('\n');
+    const reply=`📅 برنامه ${getWeekdayName(targetDate)} (${targetDate}):\n${lines}`;
     setMascotState('success','برنامه نمایش داده شد');appendAiChatMessage('bot',reply);speakAiResponse(`برنامه شامل ${list.length} پارت است.`);
     return;
   }
@@ -3251,9 +3267,7 @@ ${lines}`;
     }
     switchTab('dashboard',document.querySelectorAll('.tab-btn')[2]);renderDashboard();
     const todaySlots=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s)),hToday=fmtHM(sumHM(todaySlots,b=>getEffectiveSlotHours(b))),allStudy=appState.slots.filter(s=>!isRestSlot(s)),hTotal=fmtHM(sumHM(allStudy,b=>getEffectiveSlotHours(b)));
-    const reply=`📊 داشبورد و گزارش عملکرد:
-• مطالعه امروز: ${hToday} ساعت
-• مجموع کل ساعات ثبت‌شده: ${hTotal} ساعت`;
+    const reply=`📊 داشبورد و گزارش عملکرد:\n• مطالعه امروز: ${hToday} ساعت\n• مجموع کل ساعات ثبت‌شده: ${hTotal} ساعت`;
     setMascotState('success','داشبورد باز شد');appendAiChatMessage('bot',reply);speakAiResponse(`امروز ${hToday} ساعت مطالعه ثبت شده است.`);return;
   }
 
@@ -3317,14 +3331,7 @@ ${lines}`;
     openSettingsModal();setMascotState('success','تنظیمات باز شد');appendAiChatMessage('bot','🎨 پنجره تنظیمات باز شد.');return;
   }
 
-  const fallback='هر کاری در پلنر بخواهی انجام می‌دهم! مثلاً بگو:
-• «جزئیات روز امروز رو نشون بده» یا «جزئیات هفته رو باز کن»
-• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»
-• «عملکرد پارت فیزیک رو انجام شد ثبت کن»
-• «تایمر مطالعه رو شروع کن»
-• «پارت شیمی رو منتقل کن به ساعت 18:00»
-• «محاسبه درصد ۲۰ درست و ۳ غلط با نمره منفی»
-• «تقویم شمسی رو باز کن» یا «حالت شب / شخصیت دختر»';
+  const fallback='هر کاری در پلنر بخواهی انجام می‌دهم! مثلاً بگو:\n• «جزئیات روز امروز رو نشون بده» یا «جزئیات هفته رو باز کن»\n• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «عملکرد پارت فیزیک رو انجام شد ثبت کن»\n• «تایمر مطالعه رو شروع کن»\n• «پارت شیمی رو منتقل کن به ساعت 18:00»\n• «محاسبه درصد ۲۰ درست و ۳ غلط با نمره منفی»\n• «تقویم شمسی رو باز کن» یا «حالت شب / شخصیت دختر»';
   setMascotState('idle','چطور کمکت کنم؟');
   appendAiChatMessage('bot',fallback);
   speakAiResponse('لطفاً دستور مورد نظرت را بگو تا انجام دهم.');
