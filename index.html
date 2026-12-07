@@ -36,7 +36,7 @@ body.accent-rose{--primary:#e11d48;--primary-grad:linear-gradient(135deg,#e11d48
 body.accent-amber{--primary:#d97706;--primary-grad:linear-gradient(135deg,#d97706,#ea580c,#e11d48);--header-grad:linear-gradient(125deg,#78350f,#d97706,#ea580c)}
 
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif}
-body{background:var(--bg-grad);background-attachment:fixed;color:var(--text);line-height:1.65;padding-bottom:96px;padding-top:70px;transition:color .2s ease}
+body{background:var(--bg-grad);background-attachment:fixed;color:var(--text);line-height:1.65;padding-bottom:100px;padding-top:70px;transition:color .2s ease}
 body.timer-running-pad .container{padding-top:68px}
 button,input,select,textarea{font-family:inherit;font-size:13px}
 button{cursor:pointer;border:none;border-radius:12px;transition:transform .16s ease,box-shadow .2s ease,background .2s ease}
@@ -346,55 +346,68 @@ th{background:var(--surface-2);font-weight:800}
 .toast{position:fixed;bottom:18px;left:18px;z-index:300;background:#0f172a;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.35);display:none;align-items:center;gap:10px;font-size:12.5px;font-weight:700;border-inline-start:5px solid #10b981}
 .toast.show{display:flex}
 
-/* V3.0 Animated Mascot & AI Assistant Dock */
+/* V3.0 Cartoon Student Character & Voice Assistant Dock */
 .ai-mascot-dock{position:fixed;bottom:18px;right:18px;z-index:235;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:94vw}
 .ai-mascot-dock.hidden-completely{display:none!important}
-.ai-chat-panel{width:370px;max-width:92vw;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column}
+.ai-chat-panel{width:385px;max-width:94vw;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column}
 .ai-chat-panel.open{display:flex;animation:fadeTab .2s ease}
 .ai-chat-head{background:var(--header-grad);color:#fff;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ai-chat-msgs{height:250px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+.ai-chat-msgs{height:240px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
 .ai-msg{padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.55;max-width:88%;white-space:pre-line}
 .ai-msg.bot{background:var(--surface-solid);border:1px solid var(--border);align-self:flex-start;border-bottom-right-radius:4px}
 .ai-msg.user{background:var(--primary-grad);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
+
 .ai-confirm-bar{display:none;padding:9px 12px;background:color-mix(in srgb,#f59e0b 14%,var(--surface-solid));border-top:1px solid #f59e0b;gap:8px;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800}
 .ai-confirm-bar.show{display:flex}
+
+.ai-voice-review-box{display:none;padding:9px 12px;background:color-mix(in srgb,#10b981 10%,var(--surface-solid));border-top:1px solid #10b981;flex-direction:column;gap:6px}
+.ai-voice-review-box.show{display:flex}
+.ai-voice-review-box textarea{width:100%;min-height:54px;padding:7px 9px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12.5px;resize:none}
+
 .ai-chat-controls{padding:8px 10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;background:var(--surface-solid)}
 .ai-input-row{display:flex;gap:6px;align-items:center}
 .ai-input-row input{flex:1;padding:8px 10px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text)}
-.ai-voice-status{font-size:11px;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center}
+.ai-voice-status{font-size:11px;color:var(--text-muted);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
 
 .mascot-pill-wrap{display:flex;align-items:center;gap:8px}
-.mascot-bubble{background:var(--surface-solid);color:var(--text);border:1.5px solid var(--primary);padding:7px 12px;border-radius:14px;font-size:12px;font-weight:800;box-shadow:var(--shadow-md);max-width:230px;cursor:pointer}
-.mascot-avatar-btn{width:64px;height:64px;border-radius:50%;background:var(--primary-grad);box-shadow:0 12px 28px rgba(79,70,229,.45);border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;position:relative;padding:0;overflow:visible}
-.mascot-avatar-btn.minimized{width:46px;height:46px}
-.mascot-svg{width:46px;height:46px;transition:transform .2s ease}
-.mascot-avatar-btn.minimized .mascot-svg{width:32px;height:32px}
+.mascot-bubble{background:var(--surface-solid);color:var(--text);border:1.5px solid var(--primary);padding:7px 12px;border-radius:14px;font-size:12px;font-weight:800;box-shadow:var(--shadow-md);max-width:240px;cursor:pointer}
+.mascot-avatar-btn{width:74px;height:74px;border-radius:50%;background:linear-gradient(135deg,#e0e7ff,#f3e8ff);box-shadow:0 12px 28px rgba(79,70,229,.42);border:3px solid #fff;display:flex;align-items:center;justify-content:center;position:relative;padding:0;overflow:visible}
+body.dark .mascot-avatar-btn{background:linear-gradient(135deg,#1e1b4b,#312e81);border-color:#818cf8}
+.mascot-avatar-btn.minimized{width:50px;height:50px}
+.mascot-svg{width:64px;height:64px;transition:transform .2s ease}
+.mascot-avatar-btn.minimized .mascot-svg{width:42px;height:42px}
 .mascot-state-dot{position:absolute;bottom:2px;left:2px;width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:#94a3b8}
 
-/* 7 Mascot States Animations */
-.mascot-state-idle .mascot-svg{animation:mIdle 3s ease-in-out infinite}
+/* 7 Lightweight Cartoon Student Animations */
+.mascot-state-idle .mascot-svg{animation:stIdle 3.2s ease-in-out infinite}
 .mascot-state-idle .mascot-state-dot{background:#38bdf8}
 .mascot-state-listening .mascot-avatar-btn{box-shadow:0 0 0 5px rgba(16,185,129,.45),0 12px 28px rgba(16,185,129,.55)}
-.mascot-state-listening .mascot-svg{animation:mListen .9s ease-in-out infinite}
+.mascot-state-listening .mascot-svg{animation:stListen 1s ease-in-out infinite}
 .mascot-state-listening .mascot-state-dot{background:#10b981}
-.mascot-state-thinking .mascot-svg{animation:mThink 1.1s linear infinite}
+.mascot-state-thinking .mascot-svg{animation:stThink 1.3s ease-in-out infinite}
+.mascot-state-thinking .char-eyes{animation:stEyeShift 1.1s ease-in-out infinite}
 .mascot-state-thinking .mascot-state-dot{background:#f59e0b}
-.mascot-state-speaking .mascot-svg{animation:mSpeak .45s ease-in-out infinite}
+.mascot-state-speaking .char-mouth{animation:stMouthTalk .32s ease-in-out infinite;transform-origin:center}
 .mascot-state-speaking .mascot-state-dot{background:#8b5cf6}
-.mascot-state-success .mascot-svg{animation:mJump .55s ease 2}
+.mascot-state-success .mascot-svg{animation:stSuccess .55s ease 2}
 .mascot-state-success .mascot-state-dot{background:#10b981}
-.mascot-state-error .mascot-svg{animation:mShake .4s ease 2}
+.mascot-state-error .mascot-svg{animation:stError .42s ease 2}
 .mascot-state-error .mascot-state-dot{background:#ef4444}
-.mascot-state-greeting .mascot-svg{animation:mWave .7s ease 2}
+.mascot-state-greeting .mascot-svg{animation:stGreet .75s ease 2}
 .mascot-state-greeting .mascot-state-dot{background:#fde047}
 
-@keyframes mIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes mListen{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
-@keyframes mThink{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
-@keyframes mSpeak{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.08) scaleX(.95)}}
-@keyframes mJump{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes mShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@keyframes mWave{0%,100%{transform:rotate(0)}35%{transform:rotate(12deg)}70%{transform:rotate(-10deg)}}
+@keyframes stIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes stListen{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.06) rotate(-3deg)}}
+@keyframes stThink{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes stEyeShift{0%,100%{transform:translateX(0)}50%{transform:translateX(2.5px)}}
+@keyframes stMouthTalk{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.85)}}
+@keyframes stSuccess{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.06)}}
+@keyframes stError{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes stGreet{0%,100%{transform:rotate(0)}35%{transform:rotate(10deg)}70%{transform:rotate(-8deg)}}
+
+.char-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.char-choice-card{border:2px solid var(--border);background:var(--surface-2);border-radius:14px;padding:10px;text-align:center;cursor:pointer;font-weight:800;font-size:12.5px;transition:all .18s ease}
+.char-choice-card.active{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,var(--surface-solid));box-shadow:var(--shadow-sm)}
 </style>
 </head>
 <body>
@@ -418,6 +431,7 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
+<!-- AUTH SCREEN -->
 <section class="auth-screen" id="authScreen">
   <div class="auth-card">
     <div style="display:flex;justify-content:flex-end">
@@ -464,6 +478,7 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </section>
 
+<!-- MAIN APP -->
 <div id="appShell" style="display:none">
   <header class="header">
     <div class="header-inner">
@@ -485,8 +500,8 @@ th{background:var(--surface-2);font-weight:800}
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
-    <button class="drawer-item" onclick="toggleDrawer(false);toggleAssistantPanel(true)"><span>🤖 باز کردن دستیار پلنر</span><span>›</span></button>
-    <button class="drawer-item" onclick="toggleDrawer(false);toggleMascotVisibility()"><span id="drawerMascotLbl">👁️ نمایش/مخفی آدمک انیمیشنی</span><span>›</span></button>
+    <button class="drawer-item" onclick="toggleDrawer(false);toggleAssistantPanel(true)"><span>🎓 باز کردن دستیار دانش‌آموز</span><span>›</span></button>
+    <button class="drawer-item" onclick="toggleDrawer(false);toggleMascotVisibility()"><span id="drawerMascotLbl">👁️ نمایش/مخفی دستیار کارتونی</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openSettingsModal()"><span data-i18n="settingsMenu">🎨 شخصی‌سازی و دسته‌بندی</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openBackupModal()"><span data-i18n="backupMenu">☁️ وضعیت ابری و پشتیبان</span><span>›</span></button>
     <hr class="drawer-sep">
@@ -795,16 +810,21 @@ th{background:var(--surface-2);font-weight:800}
     </section>
   </main>
 
-  <!-- V3.0 ANIMATED MASCOT & PERSIAN VOICE/TEXT ASSISTANT -->
+  <!-- V3.0 CARTOON STUDENT ASSISTANT DOCK -->
   <div class="ai-mascot-dock mascot-state-greeting" id="aiMascotDock">
     <div class="ai-chat-panel" id="aiChatPanel">
       <div class="ai-chat-head">
         <div style="display:flex;align-items:center;gap:6px">
-          <span>🤖</span>
-          <strong style="font-size:13px">دستیار هوشمند پلنر (v3.0)</strong>
+          <span>🎓</span>
+          <strong style="font-size:13px" id="aiAssistantHeaderName">دستیار دانش‌آموز پلنر</strong>
         </div>
         <div class="chip-row" style="gap:4px">
-          <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 8px;font-size:11px" id="btnAiTtsToggle" onclick="toggleAiVoiceOutput()" title="صدای دستیار">🔊</button>
+          <select id="aiVoiceRateSel" onchange="setAiVoiceRate(this.value)" title="سرعت صدای دستیار" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:7px;padding:3px 5px;font-size:10.5px;font-weight:800">
+            <option value="0.85" style="color:#0f172a">۰.۸۵x</option>
+            <option value="1.0" selected style="color:#0f172a">۱x</option>
+            <option value="1.2" style="color:#0f172a">۱.۲x</option>
+          </select>
+          <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 8px;font-size:11px" id="btnAiTtsToggle" onclick="toggleAiVoiceOutput()" title="قطع/وصل صدا">🔊</button>
           <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 8px;font-size:11px" onclick="toggleMascotSize()" title="کوچک/بزرگ">◱</button>
           <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 8px;font-size:11px" onclick="toggleAssistantPanel(false)" title="بستن">✕</button>
         </div>
@@ -812,6 +832,19 @@ th{background:var(--surface-2);font-weight:800}
 
       <div class="ai-chat-msgs" id="aiChatMsgs"></div>
 
+      <!-- Editable Voice Transcript Review Before Execution -->
+      <div class="ai-voice-review-box" id="aiVoiceReviewBox">
+        <div class="flex-between" style="font-size:11px;font-weight:800">
+          <span>📝 متن شنیده‌شده (در صورت نیاز اصلاح و تأیید کن):</span>
+          <button class="btn-sm btn-outline" style="padding:2px 7px;font-size:10.5px" onclick="cancelVoiceDraft()">لغو</button>
+        </div>
+        <textarea id="aiVoiceDraftText" placeholder="متن تشخیص داده‌شده..."></textarea>
+        <div class="chip-row" style="justify-content:flex-end">
+          <button class="btn-sm btn-start" style="padding:5px 12px;font-size:11.5px" onclick="submitReviewedVoiceCommand()">✅ تحلیل و اجرای فرمان</button>
+        </div>
+      </div>
+
+      <!-- Destructive Action Confirmation Bar -->
       <div class="ai-confirm-bar" id="aiConfirmBar">
         <span id="aiConfirmText">آیا مطمئن هستید؟</span>
         <div class="chip-row" style="gap:5px">
@@ -829,8 +862,9 @@ th{background:var(--surface-2);font-weight:800}
           </label>
         </div>
         <div class="ai-input-row">
-          <button class="btn-sm btn-start" id="aiMicBtn" onclick="toggleAiMicrophone()" title="میکروفون فارسی">🎙️</button>
-          <input id="aiTextInput" placeholder="مثلاً: برنامه امروز من رو نشون بده..." onkeydown="if(event.key==='Enter')sendAiUserText()">
+          <button class="btn-sm btn-start" id="aiMicBtn" onclick="toggleAiMicrophone()" title="شروع/پایان صحبت">🎙️</button>
+          <button class="btn-sm btn-danger" id="aiMicStopManualBtn" style="display:none;padding:7px 9px" onclick="finishManualVoiceInput()" title="پایان صحبت">⏹</button>
+          <input id="aiTextInput" placeholder="فرمان خود را بنویسید..." onkeydown="if(event.key==='Enter')sendAiUserText()">
           <button class="btn-sm btn-log" onclick="sendAiUserText()">ارسال</button>
         </div>
       </div>
@@ -838,16 +872,8 @@ th{background:var(--surface-2);font-weight:800}
 
     <div class="mascot-pill-wrap">
       <div class="mascot-bubble" id="mascotBubble" onclick="toggleAssistantPanel()">سلام! بگو «پلنر» یا کلیک کن 👋</div>
-      <button class="mascot-avatar-btn" id="mascotAvatarBtn" onclick="toggleAssistantPanel()" title="دستیار هوشمند پلنر">
-        <svg class="mascot-svg" viewBox="0 0 64 64" fill="none">
-          <circle cx="32" cy="34" r="22" fill="#ffffff" fill-opacity="0.95"/>
-          <rect x="18" y="24" width="28" height="16" rx="8" fill="#1e1b4b"/>
-          <circle cx="26" cy="32" r="3" fill="#38bdf8"/>
-          <circle cx="38" cy="32" r="3" fill="#38bdf8"/>
-          <path d="M27 45 Q32 49 37 45" stroke="#4f46e5" stroke-width="2.5" stroke-linecap="round"/>
-          <line x1="32" y1="6" x2="32" y2="12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="32" cy="5" r="3" fill="#fde047"/>
-        </svg>
+      <button class="mascot-avatar-btn" id="mascotAvatarBtn" onclick="toggleAssistantPanel()" title="دستیار دانش‌آموز پلنر">
+        <div id="mascotCharacterSvgWrap"></div>
         <span class="mascot-state-dot"></span>
       </button>
     </div>
@@ -1049,14 +1075,14 @@ th{background:var(--surface-2);font-weight:800}
   </div>
 </div>
 
-<!-- MODAL 3: SETTINGS -->
+<!-- MODAL 3: SETTINGS (With Cartoon Student Character Selector) -->
 <div class="modal-backdrop" id="settingsModal">
   <div class="modal">
     <div class="modal-head"><h3 data-i18n="settingsTitle">🎨 شخصی‌سازی</h3><button class="btn-sm btn-outline" onclick="closeSettingsModal()">✕</button></div>
     <div class="set-tabs">
       <button class="set-tab active" onclick="switchSetTab('general',this)" data-i18n="stGen">ظاهر و عمومی</button>
       <button class="set-tab" onclick="switchSetTab('subjects',this)" data-i18n="stSubj">دسته‌بندی‌ها و علایق</button>
-      <button class="set-tab" onclick="switchSetTab('goals',this)" data-i18n="stGoal">اهداف و تایمر</button>
+      <button class="set-tab" onclick="switchSetTab('goals',this)" data-i18n="stGoal">اهداف و دستیار</button>
     </div>
     <div class="set-pane active" id="sp-general">
       <label style="font-size:12px;font-weight:800;color:var(--text-muted)" data-i18n="pickTheme">تم رنگی:</label>
@@ -1110,6 +1136,21 @@ th{background:var(--surface-2);font-weight:800}
         </div>
         <div class="field"><label data-i18n="breakMin">هشدار استراحت (دقیقه)</label><input id="setBreakMin" type="number" step="15"></div>
       </div>
+
+      <div style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px">
+        <strong style="font-size:12.5px">🎓 انتخاب شخصیت دانش‌آموز دستیار هوشمند:</strong>
+        <div class="char-choice-grid">
+          <div class="char-choice-card active" id="charOptBoy" onclick="selectStudentCharacter('boy')">
+            <div id="previewCharBoy" style="height:66px;display:flex;align-items:center;justify-content:center"></div>
+            <div>👦 دانش‌آموز پسر</div>
+          </div>
+          <div class="char-choice-card" id="charOptGirl" onclick="selectStudentCharacter('girl')">
+            <div id="previewCharGirl" style="height:66px;display:flex;align-items:center;justify-content:center"></div>
+            <div>👧 دانش‌آموز دختر</div>
+          </div>
+        </div>
+      </div>
+
       <button class="btn-sm btn-danger" onclick="clearAllSlots()" data-i18n="clearAll">🧹 خالی کردن کل برنامه</button>
     </div>
     <div class="flex-between" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
@@ -1212,7 +1253,7 @@ const APP_VERSION='3.0';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
-// IndexedDB Offline Layer for v3.0
+// IndexedDB Offline Layer
 const IDB_NAME='SmartPlannerV3DB',IDB_STORE='planner_state';
 function idbPutState(userKey,obj){
   try{
@@ -1220,21 +1261,6 @@ function idbPutState(userKey,obj){
     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IDB_STORE))req.result.createObjectStore(IDB_STORE);};
     req.onsuccess=()=>{const tx=req.result.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(obj,userKey);};
   }catch(e){}
-}
-function idbGetState(userKey){
-  return new Promise(resolve=>{
-    try{
-      const req=indexedDB.open(IDB_NAME,1);
-      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IDB_STORE))req.result.createObjectStore(IDB_STORE);};
-      req.onsuccess=()=>{
-        const tx=req.result.transaction(IDB_STORE,'readonly');
-        const g=tx.objectStore(IDB_STORE).get(userKey);
-        g.onsuccess=()=>resolve(g.result||null);
-        g.onerror=()=>resolve(null);
-      };
-      req.onerror=()=>resolve(null);
-    }catch(e){resolve(null);}
-  });
 }
 
 let deferredPrompt=null;
@@ -1266,11 +1292,7 @@ const QUOTE_SEEDS=[
 const QUOTES_FA=Array.from({length:100},(_,idx)=>QUOTE_SEEDS[idx%QUOTE_SEEDS.length]);
 const QUOTES_EN=Array.from({length:100},()=>'✨ Focus on time management, consistency, and daily effort — small wins compound into major success.');
 
-const OFFICIAL_HOLIDAY_MD=new Set([
-  '01/01','01/02','01/03','01/04','01/12','01/13',
-  '03/14','03/15','11/22','12/29'
-]);
-
+const OFFICIAL_HOLIDAY_MD=new Set(['01/01','01/02','01/03','01/04','01/12','01/13','03/14','03/15','11/22','12/29']);
 const DEFAULT_NOTE_FOLDERS=[
   {id:'f_general',name:'عمومی',color:'#4f46e5'},
   {id:'f_notes',name:'نکات مهم',color:'#059669'},
@@ -1301,7 +1323,7 @@ const I18N={
     impTitle:'📥 وارد کردن JSON',impBtn:'✅ افزودن',status:'وضعیت',actHours:'مدت واقعی (ساعت و دقیقه)',tests:'تعداد شمارنده / تست',
     pct:'درصد',vidDone:'🎬 جلسه / بخش کامل انجام شد',notesLbl:'نکات، خطاها و یادداشت',title:'عنوان',sub:'توضیح کوتاه',
     subject:'دسته‌بندی / درس',date:'تاریخ',day:'روز هفته',start:'شروع (۲۴ ساعته)',end:'پایان (۲۴ ساعته)',planH:'مدت (ساعت و دقیقه)',delSlot:'🗑️ حذف',
-    settingsTitle:'🎨 شخصی‌سازی',stGen:'ظاهر و عمومی',stSubj:'دسته‌بندی‌ها و علایق',stGoal:'اهداف و تایمر',
+    settingsTitle:'🎨 شخصی‌سازی',stGen:'ظاهر و عمومی',stSubj:'دسته‌بندی‌ها و علایق',stGoal:'اهداف و دستیار',
     pickTheme:'تم رنگی:',plannerTitle:'عنوان',plannerSub:'زیرعنوان',targetDate:'تاریخ هدف (شمسی)',targetLbl:'متن شمارش',
     langLbl:'زبان',dailyGoal:'هدف روزانه (ساعت و دقیقه)',breakMin:'هشدار استراحت (دقیقه)',clearAll:'🧹 خالی کردن کل برنامه',
     backupTitle:'☁️ وضعیت ابری و پشتیبان‌گیری',
@@ -1364,7 +1386,7 @@ const I18N={
     impTitle:'📥 Import JSON',impBtn:'✅ Add',status:'Status',actHours:'Actual (Hours & Mins)',tests:'Count / Questions',
     pct:'Accuracy %',vidDone:'🎬 Session / Part completed',notesLbl:'Notes & Mistakes',title:'Title',sub:'Subtitle',
     subject:'Category / Subject',date:'Date',day:'Day Name',start:'Start (24h)',end:'End (24h)',planH:'Duration (Hours & Mins)',delSlot:'🗑️ Delete',
-    settingsTitle:'🎨 Settings',stGen:'General',stSubj:'Categories & Interests',stGoal:'Goals & Timer',
+    settingsTitle:'🎨 Settings',stGen:'General',stSubj:'Categories & Interests',stGoal:'Goals & Assistant',
     pickTheme:'Accent:',plannerTitle:'Title',plannerSub:'Subtitle',targetDate:'Goal Date (Jalali)',targetLbl:'Countdown Label',
     langLbl:'Language',dailyGoal:'Daily Goal (Hours & Mins)',breakMin:'Break Alert (min)',clearAll:'🧹 Clear All',
     backupTitle:'☁️ Cloud Sync & Backup',
@@ -1446,11 +1468,7 @@ function gregorianISOToJalaliParts(isoStr){
   const dt=new Date(y,(m||1)-1,d||1);
   try{
     const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric'}).formatToParts(dt);
-    return [
-      Number(pts.find(x=>x.type==='year').value)||1406,
-      Number(pts.find(x=>x.type==='month').value)||1,
-      Number(pts.find(x=>x.type==='day').value)||1
-    ];
+    return [Number(pts.find(x=>x.type==='year').value)||1406,Number(pts.find(x=>x.type==='month').value)||1,Number(pts.find(x=>x.type==='day').value)||1];
   }catch(e){return [1406,1,15]}
 }
 function isJalaliLeap(jy){
@@ -1463,21 +1481,11 @@ function isJalaliLeap(jy){
   leap=((((n+1)%33)-1)%4);if(leap===-1)leap=4;
   return leap===0;
 }
-function getJalaliMonthLength(jy,jm){
-  if(jm<=6)return 31;
-  if(jm<=11)return 30;
-  return isJalaliLeap(jy)?30:29;
-}
+function getJalaliMonthLength(jy,jm){if(jm<=6)return 31;if(jm<=11)return 30;return isJalaliLeap(jy)?30:29;}
 function getWeekdayIndex(dateStr){
   if(!dateStr)return 0;
-  if(dateStr.includes('/')){
-    const[y,m,d]=dateStr.split('/').map(Number);
-    if(y&&m&&d)return((jalaliToJDN(y,m,d)+2)%7+7)%7;
-  }
-  if(dateStr.includes('-')){
-    const[y,m,d]=dateStr.split('-').map(Number);
-    if(y&&m&&d){const dt=new Date(y,m-1,d);return(dt.getDay()+1)%7;}
-  }
+  if(dateStr.includes('/')){const[y,m,d]=dateStr.split('/').map(Number);if(y&&m&&d)return((jalaliToJDN(y,m,d)+2)%7+7)%7;}
+  if(dateStr.includes('-')){const[y,m,d]=dateStr.split('-').map(Number);if(y&&m&&d){const dt=new Date(y,m-1,d);return(dt.getDay()+1)%7;}}
   return 0;
 }
 function isOfficialHoliday(dateStr){
@@ -1485,20 +1493,11 @@ function isOfficialHoliday(dateStr){
   if(getWeekdayIndex(dateStr)===6)return true;
   const sep=dateStr.includes('/')?'/':'-';
   const parts=dateStr.split(sep);
-  if(parts.length>=3){
-    const md=`${String(parts[1]).padStart(2,'0')}/${String(parts[2]).padStart(2,'0')}`;
-    if(OFFICIAL_HOLIDAY_MD.has(md))return true;
-  }
+  if(parts.length>=3){const md=`${String(parts[1]).padStart(2,'0')}/${String(parts[2]).padStart(2,'0')}`;if(OFFICIAL_HOLIDAY_MD.has(md))return true;}
   return false;
 }
-function getWeekdayName(dateStr,locale){
-  const idx=getWeekdayIndex(dateStr);
-  return (locale||lang())==='en'?WEEKDAY_NAMES_EN[idx]:WEEKDAY_NAMES_FA[idx];
-}
-function autoFillDayName(){
-  const dt=document.getElementById('editDate').value.trim();
-  if(dt)document.getElementById('editDayName').value=getWeekdayName(dt);
-}
+function getWeekdayName(dateStr,locale){const idx=getWeekdayIndex(dateStr);return (locale||lang())==='en'?WEEKDAY_NAMES_EN[idx]:WEEKDAY_NAMES_FA[idx];}
+function autoFillDayName(){const dt=document.getElementById('editDate').value.trim();if(dt)document.getElementById('editDayName').value=getWeekdayName(dt);}
 
 function normalizeFaDigits(str){
   const fa='۰۱۲۳۴۵۶۷۸۹',ar='٠١٢٣٤٥٦٧٨٩';
@@ -1525,11 +1524,7 @@ function parse24hTime(raw){
   m=Math.max(0,Math.min(59,m));
   return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;
 }
-function onClock24Change(inputId){
-  const el=document.getElementById(inputId);
-  if(!el)return;
-  el.value=parse24hTime(el.value);
-}
+function onClock24Change(inputId){const el=document.getElementById(inputId);if(!el)return;el.value=parse24hTime(el.value);}
 
 function normalizeHM(val){
   const raw=String(val??'').trim();
@@ -1542,59 +1537,25 @@ function normalizeHM(val){
   else if(mins>=60){hrs+=Math.floor(mins/60);mins=mins%60;}
   return Number((hrs+(mins/100)).toFixed(2));
 }
-function applyMinuteDelta(val,deltaMins){
-  const totalMins=Math.max(0,hmToMin(val)+Math.round(Number(deltaMins)||0));
-  return minToHM(totalMins);
-}
-function hmToMin(val){
-  const norm=normalizeHM(val);
-  const n=Number(norm);
-  if(!Number.isFinite(n)||n<=0)return 0;
-  const hrs=Math.floor(n+1e-9);
-  const mins=Math.round((n-hrs)*100);
-  return hrs*60+mins;
-}
-function minToHM(mins){
-  const safe=Math.max(0,Math.round(Number(mins)||0));
-  const hrs=Math.floor(safe/60);
-  const rem=safe%60;
-  return Number((hrs+(rem/100)).toFixed(2));
-}
-function fmtHM(val){
-  const mins=hmToMin(val);
-  const hrs=Math.floor(mins/60);
-  const rem=mins%60;
-  return `${hrs}.${String(rem).padStart(2,'0')}`;
-}
-function sumHM(arr,getter){
-  const totalMins=arr.reduce((acc,item)=>acc+hmToMin(getter(item)),0);
-  return minToHM(totalMins);
-}
+function applyMinuteDelta(val,deltaMins){const totalMins=Math.max(0,hmToMin(val)+Math.round(Number(deltaMins)||0));return minToHM(totalMins);}
+function hmToMin(val){const norm=normalizeHM(val);const n=Number(norm);if(!Number.isFinite(n)||n<=0)return 0;const hrs=Math.floor(n+1e-9);const mins=Math.round((n-hrs)*100);return hrs*60+mins;}
+function minToHM(mins){const safe=Math.max(0,Math.round(Number(mins)||0));const hrs=Math.floor(safe/60);const rem=safe%60;return Number((hrs+(rem/100)).toFixed(2));}
+function fmtHM(val){const mins=hmToMin(val);const hrs=Math.floor(mins/60);const rem=mins%60;return `${hrs}.${String(rem).padStart(2,'0')}`;}
+function sumHM(arr,getter){const totalMins=arr.reduce((acc,item)=>acc+hmToMin(getter(item)),0);return minToHM(totalMins);}
 function setSplitFromHM(hId,mId,hiddenId,hmVal){
-  const mins=hmToMin(hmVal);
-  const h=Math.floor(mins/60);
-  const m=mins%60;
-  const hEl=document.getElementById(hId);
-  const mEl=document.getElementById(mId);
-  const hidEl=document.getElementById(hiddenId);
-  if(hEl)hEl.value=h;
-  if(mEl)mEl.value=m;
-  if(hidEl)hidEl.value=minToHM(mins).toFixed(2);
+  const mins=hmToMin(hmVal),h=Math.floor(mins/60),m=mins%60;
+  const hEl=document.getElementById(hId),mEl=document.getElementById(mId),hidEl=document.getElementById(hiddenId);
+  if(hEl)hEl.value=h;if(mEl)mEl.value=m;if(hidEl)hidEl.value=minToHM(mins).toFixed(2);
 }
 function syncSplitToHidden(hId,mId,hiddenId){
-  const hEl=document.getElementById(hId);
-  const mEl=document.getElementById(mId);
-  let h=Math.max(0,parseInt(hEl?.value,10)||0);
-  let m=parseInt(mEl?.value,10)||0;
+  const hEl=document.getElementById(hId),mEl=document.getElementById(mId);
+  let h=Math.max(0,parseInt(hEl?.value,10)||0),m=parseInt(mEl?.value,10)||0;
   if(m>=60){h+=Math.floor(m/60);m=m%60;if(mEl)mEl.value=m;if(hEl)hEl.value=h;}
   if(m<0){m=0;if(mEl)mEl.value=0;}
   const hidEl=document.getElementById(hiddenId);
   if(hidEl)hidEl.value=minToHM(h*60+m).toFixed(2);
 }
-function onSplitDurationChange(){
-  syncSplitToHidden('editPlanH','editPlanM','editPlannedHours');
-  syncEndFromStartAndDuration();
-}
+function onSplitDurationChange(){syncSplitToHidden('editPlanH','editPlanM','editPlannedHours');syncEndFromStartAndDuration();}
 function syncEndFromStartAndDuration(){
   const st=parse24hTime(document.getElementById('editStart').value);
   document.getElementById('editStart').value=st;
@@ -1604,22 +1565,12 @@ function syncEndFromStartAndDuration(){
 function syncDurationFromStartAndEnd(){
   const st=parse24hTime(document.getElementById('editStart').value);
   const en=parse24hTime(document.getElementById('editEnd').value);
-  document.getElementById('editStart').value=st;
-  document.getElementById('editEnd').value=en;
+  document.getElementById('editStart').value=st;document.getElementById('editEnd').value=en;
   const diff=toMin(en)-toMin(st);
-  if(diff>=0){
-    setSplitFromHM('editPlanH','editPlanM','editPlannedHours',minToHM(diff));
-  }
+  if(diff>=0)setSplitFromHM('editPlanH','editPlanM','editPlannedHours',minToHM(diff));
 }
-
-function toggleTargetFields(){
-  const chk=document.getElementById('editTrackTargets');
-  document.getElementById('targetFieldsWrap').style.display=chk&&chk.checked?'grid':'none';
-}
-function toggleSlotReminderFields(){
-  const chk=document.getElementById('editSlotReminderEnabled');
-  document.getElementById('slotReminderFieldsWrap').style.display=chk&&chk.checked?'grid':'none';
-}
+function toggleTargetFields(){const chk=document.getElementById('editTrackTargets');document.getElementById('targetFieldsWrap').style.display=chk&&chk.checked?'grid':'none';}
+function toggleSlotReminderFields(){const chk=document.getElementById('editSlotReminderEnabled');document.getElementById('slotReminderFieldsWrap').style.display=chk&&chk.checked?'grid':'none';}
 
 function mk(id,date,dayName,start,end,subject,title,plannedHours,subtitle=''){
   const resolvedDay=getWeekdayName(date,'fa');
@@ -1667,19 +1618,9 @@ async function syncToCloud(manual=false){
     return;
   }
   try{
-    const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{
-      method:'PUT',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({...appState,updatedAt:Date.now()})
-    });
-    if(res.ok){
-      localStorage.removeItem('konkoor_pending_sync_'+currentUser);
-      if(manual)showToast(lang()==='en'?'☁️ Synced to cloud':'☁️ اطلاعات در ابر ذخیره شد');
-    }
-  }catch(e){
-    localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
-    if(manual)showToast(lang()==='en'?'Saved locally':'در حافظه محلی ذخیره شد');
-  }
+    const res=await fetch(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...appState,updatedAt:Date.now()})});
+    if(res.ok){localStorage.removeItem('konkoor_pending_sync_'+currentUser);if(manual)showToast(lang()==='en'?'☁️ Synced to cloud':'☁️ اطلاعات در ابر ذخیره شد');}
+  }catch(e){localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');if(manual)showToast(lang()==='en'?'Saved locally':'در حافظه محلی ذخیره شد');}
 }
 async function pullFromCloud(manual=false){
   const url=getCloudUrl();if(!url||!currentUser||!navigator.onLine)return;
@@ -1696,9 +1637,7 @@ async function pullFromCloud(manual=false){
           applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();
           if(manual)showToast(lang()==='en'?'☁️ Data restored from cloud':'☁️ اطلاعات از ابر بازیابی شد');
         }
-      }else if(manual){
-        showToast(lang()==='en'?'No cloud data found yet':'هنوز داده‌ای در ابر برای این حساب ثبت نشده');
-      }
+      }else if(manual)showToast(lang()==='en'?'No cloud data found yet':'هنوز داده‌ای در ابر برای این حساب ثبت نشده');
     }
   }catch(e){if(manual)showToast(lang()==='en'?'Cloud error':'خطا در ارتباط با ابر')}
 }
@@ -1764,9 +1703,7 @@ async function submitAuth(){
     const p=document.getElementById('authPass').value;
     if(!u||u.length<2){showAuthErr(lang()==='en'?'Username min 2 chars':'نام کاربری حداقل ۲ کاراکتر');return;}
     if(!p||p.length<4){showAuthErr(lang()==='en'?'Password min 4 chars':'رمز عبور حداقل ۴ کاراکتر');return;}
-    const users=getUsers();
-    const passHash=hashPass(p);
-    const dbUrl=getCloudUrl();
+    const users=getUsers(),passHash=hashPass(p),dbUrl=getCloudUrl();
     if(authMode==='register'){
       if(users[u]){showAuthErr(lang()==='en'?'Username already exists':'این نام کاربری قبلاً ثبت شده');return;}
       const secHintVal=(document.getElementById('regSecHint')?.value||'').trim().toLowerCase();
@@ -1778,16 +1715,10 @@ async function submitAuth(){
           await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({pass:passHash,secHash,created:Date.now()})});
         }catch(netErr){}
       }
-      users[u]={pass:passHash,secHash,created:Date.now()};
-      saveUsers(users);
+      users[u]={pass:passHash,secHash,created:Date.now()};saveUsers(users);
       const legacy=localStorage.getItem(LEGACY_KEY);
-      if(legacy&&!localStorage.getItem('konkoor_1406_legacy_migrated')){
-        localStorage.setItem(userDataKey(u),legacy);
-        localStorage.setItem('konkoor_1406_legacy_migrated','1');
-      }else{
-        const maj=document.getElementById('regMajor')?.value||'general';
-        localStorage.setItem(userDataKey(u),JSON.stringify(createFreshState(u,maj)));
-      }
+      if(legacy&&!localStorage.getItem('konkoor_1406_legacy_migrated')){localStorage.setItem(userDataKey(u),legacy);localStorage.setItem('konkoor_1406_legacy_migrated','1');}
+      else{const maj=document.getElementById('regMajor')?.value||'general';localStorage.setItem(userDataKey(u),JSON.stringify(createFreshState(u,maj)));}
       loginSuccess(u);
     }else{
       let valid=Boolean(users[u]&&users[u].pass===passHash);
@@ -1795,19 +1726,13 @@ async function submitAuth(){
         try{
           const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
           const remoteUser=res.ok?await res.json():null;
-          if(remoteUser&&remoteUser.pass===passHash){
-            users[u]=remoteUser;
-            saveUsers(users);
-            valid=true;
-          }
+          if(remoteUser&&remoteUser.pass===passHash){users[u]=remoteUser;saveUsers(users);valid=true;}
         }catch(netErr){}
       }
       if(!valid){showAuthErr(lang()==='en'?'Invalid username or password':'نام کاربری یا رمز عبور اشتباه است');return;}
       loginSuccess(u);
     }
-  }catch(err){
-    showAuthErr('خطا: '+err.message);
-  }
+  }catch(err){showAuthErr('خطا: '+err.message);}
 }
 
 async function recoverAccount(){
@@ -1817,71 +1742,37 @@ async function recoverAccount(){
     const np=document.getElementById('recNewPass').value;
     if(!u||u.length<2){showAuthErr(lang()==='en'?'Enter username':'نام کاربری را وارد کنید');return;}
     if(!np||np.length<4){showAuthErr(lang()==='en'?'New password min 4 chars':'رمز جدید حداقل ۴ کاراکتر باشد');return;}
-    const users=getUsers();
-    let rec=users[u]||null;
-    const dbUrl=getCloudUrl();
-    if(!rec&&dbUrl&&navigator.onLine){
-      try{
-        const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);
-        if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}
-      }catch(e){}
-    }
-    if(!rec){
-      const allUsers=Object.keys(users);
-      const hintMsg=allUsers.length?` (${lang()==='en'?'Local accounts':'حساب‌های ثبت‌شده روی این دستگاه'}: ${allUsers.join(' , ')})`:'';
-      showAuthErr((lang()==='en'?'Account not found':'حسابی با این نام کاربری یافت نشد')+hintMsg);
-      return;
-    }
-    if(rec.secHash){
-      if(!hint||hashPass(hint)!==rec.secHash){
-        showAuthErr(lang()==='en'?'Recovery code does not match':'کد / کلمه بازیابی با مقدار ثبت‌شده مطابقت ندارد');
-        return;
-      }
-    }
-    const newHash=hashPass(np);
-    rec.pass=newHash;
-    users[u]=rec;
-    saveUsers(users);
-    if(dbUrl&&navigator.onLine){
-      try{
-        await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});
-      }catch(e){}
-    }
-    showAuthOk(lang()==='en'
-      ?`Username "${u}" verified & new password set! You can sign in now.`
-      :`نام کاربری «${u}» تأیید شد و رمز عبور جدید ذخیره شد! اکنون می‌توانید وارد شوید.`);
-    document.getElementById('authUser').value=u;
-    document.getElementById('authPass').value=np;
-  }catch(err){
-    showAuthErr('خطا در بازیابی: '+err.message);
-  }
+    const users=getUsers();let rec=users[u]||null;const dbUrl=getCloudUrl();
+    if(!rec&&dbUrl&&navigator.onLine){try{const res=await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`);if(res.ok){const d=await res.json();if(d&&typeof d==='object')rec=d;}}catch(e){}}
+    if(!rec){const allUsers=Object.keys(users);const hintMsg=allUsers.length?` (${lang()==='en'?'Local accounts':'حساب‌های ثبت‌شده روی این دستگاه'}: ${allUsers.join(' , ')})`:'';showAuthErr((lang()==='en'?'Account not found':'حسابی با این نام کاربری یافت نشد')+hintMsg);return;}
+    if(rec.secHash){if(!hint||hashPass(hint)!==rec.secHash){showAuthErr(lang()==='en'?'Recovery code does not match':'کد / کلمه بازیابی با مقدار ثبت‌شده مطابقت ندارد');return;}}
+    const newHash=hashPass(np);rec.pass=newHash;users[u]=rec;saveUsers(users);
+    if(dbUrl&&navigator.onLine){try{await fetch(`${dbUrl}/users/${encodeURIComponent(u)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});}catch(e){}}
+    showAuthOk(lang()==='en'?`Username "${u}" verified & new password set! You can sign in now.`:`نام کاربری «${u}» تأیید شد و رمز عبور جدید ذخیره شد! اکنون می‌توانید وارد شوید.`);
+    document.getElementById('authUser').value=u;document.getElementById('authPass').value=np;
+  }catch(err){showAuthErr('خطا در بازیابی: '+err.message);}
 }
 
 function createFreshState(username,major='general'){
   return{
     lang:authLang,
-    profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی و روزانه',targetDate:'2027-04-04',targetLabel:'',dailyGoal:8,breakMin:120,accent:'default'},
+    profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی و روزانه',targetDate:'2027-04-04',targetLabel:'',dailyGoal:8,breakMin:120,accent:'default',assistantCharacter:'boy'},
     subjects:JSON.parse(JSON.stringify(MAJOR_PRESETS[major]||MAJOR_PRESETS.general)),
-    slots:[],exams:[],
-    notes:[],folders:JSON.parse(JSON.stringify(DEFAULT_NOTE_FOLDERS)),
+    slots:[],exams:[],notes:[],folders:JSON.parse(JSON.stringify(DEFAULT_NOTE_FOLDERS)),
     autoShift:true,autoEndNow:true,syncSlotsOnChange:true,muted:false,theme:'light',updatedAt:Date.now()
   };
 }
 
 function autoCompletePastSlots(slots,todayStr){
   if(!todayStr)return slots;
-  return slots.map(s=>{
-    if(!isRestSlot(s) && s.status==='pending' && s.date && s.date < todayStr){
-      return {...s,status:'done'};
-    }
-    return s;
-  });
+  return slots.map(s=>(!isRestSlot(s) && s.status==='pending' && s.date && s.date < todayStr)?{...s,status:'done'}:s);
 }
 
 function normalizeState(p,u){
   if(!p||typeof p!=='object')p=createFreshState(u,'general');
   if(!p.lang)p.lang='fa';
-  if(!p.profile)p.profile={title:`🎯 ${u}`,subtitle:'',targetDate:'2027-04-04',targetLabel:'',dailyGoal:8,breakMin:120,accent:'default'};
+  if(!p.profile)p.profile={title:`🎯 ${u}`,subtitle:'',targetDate:'2027-04-04',targetLabel:'',dailyGoal:8,breakMin:120,accent:'default',assistantCharacter:'boy'};
+  if(!p.profile.assistantCharacter)p.profile.assistantCharacter='boy';
   p.profile.dailyGoal=normalizeHM(p.profile.dailyGoal)||8;
   if(typeof p.autoEndNow!=='boolean')p.autoEndNow=true;
   if(typeof p.syncSlotsOnChange!=='boolean')p.syncSlotsOnChange=true;
@@ -1892,19 +1783,10 @@ function normalizeState(p,u){
   if(!Array.isArray(p.notes))p.notes=[];
   p.notes=p.notes.map(n=>({
     id:n.id||('n_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)),
-    title:n.title||'یادداشت بدون عنوان',
-    html:n.html||'',
-    folderId:n.folderId||'f_general',
-    subject:n.subject||'',
-    date:n.date||getJalaliTodayStr(new Date()),
-    tags:Array.isArray(n.tags)?n.tags:[],
-    starred:Boolean(n.starred),
-    status:n.status==='draft'?'draft':'published',
-    archived:Boolean(n.archived),
-    deleted:Boolean(n.deleted),
-    versions:Array.isArray(n.versions)?n.versions:[],
-    createdAt:n.createdAt||Date.now(),
-    updatedAt:n.updatedAt||Date.now()
+    title:n.title||'یادداشت بدون عنوان',html:n.html||'',folderId:n.folderId||'f_general',subject:n.subject||'',
+    date:n.date||getJalaliTodayStr(new Date()),tags:Array.isArray(n.tags)?n.tags:[],
+    starred:Boolean(n.starred),status:n.status==='draft'?'draft':'published',archived:Boolean(n.archived),deleted:Boolean(n.deleted),
+    versions:Array.isArray(n.versions)?n.versions:[],createdAt:n.createdAt||Date.now(),updatedAt:n.updatedAt||Date.now()
   }));
   p.slots=p.slots.map(s=>{
     const resolvedDay=getWeekdayName(s.date,p.lang||'fa');
@@ -1914,12 +1796,10 @@ function normalizeState(p,u){
     const tTests=Math.max(0,Number(s.targetTests)||0);
     const hasTargets=Boolean(s.trackTargets && (hmToMin(tHours)>0 || tTests>0));
     const item={
-      timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,
-      originalStart:null,originalEnd:null,shiftMinutes:0,
+      timerSeconds:0,timerLogs:[],timerPauses:[],noteReviewed:false,originalStart:null,originalEnd:null,shiftMinutes:0,
       reminderEnabled:s.subject!=='rest',reminderTime:parse24hTime(s.reminderTime||s.start||'08:00'),
       reminderMelody:'bell',reminderVolume:80,reminderRepeat:3,...s,
-      start:parse24hTime(s.start||'08:00'),
-      end:parse24hTime(s.end||'09:00'),
+      start:parse24hTime(s.start||'08:00'),end:parse24hTime(s.end||'09:00'),
       dayName:resolvedDay,plannedHours:normPlan,actualHours:normAct,
       trackTargets:hasTargets,targetHours:tHours,targetTests:tTests
     };
@@ -1950,11 +1830,7 @@ function loginSuccess(u){
 }
 function logoutUser(){toggleDrawer(false);stopSlotAlarm();dismissPrestartBanner();stopAiSpeechAndMic();localStorage.removeItem(SESSION_KEY);currentUser=null;appState=null;clearInterval(timerInterval);timerInterval=null;document.body.classList.remove('timer-running-pad');document.getElementById('appShell').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('authPass').value=''}
 
-function loadUserState(u){
-  let p=null;try{const r=localStorage.getItem(userDataKey(u));if(r)p=JSON.parse(r)}catch(e){}
-  const norm=normalizeState(p,u);
-  saveStateObj(norm);return norm;
-}
+function loadUserState(u){let p=null;try{const r=localStorage.getItem(userDataKey(u));if(r)p=JSON.parse(r)}catch(e){}const norm=normalizeState(p,u);saveStateObj(norm);return norm;}
 function saveStateObj(o){if(!currentUser)return;o.updatedAt=Date.now();try{localStorage.setItem(userDataKey(currentUser),JSON.stringify(o));idbPutState(userDataKey(currentUser),o);}catch(e){}}
 function saveState(){saveStateObj(appState);syncToCloud(false)}
 function loadActiveTimer(){if(!currentUser)return null;try{const r=localStorage.getItem(userTimerKey(currentUser));return r?JSON.parse(r):null}catch(e){return null}}
@@ -1965,7 +1841,6 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&l
 function stripHtml(html){const div=document.createElement('div');div.innerHTML=html||'';return(div.textContent||div.innerText||'').trim();}
 function toMin(t){const[h,m]=(parse24hTime(t||'00:00')).split(':').map(Number);return (h||0)*60+(m||0)}
 function fromMin(t){const c=Math.max(0,Math.min(1439,Math.round(t)));return`${String(Math.floor(c/60)).padStart(2,'0')}:${String(c%60).padStart(2,'0')}`}
-
 function nowDate(){return new Date()}
 function nowHHMM(){const d=nowDate();return`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`}
 function fmtClock(sec){return`${String(Math.floor(sec/3600)).padStart(2,'0')}:${String(Math.floor((sec%3600)/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
@@ -1980,15 +1855,10 @@ function playMelodyTone(melody='bell',volPct=80){
     const ctx=new(window.AudioContext||window.webkitAudioContext)();
     const notes=melody==='chime'?[523.25,659.25,783.99]:(melody==='pulse'?[880,440,880]:[784,988,784]);
     notes.forEach((freq,idx)=>{
-      const osc=ctx.createOscillator();
-      const g=ctx.createGain();
-      osc.type=melody==='pulse'?'square':'sine';
-      osc.frequency.value=freq;
-      g.gain.value=gainLevel;
+      const osc=ctx.createOscillator(),g=ctx.createGain();
+      osc.type=melody==='pulse'?'square':'sine';osc.frequency.value=freq;g.gain.value=gainLevel;
       osc.connect(g);g.connect(ctx.destination);
-      const startAt=ctx.currentTime + idx*0.22;
-      osc.start(startAt);
-      osc.stop(startAt+0.18);
+      const startAt=ctx.currentTime + idx*0.22;osc.start(startAt);osc.stop(startAt+0.18);
     });
     setTimeout(()=>ctx.close().catch(()=>{}),1000);
   }catch(e){}
@@ -1998,35 +1868,16 @@ function triggerSlotAlarm(slot){
   const banner=document.getElementById('alarmRingBanner');
   document.getElementById('alarmRingText').textContent=`🔔 زمان شروع پارت «${slot.title}» فرا رسید (${slot.reminderTime||slot.start})`;
   banner.classList.add('show');
-  const maxRepeats=Math.max(1,Number(slot.reminderRepeat)||3);
-  const vol=Number(slot.reminderVolume ?? 80);
-  const mel=slot.reminderMelody || 'bell';
-  let count=0;
-  stopSlotAlarm(false);
-  playMelodyTone(mel,vol);
-  count++;
-  if(count<maxRepeats){
-    alarmLoopTimer=setInterval(()=>{
-      playMelodyTone(mel,vol);
-      count++;
-      if(count>=maxRepeats)stopSlotAlarm(false);
-    },1800);
-  }
+  const maxRepeats=Math.max(1,Number(slot.reminderRepeat)||3),vol=Number(slot.reminderVolume ?? 80),mel=slot.reminderMelody || 'bell';
+  let count=0;stopSlotAlarm(false);playMelodyTone(mel,vol);count++;
+  if(count<maxRepeats){alarmLoopTimer=setInterval(()=>{playMelodyTone(mel,vol);count++;if(count>=maxRepeats)stopSlotAlarm(false);},1800);}
 }
-function stopSlotAlarm(hideBanner=true){
-  if(alarmLoopTimer){clearInterval(alarmLoopTimer);alarmLoopTimer=null;}
-  if(hideBanner)document.getElementById('alarmRingBanner').classList.remove('show');
-}
-function dismissPrestartBanner(){
-  const el=document.getElementById('prestartBanner');
-  if(el)el.classList.remove('show');
-}
+function stopSlotAlarm(hideBanner=true){if(alarmLoopTimer){clearInterval(alarmLoopTimer);alarmLoopTimer=null;}if(hideBanner)document.getElementById('alarmRingBanner').classList.remove('show');}
+function dismissPrestartBanner(){const el=document.getElementById('prestartBanner');if(el)el.classList.remove('show');}
 
 function checkScheduledSlotAlarms(d){
   if(!appState || !Array.isArray(appState.slots))return;
-  const todayJ=getJalaliTodayStr(d);
-  const curMins=d.getHours()*60+d.getMinutes();
-  const curHM=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+  const todayJ=getJalaliTodayStr(d),curMins=d.getHours()*60+d.getMinutes(),curHM=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
   for(const s of appState.slots){
     if(isRestSlot(s) || s.status!=='pending' || s.date!==todayJ)continue;
     if(activeTimer && activeTimer.slotId===s.id)continue;
@@ -2036,123 +1887,60 @@ function checkScheduledSlotAlarms(d){
       if(!triggeredPrestarts.has(pKey)){
         triggeredPrestarts.add(pKey);
         const pBanner=document.getElementById('prestartBanner');
-        if(pBanner){
-          document.getElementById('prestartBannerText').textContent=`⏳ ۵ دقیقه تا شروع پارت «${s.title}» (${s.start}) باقی مانده است!`;
-          pBanner.classList.add('show');
-          playMelodyTone('chime',65);
-        }
+        if(pBanner){document.getElementById('prestartBannerText').textContent=`⏳ ۵ دقیقه تا شروع پارت «${s.title}» (${s.start}) باقی مانده است!`;pBanner.classList.add('show');playMelodyTone('chime',65);}
       }
     }
     if(s.reminderEnabled){
       const targetHM=s.reminderTime||s.start;
-      if(targetHM===curHM){
-        const key=`${s.id}_${todayJ}_${curHM}`;
-        if(!triggeredAlarms.has(key)){
-          triggeredAlarms.add(key);
-          triggerSlotAlarm(s);
-          break;
-        }
-      }
+      if(targetHM===curHM){const key=`${s.id}_${todayJ}_${curHM}`;if(!triggeredAlarms.has(key)){triggeredAlarms.add(key);triggerSlotAlarm(s);break;}}
     }
   }
 }
 
 function updateNetworkBadge(){const on=navigator.onLine,b=document.getElementById('netBadge'),tx=document.getElementById('netText');b.classList.toggle('net-online',on);b.classList.toggle('net-offline',!on);tx.textContent=on?t('online'):t('offline');if(on){syncAtomicClock(false);checkForUpdates(false);}}
-window.addEventListener('online',()=>{
-  updateNetworkBadge();syncAtomicClock(false);checkForUpdates(false);
-  if(currentUser&&localStorage.getItem('konkoor_pending_sync_'+currentUser)==='1'){
-    syncToCloud(false).then(()=>showToast('☁️ OK'));
-  }
-});
+window.addEventListener('online',()=>{updateNetworkBadge();syncAtomicClock(false);checkForUpdates(false);if(currentUser&&localStorage.getItem('konkoor_pending_sync_'+currentUser)==='1'){syncToCloud(false).then(()=>showToast('☁️ OK'));}});
 window.addEventListener('offline',()=>{updateNetworkBadge();atomicSynced=false;tickAtomicClock()});
+async function syncAtomicClock(manual=false){atomicOffsetMs=0;atomicSynced=Boolean(navigator.onLine);tickAtomicClock();if(manual)showToast('🕒 OK');}
 
-async function syncAtomicClock(manual=false){
-  atomicOffsetMs=0;
-  atomicSynced=Boolean(navigator.onLine);
-  tickAtomicClock();
-  if(manual)showToast('🕒 OK');
-}
-
-function getJalaliTodayStr(d){
-  try{
-    const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);
-    return`${pts.find(x=>x.type==='year').value}/${pts.find(x=>x.type==='month').value}/${pts.find(x=>x.type==='day').value}`;
-  }catch(e){return '1405/09/14'}
-}
-function getTodayStr(d){
-  if(lang()==='en')return d.toISOString().slice(0,10);
-  return getJalaliTodayStr(d);
-}
+function getJalaliTodayStr(d){try{const pts=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d);return`${pts.find(x=>x.type==='year').value}/${pts.find(x=>x.type==='month').value}/${pts.find(x=>x.type==='day').value}`;}catch(e){return '1405/09/14'}}
+function getTodayStr(d){if(lang()==='en')return d.toISOString().slice(0,10);return getJalaliTodayStr(d);}
 function updateCountdownBadge(d){
-  const targetStr=appState?.profile?.targetDate||'2027-04-04';
-  const targetMs=new Date(targetStr+'T23:59:59').getTime();
-  const diffMs=Math.max(0,targetMs-d.getTime());
-  const days=Math.floor(diffMs/86400000);
-  const hrs=Math.floor((diffMs%86400000)/3600000);
-  const mins=Math.floor((diffMs%3600000)/60000);
+  const targetStr=appState?.profile?.targetDate||'2027-04-04',targetMs=new Date(targetStr+'T23:59:59').getTime(),diffMs=Math.max(0,targetMs-d.getTime());
+  const days=Math.floor(diffMs/86400000),hrs=Math.floor((diffMs%86400000)/3600000),mins=Math.floor((diffMs%3600000)/60000);
   document.getElementById('countdownBadge').textContent=`${String(days).padStart(2,'0')} : ${String(hrs).padStart(2,'0')} : ${String(mins).padStart(2,'0')}`;
 }
-function getEffectiveSlotHours(slot){
-  if(!slot || slot.status==='missed')return 0;
-  return normalizeHM(slot.actualHours)||0;
-}
-
-// Phase 1 Fix: Safe percentage calculation with zero chance of NaN or undefined
+function getEffectiveSlotHours(slot){if(!slot || slot.status==='missed')return 0;return normalizeHM(slot.actualHours)||0;}
 function getSlotLiveProgressPct(slot,liveElapsedSec=0){
   if(!slot)return 0;
-  const rawPlanMins=hmToMin(slot.plannedHours);
-  const spanMins=Math.max(0,toMin(slot.end)-toMin(slot.start));
-  const planMins=rawPlanMins>0?rawPlanMins:(spanMins>0?spanMins:60);
+  const rawPlanMins=hmToMin(slot.plannedHours),spanMins=Math.max(0,toMin(slot.end)-toMin(slot.start)),planMins=rawPlanMins>0?rawPlanMins:(spanMins>0?spanMins:60);
   let totalSec=Math.max(0,Number(slot.timerSeconds)||0);
-  if(activeTimer && activeTimer.slotId===slot.id){
-    totalSec=Math.max(totalSec,Math.max(0,Number(liveElapsedSec)||0));
-  }
+  if(activeTimer && activeTimer.slotId===slot.id)totalSec=Math.max(totalSec,Math.max(0,Number(liveElapsedSec)||0));
   let effMins=(slot.status==='missed')?0:hmToMin(slot.actualHours);
-  if(activeTimer && activeTimer.slotId===slot.id){
-    effMins=Math.max(effMins,Math.round(Math.max(0,Number(liveElapsedSec)||0)/60));
-  }
+  if(activeTimer && activeTimer.slotId===slot.id)effMins=Math.max(effMins,Math.round(Math.max(0,Number(liveElapsedSec)||0)/60));
   if(slot.status==='done' && effMins===0 && totalSec===0)return 100;
-  const timerPct=((totalSec/60)/planMins)*100;
-  const actualPct=(effMins/planMins)*100;
-  const best=Math.max(timerPct,actualPct);
+  const best=Math.max(((totalSec/60)/planMins)*100,(effMins/planMins)*100);
   return Number.isFinite(best)?Number(best.toFixed(1)):0;
 }
 
 function tickAtomicClock(){
   if(!appState)return;
-  const d=nowDate();
-  checkScheduledSlotAlarms(d);
-  updateCountdownBadge(d);
+  const d=nowDate();checkScheduledSlotAlarms(d);updateCountdownBadge(d);
   document.getElementById('atomicClock').textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
   document.getElementById('atomicSourceLbl').textContent=atomicSynced?(lang()==='en'?'🕒 Live Clock':'🕒 ساعت زنده سیستم'):(lang()==='en'?'💻 System Clock':'💻 ساعت سیستم');
-
-  const jToday=getTodayStr(d);
-  const todayDayName=getWeekdayName(jToday);
-  const todaySlots=appState.slots.filter(x=>x.date===jToday).sort((a,b)=>toMin(a.start)-toMin(b.start));
-  const hasTodaySlots=todaySlots.length>0;
-
-  const statDate=hasTodaySlots?jToday:(selectedDate!=='all'?selectedDate:(appState.slots[0]?.date||jToday));
-  const statSlots=appState.slots.filter(x=>x.date===statDate);
-  const studyStat=statSlots.filter(x=>!isRestSlot(x));
-  const acSum=sumHM(studyStat,b=>getEffectiveSlotHours(b));
-  const goalVal=normalizeHM(appState.profile.dailyGoal)||8;
-  const goalMins=Math.max(1,hmToMin(goalVal));
-  const acMins=hmToMin(acSum);
+  const jToday=getTodayStr(d),todayDayName=getWeekdayName(jToday),todaySlots=appState.slots.filter(x=>x.date===jToday).sort((a,b)=>toMin(a.start)-toMin(b.start)),hasTodaySlots=todaySlots.length>0;
+  const statDate=hasTodaySlots?jToday:(selectedDate!=='all'?selectedDate:(appState.slots[0]?.date||jToday)),statSlots=appState.slots.filter(x=>x.date===statDate),studyStat=statSlots.filter(x=>!isRestSlot(x));
+  const acSum=sumHM(studyStat,b=>getEffectiveSlotHours(b)),goalVal=normalizeHM(appState.profile.dailyGoal)||8,goalMins=Math.max(1,hmToMin(goalVal)),acMins=hmToMin(acSum);
   const tstSum=studyStat.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0);
-
   document.getElementById('todayDatePill').textContent=`${getWeekdayName(statDate)} ${statDate}`;
   document.getElementById('todayHoursBig').innerHTML=`${fmtHM(acSum)} <span style="font-size:13px;color:var(--text-muted)">${lang()==='en'?'hrs':'ساعت'}</span>`;
   const pctGoal=Math.min(100,Math.round((acMins/goalMins)*100));
   document.getElementById('todayTargetLbl').textContent=`${lang()==='en'?'Goal':'هدف'}: ${fmtHM(goalVal)} (${pctGoal}%)`;
   document.getElementById('todayProgressFill').style.width=`${pctGoal}%`;
   document.getElementById('todayTestsLbl').textContent=`📝 ${tstSum}`;
-
-  const nowM=d.getHours()*60+d.getMinutes();
-  const runningSlot=activeTimer?appState.slots.find(x=>x.id===activeTimer.slotId):null;
+  const nowM=d.getHours()*60+d.getMinutes(),runningSlot=activeTimer?appState.slots.find(x=>x.id===activeTimer.slotId):null;
   const activeTodaySlot=hasTodaySlots?todaySlots.find(x=>x.status==='pending'&&nowM>=toMin(x.start)&&nowM<toMin(x.end)):null;
   const nxtToday=hasTodaySlots?todaySlots.find(x=>x.status==='pending'&&toMin(x.start)>nowM):null;
   const card=document.getElementById('nowCard');
-
   if(runningSlot){
     card.classList.add('has-active');
     const curPct=getSlotLiveProgressPct(runningSlot,getElapsedSec());
@@ -2175,12 +1963,8 @@ function tickAtomicClock(){
       document.getElementById('nowTaskSub').textContent=nxtToday?`⏰ ${nxtToday.start}`:`${todayDayName} ${jToday}`;
     }else{
       const nextFuture=appState.slots.filter(x=>!isRestSlot(x)&&x.date>jToday).sort((a,b)=>a.date.localeCompare(b.date)||toMin(a.start)-toMin(b.start))[0];
-      document.getElementById('nowTaskTitle').textContent=lang()==='en'
-        ?`No tasks scheduled for ${todayDayName}`
-        :`امروز (${todayDayName}) هیچ پارتی در برنامه ثبت نشده است`;
-      document.getElementById('nowTaskSub').textContent=nextFuture
-        ?`⏭ ${lang()==='en'?'Next task':'شروع برنامه بعدی'}: ${getWeekdayName(nextFuture.date)} ${nextFuture.date} (${nextFuture.start})`
-        :`📅 ${todayDayName} ${jToday}`;
+      document.getElementById('nowTaskTitle').textContent=lang()==='en'?`No tasks scheduled for ${todayDayName}`:`امروز (${todayDayName}) هیچ پارتی در برنامه ثبت نشده است`;
+      document.getElementById('nowTaskSub').textContent=nextFuture?`⏭ ${lang()==='en'?'Next task':'شروع برنامه بعدی'}: ${getWeekdayName(nextFuture.date)} ${nextFuture.date} (${nextFuture.start})`:`📅 ${todayDayName} ${jToday}`;
     }
     document.getElementById('nowActionRow').innerHTML='';
   }
@@ -2206,24 +1990,12 @@ function setNbViewMode(mode){nbViewMode=mode;document.getElementById('nbNotesCon
 function createNbFolder(){const name=prompt('نام پوشه جدید:');if(!name||!name.trim())return;const colors=['#4f46e5','#059669','#0284c7','#e11d48','#d97706','#7c3aed'];const col=colors[(appState.folders||[]).length%colors.length];appState.folders.push({id:'f_'+Date.now(),name:name.trim(),color:col});saveState();renderNotebookModule();showToast('📁 پوشه ساخته شد');}
 function renderNotebookModule(){
   if(!appState || !Array.isArray(appState.notes))return;
-  const todayJ=getJalaliTodayStr(nowDate());
-  const allActive=appState.notes.filter(n=>!n.deleted && !n.archived);
-  const starredList=allActive.filter(n=>n.starred);
-  const todayList=allActive.filter(n=>n.date===todayJ);
-  const draftList=allActive.filter(n=>n.status==='draft');
-  const archList=appState.notes.filter(n=>!n.deleted && n.archived);
-  const trashList=appState.notes.filter(n=>n.deleted);
-  document.getElementById('nbCntHome').textContent=allActive.length;
-  document.getElementById('nbCntAll').textContent=allActive.length;
-  document.getElementById('nbCntStar').textContent=starredList.length;
-  document.getElementById('nbCntToday').textContent=todayList.length;
-  document.getElementById('nbCntDraft').textContent=draftList.length;
-  document.getElementById('nbCntArch').textContent=archList.length;
-  document.getElementById('nbCntTrash').textContent=trashList.length;
+  const todayJ=getJalaliTodayStr(nowDate()),allActive=appState.notes.filter(n=>!n.deleted && !n.archived),starredList=allActive.filter(n=>n.starred),todayList=allActive.filter(n=>n.date===todayJ),draftList=allActive.filter(n=>n.status==='draft'),archList=appState.notes.filter(n=>!n.deleted && n.archived),trashList=appState.notes.filter(n=>n.deleted);
+  document.getElementById('nbCntHome').textContent=allActive.length;document.getElementById('nbCntAll').textContent=allActive.length;document.getElementById('nbCntStar').textContent=starredList.length;document.getElementById('nbCntToday').textContent=todayList.length;document.getElementById('nbCntDraft').textContent=draftList.length;document.getElementById('nbCntArch').textContent=archList.length;document.getElementById('nbCntTrash').textContent=trashList.length;
   document.getElementById('nbKpiGrid').innerHTML=`<div class="kpi-card" style="--kpi-c:#4f46e5"><div class="lbl">کل یادداشت‌ها</div><div class="val">${allActive.length}</div></div><div class="kpi-card" style="--kpi-c:#f59e0b"><div class="lbl">ستاره‌دار</div><div class="val">${starredList.length}</div></div><div class="kpi-card" style="--kpi-c:#059669"><div class="lbl">امروز</div><div class="val">${todayList.length}</div></div><div class="kpi-card" style="--kpi-c:#64748b"><div class="lbl">آرشیو / سطل زباله</div><div class="val">${archList.length} / ${trashList.length}</div></div>`;
   document.getElementById('nbFoldersList').innerHTML=(appState.folders||[]).map(f=>{const cnt=allActive.filter(n=>n.folderId===f.id).length;return `<div class="nb-folder-item ${nbFolderId===f.id?'active':''}" onclick="selectNbFolder('${f.id}')"><span><span style="color:${f.color}">●</span> ${esc(f.name)}</span><span>${cnt}</span></div>`;}).join('');
   const tagSet=new Set();allActive.forEach(n=>(n.tags||[]).forEach(tg=>tagSet.add(tg)));
-  const tagSel=document.getElementById('nbTagFilter');const curTag=tagSel.value;
+  const tagSel=document.getElementById('nbTagFilter'),curTag=tagSel.value;
   tagSel.innerHTML=`<option value="all">همه برچسب‌ها</option>`+[...tagSet].map(tg=>`<option value="${esc(tg)}" ${curTag===tg?'selected':''}>#${esc(tg)}</option>`).join('');
   const homeBox=document.getElementById('nbHomeHighlights');
   if(nbSection==='home' && nbFolderId==='all'){
@@ -2236,12 +2008,12 @@ function renderNotebookModule(){
   if(nbFolderId!=='all')baseList=baseList.filter(n=>n.folderId===nbFolderId);
   if(curTag && curTag!=='all')baseList=baseList.filter(n=>(n.tags||[]).includes(curTag));
   const q=(document.getElementById('nbSearchInput')?.value||'').trim().toLowerCase();
-  if(q){baseList=baseList.filter(n=>{const plain=stripHtml(n.html).toLowerCase();const folderName=((appState.folders||[]).find(f=>f.id===n.folderId)?.name||'').toLowerCase();const subjName=(n.subject?getSubj(n.subject).name:'').toLowerCase();const tagsStr=(n.tags||[]).join(' ').toLowerCase();return (n.title||'').toLowerCase().includes(q)||plain.includes(q)||folderName.includes(q)||subjName.includes(q)||tagsStr.includes(q)||(n.date||'').includes(q);});}
+  if(q){baseList=baseList.filter(n=>{const plain=stripHtml(n.html).toLowerCase(),folderName=((appState.folders||[]).find(f=>f.id===n.folderId)?.name||'').toLowerCase(),subjName=(n.subject?getSubj(n.subject).name:'').toLowerCase(),tagsStr=(n.tags||[]).join(' ').toLowerCase();return (n.title||'').toLowerCase().includes(q)||plain.includes(q)||folderName.includes(q)||subjName.includes(q)||tagsStr.includes(q)||(n.date||'').includes(q);});}
   const sortBy=document.getElementById('nbSortSelect')?.value||'updated';
   baseList=[...baseList].sort((a,b)=>{if(sortBy==='title')return(a.title||'').localeCompare(b.title||'');if(sortBy==='created')return(b.createdAt||0)-(a.createdAt||0);return(b.updatedAt||0)-(a.updatedAt||0);});
   const cont=document.getElementById('nbNotesContainer');
   cont.classList.toggle('list-mode',nbViewMode==='list');
-  cont.innerHTML=baseList.length?baseList.map(n=>{const fld=(appState.folders||[]).find(f=>f.id===n.folderId);const col=fld?.color||'var(--primary)';const subObj=n.subject && appState.subjects[n.subject]?appState.subjects[n.subject]:null;const snippet=stripHtml(n.html).slice(0,140);return `<div class="nb-note-card" style="--nb-c:${col}"><div class="flex-between"><div><strong style="font-size:14px">${esc(n.title)}</strong><div><small style="color:var(--text-muted)">📅 ${esc(n.date)} ${fld?`• 📁 ${esc(fld.name)}`:''} ${subObj?`• ${esc(subObj.name)}`:''}</small></div></div><button class="btn-sm btn-outline" onclick="toggleStarNote('${n.id}')">${n.starred?'⭐':'☆'}</button></div><div style="font-size:12px;color:var(--text-muted)">${esc(snippet)||'—'}</div>${(n.tags||[]).length?`<div class="chip-row">${n.tags.map(tg=>`<span class="nb-tag-chip">#${esc(tg)}</span>`).join('')}</div>`:''}<div class="slot-actions">${!n.deleted?`<button class="btn-sm btn-log" onclick="openNoteModal('${n.id}')">✏️ ویرایش</button><button class="btn-sm btn-outline" onclick="toggleArchiveNote('${n.id}')">${n.archived?'📤 خروج از آرشیو':'📦 آرشیو'}</button><button class="btn-sm btn-danger" onclick="moveNoteToTrash('${n.id}')">🗑️ حذف</button>`:`<button class="btn-sm btn-start" onclick="restoreNoteFromTrash('${n.id}')">♻️ بازیابی</button><button class="btn-sm btn-danger" onclick="deleteNotePermanently('${n.id}')">❌ حذف دائمی</button>`}</div></div>`;}).join(''):`<div class="panel-box">یادداشتی در این بخش یافت نشد.</div>`;
+  cont.innerHTML=baseList.length?baseList.map(n=>{const fld=(appState.folders||[]).find(f=>f.id===n.folderId),col=fld?.color||'var(--primary)',subObj=n.subject && appState.subjects[n.subject]?appState.subjects[n.subject]:null,snippet=stripHtml(n.html).slice(0,140);return `<div class="nb-note-card" style="--nb-c:${col}"><div class="flex-between"><div><strong style="font-size:14px">${esc(n.title)}</strong><div><small style="color:var(--text-muted)">📅 ${esc(n.date)} ${fld?`• 📁 ${esc(fld.name)}`:''} ${subObj?`• ${esc(subObj.name)}`:''}</small></div></div><button class="btn-sm btn-outline" onclick="toggleStarNote('${n.id}')">${n.starred?'⭐':'☆'}</button></div><div style="font-size:12px;color:var(--text-muted)">${esc(snippet)||'—'}</div>${(n.tags||[]).length?`<div class="chip-row">${n.tags.map(tg=>`<span class="nb-tag-chip">#${esc(tg)}</span>`).join('')}</div>`:''}<div class="slot-actions">${!n.deleted?`<button class="btn-sm btn-log" onclick="openNoteModal('${n.id}')">✏️ ویرایش</button><button class="btn-sm btn-outline" onclick="toggleArchiveNote('${n.id}')">${n.archived?'📤 خروج از آرشیو':'📦 آرشیو'}</button><button class="btn-sm btn-danger" onclick="moveNoteToTrash('${n.id}')">🗑️ حذف</button>`:`<button class="btn-sm btn-start" onclick="restoreNoteFromTrash('${n.id}')">♻️ بازیابی</button><button class="btn-sm btn-danger" onclick="deleteNotePermanently('${n.id}')">❌ حذف دائمی</button>`}</div></div>`;}).join(''):`<div class="panel-box">یادداشتی در این بخش یافت نشد.</div>`;
 }
 function openNoteModal(noteId=null,prefillSubj='',prefillTitle=''){
   const box=document.getElementById('nbEditorModalBox');if(box)box.classList.remove('fullscreen-mode');
@@ -2273,21 +2045,9 @@ function applyNoteTemplate(tplKey){if(!tplKey)return;const ed=document.getElemen
 function onNbEditorInput(){updateNbWordCount();if(currentUser){try{localStorage.setItem('konkoor_nb_autosave_'+currentUser,document.getElementById('nbRichEditor').innerHTML||'');}catch(e){}}}
 function updateNbWordCount(){const txt=stripHtml(document.getElementById('nbRichEditor')?.innerHTML||'');const words=txt?txt.split(/\s+/).filter(Boolean).length:0;const chars=txt.length;document.getElementById('nbWordCountLbl').textContent=`${words} کلمه • ${chars} حرف`;}
 function saveNoteModal(){
-  const title=(document.getElementById('nbTitleInput').value||'').trim()||'یادداشت بدون عنوان';
-  const html=document.getElementById('nbRichEditor').innerHTML||'';
-  const folderId=document.getElementById('nbFolderSelect').value||'f_general';
-  const subject=document.getElementById('nbSubjectSelect').value||'';
-  const date=(document.getElementById('nbDateInput').value||'').trim()||getJalaliTodayStr(nowDate());
-  const tags=(document.getElementById('nbTagsInput').value||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean);
-  const status=document.getElementById('nbStatusSelect').value||'published';
-  const id=document.getElementById('nbEditId').value;
-  if(id){
-    const n=appState.notes.find(x=>x.id===id);
-    if(n){n.versions=Array.isArray(n.versions)?n.versions:[];n.versions.push({title:n.title,html:n.html,savedAt:Date.now()});n.title=title;n.html=html;n.folderId=folderId;n.subject=subject;n.date=date;n.tags=tags;n.status=status;n.updatedAt=Date.now();}
-  }else{
-    const newId='n_'+Date.now();
-    appState.notes.unshift({id:newId,title,html,folderId,subject,date,tags,starred:false,status,archived:false,deleted:false,versions:[],createdAt:Date.now(),updatedAt:Date.now()});
-  }
+  const title=(document.getElementById('nbTitleInput').value||'').trim()||'یادداشت بدون عنوان',html=document.getElementById('nbRichEditor').innerHTML||'',folderId=document.getElementById('nbFolderSelect').value||'f_general',subject=document.getElementById('nbSubjectSelect').value||'',date=(document.getElementById('nbDateInput').value||'').trim()||getJalaliTodayStr(nowDate()),tags=(document.getElementById('nbTagsInput').value||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean),status=document.getElementById('nbStatusSelect').value||'published',id=document.getElementById('nbEditId').value;
+  if(id){const n=appState.notes.find(x=>x.id===id);if(n){n.versions=Array.isArray(n.versions)?n.versions:[];n.versions.push({title:n.title,html:n.html,savedAt:Date.now()});n.title=title;n.html=html;n.folderId=folderId;n.subject=subject;n.date=date;n.tags=tags;n.status=status;n.updatedAt=Date.now();}}
+  else{const newId='n_'+Date.now();appState.notes.unshift({id:newId,title,html,folderId,subject,date,tags,starred:false,status,archived:false,deleted:false,versions:[],createdAt:Date.now(),updatedAt:Date.now()});}
   if(currentUser)localStorage.removeItem('konkoor_nb_autosave_'+currentUser);
   saveState();closeNoteModal();renderNotebookModule();renderNotebook();showToast('💾 یادداشت ذخیره شد');
 }
@@ -2327,27 +2087,19 @@ function normalizeDaySchedule(dt){
 
 function populateTargetJalaliSelectors(isoStr){
   const[jy,jm,jd]=gregorianISOToJalaliParts(isoStr||'2027-04-04');
-  const ySel=document.getElementById('setTargetJY');
-  const mSel=document.getElementById('setTargetJM');
-  const dSel=document.getElementById('setTargetJD');
+  const ySel=document.getElementById('setTargetJY'),mSel=document.getElementById('setTargetJM'),dSel=document.getElementById('setTargetJD');
   const years=[];for(let y=1403;y<=1412;y++)years.push(y);
   ySel.innerHTML=years.map(y=>`<option value="${y}" ${y===jy?'selected':''}>${y}</option>`).join('');
   mSel.innerHTML=JALALI_MONTHS_FA.map((name,idx)=>`<option value="${idx+1}" ${(idx+1)===jm?'selected':''}>${name}</option>`).join('');
-  const maxD=getJalaliMonthLength(jy,jm);
-  const safeD=Math.min(jd,maxD);
-  const days=[];for(let d=1;d<=maxD;d++)days.push(d);
+  const maxD=getJalaliMonthLength(jy,jm),safeD=Math.min(jd,maxD),days=[];for(let d=1;d<=maxD;d++)days.push(d);
   dSel.innerHTML=days.map(d=>`<option value="${d}" ${d===safeD?'selected':''}>${d}</option>`).join('');
   syncTargetJalaliToIso();
 }
 function syncTargetJalaliToIso(){
-  const jy=Number(document.getElementById('setTargetJY').value)||1406;
-  const jm=Number(document.getElementById('setTargetJM').value)||1;
-  const jd=Number(document.getElementById('setTargetJD').value)||1;
-  const maxD=getJalaliMonthLength(jy,jm);
-  const dSel=document.getElementById('setTargetJD');
-  if(jd>maxD){dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}" ${i+1===maxD?'selected':''}>${i+1}</option>`).join('');}
-  const finalD=Math.min(jd,maxD);
-  const jdn=jalaliToJDN(jy,jm,finalD);
+  const jy=Number(document.getElementById('setTargetJY').value)||1406,jm=Number(document.getElementById('setTargetJM').value)||1,jd=Number(document.getElementById('setTargetJD').value)||1;
+  const maxD=getJalaliMonthLength(jy,jm),dSel=document.getElementById('setTargetJD');
+  if(jd>maxD)dSel.innerHTML=Array.from({length:maxD},(_,i)=>`<option value="${i+1}" ${i+1===maxD?'selected':''}>${i+1}</option>`).join('');
+  const finalD=Math.min(jd,maxD),jdn=jalaliToJDN(jy,jm,finalD);
   document.getElementById('setTargetDate').value=jdnToGregorianISO(jdn);
 }
 
@@ -2373,19 +2125,13 @@ function onCalYearMonthChange(){calViewYear=Number(document.getElementById('calY
 function shiftCalendarMonth(delta){calViewMonth+=delta;if(calViewMonth>12){calViewMonth=1;calViewYear++;}if(calViewMonth<1){calViewMonth=12;calViewYear--;}populateCalSelectors();renderCalendarGrid();}
 function shiftCalendarYear(delta){calViewYear+=delta;populateCalSelectors();renderCalendarGrid();}
 function renderCalendarGrid(){
-  const firstDayStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/01`;
-  const startOffset=getWeekdayIndex(firstDayStr);
-  const daysInMonth=getJalaliMonthLength(calViewYear,calViewMonth);
-  const plannedDates=new Set(appState.slots.map(s=>s.date));
-  const todayJ=getJalaliTodayStr(nowDate());
+  const firstDayStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/01`,startOffset=getWeekdayIndex(firstDayStr),daysInMonth=getJalaliMonthLength(calViewYear,calViewMonth);
+  const plannedDates=new Set(appState.slots.map(s=>s.date)),todayJ=getJalaliTodayStr(nowDate());
   let cells='';
   for(let i=0;i<startOffset;i++)cells+=`<div class="cal-cell empty"></div>`;
   for(let d=1;d<=daysInMonth;d++){
     const dtStr=`${calViewYear}/${String(calViewMonth).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
-    const hasPlan=plannedDates.has(dtStr);
-    const isSel=(selectedDate===dtStr);
-    const isToday=(todayJ===dtStr);
-    const isHol=isOfficialHoliday(dtStr);
+    const hasPlan=plannedDates.has(dtStr),isSel=(selectedDate===dtStr),isToday=(todayJ===dtStr),isHol=isOfficialHoliday(dtStr);
     const cls=`cal-cell ${isHol?'is-holiday':''} ${hasPlan?'has-plan':''} ${isSel?'is-selected':''} ${isToday?'is-today':''}`;
     const clickAttr=hasPlan?`onclick="pickCalendarDate('${dtStr}')"` : '';
     cells+=`<div class="${cls}" ${clickAttr}><span>${d}</span>${hasPlan?'<span class="cal-dot"></span>':''}</div>`;
@@ -2398,14 +2144,9 @@ function deleteSelectedDateFromCal(){if(!selectedDate || selectedDate==='all')re
 function selectAllDatesFromCal(){selectedDate='all';closeCalendarModal();renderPlanner();tickAtomicClock();}
 
 function buildVisualSummaryHtml(slotsList){
-  const st=slotsList.filter(s=>!isRestSlot(s));
-  const hSum=sumHM(st,b=>getEffectiveSlotHours(b));
-  const pSum=sumHM(st,b=>b.plannedHours);
-  const tSum=st.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0);
-  const pctList=st.filter(s=>s.percentage!==null && s.percentage!=='');
-  const avgPct=pctList.length?(pctList.reduce((a,b)=>a+Number(b.percentage),0)/pctList.length).toFixed(1):'—';
-  const doneCnt=st.filter(s=>s.status==='done').length;
-  const compPct=st.length?Math.round((doneCnt/st.length)*100):0;
+  const st=slotsList.filter(s=>!isRestSlot(s)),hSum=sumHM(st,b=>getEffectiveSlotHours(b)),pSum=sumHM(st,b=>b.plannedHours),tSum=st.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0);
+  const pctList=st.filter(s=>s.percentage!==null && s.percentage!==''),avgPct=pctList.length?(pctList.reduce((a,b)=>a+Number(b.percentage),0)/pctList.length).toFixed(1):'—';
+  const doneCnt=st.filter(s=>s.status==='done').length,compPct=st.length?Math.round((doneCnt/st.length)*100):0;
   return `<div class="detail-mini-grid"><div class="detail-mini-card"><small>${lang()==='en'?'Actual Time':'مدت واقعی'}</small><strong>${fmtHM(hSum)}h</strong></div><div class="detail-mini-card"><small>${lang()==='en'?'Planned Time':'مدت برنامه‌ریزی'}</small><strong>${fmtHM(pSum)}h</strong></div><div class="detail-mini-card"><small>${lang()==='en'?'Count / Tests':'شمارنده / تست'}</small><strong>${tSum}</strong></div><div class="detail-mini-card"><small>${lang()==='en'?'Completed':'تکمیل‌شده'}</small><strong>${doneCnt}/${st.length} (${compPct}%)</strong></div><div class="detail-mini-card"><small>${lang()==='en'?'Avg %':'میانگین درصد'}</small><strong>${avgPct}${avgPct!=='—'?'%':''}</strong></div></div><div class="progress-track" style="margin-bottom:12px"><div class="progress-fill" style="width:${compPct}%"></div></div>${st.map(s=>{const sub=getSubj(s.subject);return `<div class="detail-slot-item" style="--d-color:${sub.color}"><div><b>${esc(s.title)}</b> <span style="opacity:.75">(${esc(s.date)} • ${esc(s.start)}-${esc(s.end)})</span></div><div class="chip-row">${getStatusBadgeHtml(s.status)}<span class="stat-pill">${fmtHM(getEffectiveSlotHours(s))}h</span></div></div>`;}).join('') || `<div class="guide-item">${lang()==='en'?'No items found.':'هیچ پارتی ثبت نشده است.'}</div>`}`;
 }
 function openDayDetailsModal(dt){const ds=appState.slots.filter(s=>s.date===dt).sort((a,b)=>toMin(a.start)-toMin(b.start));document.getElementById('dayDetailsTitle').textContent=`📌 ${getWeekdayName(dt)} — ${dt}`;document.getElementById('dayDetailsBody').innerHTML=buildVisualSummaryHtml(ds)+`<div class="chip-row" style="margin-top:12px"><button class="btn-sm btn-start" onclick="closeDayDetailsModal()">${t('cancel')}</button></div>`;document.getElementById('dayDetailsModal').classList.add('open');}
@@ -2414,68 +2155,40 @@ function closeDayDetailsModal(){document.getElementById('dayDetailsModal').class
 
 function openMoveSlotModal(slotId){
   const s=appState.slots.find(x=>x.id===slotId);if(!s)return;
-  document.getElementById('moveSlotId').value=s.id;
-  document.getElementById('moveSlotTitle').textContent=`🔀 ${s.title}`;
-  document.getElementById('moveTargetDate').value=s.date;
-  document.getElementById('moveTargetStart').value=parse24hTime(s.start);
-  document.getElementById('moveTargetEnd').value=parse24hTime(s.end);
-  document.getElementById('moveSlotModal').classList.add('open');
+  document.getElementById('moveSlotId').value=s.id;document.getElementById('moveSlotTitle').textContent=`🔀 ${s.title}`;document.getElementById('moveTargetDate').value=s.date;document.getElementById('moveTargetStart').value=parse24hTime(s.start);document.getElementById('moveTargetEnd').value=parse24hTime(s.end);document.getElementById('moveSlotModal').classList.add('open');
 }
 function closeMoveSlotModal(){document.getElementById('moveSlotModal').classList.remove('open')}
 function syncMoveEnd(){
-  const id=document.getElementById('moveSlotId').value;
-  const s=appState.slots.find(x=>x.id===id);if(!s)return;
-  const st=parse24hTime(document.getElementById('moveTargetStart').value);
-  document.getElementById('moveTargetStart').value=st;
+  const id=document.getElementById('moveSlotId').value,s=appState.slots.find(x=>x.id===id);if(!s)return;
+  const st=parse24hTime(document.getElementById('moveTargetStart').value);document.getElementById('moveTargetStart').value=st;
   const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
   document.getElementById('moveTargetEnd').value=fromMin(toMin(st)+durMin);
 }
 function saveMoveSlot(){
-  const id=document.getElementById('moveSlotId').value;
-  const s=appState.slots.find(x=>x.id===id);if(!s)return;
-  const nd=document.getElementById('moveTargetDate').value.trim();
-  const ns=parse24hTime(document.getElementById('moveTargetStart').value);
-  const ne=parse24hTime(document.getElementById('moveTargetEnd').value);
+  const id=document.getElementById('moveSlotId').value,s=appState.slots.find(x=>x.id===id);if(!s)return;
+  const nd=document.getElementById('moveTargetDate').value.trim(),ns=parse24hTime(document.getElementById('moveTargetStart').value),ne=parse24hTime(document.getElementById('moveTargetEnd').value);
   if(!nd||!ns||!ne)return;
-  s.date=nd;s.dayName=getWeekdayName(nd);
-  s.start=ns;s.end=ne;
-  s.originalStart=null;s.originalEnd=null;s.shiftMinutes=0;
-  const diff=toMin(ne)-toMin(ns);
-  if(diff>0 && !isRestSlot(s))s.plannedHours=minToHM(diff);
+  s.date=nd;s.dayName=getWeekdayName(nd);s.start=ns;s.end=ne;s.originalStart=null;s.originalEnd=null;s.shiftMinutes=0;
+  const diff=toMin(ne)-toMin(ns);if(diff>0 && !isRestSlot(s))s.plannedHours=minToHM(diff);
   if(appState.syncSlotsOnChange)normalizeDaySchedule(nd);
-  saveState();closeMoveSlotModal();renderPlanner();tickAtomicClock();
-  showToast(`🔀 ${nd} (${ns} - ${ne})`);
+  saveState();closeMoveSlotModal();renderPlanner();tickAtomicClock();showToast(`🔀 ${nd} (${ns} - ${ne})`);
 }
 
 function render24hTimeline(dt,daySlots){
   const blocks=daySlots.map(s=>{
-    const st=Math.max(0,Math.min(1440,toMin(s.start)));
-    const en=Math.max(st+1,Math.min(1440,toMin(s.end)));
-    const leftPct=(st/1440)*100;
-    const widthPct=Math.max(1.0,((en-st)/1440)*100);
-    const col=isRestSlot(s)?'#64748b':getSubj(s.subject).color;
+    const st=Math.max(0,Math.min(1440,toMin(s.start))),en=Math.max(st+1,Math.min(1440,toMin(s.end))),leftPct=(st/1440)*100,widthPct=Math.max(1.0,((en-st)/1440)*100),col=isRestSlot(s)?'#64748b':getSubj(s.subject).color;
     return `<div class="timeline-block" draggable="true" ondragstart="onSlotDragStart(event,'${s.id}')" ondragend="hideTimelineGhost()" style="left:${leftPct}%;width:${widthPct}%;--b-color:${col}" title="${esc(s.title)} | ${esc(s.start)} - ${esc(s.end)}"><span>${esc(s.title)}</span><small style="font-size:8.5px;opacity:.92">${esc(s.start)}-${esc(s.end)}</small></div>`;
   }).join('');
-  return `
-    <div class="timeline-24h" ondragover="onTimelineDragOver(event)" ondragleave="onTimelineDragLeave(event)" ondrop="onTimelineDrop(event,'${dt}')">
-      <div class="timeline-head"><span>${lang()==='en'?'24h Timeline (1-min precision)':'تایم‌لاین ۲۴ ساعته (دقیق تا ۱ دقیقه)'}</span><span>${daySlots.length}</span></div>
-      <div class="timeline-track">${blocks}</div>
-      <div class="timeline-ticks"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
-    </div>`;
+  return `<div class="timeline-24h" ondragover="onTimelineDragOver(event)" ondragleave="onTimelineDragLeave(event)" ondrop="onTimelineDrop(event,'${dt}')"><div class="timeline-head"><span>${lang()==='en'?'24h Timeline (1-min precision)':'تایم‌لاین ۲۴ ساعته (دقیق تا ۱ دقیقه)'}</span><span>${daySlots.length}</span></div><div class="timeline-track">${blocks}</div><div class="timeline-ticks"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div></div>`;
 }
 function hideTimelineGhost(){const g=document.getElementById('timelineDropGhost');if(g)g.style.display='none';}
 function updateTimelineGhost(e,containerEl){
   const id=draggedSlotId;if(!id||!containerEl)return;
   const s=appState.slots.find(x=>x.id===id);if(!s)return;
   const track=containerEl.querySelector('.timeline-track');if(!track)return;
-  const rect=track.getBoundingClientRect();
-  const ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width)));
-  const exactMin=Math.max(0,Math.min(1439,Math.round(ratio*1440)));
-  const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
-  const stStr=fromMin(exactMin);
-  const enStr=fromMin(exactMin+durMin);
+  const rect=track.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width))),exactMin=Math.max(0,Math.min(1439,Math.round(ratio*1440))),durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
   const g=document.getElementById('timelineDropGhost');
-  if(g){g.textContent=`🕒 ${stStr} - ${enStr}`;g.style.left=(e.clientX+14)+'px';g.style.top=(e.clientY-38)+'px';g.style.display='block';}
+  if(g){g.textContent=`🕒 ${fromMin(exactMin)} - ${fromMin(exactMin+durMin)}`;g.style.left=(e.clientX+14)+'px';g.style.top=(e.clientY-38)+'px';g.style.display='block';}
 }
 
 function getStatusBadgeHtml(status){
@@ -2490,148 +2203,53 @@ function renderPlanner(){
   document.getElementById('autoShiftToggle').checked=appState.autoShift;
   document.getElementById('autoEndNowToggle').checked=appState.autoEndNow;
   document.getElementById('syncSlotsOnChangeToggle').checked=appState.syncSlotsOnChange;
-
-  const allDates=[...new Set(appState.slots.map(s=>s.date))].sort();
-  const weeks=getWeeksList();
+  const allDates=[...new Set(appState.slots.map(s=>s.date))].sort(),weeks=getWeeksList();
   if(selectedWeek!=='all'&&!weeks.some(w=>w.id===selectedWeek))selectedWeek=weeks[0]?weeks[0].id:'all';
   const showWeekBtns=selectedWeek!=='all';
   document.getElementById('btnDeleteWeek').style.display=showWeekBtns?'inline-block':'none';
   document.getElementById('btnWeekDetails').style.display=showWeekBtns?'inline-block':'none';
   document.getElementById('weekFilterRow').innerHTML=`<button class="chip ${selectedWeek==='all'?'active':''}" onclick="selectWeek('all')">${t('allWeeks')}</button>`+weeks.map(w=>`<button class="chip ${selectedWeek===w.id?'active':''}" onclick="selectWeek('${w.id}')">${w.label}</button>`).join('');
-
-  const wObj=weeks.find(w=>w.id===selectedWeek);
-  const visDates=selectedWeek==='all'?allDates:(wObj?wObj.dates:[]);
+  const wObj=weeks.find(w=>w.id===selectedWeek),visDates=selectedWeek==='all'?allDates:(wObj?wObj.dates:[]);
   if(selectedDate!=='all'&&!visDates.includes(selectedDate))selectedDate='all';
-
-  document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{
-    const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=getWeekdayName(dt);
-    const isAct=selectedDate===dt;
-    return`<button class="chip day-chip ${isAct?'active':''}" onclick="onDayChipClick('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${fmtHM(sumHM(ds,b=>getEffectiveSlotHours(b)))}/${fmtHM(sumHM(ds,b=>b.plannedHours))}</small></button>`;
-  }).join('');
-
+  document.getElementById('dayFilterRow').innerHTML=`<button class="chip day-chip ${selectedDate==='all'?'active':''}" onclick="selectDate('all')">${t('allDays')}<small>${visDates.length}</small></button>`+visDates.map(dt=>{const ds=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)),dn=getWeekdayName(dt),isAct=selectedDate===dt;return`<button class="chip day-chip ${isAct?'active':''}" onclick="onDayChipClick('${dt}')">${esc(dn)} (${dt.slice(5)})<small>${fmtHM(sumHM(ds,b=>getEffectiveSlotHours(b)))}/${fmtHM(sumHM(ds,b=>b.plannedHours))}</small></button>`;}).join('');
   document.getElementById('subjectFilterRow').innerHTML=`<button class="chip ${selectedSubject==='all'?'active':''}" onclick="selectSubject('all')">${t('allSubj')}</button>`+Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([k,v])=>`<button class="chip" style="${selectedSubject===k?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="selectSubject('${k}')">● ${esc(v.name)}</button>`).join('');
-
-  const jToday=getTodayStr(nowDate()),nowM=nowDate().getHours()*60+nowDate().getMinutes(),datesToRender=selectedDate==='all'?visDates:[selectedDate];
-  const elapsedNow=activeTimer?getElapsedSec():0;
+  const jToday=getTodayStr(nowDate()),nowM=nowDate().getHours()*60+nowDate().getMinutes(),datesToRender=selectedDate==='all'?visDates:[selectedDate],elapsedNow=activeTimer?getElapsedSec():0;
   let html='';
   for(const dt of datesToRender){
     const allDay=appState.slots.filter(s=>s.date===dt).sort((a,b)=>toMin(a.start)-toMin(b.start)),filt=selectedSubject==='all'?allDay:allDay.filter(s=>s.subject===selectedSubject);
     if(!filt.length)continue;
     const dn=getWeekdayName(dt),stSlots=allDay.filter(s=>!isRestSlot(s)),hasSh=allDay.some(s=>s.originalStart);
-    html+=`<div class="day-block" ondragover="onDayDragOver(event)" ondragleave="onDayDragLeave(event)" ondrop="onDayDrop(event,'${dt}')">
-      <div class="day-header">
-        <h3>📅 ${esc(dn)} — ${esc(dt)}</h3>
-        <div class="chip-row">
-          <span class="stat-pill">⏱️ ${fmtHM(sumHM(stSlots,b=>getEffectiveSlotHours(b)))} / ${fmtHM(sumHM(stSlots,b=>b.plannedHours))}</span>
-          <button class="btn-sm btn-outline" onclick="openDayDetailsModal('${dt}')">🔍 ${lang()==='en'?'Day Details':'جزئیات روز'}</button>
-          ${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}
-        </div>
-      </div>
-      ${render24hTimeline(dt,allDay)}
-      <div class="slots-grid">`;
-
+    html+=`<div class="day-block" ondragover="onDayDragOver(event)" ondragleave="onDayDragLeave(event)" ondrop="onDayDrop(event,'${dt}')"><div class="day-header"><h3>📅 ${esc(dn)} — ${esc(dt)}</h3><div class="chip-row"><span class="stat-pill">⏱️ ${fmtHM(sumHM(stSlots,b=>getEffectiveSlotHours(b)))} / ${fmtHM(sumHM(stSlots,b=>b.plannedHours))}</span><button class="btn-sm btn-outline" onclick="openDayDetailsModal('${dt}')">🔍 ${lang()==='en'?'Day Details':'جزئیات روز'}</button>${hasSh?`<button class="btn-sm btn-outline" onclick="resetDayTimes('${dt}')">↺ Reset</button>`:''}</div></div>${render24hTimeline(dt,allDay)}<div class="slots-grid">`;
     for(const slot of filt){
-      const isRest=isRestSlot(slot);
-      const subj=isRest?{name:t('restLabel'),color:'#64748b'}:getSubj(slot.subject);
+      const isRest=isRestSlot(slot),subj=isRest?{name:t('restLabel'),color:'#64748b'}:getSubj(slot.subject);
       const isPaused=activeTimer&&activeTimer.slotId===slot.id&&activeTimer.paused,isRun=activeTimer&&activeTimer.slotId===slot.id&&!activeTimer.paused;
       const isNow=(!isRun && slot.status==='pending' && dt===jToday && nowM>=toMin(slot.start) && nowM<toMin(slot.end));
-      const effBase=getEffectiveSlotHours(slot);
-      const liveActualHM=isRun?applyMinuteDelta(effBase,Math.floor(elapsedNow/60)):effBase;
-      const slotPct=getSlotLiveProgressPct(slot,elapsedNow);
-
+      const effBase=getEffectiveSlotHours(slot),liveActualHM=isRun?applyMinuteDelta(effBase,Math.floor(elapsedNow/60)):effBase,slotPct=getSlotLiveProgressPct(slot,elapsedNow);
       let targetHtml='';
       if(!isRest && slot.trackTargets && (hmToMin(slot.targetHours)>0 || Number(slot.targetTests)>0)){
         const parts=[];
-        if(hmToMin(slot.targetHours)>0){
-          const pH=Math.min(100,Math.round((hmToMin(liveActualHM)/hmToMin(slot.targetHours))*100));
-          const doneH=hmToMin(liveActualHM)>=hmToMin(slot.targetHours);
-          parts.push(`⏱️ ${fmtHM(liveActualHM)}/${fmtHM(slot.targetHours)}h (${pH}%) ${doneH?'✓':''}`);
-        }
-        if(Number(slot.targetTests)>0){
-          const curT=slot.status==='missed'?0:(Number(slot.testCount)||0);
-          const pT=Math.min(100,Math.round((curT/Number(slot.targetTests))*100));
-          const doneT=curT>=Number(slot.targetTests);
-          parts.push(`📝 ${curT}/${slot.targetTests} (${pT}%) ${doneT?'✓':''}`);
-        }
+        if(hmToMin(slot.targetHours)>0){const pH=Math.min(100,Math.round((hmToMin(liveActualHM)/hmToMin(slot.targetHours))*100)),doneH=hmToMin(liveActualHM)>=hmToMin(slot.targetHours);parts.push(`⏱️ ${fmtHM(liveActualHM)}/${fmtHM(slot.targetHours)}h (${pH}%) ${doneH?'✓':''}`);}
+        if(Number(slot.targetTests)>0){const curT=slot.status==='missed'?0:(Number(slot.testCount)||0),pT=Math.min(100,Math.round((curT/Number(slot.targetTests))*100)),doneT=curT>=Number(slot.targetTests);parts.push(`📝 ${curT}/${slot.targetTests} (${pT}%) ${doneT?'✓':''}`);}
         targetHtml=`<div class="target-box">${parts.join(' • ')} ${slot.status==='done'?'✅ ✓':''}</div>`;
       }
-
       const dispTests=slot.status==='missed'?0:(Number(slot.testCount)||0);
-
-      html+=`<div class="slot-card ${isRest?'is-rest':'status-'+slot.status} ${isNow?'is-now':''} ${isRun?'is-running':''}" style="--subj-color:${subj.color}" draggable="true" ondragstart="onSlotDragStart(event,'${slot.id}')" ondragend="hideTimelineGhost()" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDropOnSlot(event,'${slot.id}')">
-        <div>
-          <div class="slot-top">
-            <div class="chip-row">
-              <span class="subj-badge">${esc(subj.name)}${isRun?'<span class="run-pill">▶ RUNNING</span>':(isNow?'<span class="now-pill">NOW</span>':'')}</span>
-              ${!isRest?getStatusBadgeHtml(slot.status):''}
-            </div>
-            <div class="time-badge">${slot.originalStart?`<span class="old-time">${esc(slot.originalStart)}-${esc(slot.originalEnd)}</span>`:''}${esc(slot.start)} - ${esc(slot.end)}${slot.shiftMinutes?`<span class="shift-pill">${slot.shiftMinutes>0?'+':''}${slot.shiftMinutes}m</span>`:''}</div>
-          </div>
-          <div class="slot-title" style="margin-top:7px">${esc(slot.title)}</div>
-          ${slot.subtitle?`<div class="slot-sub">${esc(slot.subtitle)}</div>`:''}
-        </div>
-        ${!isRest?`<div class="slot-stats"><span class="stat-pill">⏱️ ${fmtHM(liveActualHM)}/${fmtHM(slot.plannedHours)}h</span><span class="stat-pill">📈 ${slotPct}%</span>${dispTests?`<span class="stat-pill">📝 ${dispTests}</span>`:''}${slot.percentage!==null&&slot.percentage!==''?`<span class="stat-pill">🎯 ${slot.percentage}%</span>`:''}${slot.sessionCompleted?`<span class="stat-pill">🎬 ✓</span>`:''}</div>${targetHtml}${slot.notes?`<div class="slot-note">📌 ${esc(slot.notes)}</div>`:''}`:''}
-        <div class="slot-actions">
-          ${!isRest?(isRun?`<button class="btn-sm btn-danger" onclick="stopAndSaveTimer()">⏹ Running • ${t('stopSave')}</button>`:isPaused?`<button class="btn-sm btn-resume" onclick="resumeTimer()">${t('resume')}</button>`:`<button class="btn-sm btn-start" onclick="startTimer('${slot.id}')">${t('timerBtn')}</button>`):''}
-          ${!isRest?`<button class="btn-sm btn-log" onclick="openLogModal('${slot.id}')">${t('logBtn')}</button>`:''}
-          ${!isRest?`<button class="btn-sm btn-outline" onclick="openNoteModal(null,'${slot.subject}','${esc(slot.title)}')">📓 یادداشت</button>`:''}
-          <button class="btn-sm btn-outline" onclick="openMoveSlotModal('${slot.id}')">🔀 ${lang()==='en'?'Move':'انتقال'}</button>
-          <button class="btn-sm btn-outline" onclick="openEditModal('${slot.id}')">${t('editBtn')}</button>
-        </div>
-      </div>`;
+      html+=`<div class="slot-card ${isRest?'is-rest':'status-'+slot.status} ${isNow?'is-now':''} ${isRun?'is-running':''}" style="--subj-color:${subj.color}" draggable="true" ondragstart="onSlotDragStart(event,'${slot.id}')" ondragend="hideTimelineGhost()" ondragover="onSlotDragOver(event)" ondragleave="onSlotDragLeave(event)" ondrop="onSlotDropOnSlot(event,'${slot.id}')"><div><div class="slot-top"><div class="chip-row"><span class="subj-badge">${esc(subj.name)}${isRun?'<span class="run-pill">▶ RUNNING</span>':(isNow?'<span class="now-pill">NOW</span>':'')}</span>${!isRest?getStatusBadgeHtml(slot.status):''}</div><div class="time-badge">${slot.originalStart?`<span class="old-time">${esc(slot.originalStart)}-${esc(slot.originalEnd)}</span>`:''}${esc(slot.start)} - ${esc(slot.end)}${slot.shiftMinutes?`<span class="shift-pill">${slot.shiftMinutes>0?'+':''}${slot.shiftMinutes}m</span>`:''}</div></div><div class="slot-title" style="margin-top:7px">${esc(slot.title)}</div>${slot.subtitle?`<div class="slot-sub">${esc(slot.subtitle)}</div>`:''}</div>${!isRest?`<div class="slot-stats"><span class="stat-pill">⏱️ ${fmtHM(liveActualHM)}/${fmtHM(slot.plannedHours)}h</span><span class="stat-pill">📈 ${slotPct}%</span>${dispTests?`<span class="stat-pill">📝 ${dispTests}</span>`:''}${slot.percentage!==null&&slot.percentage!==''?`<span class="stat-pill">🎯 ${slot.percentage}%</span>`:''}${slot.sessionCompleted?`<span class="stat-pill">🎬 ✓</span>`:''}</div>${targetHtml}${slot.notes?`<div class="slot-note">📌 ${esc(slot.notes)}</div>`:''}`:''}<div class="slot-actions">${!isRest?(isRun?`<button class="btn-sm btn-danger" onclick="stopAndSaveTimer()">⏹ Running • ${t('stopSave')}</button>`:isPaused?`<button class="btn-sm btn-resume" onclick="resumeTimer()">${t('resume')}</button>`:`<button class="btn-sm btn-start" onclick="startTimer('${slot.id}')">${t('timerBtn')}</button>`):''}${!isRest?`<button class="btn-sm btn-log" onclick="openLogModal('${slot.id}')">${t('logBtn')}</button>`:''}${!isRest?`<button class="btn-sm btn-outline" onclick="openNoteModal(null,'${slot.subject}','${esc(slot.title)}')">📓 یادداشت</button>`:''}<button class="btn-sm btn-outline" onclick="openMoveSlotModal('${slot.id}')">🔀 ${lang()==='en'?'Move':'انتقال'}</button><button class="btn-sm btn-outline" onclick="openEditModal('${slot.id}')">${t('editBtn')}</button></div></div>`;
     }
     html+=`</div></div>`;
   }
   document.getElementById('plannerContent').innerHTML=html||`<div class="panel-box">${lang()==='en'?'No tasks scheduled yet.':'برنامه‌ای ثبت نشده است. روی «➕ پارت جدید» بزن!'}</div>`;
 }
-
 function onDayChipClick(dt){if(selectedDate===dt){openDayDetailsModal(dt);return;}selectedDate=dt;renderPlanner();tickAtomicClock();}
 function onSlotDragStart(e,slotId){draggedSlotId=slotId;e.dataTransfer.setData('text/plain',slotId);e.dataTransfer.effectAllowed='move';}
 function onDayDragOver(e){e.preventDefault();e.currentTarget.classList.add('drop-zone-active');}
 function onDayDragLeave(e){e.currentTarget.classList.remove('drop-zone-active');}
-function onDayDrop(e,targetDate){
-  e.preventDefault();hideTimelineGhost();e.currentTarget.classList.remove('drop-zone-active');
-  const id=draggedSlotId||e.dataTransfer.getData('text/plain');
-  const s=appState.slots.find(x=>x.id===id);
-  if(!s||!targetDate)return;
-  s.date=targetDate;s.dayName=getWeekdayName(targetDate);
-  if(appState.syncSlotsOnChange)normalizeDaySchedule(targetDate);
-  draggedSlotId=null;saveState();renderPlanner();tickAtomicClock();
-  showToast(`📅 ${getWeekdayName(targetDate)} (${targetDate})`);
-}
+function onDayDrop(e,targetDate){e.preventDefault();hideTimelineGhost();e.currentTarget.classList.remove('drop-zone-active');const id=draggedSlotId||e.dataTransfer.getData('text/plain'),s=appState.slots.find(x=>x.id===id);if(!s||!targetDate)return;s.date=targetDate;s.dayName=getWeekdayName(targetDate);if(appState.syncSlotsOnChange)normalizeDaySchedule(targetDate);draggedSlotId=null;saveState();renderPlanner();tickAtomicClock();showToast(`📅 ${getWeekdayName(targetDate)} (${targetDate})`);}
 function onSlotDragOver(e){e.preventDefault();e.currentTarget.classList.add('drop-zone-active');}
 function onSlotDragLeave(e){e.currentTarget.classList.remove('drop-zone-active');}
-function onSlotDropOnSlot(e,targetSlotId){
-  e.preventDefault();e.stopPropagation();hideTimelineGhost();e.currentTarget.classList.remove('drop-zone-active');
-  const id=draggedSlotId||e.dataTransfer.getData('text/plain');
-  if(!id||id===targetSlotId)return;
-  const src=appState.slots.find(x=>x.id===id);
-  const dst=appState.slots.find(x=>x.id===targetSlotId);
-  if(!src||!dst)return;
-  const tmpStart=src.start,tmpEnd=src.end,tmpDate=src.date;
-  src.start=dst.start;src.end=dst.end;src.date=dst.date;src.dayName=getWeekdayName(dst.date);
-  dst.start=tmpStart;dst.end=tmpEnd;dst.date=tmpDate;dst.dayName=getWeekdayName(tmpDate);
-  draggedSlotId=null;saveState();renderPlanner();tickAtomicClock();
-  showToast('🔄 OK');
-}
+function onSlotDropOnSlot(e,targetSlotId){e.preventDefault();e.stopPropagation();hideTimelineGhost();e.currentTarget.classList.remove('drop-zone-active');const id=draggedSlotId||e.dataTransfer.getData('text/plain');if(!id||id===targetSlotId)return;const src=appState.slots.find(x=>x.id===id),dst=appState.slots.find(x=>x.id===targetSlotId);if(!src||!dst)return;const tmpStart=src.start,tmpEnd=src.end,tmpDate=src.date;src.start=dst.start;src.end=dst.end;src.date=dst.date;src.dayName=getWeekdayName(dst.date);dst.start=tmpStart;dst.end=tmpEnd;dst.date=tmpDate;dst.dayName=getWeekdayName(tmpDate);draggedSlotId=null;saveState();renderPlanner();tickAtomicClock();showToast('🔄 OK');}
 function onTimelineDragOver(e){e.preventDefault();e.currentTarget.classList.add('drop-zone-active');updateTimelineGhost(e,e.currentTarget);}
 function onTimelineDragLeave(e){e.currentTarget.classList.remove('drop-zone-active');hideTimelineGhost();}
-function onTimelineDrop(e,targetDate){
-  e.preventDefault();e.stopPropagation();hideTimelineGhost();e.currentTarget.classList.remove('drop-zone-active');
-  const id=draggedSlotId||e.dataTransfer.getData('text/plain');
-  const s=appState.slots.find(x=>x.id===id);
-  if(!s)return;
-  const track=e.currentTarget.querySelector('.timeline-track');
-  const rect=track.getBoundingClientRect();
-  const ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width)));
-  const exactMin=Math.max(0,Math.min(1439,Math.round(ratio*1440)));
-  const durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);
-  s.date=targetDate;s.dayName=getWeekdayName(targetDate);
-  s.start=fromMin(exactMin);s.end=fromMin(exactMin+durMin);
-  draggedSlotId=null;saveState();renderPlanner();tickAtomicClock();
-  showToast(`⏱️ ${s.start} - ${s.end}`);
-}
-
+function onTimelineDrop(e,targetDate){e.preventDefault();e.stopPropagation();hideTimelineGhost();e.currentTarget.classList.remove('drop-zone-active');const id=draggedSlotId||e.dataTransfer.getData('text/plain'),s=appState.slots.find(x=>x.id===id);if(!s)return;const track=e.currentTarget.querySelector('.timeline-track'),rect=track.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(e.clientX-rect.left)/Math.max(1,rect.width))),exactMin=Math.max(0,Math.min(1439,Math.round(ratio*1440))),durMin=Math.max(1,hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start))||60);s.date=targetDate;s.dayName=getWeekdayName(targetDate);s.start=fromMin(exactMin);s.end=fromMin(exactMin+durMin);draggedSlotId=null;saveState();renderPlanner();tickAtomicClock();showToast(`⏱️ ${s.start} - ${s.end}`);}
 function selectWeek(w){selectedWeek=w;selectedDate='all';renderPlanner()}
 function selectDate(d){selectedDate=d;renderPlanner();tickAtomicClock()}
 function selectSubject(s){selectedSubject=s;renderPlanner()}
@@ -2655,31 +2273,13 @@ function cancelTimer(){if(!confirm('Cancel timer?'))return;activeTimer=null;docu
 function stopAndSaveTimer(){
   if(!activeTimer)return;const sec=getElapsedSec(),slot=appState.slots.find(s=>s.id===activeTimer.slotId),sc=activeTimer.startClock,ec=nowHHMM(),ps=activeTimer.pauses||[];
   activeTimer=null;document.body.classList.remove('timer-running-pad');saveActiveTimer();updateTimerUI();
-  if(slot){
-    const addedMins=Math.round(sec/60);
-    if(slot.status!=='missed'){
-      slot.actualHours=applyMinuteDelta(slot.actualHours,addedMins);
-    }
-    slot.timerSeconds=(slot.timerSeconds||0)+sec;
-    slot.actualStart=slot.actualStart||sc;slot.actualEnd=ec;
-    slot.timerPauses=[...(slot.timerPauses||[]),...ps];
-    if(slot.status==='pending')slot.status='done';
-    saveState();
-    applyAutoShift(slot,hmToMin(getEffectiveSlotHours(slot))-hmToMin(slot.plannedHours));
-    renderPlanner();tickAtomicClock();openLogModal(slot.id);
-  }
+  if(slot){const addedMins=Math.round(sec/60);if(slot.status!=='missed')slot.actualHours=applyMinuteDelta(slot.actualHours,addedMins);slot.timerSeconds=(slot.timerSeconds||0)+sec;slot.actualStart=slot.actualStart||sc;slot.actualEnd=ec;slot.timerPauses=[...(slot.timerPauses||[]),...ps];if(slot.status==='pending')slot.status='done';saveState();applyAutoShift(slot,hmToMin(getEffectiveSlotHours(slot))-hmToMin(slot.plannedHours));renderPlanner();tickAtomicClock();openLogModal(slot.id);}
 }
 function syncTimerProgressDisplay(slot,sec){
-  const badge=document.getElementById('timerPctBadge');
-  const fill=document.getElementById('timerPctFill');
-  const lbl=document.getElementById('timerPctLbl');
+  const badge=document.getElementById('timerPctBadge'),fill=document.getElementById('timerPctFill'),lbl=document.getElementById('timerPctLbl');
   if(!badge||!fill||!slot)return;
-  const pct=getSlotLiveProgressPct(slot,sec);
-  const over=pct>100;
-  badge.textContent=`${pct}%`;
-  badge.classList.toggle('over-100',over);
-  fill.style.width=`${Math.min(100,Math.max(0,pct))}%`;
-  fill.classList.toggle('over-100',over);
+  const pct=getSlotLiveProgressPct(slot,sec),over=pct>100;
+  badge.textContent=`${pct}%`;badge.classList.toggle('over-100',over);fill.style.width=`${Math.min(100,Math.max(0,pct))}%`;fill.classList.toggle('over-100',over);
   if(lbl)lbl.textContent=lang()==='en'?(over?'Over Plan':'Progress'):(over?'فراتر از برنامه':'درصد پیشرفت');
 }
 function updateTimerUI(){
@@ -2687,28 +2287,21 @@ function updateTimerUI(){
   const slot=appState.slots.find(s=>s.id===activeTimer.slotId);
   bar.classList.add('active');document.body.classList.add('timer-running-pad');document.getElementById('timerTitle').textContent=activeTimer.title;
   document.getElementById('btnPauseTimer').style.display=activeTimer.paused?'none':'inline-block';document.getElementById('btnResumeTimer').style.display=activeTimer.paused?'inline-block':'none';
-  const limitSec=(Number(appState.profile.breakMin)||120)*60;
-  let lastMinStep=Math.floor(getElapsedSec()/60);
+  const limitSec=(Number(appState.profile.breakMin)||120)*60;let lastMinStep=Math.floor(getElapsedSec()/60);
   const tick=()=>{
     if(!activeTimer)return;
-    const sec=getElapsedSec();
-    document.getElementById('timerClock').textContent=fmtClock(sec);
-    document.getElementById('timerMeta').textContent=`${activeTimer.startClock} | ⏸ ${(activeTimer.pauses||[]).length}`;
+    const sec=getElapsedSec();document.getElementById('timerClock').textContent=fmtClock(sec);document.getElementById('timerMeta').textContent=`${activeTimer.startClock} | ⏸ ${(activeTimer.pauses||[]).length}`;
     if(slot)syncTimerProgressDisplay(slot,sec);
-    const curMinStep=Math.floor(sec/60);
-    if(curMinStep!==lastMinStep){lastMinStep=curMinStep;renderPlanner();}
+    const curMinStep=Math.floor(sec/60);if(curMinStep!==lastMinStep){lastMinStep=curMinStep;renderPlanner();}
     if(sec>=limitSec&&!activeTimer.alerted){activeTimer.alerted=true;saveActiveTimer();playMelodyTone('chime',80);showToast(`⏰ ${lang()==='en'?'Break time!':'وقت استراحت کوتاه!'}`)}};
   tick();if(!timerInterval)timerInterval=setInterval(tick,1000);
 }
 
 function openLogModal(id){
   const s=appState.slots.find(x=>x.id===id);if(!s)return;
-  document.getElementById('logSlotId').value=s.id;document.getElementById('logModalTitle').textContent=`📝 ${s.title}`;
-  document.getElementById('logStatus').value=s.status;
-  const initAct=normalizeHM(s.actualHours||s.plannedHours||0);
-  setSplitFromHM('logActH','logActM','logActualHours',initAct);
-  document.getElementById('logTestCount').value=s.testCount||0;document.getElementById('logPercentage').value=s.percentage??'';
-  document.getElementById('logSessionCompleted').checked=!!s.sessionCompleted;document.getElementById('logNotes').value=s.notes||'';
+  document.getElementById('logSlotId').value=s.id;document.getElementById('logModalTitle').textContent=`📝 ${s.title}`;document.getElementById('logStatus').value=s.status;
+  setSplitFromHM('logActH','logActM','logActualHours',normalizeHM(s.actualHours||s.plannedHours||0));
+  document.getElementById('logTestCount').value=s.testCount||0;document.getElementById('logPercentage').value=s.percentage??'';document.getElementById('logSessionCompleted').checked=!!s.sessionCompleted;document.getElementById('logNotes').value=s.notes||'';
   document.getElementById('videoCheckWrap').style.display=isVideoSlot(s.subject,s.title)?'flex':'none';
   const ts=document.getElementById('logTimerSummary');if(s.actualStart){ts.style.display='block';ts.textContent=`⏱️ ${s.actualStart} - ${s.actualEnd||'-'}`}else ts.style.display='none';
   document.getElementById('logModal').classList.add('open');
@@ -2724,15 +2317,7 @@ function saveLogModal(){
   const pr=document.getElementById('logPercentage').value;s.percentage=pr===''?null:Math.min(100,Math.max(0,Number(pr)));
   s.sessionCompleted=isVideoSlot(s.subject,s.title)?document.getElementById('logSessionCompleted').checked:false;s.notes=document.getElementById('logNotes').value.trim();
   const sub=appState.subjects[s.subject];if(sub&&sub.total>0){if(!wasComp&&s.sessionCompleted)sub.watched++;if(wasComp&&!s.sessionCompleted)sub.watched=Math.max(0,sub.watched-1)}
-  if(appState.autoEndNow){
-    if(hmToMin(getEffectiveSlotHours(s))>0 && s.start){
-      s.end=fromMin(toMin(s.start)+hmToMin(getEffectiveSlotHours(s)));
-    }
-    if(s.status!=='pending'){
-      const nxt=appState.slots.find(x=>x.date===s.date && x.id!==s.id && x.status==='pending' && toMin(x.start)>=toMin(s.start));
-      if(nxt)selectedDate=s.date;
-    }
-  }
+  if(appState.autoEndNow){if(hmToMin(getEffectiveSlotHours(s))>0 && s.start)s.end=fromMin(toMin(s.start)+hmToMin(getEffectiveSlotHours(s)));if(s.status!=='pending'){const nxt=appState.slots.find(x=>x.date===s.date && x.id!==s.id && x.status==='pending' && toMin(x.start)>=toMin(s.start));if(nxt)selectedDate=s.date;}}
   saveState();closeLogModal();
   if(s.actualHours!==prevH&&s.status!=='pending')applyAutoShift(s,hmToMin(getEffectiveSlotHours(s))-hmToMin(s.plannedHours));
   renderPlanner();tickAtomicClock();showToast('✅ OK');
@@ -2742,97 +2327,40 @@ function populateSubjectSelect(){document.getElementById('editSubject').innerHTM
 function openAddSlotModal(){
   populateSubjectSelect();
   const defDate=selectedDate!=='all'?selectedDate:getTodayStr(nowDate());
-  document.getElementById('editSlotId').value='';document.getElementById('editModalTitle').textContent=t('addSlot');
-  document.getElementById('editTitle').value='';document.getElementById('editSubtitle').value='';
-  document.getElementById('editDate').value=defDate;
-  document.getElementById('editDayName').value=getWeekdayName(defDate);
-  document.getElementById('editStart').value='08:00';
-  setSplitFromHM('editPlanH','editPlanM','editPlannedHours',2.00);
-  document.getElementById('editEnd').value='10:00';
-  document.getElementById('editTrackTargets').checked=false;
-  setSplitFromHM('editTargH','editTargM','editTargetHours',0);
-  document.getElementById('editTargetTests').value='';
-  toggleTargetFields();
-  document.getElementById('editSlotReminderEnabled').checked=true;
-  document.getElementById('editSlotAlarmTime').value='08:00';
-  document.getElementById('editSlotAlarmMelody').value='bell';
-  document.getElementById('editSlotAlarmVol').value=80;
-  document.getElementById('editSlotAlarmRepeat').value=3;
-  toggleSlotReminderFields();
-  document.getElementById('btnDeleteSlot').style.display='none';
-  document.getElementById('editModal').classList.add('open');
+  document.getElementById('editSlotId').value='';document.getElementById('editModalTitle').textContent=t('addSlot');document.getElementById('editTitle').value='';document.getElementById('editSubtitle').value='';document.getElementById('editDate').value=defDate;document.getElementById('editDayName').value=getWeekdayName(defDate);document.getElementById('editStart').value='08:00';
+  setSplitFromHM('editPlanH','editPlanM','editPlannedHours',2.00);document.getElementById('editEnd').value='10:00';document.getElementById('editTrackTargets').checked=false;
+  setSplitFromHM('editTargH','editTargM','editTargetHours',0);document.getElementById('editTargetTests').value='';toggleTargetFields();
+  document.getElementById('editSlotReminderEnabled').checked=true;document.getElementById('editSlotAlarmTime').value='08:00';document.getElementById('editSlotAlarmMelody').value='bell';document.getElementById('editSlotAlarmVol').value=80;document.getElementById('editSlotAlarmRepeat').value=3;toggleSlotReminderFields();
+  document.getElementById('btnDeleteSlot').style.display='none';document.getElementById('editModal').classList.add('open');
 }
 function openEditModal(id){
   populateSubjectSelect();const s=appState.slots.find(x=>x.id===id);if(!s)return;
-  document.getElementById('editSlotId').value=s.id;document.getElementById('editModalTitle').textContent=t('editBtn');
-  document.getElementById('editTitle').value=s.title;document.getElementById('editSubtitle').value=s.subtitle||'';
-  document.getElementById('editSubject').value=s.subject;document.getElementById('editDate').value=s.date;
-  document.getElementById('editDayName').value=getWeekdayName(s.date);
-  document.getElementById('editStart').value=parse24hTime(s.start);
-  const normPlan=normalizeHM(s.plannedHours)||0;
-  setSplitFromHM('editPlanH','editPlanM','editPlannedHours',normPlan);
-  document.getElementById('editEnd').value=parse24hTime(s.end||fromMin(toMin(s.start)+hmToMin(normPlan)));
-  document.getElementById('editTrackTargets').checked=Boolean(s.trackTargets);
-  setSplitFromHM('editTargH','editTargM','editTargetHours',s.targetHours||0);
-  document.getElementById('editTargetTests').value=s.targetTests||'';
-  toggleTargetFields();
-  document.getElementById('editSlotReminderEnabled').checked=s.reminderEnabled!==false;
-  document.getElementById('editSlotAlarmTime').value=parse24hTime(s.reminderTime||s.start||'08:00');
-  document.getElementById('editSlotAlarmMelody').value=s.reminderMelody||'bell';
-  document.getElementById('editSlotAlarmVol').value=s.reminderVolume ?? 80;
-  document.getElementById('editSlotAlarmRepeat').value=s.reminderRepeat ?? 3;
-  toggleSlotReminderFields();
-  document.getElementById('btnDeleteSlot').style.display='inline-block';
-  document.getElementById('editModal').classList.add('open');
+  document.getElementById('editSlotId').value=s.id;document.getElementById('editModalTitle').textContent=t('editBtn');document.getElementById('editTitle').value=s.title;document.getElementById('editSubtitle').value=s.subtitle||'';document.getElementById('editSubject').value=s.subject;document.getElementById('editDate').value=s.date;document.getElementById('editDayName').value=getWeekdayName(s.date);document.getElementById('editStart').value=parse24hTime(s.start);
+  const normPlan=normalizeHM(s.plannedHours)||0;setSplitFromHM('editPlanH','editPlanM','editPlannedHours',normPlan);document.getElementById('editEnd').value=parse24hTime(s.end||fromMin(toMin(s.start)+hmToMin(normPlan)));
+  document.getElementById('editTrackTargets').checked=Boolean(s.trackTargets);setSplitFromHM('editTargH','editTargM','editTargetHours',s.targetHours||0);document.getElementById('editTargetTests').value=s.targetTests||'';toggleTargetFields();
+  document.getElementById('editSlotReminderEnabled').checked=s.reminderEnabled!==false;document.getElementById('editSlotAlarmTime').value=parse24hTime(s.reminderTime||s.start||'08:00');document.getElementById('editSlotAlarmMelody').value=s.reminderMelody||'bell';document.getElementById('editSlotAlarmVol').value=s.reminderVolume ?? 80;document.getElementById('editSlotAlarmRepeat').value=s.reminderRepeat ?? 3;toggleSlotReminderFields();
+  document.getElementById('btnDeleteSlot').style.display='inline-block';document.getElementById('editModal').classList.add('open');
 }
 function closeEditModal(){document.getElementById('editModal').classList.remove('open')}
 function saveEditModal(){
-  syncSplitToHidden('editPlanH','editPlanM','editPlannedHours');
-  syncSplitToHidden('editTargH','editTargM','editTargetHours');
+  syncSplitToHidden('editPlanH','editPlanM','editPlannedHours');syncSplitToHidden('editTargH','editTargM','editTargetHours');
   const id=document.getElementById('editSlotId').value,title=document.getElementById('editTitle').value.trim(),date=document.getElementById('editDate').value.trim();
   if(!title||!date)return;
   let s=id?appState.slots.find(x=>x.id===id):null;
   if(!s){s=mk('u-'+Date.now(),date,'','','','rest','',0);appState.slots.push(s)}
-  s.title=title;s.subtitle=document.getElementById('editSubtitle').value.trim();
-  s.subject=document.getElementById('editSubject').value;s.date=date;
-  s.dayName=getWeekdayName(date);
-  s.start=parse24hTime(document.getElementById('editStart').value||'08:00');
-  let planVal=normalizeHM(document.getElementById('editPlannedHours').value)||0;
-  const endInput=document.getElementById('editEnd').value.trim();
-  if(endInput){
-    const normEnd=parse24hTime(endInput);
-    const diff=toMin(normEnd)-toMin(s.start);
-    if(document.activeElement===document.getElementById('editEnd') && diff>=0){
-      planVal=minToHM(diff);
-    }
-    s.end=normEnd;
-  }else{
-    s.end=fromMin(toMin(s.start)+hmToMin(planVal));
-  }
+  s.title=title;s.subtitle=document.getElementById('editSubtitle').value.trim();s.subject=document.getElementById('editSubject').value;s.date=date;s.dayName=getWeekdayName(date);s.start=parse24hTime(document.getElementById('editStart').value||'08:00');
+  let planVal=normalizeHM(document.getElementById('editPlannedHours').value)||0;const endInput=document.getElementById('editEnd').value.trim();
+  if(endInput){const normEnd=parse24hTime(endInput),diff=toMin(normEnd)-toMin(s.start);if(document.activeElement===document.getElementById('editEnd') && diff>=0)planVal=minToHM(diff);s.end=normEnd;}
+  else{s.end=fromMin(toMin(s.start)+hmToMin(planVal));}
   s.plannedHours=planVal;
-  const trackT=Boolean(document.getElementById('editTrackTargets')?.checked);
-  const tH=normalizeHM(document.getElementById('editTargetHours')?.value)||0;
-  const tT=Math.max(0,Number(document.getElementById('editTargetTests')?.value)||0);
-  s.trackTargets=trackT && (hmToMin(tH)>0 || tT>0);
-  s.targetHours=s.trackTargets?tH:0;
-  s.targetTests=s.trackTargets?tT:0;
-  s.reminderEnabled=!isRestSlot(s) && Boolean(document.getElementById('editSlotReminderEnabled')?.checked);
-  s.reminderTime=parse24hTime(document.getElementById('editSlotAlarmTime')?.value||s.start);
-  s.reminderMelody=document.getElementById('editSlotAlarmMelody')?.value||'bell';
-  s.reminderVolume=Math.max(0,Math.min(100,Number(document.getElementById('editSlotAlarmVol')?.value ?? 80)));
-  s.reminderRepeat=Math.max(1,Math.min(20,Number(document.getElementById('editSlotAlarmRepeat')?.value ?? 3)));
+  const trackT=Boolean(document.getElementById('editTrackTargets')?.checked),tH=normalizeHM(document.getElementById('editTargetHours')?.value)||0,tT=Math.max(0,Number(document.getElementById('editTargetTests')?.value)||0);
+  s.trackTargets=trackT && (hmToMin(tH)>0 || tT>0);s.targetHours=s.trackTargets?tH:0;s.targetTests=s.trackTargets?tT:0;
+  s.reminderEnabled=!isRestSlot(s) && Boolean(document.getElementById('editSlotReminderEnabled')?.checked);s.reminderTime=parse24hTime(document.getElementById('editSlotAlarmTime')?.value||s.start);s.reminderMelody=document.getElementById('editSlotAlarmMelody')?.value||'bell';s.reminderVolume=Math.max(0,Math.min(100,Number(document.getElementById('editSlotAlarmVol')?.value ?? 80)));s.reminderRepeat=Math.max(1,Math.min(20,Number(document.getElementById('editSlotAlarmRepeat')?.value ?? 3)));
   if(isRestSlot(s)){s.subject='rest';s.plannedHours=0;s.actualHours=0;s.trackTargets=false;s.reminderEnabled=false;}
   if(appState.syncSlotsOnChange)normalizeDaySchedule(date);
   saveState();closeEditModal();renderPlanner();tickAtomicClock();showToast('✅ OK');
 }
-function deleteCurrentSlot(){
-  const id=document.getElementById('editSlotId').value;if(!id||!confirm('Delete?'))return;
-  const target=appState.slots.find(s=>s.id===id);
-  const dt=target?target.date:null;
-  appState.slots=appState.slots.filter(s=>s.id!==id);
-  if(dt && appState.syncSlotsOnChange)normalizeDaySchedule(dt);
-  saveState();closeEditModal();renderPlanner();tickAtomicClock();
-}
+function deleteCurrentSlot(){const id=document.getElementById('editSlotId').value;if(!id||!confirm('Delete?'))return;const target=appState.slots.find(s=>s.id===id),dt=target?target.date:null;appState.slots=appState.slots.filter(s=>s.id!==id);if(dt && appState.syncSlotsOnChange)normalizeDaySchedule(dt);saveState();closeEditModal();renderPlanner();tickAtomicClock();}
 
 function switchSetTab(n,b){document.querySelectorAll('.set-pane').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.set-tab').forEach(x=>x.classList.remove('active'));document.getElementById('sp-'+n).classList.add('active');if(b)b.classList.add('active')}
 function pickAccent(a){appState.profile.accent=a;applyAccent();document.querySelectorAll('#swatchRow .swatch').forEach(el=>el.classList.toggle('active',el.dataset.accent===a))}
@@ -2840,91 +2368,53 @@ function renderSubjectsEditor(){document.getElementById('subjectsEditorList').in
 function applyMajorPreset(m){if(!confirm('Apply preset?'))return;appState.subjects=JSON.parse(JSON.stringify(MAJOR_PRESETS[m]));selectedChartSubjects=Object.keys(appState.subjects).filter(k=>k!=='rest');renderSubjectsEditor()}
 function addCustomSubject(){const n=document.getElementById('newSubjName').value.trim();if(!n)return;const key='s_'+Date.now();appState.subjects[key]={name:n,color:document.getElementById('newSubjColor').value,total:Math.max(0,Number(document.getElementById('newSubjTotal').value)||0),watched:0};selectedChartSubjects.push(key);document.getElementById('newSubjName').value='';renderSubjectsEditor()}
 function deleteSubject(k){delete appState.subjects[k];selectedChartSubjects=selectedChartSubjects.filter(x=>x!==k);renderSubjectsEditor()}
+
+function selectStudentCharacter(charType){
+  if(!appState)return;
+  appState.profile.assistantCharacter=charType==='girl'?'girl':'boy';
+  document.getElementById('charOptBoy')?.classList.toggle('active',appState.profile.assistantCharacter==='boy');
+  document.getElementById('charOptGirl')?.classList.toggle('active',appState.profile.assistantCharacter==='girl');
+  renderCartoonStudentAvatar();
+}
+
 function openSettingsModal(){
-  document.getElementById('setTitle').value=appState.profile.title;
-  document.getElementById('setSub').value=appState.profile.subtitle;
-  populateTargetJalaliSelectors(appState.profile.targetDate||'2027-04-04');
-  document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';
-  document.getElementById('setLang').value=appState.lang||'fa';
-  setSplitFromHM('setGoalH','setGoalM','setDailyGoal',appState.profile.dailyGoal||8);
-  document.getElementById('setBreakMin').value=appState.profile.breakMin||120;
-  pickAccent(appState.profile.accent||'default');
-  renderSubjectsEditor();
+  document.getElementById('setTitle').value=appState.profile.title;document.getElementById('setSub').value=appState.profile.subtitle;
+  populateTargetJalaliSelectors(appState.profile.targetDate||'2027-04-04');document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';document.getElementById('setLang').value=appState.lang||'fa';
+  setSplitFromHM('setGoalH','setGoalM','setDailyGoal',appState.profile.dailyGoal||8);document.getElementById('setBreakMin').value=appState.profile.breakMin||120;
+  pickAccent(appState.profile.accent||'default');renderSubjectsEditor();
+  const curChar=appState.profile.assistantCharacter||'boy';
+  document.getElementById('charOptBoy')?.classList.toggle('active',curChar==='boy');
+  document.getElementById('charOptGirl')?.classList.toggle('active',curChar==='girl');
+  const pb=document.getElementById('previewCharBoy'),pg=document.getElementById('previewCharGirl');
+  if(pb)pb.innerHTML=getCartoonStudentSvg('boy',54);
+  if(pg)pg.innerHTML=getCartoonStudentSvg('girl',54);
   document.getElementById('settingsModal').classList.add('open');
 }
 function closeSettingsModal(){document.getElementById('settingsModal').classList.remove('open')}
 function saveSettings(){
-  syncTargetJalaliToIso();
-  syncSplitToHidden('setGoalH','setGoalM','setDailyGoal');
-  appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';
-  appState.profile.subtitle=document.getElementById('setSub').value.trim();
-  appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';
-  appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();
-  appState.lang=document.getElementById('setLang').value;
-  appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||8;
-  appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);
-  saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ OK');
+  syncTargetJalaliToIso();syncSplitToHidden('setGoalH','setGoalM','setDailyGoal');
+  appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||8;appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);
+  saveState();applyLanguage();applyProfile();applyTheme();applyMuteUI();renderCartoonStudentAvatar();renderPlanner();tickAtomicClock();closeSettingsModal();showToast('✅ OK');
 }
 function clearAllSlots(){if(!confirm('Clear all tasks?'))return;appState.slots=[];saveState();closeSettingsModal();renderPlanner();tickAtomicClock()}
 
-function calcPeriodMetrics(slots){
-  const study=slots.filter(s=>!isRestSlot(s));
-  const mins=study.reduce((a,b)=>a+hmToMin(getEffectiveSlotHours(b)),0);
-  const tests=study.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0);
-  const pcts=study.filter(s=>s.percentage!==null && s.percentage!=='');
-  const avgPct=pcts.length?(pcts.reduce((a,b)=>a+Number(b.percentage),0)/pcts.length):0;
-  return {mins,tests,avgPct:Number(avgPct.toFixed(1))};
-}
-function fmtDelta(cur,prev,isHM=false){
-  const diff=cur-prev;
-  const pct=prev>0?Math.round((diff/prev)*100):(diff>0?100:0);
-  const cls=diff>0?'delta-up':(diff<0?'delta-down':'');
-  const sign=diff>0?'+':'';
-  const valStr=isHM?`${sign}${fmtHM(minToHM(Math.abs(diff)))}h`:`${sign}${diff}`;
-  return `<span class="${cls}">${valStr} (${sign}${pct}%)</span>`;
-}
-function shiftJalaliDateStr(dateStr,deltaDays){
-  if(!dateStr || !dateStr.includes('/'))return '';
-  const[y,m,d]=dateStr.split('/').map(Number);
-  if(!y||!m||!d)return '';
-  const jdn=jalaliToJDN(y,m,d)+deltaDays;
-  const gIso=jdnToGregorianISO(jdn);
-  const[ny,nm,nd]=gregorianISOToJalaliParts(gIso);
-  return `${ny}/${String(nm).padStart(2,'0')}/${String(nd).padStart(2,'0')}`;
-}
+function calcPeriodMetrics(slots){const study=slots.filter(s=>!isRestSlot(s)),mins=study.reduce((a,b)=>a+hmToMin(getEffectiveSlotHours(b)),0),tests=study.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0),pcts=study.filter(s=>s.percentage!==null && s.percentage!==''),avgPct=pcts.length?(pcts.reduce((a,b)=>a+Number(b.percentage),0)/pcts.length):0;return {mins,tests,avgPct:Number(avgPct.toFixed(1))};}
+function fmtDelta(cur,prev,isHM=false){const diff=cur-prev,pct=prev>0?Math.round((diff/prev)*100):(diff>0?100:0),cls=diff>0?'delta-up':(diff<0?'delta-down':''),sign=diff>0?'+':'',valStr=isHM?`${sign}${fmtHM(minToHM(Math.abs(diff)))}h`:`${sign}${diff}`;return `<span class="${cls}">${valStr} (${sign}${pct}%)</span>`;}
+function shiftJalaliDateStr(dateStr,deltaDays){if(!dateStr || !dateStr.includes('/'))return '';const[y,m,d]=dateStr.split('/').map(Number);if(!y||!m||!d)return '';const jdn=jalaliToJDN(y,m,d)+deltaDays,gIso=jdnToGregorianISO(jdn),[ny,nm,nd]=gregorianISOToJalaliParts(gIso);return `${ny}/${String(nm).padStart(2,'0')}/${String(nd).padStart(2,'0')}`;}
 function resetComparisonDates(){const dEl=document.getElementById('compCustomFrom'),tEl=document.getElementById('compCustomTo');if(dEl)dEl.value='';if(tEl)tEl.value='';renderDashboard();}
 function renderComparisonSection(st){
-  const todayJ=getJalaliTodayStr(nowDate());
-  const yestJ=shiftJalaliDateStr(todayJ,-1);
-  const d7Start=shiftJalaliDateStr(todayJ,-6);
-  const d15Start=shiftJalaliDateStr(todayJ,-14);
-  const d30Start=shiftJalaliDateStr(todayJ,-29);
-  const cToday=calcPeriodMetrics(st.filter(s=>s.date===todayJ));
-  const cYest=calcPeriodMetrics(st.filter(s=>s.date===yestJ));
-  const c7=calcPeriodMetrics(st.filter(s=>s.date>=d7Start && s.date<=todayJ));
-  const c15=calcPeriodMetrics(st.filter(s=>s.date>=d15Start && s.date<=todayJ));
-  const c30=calcPeriodMetrics(st.filter(s=>s.date>=d30Start && s.date<=todayJ));
-  const dates=[...new Set(st.map(s=>s.date))].sort();
-  const cFrom=(document.getElementById('compCustomFrom')?.value||'').trim()||(dates[0]||'');
-  const cTo=(document.getElementById('compCustomTo')?.value||'').trim()||(dates[dates.length-1]||'');
-  const cCustom=calcPeriodMetrics(st.filter(s=>s.date>=cFrom && s.date<=cTo));
-  const lblHours=lang()==='en'?'Hours':'ساعت';
-  const lblTests=lang()==='en'?'Count':'شمارنده';
-  const lblPct=lang()==='en'?'Avg %':'درصد';
+  const todayJ=getJalaliTodayStr(nowDate()),yestJ=shiftJalaliDateStr(todayJ,-1),d7Start=shiftJalaliDateStr(todayJ,-6),d15Start=shiftJalaliDateStr(todayJ,-14),d30Start=shiftJalaliDateStr(todayJ,-29);
+  const cToday=calcPeriodMetrics(st.filter(s=>s.date===todayJ)),cYest=calcPeriodMetrics(st.filter(s=>s.date===yestJ)),c7=calcPeriodMetrics(st.filter(s=>s.date>=d7Start && s.date<=todayJ)),c15=calcPeriodMetrics(st.filter(s=>s.date>=d15Start && s.date<=todayJ)),c30=calcPeriodMetrics(st.filter(s=>s.date>=d30Start && s.date<=todayJ));
+  const dates=[...new Set(st.map(s=>s.date))].sort(),cFrom=(document.getElementById('compCustomFrom')?.value||'').trim()||(dates[0]||''),cTo=(document.getElementById('compCustomTo')?.value||'').trim()||(dates[dates.length-1]||''),cCustom=calcPeriodMetrics(st.filter(s=>s.date>=cFrom && s.date<=cTo));
+  const lblHours=lang()==='en'?'Hours':'ساعت',lblTests=lang()==='en'?'Count':'شمارنده',lblPct=lang()==='en'?'Avg %':'درصد';
   const makeCard=(title,c,p)=>`<div class="comp-card"><div class="comp-row" style="margin-bottom:8px"><b>${title}</b></div><div class="comp-row"><span>${lblHours}:</span>${p?fmtDelta(c.mins,p.mins,true):`<b>${fmtHM(minToHM(c.mins))}h</b>`}</div><div class="comp-row"><span>${lblTests}:</span>${p?fmtDelta(c.tests,p.tests,false):`<b>${c.tests}</b>`}</div><div class="comp-row"><span>${lblPct}:</span>${p?fmtDelta(c.avgPct,p.avgPct,false):`<b>${c.avgPct}%</b>`}</div></div>`;
   document.getElementById('comparisonGrid').innerHTML=makeCard(lang()==='en'?'Today vs Yesterday':'امروز نسبت به دیروز',cToday,cYest)+makeCard(lang()==='en'?'Last 7 Days':'۷ روزه',c7,null)+makeCard(lang()==='en'?'Last 15 Days':'۱۵ روزه',c15,null)+makeCard(lang()==='en'?'Last 30 Days':'یک‌ماهه',c30,null)+makeCard(`${lang()==='en'?'Custom':'بازه دلخواه'} (${cFrom||'—'} → ${cTo||'—'})`,cCustom,null);
 }
-function renderChartSubjectPicker(){
-  const allSubjKeys=Object.keys(appState.subjects).filter(k=>k!=='rest');
-  document.getElementById('chartSubjectPicker').innerHTML=allSubjKeys.map(k=>{const v=appState.subjects[k];const active=selectedChartSubjects.includes(k);return `<button class="chip" style="${active?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="toggleChartSubject('${k}')">${active?'✓ ':'+ '}${esc(v.name)}</button>`;}).join('');
-}
+function renderChartSubjectPicker(){const allSubjKeys=Object.keys(appState.subjects).filter(k=>k!=='rest');document.getElementById('chartSubjectPicker').innerHTML=allSubjKeys.map(k=>{const v=appState.subjects[k],active=selectedChartSubjects.includes(k);return `<button class="chip" style="${active?`background:${v.color};border-color:transparent;color:#fff`:`border-color:${v.color};color:${v.color}`}" onclick="toggleChartSubject('${k}')">${active?'✓ ':'+ '}${esc(v.name)}</button>`;}).join('');}
 function toggleChartSubject(k){if(selectedChartSubjects.includes(k))selectedChartSubjects=selectedChartSubjects.filter(x=>x!==k);else selectedChartSubjects.push(k);renderChartSubjectPicker();renderSubjectDailyTrend();}
 function setSubjTrendMode(mode){subjTrendMode=mode;document.getElementById('subjChartMode-line').classList.toggle('active',mode==='line');document.getElementById('subjChartMode-bar').classList.toggle('active',mode==='bar');renderSubjectDailyTrend();}
 function renderSubjectDailyTrend(){
-  const st=appState.slots.filter(s=>!isRestSlot(s));
-  const dates=[...new Set(st.map(s=>s.date))].sort().slice(-10);
-  const subKeys=selectedChartSubjects.filter(k=>Boolean(appState.subjects[k]));
-  const box=document.getElementById('subjectDailyTrendChart'),leg=document.getElementById('subjectTrendLegend');
+  const st=appState.slots.filter(s=>!isRestSlot(s)),dates=[...new Set(st.map(s=>s.date))].sort().slice(-10),subKeys=selectedChartSubjects.filter(k=>Boolean(appState.subjects[k])),box=document.getElementById('subjectDailyTrendChart'),leg=document.getElementById('subjectTrendLegend');
   if(!dates.length||!subKeys.length){box.innerHTML='—';leg.innerHTML='';return;}
   leg.innerHTML=subKeys.map(k=>`<span class="legend-item"><span class="legend-dot" style="background:${appState.subjects[k].color}"></span>${esc(appState.subjects[k].name)}</span>`).join('');
   const W=680,H=205,padL=36,padR=16,padT=16,padB=28,plotW=W-padL-padR,plotH=H-padT-padB;
@@ -2934,70 +2424,34 @@ function renderSubjectDailyTrend(){
   for(let g=0;g<=4;g++){const y=padT+(plotH*(1-g/4));svg+=`<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="rgba(148,163,184,.22)" stroke-dasharray="3 3"/>`;svg+=`<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="9.5" fill="#94a3b8">${fmtHM(minToHM(Math.round(maxVal*g/4)))}</text>`;}
   const stepX=plotW/Math.max(1,dates.length);
   dates.forEach((d,i)=>{const cx=padL+i*stepX+stepX/2;svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${d.slice(5)}</text>`;});
-  if(subjTrendMode==='line'){
-    series.forEach(sr=>{
-      const pts=sr.vals.map((v,i)=>`${padL+i*stepX+stepX/2},${padT+plotH-((v/maxVal)*plotH)}`);
-      svg+=`<polyline fill="none" stroke="${sr.color}" stroke-width="2.5" points="${pts.join(' ')}"/>`;
-      pts.forEach(pt=>{const[px,py]=pt.split(',');svg+=`<circle cx="${px}" cy="${py}" r="3.5" fill="${sr.color}"/>`;});
-    });
-  }else{
-    const barW=Math.max(4,Math.min(14,(stepX-8)/Math.max(1,series.length)));
-    series.forEach((sr,sIdx)=>{sr.vals.forEach((v,dIdx)=>{const bh=(v/maxVal)*plotH;const x=padL+dIdx*stepX+4+sIdx*barW;const y=padT+plotH-bh;svg+=`<rect x="${x}" y="${y}" width="${Math.max(2,barW-1)}" height="${Math.max(0,bh)}" rx="2" fill="${sr.color}"/>`;});});
-  }
+  if(subjTrendMode==='line'){series.forEach(sr=>{const pts=sr.vals.map((v,i)=>`${padL+i*stepX+stepX/2},${padT+plotH-((v/maxVal)*plotH)}`);svg+=`<polyline fill="none" stroke="${sr.color}" stroke-width="2.5" points="${pts.join(' ')}"/>`;pts.forEach(pt=>{const[px,py]=pt.split(',');svg+=`<circle cx="${px}" cy="${py}" r="3.5" fill="${sr.color}"/>`;});});}
+  else{const barW=Math.max(4,Math.min(14,(stepX-8)/Math.max(1,series.length)));series.forEach((sr,sIdx)=>{sr.vals.forEach((v,dIdx)=>{const bh=(v/maxVal)*plotH,x=padL+dIdx*stepX+4+sIdx*barW,y=padT+plotH-bh;svg+=`<rect x="${x}" y="${y}" width="${Math.max(2,barW-1)}" height="${Math.max(0,bh)}" rx="2" fill="${sr.color}"/>`;});});}
   svg+=`</svg>`;box.innerHTML=svg;
 }
-
 function calcExamPercentage(){
-  const c=Math.max(0,Number(document.getElementById('calcCorrect')?.value)||0);
-  const w=Math.max(0,Number(document.getElementById('calcWrong')?.value)||0);
-  const u=Math.max(0,Number(document.getElementById('calcUnanswered')?.value)||0);
-  const mode=document.getElementById('calcNegMode')?.value||'none';
-  const totalQ=c+w+u;
+  const c=Math.max(0,Number(document.getElementById('calcCorrect')?.value)||0),w=Math.max(0,Number(document.getElementById('calcWrong')?.value)||0),u=Math.max(0,Number(document.getElementById('calcUnanswered')?.value)||0),mode=document.getElementById('calcNegMode')?.value||'none',totalQ=c+w+u;
   if(totalQ<=0){document.getElementById('calcResultBox').textContent=lang()==='en'?'Calculated %: 0.0%':'درصد محاسبه‌شده: 0.0%';return;}
   let pct=mode==='third'?(((3*c - w) / (3*totalQ))*100):((c / totalQ)*100);
   const clamped=Math.max(-100,Math.min(100,Number(pct.toFixed(1))));
   document.getElementById('calcResultBox').textContent=(lang()==='en'?`Calculated %: ${clamped}%`:`درصد محاسبه‌شده: ${clamped}%`);
 }
-
-function resetExamSubjectsEditor(){
-  const baseKeys=Object.keys(appState?.subjects||{}).filter(k=>k!=='rest').slice(0,4);
-  draftExamSubjects=baseKeys.map(k=>({name:appState.subjects[k].name,correct:0,wrong:0,blank:0,pct:0,score:0}));
-  if(!draftExamSubjects.length)draftExamSubjects=[{name:'درس ۱',correct:0,wrong:0,blank:0,pct:0,score:0}];
-  renderExamSubjectsEditor();
-}
-function addCustomExamSubjectRow(){const inp=document.getElementById('newExamSubjName');const nm=(inp?.value||'').trim()||`درس ${draftExamSubjects.length+1}`;draftExamSubjects.push({name:nm,correct:0,wrong:0,blank:0,pct:0,score:0});if(inp)inp.value='';renderExamSubjectsEditor();}
+function resetExamSubjectsEditor(){const baseKeys=Object.keys(appState?.subjects||{}).filter(k=>k!=='rest').slice(0,4);draftExamSubjects=baseKeys.map(k=>({name:appState.subjects[k].name,correct:0,wrong:0,blank:0,pct:0,score:0}));if(!draftExamSubjects.length)draftExamSubjects=[{name:'درس ۱',correct:0,wrong:0,blank:0,pct:0,score:0}];renderExamSubjectsEditor();}
+function addCustomExamSubjectRow(){const inp=document.getElementById('newExamSubjName'),nm=(inp?.value||'').trim()||`درس ${draftExamSubjects.length+1}`;draftExamSubjects.push({name:nm,correct:0,wrong:0,blank:0,pct:0,score:0});if(inp)inp.value='';renderExamSubjectsEditor();}
 function removeExamSubjectRow(idx){draftExamSubjects.splice(idx,1);renderExamSubjectsEditor();}
 function renderExamSubjectsEditor(){
   const wrap=document.getElementById('examSubjectsEditorList');if(!wrap)return;
   wrap.innerHTML=draftExamSubjects.map((row,i)=>`<div class="exam-subj-row"><input value="${esc(row.name)}" placeholder="نام درس" onchange="draftExamSubjects[${i}].name=this.value"><input type="number" min="0" value="${row.correct||0}" placeholder="درست" title="درست" onchange="draftExamSubjects[${i}].correct=Number(this.value)||0"><input type="number" min="0" value="${row.wrong||0}" placeholder="غلط" title="غلط" onchange="draftExamSubjects[${i}].wrong=Number(this.value)||0"><input type="number" min="0" value="${row.blank||0}" placeholder="نزده" title="نزده" onchange="draftExamSubjects[${i}].blank=Number(this.value)||0"><input type="number" step="0.1" value="${row.pct||0}" placeholder="درصد %" title="درصد" onchange="draftExamSubjects[${i}].pct=Number(this.value)||0"><button type="button" class="btn-sm btn-danger" onclick="removeExamSubjectRow(${i})">✕</button></div>`).join('');
 }
-
 function parseScoreSheetText(rawText,fileName){
-  const clean=normalizeFaDigits(rawText||'').replace(/\r/g,'\n');
-  const lines=clean.split('\n').map(l=>l.trim()).filter(Boolean);
-  let inst='';
-  if(/ماز|maz/i.test(clean))inst='ماز';
-  else if(/قلم‌?چی|kanoon/i.test(clean))inst='قلم‌چی';
-  else if(/گزینه\s*۲|gozine2/i.test(clean))inst='گزینه ۲';
-  else if(/سنجش/i.test(clean))inst='سنجش';
-  const titleMatch=clean.match(/(?:آزمون|exam|کارنامه)[^\n]{0,35}/i);
-  const title=(titleMatch?titleMatch[0].trim():'') || (fileName||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
-  let taraz=0;
-  const tarazMatch=clean.match(/(?:تراز|score|rank|total)[^\d\-]{0,20}(\d{3,5})/i);
-  if(tarazMatch)taraz=Number(tarazMatch[1]);
-  else{const allNums=(clean.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n));const big=allNums.find(n=>n>=1000 && n<=20000);if(big)taraz=big;}
-  let avgPct=0;
-  const avgMatch=clean.match(/(?:میانگین|کل|average|avg|percent)[^\d\-]{0,20}(-?\d{1,3}(?:\.\d+)?)\s*%?/i);
-  if(avgMatch)avgPct=Number(avgMatch[1]);
+  const clean=normalizeFaDigits(rawText||'').replace(/\r/g,'\n'),lines=clean.split('\n').map(l=>l.trim()).filter(Boolean);
+  let inst='';if(/ماز|maz/i.test(clean))inst='ماز';else if(/قلم‌?چی|kanoon/i.test(clean))inst='قلم‌چی';else if(/گزینه\s*۲|gozine2/i.test(clean))inst='گزینه ۲';else if(/سنجش/i.test(clean))inst='سنجش';
+  const titleMatch=clean.match(/(?:آزمون|exam|کارنامه)[^\n]{0,35}/i),title=(titleMatch?titleMatch[0].trim():'') || (fileName||'').replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').trim();
+  let taraz=0;const tarazMatch=clean.match(/(?:تراز|score|rank|total)[^\d\-]{0,20}(\d{3,5})/i);
+  if(tarazMatch)taraz=Number(tarazMatch[1]);else{const allNums=(clean.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)),big=allNums.find(n=>n>=1000 && n<=20000);if(big)taraz=big;}
+  let avgPct=0;const avgMatch=clean.match(/(?:میانگین|کل|average|avg|percent)[^\d\-]{0,20}(-?\d{1,3}(?:\.\d+)?)\s*%?/i);if(avgMatch)avgPct=Number(avgMatch[1]);
   const subjectCatalog=[{key:'زیست',re:/زیست|biology/i},{key:'شیمی',re:/شیمی|chemistry/i},{key:'ریاضی',re:/ریاضی|حسابان|هندسه|math/i},{key:'فیزیک',re:/فیزیک|physics/i},{key:'ادبیات',re:/ادبیات|فنون|literature/i},{key:'عربی',re:/عربی|arabic/i},{key:'دینی',re:/دینی|معارف/i},{key:'زبان',re:/زبان|english/i},{key:'زمین‌شناسی',re:/زمین|geology/i},{key:'فلسفه',re:/فلسفه|منطق/i},{key:'اقتصاد',re:/اقتصاد/i},{key:'روانشناسی',re:/روان/i}];
   const extractedSubjects=[];
-  for(const line of lines){
-    const nums=(line.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n));
-    if(!nums.length)continue;
-    const matchedCat=subjectCatalog.find(sc=>sc.re.test(line));
-    const pctCandidate=nums.find(n=>n>=-100 && n<=100);
-    if(matchedCat){extractedSubjects.push({name:matchedCat.key,correct:nums[0]??0,wrong:nums[1]??0,blank:nums[2]??0,pct:pctCandidate!==undefined?pctCandidate:0,score:0});}
-  }
+  for(const line of lines){const nums=(line.match(/-?\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n));if(!nums.length)continue;const matchedCat=subjectCatalog.find(sc=>sc.re.test(line)),pctCandidate=nums.find(n=>n>=-100 && n<=100);if(matchedCat){extractedSubjects.push({name:matchedCat.key,correct:nums[0]??0,wrong:nums[1]??0,blank:nums[2]??0,pct:pctCandidate!==undefined?pctCandidate:0,score:0});}}
   if(!avgPct && extractedSubjects.length){const validPcts=extractedSubjects.map(x=>x.pct).filter(p=>p!==0);if(validPcts.length)avgPct=Number((validPcts.reduce((a,b)=>a+b,0)/validPcts.length).toFixed(1));}
   return {inst,title,taraz,avgPct,subjects:extractedSubjects};
 }
@@ -3019,19 +2473,16 @@ async function extractExamFromImage(e){
   if(box && rawEl){box.style.display='block';rawEl.textContent=ocrText.trim()||'متنی از تصویر استخراج نشد؛ مقادیر را به‌صورت دستی تکمیل کنید.';}
   showToast('📷 استخراج کارنامه انجام شد؛ فیلدها را بررسی و ذخیره کن');
 }
-
 function setExamChartMode(mode){examChartMode=mode;document.getElementById('examChartMode-bar').classList.toggle('active',mode==='bar');document.getElementById('examChartMode-line').classList.toggle('active',mode==='line');renderExamChart();}
 function renderExamChart(){
-  const ex=appState.exams||[];const box=document.getElementById('examTarazChart');
+  const ex=appState.exams||[],box=document.getElementById('examTarazChart');
   if(!ex.length){box.innerHTML='';return;}
-  const W=620,H=190,padL=42,padR=16,padT=18,padB=28,plotW=W-padL-padR,plotH=H-padT-padB;
-  const maxT=Math.max(100,...ex.map(e=>Number(e.taraz)||0));const stepX=plotW/Math.max(1,ex.length);
+  const W=620,H=190,padL=42,padR=16,padT=18,padB=28,plotW=W-padL-padR,plotH=H-padT-padB,maxT=Math.max(100,...ex.map(e=>Number(e.taraz)||0)),stepX=plotW/Math.max(1,ex.length);
   let svg=`<svg viewBox="0 0 ${W} ${H}">`;
-  ex.forEach((e,i)=>{const v=Number(e.taraz)||0;const cx=padL+i*stepX+stepX/2;const bh=(v/maxT)*plotH;const y=padT+plotH-bh;if(examChartMode==='bar'){const bw=Math.min(34,stepX*0.55);svg+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(2,bh)}" rx="5" fill="#4f46e5"/>`;}svg+=`<text x="${cx}" y="${Math.max(12,y-5)}" text-anchor="middle" font-size="10" font-weight="bold" fill="#4f46e5">${v}</text>`;svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${esc(e.title)}</text>`;});
+  ex.forEach((e,i)=>{const v=Number(e.taraz)||0,cx=padL+i*stepX+stepX/2,bh=(v/maxT)*plotH,y=padT+plotH-bh;if(examChartMode==='bar'){const bw=Math.min(34,stepX*0.55);svg+=`<rect x="${cx-bw/2}" y="${y}" width="${bw}" height="${Math.max(2,bh)}" rx="5" fill="#4f46e5"/>`;}svg+=`<text x="${cx}" y="${Math.max(12,y-5)}" text-anchor="middle" font-size="10" font-weight="bold" fill="#4f46e5">${v}</text>`;svg+=`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10" fill="#94a3b8">${esc(e.title)}</text>`;});
   if(examChartMode==='line'){const pts=ex.map((e,i)=>`${padL+i*stepX+stepX/2},${padT+plotH-(((Number(e.taraz)||0)/maxT)*plotH)}`);svg+=`<polyline fill="none" stroke="#ec4899" stroke-width="2.8" points="${pts.join(' ')}"/>`;pts.forEach(pt=>{const[px,py]=pt.split(',');svg+=`<circle cx="${px}" cy="${py}" r="4" fill="#4f46e5"/>`;});}
   svg+=`</svg>`;box.innerHTML=svg;
 }
-
 function renderDashboard(){
   const st=appState.slots.filter(s=>!isRestSlot(s)),th=sumHM(st,b=>getEffectiveSlotHours(b)),tt=st.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0);
   const pa=st.filter(s=>s.percentage!==null&&s.percentage!==''),ap=pa.length?(pa.reduce((a,b)=>a+Number(b.percentage),0)/pa.length).toFixed(1):'—',dc=st.filter(s=>s.status==='done').length;
@@ -3046,7 +2497,6 @@ function renderDashboard(){
   document.getElementById('subjectPercentChart').innerHTML=pd.map(d=>`<div class="bar-col"><div class="bar-val">${d.v}%</div><div class="bar-stick" style="height:${Math.round((d.v/100)*115)}px;background:${d.c}"></div><div class="bar-lbl">${esc(d.l)}</div></div>`).join('');
 }
 function adjustCourse(k,d){const c=appState.subjects[k];if(!c)return;c.watched=Math.max(0,Math.min(c.total,(c.watched||0)+d));saveState();renderDashboard()}
-
 function isExamRelatedNote(n){if(!n || n.deleted || n.archived)return false;if(n.folderId==='f_tests')return true;if(n.subject==='exam')return true;const tagsStr=(n.tags||[]).join(' ');const txt=`${n.title||''} ${tagsStr} ${stripHtml(n.html||'')}`;return /آزمون|کارنامه|تراز|درصد/i.test(txt);}
 function setMistakeFilter(f){mistakeFilter=f;['all','unreviewed','reviewed'].forEach(k=>document.getElementById('mf-'+k).classList.toggle('active',k===f));renderNotebook()}
 function renderNotebook(){
@@ -3068,31 +2518,104 @@ function addExamRecord(){
   saveState();['exTitle','exTaraz','exAvg'].forEach(i=>document.getElementById(i).value='');resetExamSubjectsEditor();renderNotebook();showToast('✅ آزمون ثبت شد');
 }
 function deleteExam(i){appState.exams.splice(i,1);saveState();renderNotebook()}
-
 function renderGeminiTab(){const dates=[...new Set(appState.slots.map(s=>s.date))].sort(),o=dates.map(d=>`<option value="${d}">${d}</option>`).join('');document.getElementById('repFrom').innerHTML=o;document.getElementById('repTo').innerHTML=o;if(dates.length){document.getElementById('repFrom').value=dates[0];document.getElementById('repTo').value=dates[dates.length-1]}generateGeminiReport()}
 function generateGeminiReport(){const f=document.getElementById('repFrom').value,to=document.getElementById('repTo').value,list=appState.slots.filter(s=>!isRestSlot(s)&&s.date>=f&&s.date<=to);let txt=`📊 ${appState.profile.title} (${f} - ${to})\n⏱️ ${fmtHM(sumHM(list,b=>getEffectiveSlotHours(b)))}h | 📝 ${list.reduce((a,b)=>a+(b.status==='missed'?0:(Number(b.testCount)||0)),0)}\n\n`;for(const s of list){if(s.status==='pending'&&!s.actualHours&&!s.notes)continue;txt+=`- [${s.date}] ${s.title} | ${s.status} | ${fmtHM(getEffectiveSlotHours(s))}h | Q:${s.status==='missed'?0:(s.testCount||0)} | ${s.percentage??'-'}%`+(s.notes?` | ${s.notes}`:'')+'\n'}document.getElementById('geminiReportText').value=txt}
 function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 OK'))}
-
 function insertSampleJson(){const sample=[{date:'1405/09/15',dayName:'یکشنبه',start:'08:00',end:'10:00',subject:'work',title:'پروژه و کار تخصصی',plannedHours:2.00},{date:'1405/09/15',dayName:'یکشنبه',start:'10:15',end:'11:45',subject:'skill',title:'تمرین مهارت و یادگیری',plannedHours:1.30}];document.getElementById('importJsonText').value=JSON.stringify(sample,null,2);showToast('📄 OK');}
 function copyAiPromptTemplate(){const subList=Object.keys(appState.subjects).join(', ');const prompt=`Return ONLY a valid JSON array of schedule slots with keys: date, dayName, start, end, subject, title, plannedHours. Allowed subject keys: [${subList}]. Use HH:MM for start/end and H.MM (base-60) for plannedHours.`;navigator.clipboard.writeText(prompt).then(()=>showToast('🤖 OK'));}
 function importWeekJson(){try{const arr=JSON.parse(document.getElementById('importJsonText').value.trim());if(!Array.isArray(arr))throw 0;const ex=new Set(appState.slots.map(s=>`${s.date}|${s.originalStart||s.start}`));let n=0;for(const it of arr){if(!it.date||!it.start||!it.title)continue;const k=`${it.date}|${it.start}`;if(!ex.has(k)){const sl=mk('imp-'+Date.now()+'-'+n,it.date,it.dayName||'',it.start,it.end||'',appState.subjects[it.subject]?it.subject:Object.keys(appState.subjects)[0],it.title,Number(it.plannedHours)||0,it.subtitle||'');if(isRestSlot(sl)){sl.subject='rest';sl.plannedHours=0;sl.status='done';}appState.slots.push(sl);ex.add(k);n++}}saveState();document.getElementById('importJsonText').value='';renderPlanner();showToast(`✅ +${n}`)}catch(e){showToast('❌ JSON')}}
-
 function openBackupModal(){document.getElementById('backupModal').classList.add('open')}
 function closeBackupModal(){document.getElementById('backupModal').classList.remove('open')}
 function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(appState,null,2)],{type:'application/json'}));a.download=`planner-${currentUser}-${getJalaliTodayStr(nowDate()).replace(/\//g,'-')}.json`;a.click();showToast('⬇️ OK')}
 function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.slots)throw 0;appState=normalizeState(d,currentUser);saveState();closeBackupModal();applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();renderNotebookModule();renderNotebook();tickAtomicClock();showToast('✅ OK')}catch(err){showToast('❌ JSON')}};r.readAsText(f)}
 
 // =========================================================================
-// V3.0 ANIMATED MASCOT, PERSIAN NLP, VOICE ASSISTANT & SECURE ACTION ENGINE
+// V3.0 CARTOON STUDENT CHARACTERS (BOY & GIRL), BUFFERED VOICE & STRICT ENGINE
 // =========================================================================
+function getCartoonStudentSvg(type='boy',size=64){
+  if(type==='girl'){
+    return `<svg class="mascot-svg" style="width:${size}px;height:${size}px" viewBox="0 0 80 80" fill="none">
+      <!-- Pink/Purple Fantasy Student Girl -->
+      <circle cx="40" cy="40" r="36" fill="url(#gBg)" opacity="0.22"/>
+      <defs>
+        <linearGradient id="gBg" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+        <linearGradient id="gShirt" x1="20" y1="48" x2="60" y2="76"><stop stop-color="#db2777"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      </defs>
+      <!-- Back Hair -->
+      <path d="M18 34 C16 54, 24 64, 30 62 L50 62 C56 64, 64 54, 62 34 Z" fill="#311042"/>
+      <!-- Small Bag Strap -->
+      <path d="M27 52 L53 72" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Uniform Body -->
+      <path d="M22 74 C22 58, 30 52, 40 52 C50 52, 58 58, 58 74 Z" fill="url(#gShirt)"/>
+      <path d="M34 52 L40 60 L46 52 Z" fill="#ffffff"/>
+      <!-- Face -->
+      <circle cx="40" cy="36" r="16" fill="#fde6d8"/>
+      <!-- Front Hair & Hairpin -->
+      <path d="M24 34 C24 20, 56 20, 56 34 C52 26, 32 26, 24 34 Z" fill="#3b1254"/>
+      <rect x="50" y="24" width="7" height="3.5" rx="1.8" fill="#f472b6" transform="rotate(20 50 24)"/>
+      <!-- Eyes -->
+      <g class="char-eyes">
+        <circle cx="34" cy="36" r="2.4" fill="#1e1b4b"/>
+        <circle cx="46" cy="36" r="2.4" fill="#1e1b4b"/>
+        <circle cx="34.8" cy="35.2" r="0.8" fill="#ffffff"/>
+        <circle cx="46.8" cy="35.2" r="0.8" fill="#ffffff"/>
+      </g>
+      <!-- Cheeks -->
+      <circle cx="30" cy="40" r="2.2" fill="#f472b6" opacity="0.55"/>
+      <circle cx="50" cy="40" r="2.2" fill="#f472b6" opacity="0.55"/>
+      <!-- Animated Mouth -->
+      <ellipse class="char-mouth" cx="40" cy="43.5" rx="3.2" ry="1.8" fill="#be123c"/>
+    </svg>`;
+  }
+  return `<svg class="mascot-svg" style="width:${size}px;height:${size}px" viewBox="0 0 80 80" fill="none">
+    <!-- Blue/Purple/White Fantasy Student Boy -->
+    <circle cx="40" cy="40" r="36" fill="url(#bBg)" opacity="0.22"/>
+    <defs>
+      <linearGradient id="bBg" x1="0" y1="0" x2="80" y2="80"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      <linearGradient id="bShirt" x1="20" y1="48" x2="60" y2="76"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+    </defs>
+    <!-- Small Backpack Straps -->
+    <rect x="21" y="54" width="5" height="18" rx="2.5" fill="#7c3aed"/>
+    <rect x="54" y="54" width="5" height="18" rx="2.5" fill="#7c3aed"/>
+    <!-- Modern Student Uniform -->
+    <path d="M22 74 C22 58, 30 52, 40 52 C50 52, 58 58, 58 74 Z" fill="url(#bShirt)"/>
+    <path d="M33 52 L40 61 L47 52 Z" fill="#ffffff"/>
+    <!-- Face -->
+    <circle cx="40" cy="36" r="16" fill="#fde6d8"/>
+    <!-- Cartoon Styled Hair -->
+    <path d="M23 34 C22 19, 44 15, 55 23 C58 26, 58 31, 56 34 C50 26, 33 25, 23 34 Z" fill="#1e1b4b"/>
+    <path d="M34 19 L40 14 L43 20 Z" fill="#1e1b4b"/>
+    <!-- Eyes -->
+    <g class="char-eyes">
+      <circle cx="34" cy="36" r="2.4" fill="#0f172a"/>
+      <circle cx="46" cy="36" r="2.4" fill="#0f172a"/>
+      <circle cx="34.8" cy="35.2" r="0.8" fill="#ffffff"/>
+      <circle cx="46.8" cy="35.2" r="0.8" fill="#ffffff"/>
+    </g>
+    <!-- Animated Mouth -->
+    <ellipse class="char-mouth" cx="40" cy="43.5" rx="3.4" ry="1.8" fill="#1e1b4b"/>
+  </svg>`;
+}
+
+function renderCartoonStudentAvatar(){
+  const wrap=document.getElementById('mascotCharacterSvgWrap');
+  const hdr=document.getElementById('aiAssistantHeaderName');
+  const charType=(appState?.profile?.assistantCharacter)||'boy';
+  if(wrap)wrap.innerHTML=getCartoonStudentSvg(charType,62);
+  if(hdr)hdr.textContent=charType==='girl'?'دستیار دانش‌آموز دختر (v3.0)':'دستیار دانش‌آموز پسر (v3.0)';
+}
+
 let aiState={
   panelOpen:false,
   minimized:false,
   hidden:false,
   ttsEnabled:true,
+  voiceRate:1.0,
   micListening:false,
   wakeWordEnabled:false,
   recognition:null,
+  silenceTimer:null,
+  voiceBufferText:'',
   pendingConfirmAction:null,
   conversationContext:{}
 };
@@ -3112,7 +2635,7 @@ function toggleAssistantPanel(forceState){
   aiState.panelOpen=typeof forceState==='boolean'?forceState:!aiState.panelOpen;
   panel.classList.toggle('open',aiState.panelOpen);
   if(aiState.panelOpen){
-    setMascotState('greeting','چطور کمکت کنم؟');
+    setMascotState('greeting','سلام! چطور کمکت کنم؟');
     setTimeout(()=>document.getElementById('aiTextInput')?.focus(),60);
   }else{
     setMascotState('idle','بگو «پلنر» یا کلیک کن 👋');
@@ -3134,6 +2657,8 @@ function toggleMascotVisibility(){
   if(!aiState.hidden)setMascotState('greeting','دوباره برگشتم! 👋');
 }
 
+function setAiVoiceRate(val){aiState.voiceRate=Math.max(0.7,Math.min(1.5,Number(val)||1.0));}
+
 function toggleAiVoiceOutput(){
   aiState.ttsEnabled=!aiState.ttsEnabled;
   const btn=document.getElementById('btnAiTtsToggle');
@@ -3142,20 +2667,32 @@ function toggleAiVoiceOutput(){
 }
 
 function stopAiSpeechAndMic(){
+  clearTimeout(aiState.silenceTimer);
   if('speechSynthesis' in window)window.speechSynthesis.cancel();
   if(aiState.recognition){try{aiState.recognition.stop();}catch(e){}}
   aiState.micListening=false;
+}
+
+function formatTextForPersianTTS(text){
+  let out=String(text||'').replace(/[#*_`•]/g,'').trim();
+  out=out.replace(/(\d{1,2}):00/g,'$1');
+  out=out.replace(/(\d{1,2}):(\d{2})/g,'$1 و $2 دقیقه');
+  out=out.replace(/(\d+)\.(\d{2})\s*ساعت/g,'$1 ساعت و $2 دقیقه');
+  return out;
 }
 
 function speakAiResponse(text){
   if(!aiState.ttsEnabled || !('speechSynthesis' in window))return;
   try{
     window.speechSynthesis.cancel();
-    const clean=String(text||'').replace(/[#*_`•]/g,'').trim();
+    const clean=formatTextForPersianTTS(text);
     if(!clean)return;
     const utt=new SpeechSynthesisUtterance(clean);
     utt.lang='fa-IR';
-    utt.rate=1.02;
+    const voices=window.speechSynthesis.getVoices();
+    const faVoice=voices.find(v=>/fa|persian/i.test(v.lang||v.name));
+    if(faVoice)utt.voice=faVoice;
+    utt.rate=aiState.voiceRate||1.0;
     utt.onstart=()=>setMascotState('speaking','در حال صحبت...');
     utt.onend=()=>setMascotState('idle','آماده فرمان بعدی');
     utt.onerror=()=>setMascotState('idle','آماده فرمان بعدی');
@@ -3174,66 +2711,126 @@ function appendAiChatMessage(sender,text){
 }
 
 function initAiAssistantV3(){
+  renderCartoonStudentAvatar();
   const box=document.getElementById('aiChatMsgs');
   if(box && !box.children.length){
-    appendAiChatMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار هوشمند پلنر هستم.\nمی‌تونی بنویسی یا بگی «پلنر» و کارهایی مثل نمایش برنامه امروز، شروع تایمر، ثبت پارت جدید یا جست‌وجوی یادداشت رو بهم بسپاری.`);
+    appendAiChatMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار دانش‌آموز پلنر هستم.\nحرفت رو تا انتها گوش می‌دم و بعد از تأیید خودت، کارهای برنامه‌ریزی، تایمر، یادداشت و گزارش رو انجام می‌دم.`);
   }
   setMascotState('greeting','سلام! بگو «پلنر» یا کلیک کن 👋');
   setTimeout(()=>setMascotState('idle','بگو «پلنر» یا کلیک کن 👋'),2800);
 }
 
-// Speech Recognition Setup (fa-IR + Optional Wake-word "پلنر")
+// Fixed Voice Input: Continuous Listening + 1.8s Silence Buffer + Manual Finish + Editable Draft Review
 function setupSpeechRecognition(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR)return null;
   const rec=new SR();
   rec.lang='fa-IR';
-  rec.interimResults=false;
+  rec.interimResults=true;
   rec.continuous=true;
+
   rec.onstart=()=>{
     aiState.micListening=true;
-    document.getElementById('aiMicStatusLbl').textContent=aiState.wakeWordEnabled?'🎙️ منتظر کلمه بیدارباش «پلنر»...':'🎙️ در حال گوش دادن به صدای شما...';
+    aiState.voiceBufferText='';
+    clearTimeout(aiState.silenceTimer);
+    document.getElementById('aiMicStopManualBtn').style.display='inline-block';
+    document.getElementById('aiMicStatusLbl').textContent=aiState.wakeWordEnabled?'🎙️ منتظر کلمه بیدارباش «پلنر»...':'🎙️ در حال گوش دادن... تا پایان صحبت صبر می‌کنم';
     setMascotState('listening','گوش می‌دهم...');
   };
-  rec.onresult=(event)=>{
-    const res=event.results[event.results.length-1];
-    if(!res || !res.isFinal)return;
-    const transcript=normalizeFaDigits(res[0].transcript||'').trim();
-    if(!transcript)return;
 
-    if(aiState.wakeWordEnabled && !aiState.panelOpen){
-      if(transcript.includes('پلنر')){
-        const afterWake=transcript.replace(/^.*?پلنر[\s،,]*/,'').trim();
-        toggleAssistantPanel(true);
-        if(afterWake){
-          processPersianCommand(afterWake,true);
-        }else{
-          const reply='بله، گوش می‌کنم! چه کاری برات انجام بدم؟';
-          appendAiChatMessage('bot',reply);
-          speakAiResponse(reply);
-        }
-      }
-      return;
+  rec.onresult=(event)=>{
+    let fullFinal='',interim='';
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      const tr=normalizeFaDigits(event.results[i][0].transcript||'');
+      if(event.results[i].isFinal)fullFinal+=tr+' ';
+      else interim+=tr;
+    }
+    if(fullFinal.trim()){
+      aiState.voiceBufferText=(aiState.voiceBufferText+' '+fullFinal).trim();
+    }
+    const liveCombined=(aiState.voiceBufferText+' '+interim).trim();
+    if(liveCombined){
+      document.getElementById('aiMicStatusLbl').textContent=`🗣️ «${liveCombined.slice(-45)}»`;
     }
 
-    const cleaned=transcript.replace(/^پلنر[\s،,]*/,'').trim();
-    if(cleaned)processPersianCommand(cleaned,true);
+    // Wake-word mode when panel is closed
+    if(aiState.wakeWordEnabled && !aiState.panelOpen){
+      if(liveCombined.includes('پلنر')){
+        const afterWake=liveCombined.replace(/^.*?پلنر[\s،,]*/,'').trim();
+        aiState.voiceBufferText=afterWake;
+        toggleAssistantPanel(true);
+      }else{
+        return;
+      }
+    }
+
+    // Wait 1.8 seconds of silence after speech before opening editable draft review
+    clearTimeout(aiState.silenceTimer);
+    if(liveCombined){
+      aiState.silenceTimer=setTimeout(()=>{
+        finishManualVoiceInput(liveCombined);
+      },1800);
+    }
   };
+
   rec.onerror=()=>{
     aiState.micListening=false;
-    document.getElementById('aiMicStatusLbl').textContent='میکروفون متوقف شد (امکان تایپ همیشه فعال است)';
+    clearTimeout(aiState.silenceTimer);
+    document.getElementById('aiMicStopManualBtn').style.display='none';
+    document.getElementById('aiMicStatusLbl').textContent='میکروفون متوقف شد (کادر متنی فعال است)';
     setMascotState('idle','آماده فرمان متنی');
   };
+
   rec.onend=()=>{
     aiState.micListening=false;
-    if(aiState.wakeWordEnabled){
+    document.getElementById('aiMicStopManualBtn').style.display='none';
+    if(aiState.wakeWordEnabled && !aiState.panelOpen){
       try{rec.start();}catch(e){}
     }else{
       document.getElementById('aiMicStatusLbl').textContent='آماده دریافت فرمان متنی یا صوتی';
-      setMascotState('idle','آماده فرمان بعدی');
+      if(!document.getElementById('aiVoiceReviewBox').classList.contains('show')){
+        setMascotState('idle','آماده فرمان بعدی');
+      }
     }
   };
   return rec;
+}
+
+function finishManualVoiceInput(overrideText=''){
+  clearTimeout(aiState.silenceTimer);
+  const captured=(overrideText || aiState.voiceBufferText || '').replace(/^پلنر[\s،,]*/,'').trim();
+  if(aiState.recognition && aiState.micListening){
+    try{aiState.recognition.stop();}catch(e){}
+  }
+  aiState.micListening=false;
+  document.getElementById('aiMicStopManualBtn').style.display='none';
+  if(!captured){
+    setMascotState('idle','صدایی دریافت نشد');
+    return;
+  }
+  const revBox=document.getElementById('aiVoiceReviewBox');
+  const draftEl=document.getElementById('aiVoiceDraftText');
+  if(revBox && draftEl){
+    draftEl.value=captured;
+    revBox.classList.add('show');
+    setMascotState('thinking','متن را بررسی یا اصلاح کن');
+    draftEl.focus();
+  }
+}
+
+function cancelVoiceDraft(){
+  aiState.voiceBufferText='';
+  document.getElementById('aiVoiceReviewBox')?.classList.remove('show');
+  setMascotState('idle','آماده فرمان بعدی');
+}
+
+function submitReviewedVoiceCommand(){
+  const draftEl=document.getElementById('aiVoiceDraftText');
+  const finalCmd=(draftEl?.value||'').trim();
+  document.getElementById('aiVoiceReviewBox')?.classList.remove('show');
+  aiState.voiceBufferText='';
+  if(!finalCmd)return;
+  processPersianCommand(finalCmd,true);
 }
 
 function toggleAiMicrophone(){
@@ -3243,10 +2840,9 @@ function toggleAiMicrophone(){
     return;
   }
   if(aiState.micListening){
-    aiState.wakeWordEnabled=false;
-    const chk=document.getElementById('wakeWordToggle');if(chk)chk.checked=false;
-    try{aiState.recognition.stop();}catch(e){}
+    finishManualVoiceInput();
   }else{
+    cancelVoiceDraft();
     try{aiState.recognition.start();}catch(e){}
   }
 }
@@ -3256,9 +2852,7 @@ function toggleWakeWordMode(){
   aiState.wakeWordEnabled=Boolean(chk && chk.checked);
   if(aiState.wakeWordEnabled){
     if(!aiState.recognition)aiState.recognition=setupSpeechRecognition();
-    if(aiState.recognition && !aiState.micListening){
-      try{aiState.recognition.start();}catch(e){}
-    }
+    if(aiState.recognition && !aiState.micListening){try{aiState.recognition.start();}catch(e){}}
     showToast('🎙️ بیدارباش «پلنر» فعال شد');
   }else if(aiState.recognition && aiState.micListening){
     try{aiState.recognition.stop();}catch(e){}
@@ -3274,7 +2868,7 @@ function sendAiUserText(){
   processPersianCommand(txt,false);
 }
 
-// Persian NLP Intent & Entity Parser + 3-Tier Execution Safety
+// Zero-Guesswork Persian NLP & Strict Validation Engine
 function detectSubjectFromText(normText){
   if(!appState || !appState.subjects)return null;
   for(const[k,v] of Object.entries(appState.subjects)){
@@ -3299,11 +2893,7 @@ function extractDurationHMFromPersian(normText){
   const wordMap={'یک':1,'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6};
   let hrs=0,mins=0;
   if(numMatch)hrs=parseFloat(numMatch[1]);
-  else{
-    for(const[w,val] of Object.entries(wordMap)){
-      if(normText.includes(w+' ساعت')){hrs=val;break;}
-    }
-  }
+  else{for(const[w,val] of Object.entries(wordMap)){if(normText.includes(w+' ساعت')){hrs=val;break;}}}
   const minMatch=normText.match(/(\d+)\s*دقیقه/);
   if(minMatch)mins=parseInt(minMatch[1],10)||0;
   if(normText.includes('نیم'))mins+=30;
@@ -3312,20 +2902,30 @@ function extractDurationHMFromPersian(normText){
 }
 
 function extractStartTimeFromPersian(normText){
-  const m=normText.match(/(?:ساعت\s*)?(\d{1,2})[:.](\d{2})/);
+  const m=normText.match(/(?:ساعت|از)\s*(\d{1,2})[:.](\d{2})/);
   if(m)return parse24hTime(`${m[1]}:${m[2]}`);
-  const hOnly=normText.match(/ساعت\s*(\d{1,2})(?!\s*دقیقه)/);
+  const hOnly=normText.match(/(?:ساعت|از)\s*(\d{1,2})(?!\s*دقیقه)/);
   if(hOnly)return parse24hTime(`${hOnly[1]}:00`);
+  return null;
+}
+
+function extractExplicitDateFromPersian(normText,todayJ,tomorrowJ){
+  const jalaliFull=normText.match(/(14\d{2})\/(\d{1,2})\/(\d{1,2})/);
+  if(jalaliFull){
+    return `${jalaliFull[1]}/${String(jalaliFull[2]).padStart(2,'0')}/${String(jalaliFull[3]).padStart(2,'0')}`;
+  }
+  if(/پس‌?فردا/.test(normText))return shiftJalaliDateStr(todayJ,2);
+  if(/فردا/.test(normText))return tomorrowJ;
+  if(/امروز/.test(normText))return todayJ;
   return null;
 }
 
 function requestDestructiveConfirmation(promptMsg,actionFn){
   aiState.pendingConfirmAction=actionFn;
-  const bar=document.getElementById('aiConfirmBar');
-  const lbl=document.getElementById('aiConfirmText');
+  const bar=document.getElementById('aiConfirmBar'),lbl=document.getElementById('aiConfirmText');
   if(lbl)lbl.textContent=promptMsg;
   if(bar)bar.classList.add('show');
-  setMascotState('thinking','منتظر تأیید شما...');
+  setMascotState('thinking','منتظر تأیید صریح شما...');
   appendAiChatMessage('bot',`⚠️ ${promptMsg}\nلطفاً از نوار پایین تأیید یا لغو کن.`);
   speakAiResponse(promptMsg);
 }
@@ -3343,43 +2943,87 @@ function confirmPendingAiAction(approved){
   }
 }
 
+function continueSlotCreationWizard(ctx){
+  if(!ctx.subjectKey){
+    const subNames=Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([,v])=>v.name).join('، ');
+    const q=`کدام درس یا دسته‌بندی را می‌خواهید؟ (${subNames})`;
+    setMascotState('thinking','انتخاب درس...');
+    appendAiChatMessage('bot',q);speakAiResponse(q);
+    return;
+  }
+  if(!ctx.date){
+    const q='برای کدام تاریخ ثبت شود؟ (مثلاً: امروز، فردا یا 1405/09/20)';
+    setMascotState('thinking','انتخاب تاریخ...');
+    appendAiChatMessage('bot',q);speakAiResponse(q);
+    return;
+  }
+  if(!ctx.start){
+    const q='از چه ساعتی شروع شود؟ (مثلاً: ساعت 16:00 یا 16.30)';
+    setMascotState('thinking','انتخاب ساعت شروع...');
+    appendAiChatMessage('bot',q);speakAiResponse(q);
+    return;
+  }
+  if(!ctx.durHM){
+    const q=`مدت زمان «${ctx.title}» چقدر باشد؟ (مثلاً: ۲ ساعت یا ۱ ساعت و ۳۰ دقیقه)`;
+    setMascotState('thinking','انتخاب مدت زمان...');
+    appendAiChatMessage('bot',q);speakAiResponse(q);
+    return;
+  }
+  aiState.conversationContext={};
+  executeAddSlotFromAi(ctx.date,ctx.start,ctx.subjectKey,ctx.title,ctx.durHM);
+}
+
 function processPersianCommand(rawInput,fromVoice=false){
   const norm=normalizeFaDigits(rawInput).trim();
   appendAiChatMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
-  setMascotState('thinking','در حال پردازش...');
+  setMascotState('thinking','در حال تحلیل دقیق...');
 
   const todayJ=getJalaliTodayStr(nowDate());
   const tomorrowJ=shiftJalaliDateStr(todayJ,1);
 
-  // Follow-up context handling (e.g., answering duration/time question)
-  if(aiState.conversationContext.awaiting === 'slot_duration'){
-    const dur=extractDurationHMFromPersian(norm) || (/\d/.test(norm)?normalizeHM(parseFloat(norm)):0);
-    if(dur>0){
-      const ctx=aiState.conversationContext;
-      aiState.conversationContext={};
-      executeAddSlotFromAi(ctx.date,ctx.start,ctx.subjectKey,ctx.title,dur);
-      return;
+  // If answering follow-up clarifying questions for slot creation (zero guesswork!)
+  if(aiState.conversationContext.mode==='create_slot'){
+    const ctx=aiState.conversationContext;
+    if(!ctx.subjectKey){
+      const s=detectSubjectFromText(norm);
+      if(s){ctx.subjectKey=s.key;ctx.title=`مطالعه ${s.name}`;}
     }
+    if(!ctx.date){
+      const d=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ);
+      if(d)ctx.date=d;
+    }
+    if(!ctx.start){
+      const st=extractStartTimeFromPersian(norm) || (/^\d{1,2}[:.]\d{2}$/.test(norm)?parse24hTime(norm):null);
+      if(st)ctx.start=st;
+    }
+    if(!ctx.durHM){
+      const dur=extractDurationHMFromPersian(norm) || (/^\d+(?:\.\d+)?$/.test(norm)?normalizeHM(parseFloat(norm)):0);
+      if(dur>0)ctx.durHM=dur;
+    }
+    continueSlotCreationWizard(ctx);
+    return;
   }
 
-  // TIER 3: DESTRUCTIVE ACTIONS (Require explicit user confirmation)
+  // TIER 3: DESTRUCTIVE ACTIONS (Explicit Confirmation Required)
   if(/حذف|پاک\s*کردن|پاک\s*کن/.test(norm)){
     if(/هفته/.test(norm)){
       requestDestructiveConfirmation('آیا از حذف کل پارت‌های هفته انتخابی مطمئن هستید؟',()=>{
+        const prevCount=appState.slots.length;
         deleteSelectedWeek();
-        setMascotState('success','هفته حذف شد');
-        appendAiChatMessage('bot','✅ پارت‌های هفته انتخابی با موفقیت حذف شدند.');
-        speakAiResponse('پارت‌های هفته حذف شدند.');
+        if(appState.slots.length<prevCount){
+          setMascotState('success','هفته حذف شد');
+          appendAiChatMessage('bot','✅ پارت‌های هفته انتخابی حذف شدند.');
+          speakAiResponse('پارت‌های هفته حذف شدند.');
+        }else{
+          setMascotState('error','تغییری انجام نشد');
+          appendAiChatMessage('bot','⚠️ هفته‌ای برای حذف انتخاب نشده بود.');
+        }
       });
       return;
     }
     if(/یادداشت/.test(norm)){
       const targetNote=(appState.notes||[]).find(n=>!n.deleted);
-      if(!targetNote){
-        setMascotState('error','یادداشتی پیدا نشد');
-        appendAiChatMessage('bot','یادداشت فعالی برای حذف پیدا نشد.');
-        return;
-      }
+      if(!targetNote){setMascotState('error','یادداشتی پیدا نشد');appendAiChatMessage('bot','یادداشت فعالی برای حذف پیدا نشد.');return;}
       requestDestructiveConfirmation(`یادداشت «${targetNote.title}» به سطل زباله منتقل شود؟`,()=>{
         moveNoteToTrash(targetNote.id);
         setMascotState('success','یادداشت حذف شد');
@@ -3389,171 +3033,118 @@ function processPersianCommand(rawInput,fromVoice=false){
       return;
     }
     const targetSlot=appState.slots.filter(s=>!isRestSlot(s)&&s.date===todayJ).pop();
-    if(!targetSlot){
-      setMascotState('error','پارتی پیدا نشد');
-      appendAiChatMessage('bot','پارتی برای حذف در برنامه امروز پیدا نشد.');
-      return;
-    }
+    if(!targetSlot){setMascotState('error','پارتی پیدا نشد');appendAiChatMessage('bot','پارتی برای حذف در برنامه امروز پیدا نشد.');return;}
     requestDestructiveConfirmation(`پارت «${targetSlot.title}» (${targetSlot.start}-${targetSlot.end}) حذف شود؟`,()=>{
+      const before=appState.slots.length;
       appState.slots=appState.slots.filter(s=>s.id!==targetSlot.id);
       saveState();renderPlanner();tickAtomicClock();
-      setMascotState('success','پارت حذف شد');
-      appendAiChatMessage('bot',`✅ پارت «${targetSlot.title}» حذف شد.`);
-      speakAiResponse('پارت مورد نظر حذف شد.');
+      if(appState.slots.length<before){
+        setMascotState('success','پارت حذف شد');
+        appendAiChatMessage('bot',`✅ پارت «${targetSlot.title}» با موفقیت حذف شد.`);
+        speakAiResponse('پارت مورد نظر حذف شد.');
+      }else{
+        setMascotState('error','خطا در حذف');
+        appendAiChatMessage('bot','❌ عملیات حذف انجام نشد.');
+      }
     });
     return;
   }
 
-  // TIER 1: OBSERVATIONAL / READ ACTIONS (Immediate safe execution)
+  // TIER 1: OBSERVATIONAL / READ ACTIONS
   if(/(برنامه|کارهای|پارت‌های)\s*(امروز|فردا|هفته)/.test(norm) || (/نشون\s*بده|چیه|چی\s*دارم/.test(norm) && /برنامه|امروز|فردا/.test(norm))){
-    const isTomorrow=/فردا/.test(norm);
-    const targetDate=isTomorrow?tomorrowJ:todayJ;
-    const dayLabel=isTomorrow?'فردا':'امروز';
+    const isTomorrow=/فردا/.test(norm),targetDate=isTomorrow?tomorrowJ:todayJ,dayLabel=isTomorrow?'فردا':'امروز';
     switchTab('planner',document.querySelector('.tab-btn'));
     selectedDate=targetDate;renderPlanner();tickAtomicClock();
     const list=appState.slots.filter(s=>s.date===targetDate && !isRestSlot(s)).sort((a,b)=>toMin(a.start)-toMin(b.start));
     if(!list.length){
       const msg=`برای ${dayLabel} (${targetDate}) هیچ پارتی ثبت نشده است.`;
-      setMascotState('idle',`برنامه ${dayLabel} خالی است`);
-      appendAiChatMessage('bot',msg);
-      speakAiResponse(msg);
-      return;
+      setMascotState('idle',`برنامه ${dayLabel} خالی است`);appendAiChatMessage('bot',msg);speakAiResponse(msg);return;
     }
     const lines=list.map((s,idx)=>`${idx+1}. ${s.title} (${s.start} تا ${s.end}) — ${s.status==='done'?'انجام شد':'در انتظار'}`).join('\n');
     const reply=`📅 برنامه ${dayLabel} (${getWeekdayName(targetDate)} ${targetDate}):\n${lines}`;
-    setMascotState('success',`برنامه ${dayLabel} نمایش داده شد`);
-    appendAiChatMessage('bot',reply);
-    speakAiResponse(`برنامه ${dayLabel} شامل ${list.length} پارت است.`);
+    setMascotState('success',`برنامه ${dayLabel} نمایش داده شد`);appendAiChatMessage('bot',reply);speakAiResponse(`برنامه ${dayLabel} شامل ${list.length} پارت است.`);
     return;
   }
 
   if(/گزارش|عملکرد|آمار|چقدر\s*خوندم|ساعت\s*مطالعه/.test(norm)){
-    switchTab('dashboard',document.querySelectorAll('.tab-btn')[2]);
-    renderDashboard();
-    const todaySlots=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s));
-    const hToday=fmtHM(sumHM(todaySlots,b=>getEffectiveSlotHours(b)));
-    const allStudy=appState.slots.filter(s=>!isRestSlot(s));
-    const hTotal=fmtHM(sumHM(allStudy,b=>getEffectiveSlotHours(b)));
+    switchTab('dashboard',document.querySelectorAll('.tab-btn')[2]);renderDashboard();
+    const todaySlots=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s)),hToday=fmtHM(sumHM(todaySlots,b=>getEffectiveSlotHours(b))),allStudy=appState.slots.filter(s=>!isRestSlot(s)),hTotal=fmtHM(sumHM(allStudy,b=>getEffectiveSlotHours(b)));
     const reply=`📊 گزارش عملکرد واقعی شما:\n• مطالعه امروز: ${hToday} ساعت\n• مجموع کل ساعات ثبت‌شده: ${hTotal} ساعت\n• تب داشبورد برای مشاهده نمودارها باز شد.`;
-    setMascotState('success','گزارش آماده شد');
-    appendAiChatMessage('bot',reply);
-    speakAiResponse(`امروز ${hToday} ساعت مطالعه ثبت شده است.`);
+    setMascotState('success','گزارش آماده شد');appendAiChatMessage('bot',reply);speakAiResponse(`امروز ${hToday} ساعت مطالعه ثبت شده است.`);
     return;
   }
 
   if(/یادداشت/.test(norm) && /پیدا|جست|بگرد|نشون|باز/.test(norm)){
     switchTab('nbSection',document.querySelectorAll('.tab-btn')[1]);
     const kw=norm.replace(/پلنر|یادداشت‌های|یادداشت|من|رو|را|پیدا|کن|جستجو|بگرد|نشون|بده/g,'').trim();
-    const sInp=document.getElementById('nbSearchInput');
-    if(sInp)sInp.value=kw;
+    const sInp=document.getElementById('nbSearchInput');if(sInp)sInp.value=kw;
     renderNotebookModule();
     const reply=kw?`📓 دفترچه یادداشت باز شد و عبارت «${kw}» جست‌وجو شد.`:'📓 بخش دفترچه یادداشت باز شد.';
-    setMascotState('success','یادداشت‌ها نمایش داده شد');
-    appendAiChatMessage('bot',reply);
-    speakAiResponse(reply);
+    setMascotState('success','یادداشت‌ها نمایش داده شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
     return;
   }
 
   // TIMER CONTROLS
   if(/تایمر/.test(norm)){
     if(/شروع|استارت|بزن/.test(norm)){
-      if(activeTimer){
-        const msg=`تایمر «${activeTimer.title}» هم‌اکنون در حال اجراست.`;
-        setMascotState('idle','تایمر فعال است');
-        appendAiChatMessage('bot',msg);
-        return;
-      }
-      const nowM=nowDate().getHours()*60+nowDate().getMinutes();
-      const todayPending=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s) && s.status==='pending').sort((a,b)=>toMin(a.start)-toMin(b.start));
-      const candidate=todayPending.find(s=>nowM>=toMin(s.start)&&nowM<toMin(s.end)) || todayPending[0];
-      if(!candidate){
-        setMascotState('error','پارتی برای شروع نیست');
-        appendAiChatMessage('bot','هیچ پارت در انتظاری برای امروز پیدا نشد که تایمرش شروع شود.');
-        return;
-      }
+      if(activeTimer){setMascotState('idle','تایمر فعال است');appendAiChatMessage('bot',`تایمر «${activeTimer.title}» هم‌اکنون در حال اجراست.`);return;}
+      const nowM=nowDate().getHours()*60+nowDate().getMinutes(),todayPending=appState.slots.filter(s=>s.date===todayJ && !isRestSlot(s) && s.status==='pending').sort((a,b)=>toMin(a.start)-toMin(b.start)),candidate=todayPending.find(s=>nowM>=toMin(s.start)&&nowM<toMin(s.end)) || todayPending[0];
+      if(!candidate){setMascotState('error','پارتی برای شروع نیست');appendAiChatMessage('bot','هیچ پارت در انتظاری برای امروز پیدا نشد که تایمرش شروع شود.');return;}
       startTimer(candidate.id);
-      const msg=`▶️ تایمر پارت «${candidate.title}» شروع شد.`;
-      setMascotState('success','تایمر شروع شد');
-      appendAiChatMessage('bot',msg);
-      speakAiResponse(msg);
+      if(activeTimer && activeTimer.slotId===candidate.id){
+        const msg=`▶️ تایمر پارت «${candidate.title}» شروع شد.`;
+        setMascotState('success','تایمر شروع شد');appendAiChatMessage('bot',msg);speakAiResponse(msg);
+      }
       return;
     }
     if(/توقف|مکث|پاز|نگه\s*دار/.test(norm)){
-      if(!activeTimer){
-        appendAiChatMessage('bot','در حال حاضر تایمر فعالی وجود ندارد.');
-        return;
-      }
-      pauseTimer();
-      setMascotState('success','تایمر متوقف شد');
-      appendAiChatMessage('bot','⏸ تایمر موقتاً متوقف شد.');
-      speakAiResponse('تایمر متوقف شد.');
-      return;
+      if(!activeTimer){setMascotState('error','تایمری فعال نیست');appendAiChatMessage('bot','در حال حاضر تایمر فعالی وجود ندارد.');return;}
+      pauseTimer();setMascotState('success','تایمر متوقف شد');appendAiChatMessage('bot','⏸ تایمر موقتاً متوقف شد.');speakAiResponse('تایمر متوقف شد.');return;
     }
     if(/ادامه/.test(norm)){
-      if(!activeTimer){
-        appendAiChatMessage('bot','تایمر متوقف‌شده‌ای برای ادامه وجود ندارد.');
-        return;
-      }
-      resumeTimer();
-      setMascotState('success','تایمر ادامه یافت');
-      appendAiChatMessage('bot','▶️ تایمر ادامه پیدا کرد.');
-      speakAiResponse('تایمر ادامه پیدا کرد.');
-      return;
+      if(!activeTimer){setMascotState('error','تایمری وجود ندارد');appendAiChatMessage('bot','تایمر متوقف‌شده‌ای برای ادامه وجود ندارد.');return;}
+      resumeTimer();setMascotState('success','تایمر ادامه یافت');appendAiChatMessage('bot','▶️ تایمر ادامه پیدا کرد.');speakAiResponse('تایمر ادامه پیدا کرد.');return;
     }
     if(/پایان|ثبت|ببند/.test(norm)){
-      if(!activeTimer){
-        appendAiChatMessage('bot','تایمر فعالی وجود ندارد.');
-        return;
-      }
-      stopAndSaveTimer();
-      setMascotState('success','زمان ثبت شد');
-      appendAiChatMessage('bot','⏹ تایمر پایان یافت و فرم ثبت عملکرد باز شد.');
-      speakAiResponse('تایمر پایان یافت.');
-      return;
+      if(!activeTimer){setMascotState('error','تایمری فعال نیست');appendAiChatMessage('bot','تایمر فعالی وجود ندارد.');return;}
+      stopAndSaveTimer();setMascotState('success','زمان ثبت شد');appendAiChatMessage('bot','⏹ تایمر پایان یافت و فرم ثبت عملکرد باز شد.');speakAiResponse('تایمر پایان یافت.');return;
     }
   }
 
-  // TIER 2: WRITE / MODIFY ACTIONS (Validate & ask follow-up if ambiguous)
+  // TIER 2: WRITE / MODIFY ACTIONS (Strict checking of subject, date, start time, duration — NO GUESSWORK)
   if(/برنامه‌ریزی|اضافه|ثبت\s*کن|بزار|بذار/.test(norm) && !/آزمون/.test(norm)){
-    const targetDate=/فردا/.test(norm)?tomorrowJ:todayJ;
     const subj=detectSubjectFromText(norm);
-    const durHM=extractDurationHMFromPersian(norm);
+    const explicitDate=extractExplicitDateFromPersian(norm,todayJ,tomorrowJ);
     const explicitStart=extractStartTimeFromPersian(norm);
-    const subjKey=subj?subj.key:(Object.keys(appState.subjects).find(k=>k!=='rest')||'work');
-    const title=subj?`مطالعه ${subj.name}`:norm.replace(/پلنر|برای|فردا|امروز|برنامه‌ریزی|کن|اضافه|ساعت|دقیقه|\d+/g,'').trim()||'پارت مطالعه';
-
-    if(!durHM){
-      aiState.conversationContext={awaiting:'slot_duration',date:targetDate,start:explicitStart||'09:00',subjectKey:subjKey,title};
-      const q=`مدت زمان پارت «${title}» برای ${targetDate===tomorrowJ?'فردا':'امروز'} چقدر باشد؟ (مثلاً: ۲ ساعت)`;
-      setMascotState('thinking','نیاز به توضیح تکمیلی');
-      appendAiChatMessage('bot',q);
-      speakAiResponse(q);
-      return;
-    }
-    executeAddSlotFromAi(targetDate,explicitStart||'09:00',subjKey,title,durHM);
+    const durHM=extractDurationHMFromPersian(norm);
+    const ctx={
+      mode:'create_slot',
+      subjectKey:subj?subj.key:null,
+      title:subj?`مطالعه ${subj.name}`:'',
+      date:explicitDate,
+      start:explicitStart,
+      durHM:durHM
+    };
+    aiState.conversationContext=ctx;
+    continueSlotCreationWizard(ctx);
     return;
   }
 
   if(/آزمون/.test(norm)){
-    switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);
-    renderNotebook();
+    switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);renderNotebook();
     const reply='🏆 بخش ثبت و تحلیل آزمون باز شد. می‌تونی مشخصات آزمون یا تصویر کارنامه رو وارد کنی.';
-    setMascotState('success','بخش آزمون باز شد');
-    appendAiChatMessage('bot',reply);
-    speakAiResponse(reply);
+    setMascotState('success','بخش آزمون باز شد');appendAiChatMessage('bot',reply);speakAiResponse(reply);
     return;
   }
 
   if(/تنظیمات|تم|شب|روز/.test(norm)){
     if(/شب|تاریک/.test(norm)){appState.theme='dark';saveState();applyTheme();setMascotState('success','حالت شب فعال شد');appendAiChatMessage('bot','🌙 حالت شب فعال شد.');return;}
     if(/روز|روشن/.test(norm)){appState.theme='light';saveState();applyTheme();setMascotState('success','حالت روز فعال شد');appendAiChatMessage('bot','☀️ حالت روز فعال شد.');return;}
-    openSettingsModal();
-    setMascotState('success','تنظیمات باز شد');
-    appendAiChatMessage('bot','🎨 پنجره تنظیمات باز شد.');
+    openSettingsModal();setMascotState('success','تنظیمات باز شد');appendAiChatMessage('bot','🎨 پنجره تنظیمات باز شد.');
     return;
   }
 
-  const fallback='متوجه منظورت شدم، اما برای اجرای دقیق‌تر می‌تونی بگی مثلاً:\n• «برنامه امروز من رو نشون بده»\n• «برای فردا ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «تایمر مطالعه رو شروع کن»\n• «عملکردم رو بررسی کن»';
+  const fallback='متوجه منظورت شدم؛ برای اینکه دقیق و بدون خطا انجامش بدم، می‌تونی بگی مثلاً:\n• «برنامه امروز من رو نشون بده»\n• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «تایمر مطالعه رو شروع کن»\n• «عملکردم رو بررسی کن»';
   setMascotState('idle','چطور کمکت کنم؟');
   appendAiChatMessage('bot',fallback);
   speakAiResponse('لطفاً فرمان خود را کمی دقیق‌تر بیان کنید.');
@@ -3562,17 +3153,26 @@ function processPersianCommand(rawInput,fromVoice=false){
 function executeAddSlotFromAi(dateStr,startStr,subjKey,title,durHM){
   const startClean=parse24hTime(startStr);
   const endClean=fromMin(toMin(startClean)+hmToMin(durHM));
-  const slot=mk('ai-'+Date.now(),dateStr,getWeekdayName(dateStr),startClean,endClean,subjKey,title,durHM,'ثبت‌شده توسط دستیار هوشمند');
+  const newId='ai-'+Date.now();
+  const slot=mk(newId,dateStr,getWeekdayName(dateStr),startClean,endClean,subjKey,title,durHM,'ثبت‌شده توسط دستیار هوشمند');
   appState.slots.push(slot);
   if(appState.syncSlotsOnChange)normalizeDaySchedule(dateStr);
   saveState();
+
+  // Verify actual persistence before announcing success
+  const verified=appState.slots.find(x=>x.id===newId);
+  if(!verified){
+    setMascotState('error','خطا در ثبت پارت');
+    appendAiChatMessage('bot','❌ متأسفانه مشکلی در ذخیره‌سازی پارت پیش آمد.');
+    return;
+  }
   selectedDate=dateStr;
   renderPlanner();
   tickAtomicClock();
-  const msg=`✅ پارت «${title}» برای ${getWeekdayName(dateStr)} (${dateStr}) از ساعت ${slot.start} تا ${slot.end} (${fmtHM(durHM)} ساعت) ثبت شد.`;
+  const msg=`✅ پارت «${verified.title}» برای ${getWeekdayName(dateStr)} (${dateStr}) از ساعت ${verified.start} تا ${verified.end} (${fmtHM(durHM)} ساعت) ثبت شد.`;
   setMascotState('success','پارت با موفقیت ثبت شد');
   appendAiChatMessage('bot',msg);
-  speakAiResponse(`پارت ${title} با موفقیت ثبت شد.`);
+  speakAiResponse(`پارت ${verified.title} با موفقیت ثبت شد.`);
 }
 
 (function init(){
