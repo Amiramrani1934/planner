@@ -344,31 +344,40 @@ th{background:var(--surface-2);font-weight:800}
 .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)}
 .guide-item{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:9px;font-size:12.5px}
 .guide-item b{color:var(--primary);display:block;margin-bottom:2px}
-.toast{position:fixed;bottom:18px;left:18px;z-index:300;background:#0f172a;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.35);display:none;align-items:center;gap:10px;font-size:12.5px;font-weight:700;border-inline-start:5px solid #10b981}
+.toast{position:fixed;bottom:18px;right:18px;z-index:300;background:#0f172a;color:#fff;padding:12px 16px;border-radius:14px;box-shadow:0 12px 28px rgba(0,0,0,.35);display:none;align-items:center;gap:10px;font-size:12.5px;font-weight:700;border-inline-start:5px solid #10b981}
 .toast.show{display:flex}
 
-/* V3.0 Real 3D Three.js Student Character & Modular Assistant UI */
-.ai-walk-stage{position:fixed;bottom:10px;right:16px;width:155px;height:185px;pointer-events:none;z-index:234;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+/* V3.0 Pro 3D Student Character (Compact Bottom-Left) & Clean Organized Assistant UI */
+.ai-walk-stage{position:fixed;bottom:12px;left:14px;right:auto;width:112px;height:134px;pointer-events:none;z-index:234;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .ai-walk-stage.hidden-completely{display:none!important}
-.ai-walker-actor{position:relative;width:150px;height:175px;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .22s ease;user-select:none}
-.ai-walker-actor.minimized{transform:scale(.68);transform-origin:bottom right}
-.ai-walker-bubble{position:absolute;bottom:176px;right:0;background:var(--surface-solid);color:var(--text);border:2px solid var(--primary);padding:7px 12px;border-radius:15px;font-size:11.5px;font-weight:800;box-shadow:var(--shadow-md);white-space:nowrap;max-width:270px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
-.ai-3d-canvas-wrap{width:148px;height:172px;border-radius:20px;overflow:visible;display:flex;align-items:center;justify-content:center;position:relative}
-.ai-3d-canvas-wrap canvas{width:148px!important;height:172px!important;display:block;pointer-events:none}
-.ai-state-pill{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.82);color:#fff;font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.25)}
+.ai-walker-actor{position:relative;width:108px;height:128px;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;transition:transform .22s ease;user-select:none}
+.ai-walker-actor:hover{transform:translateY(-3px) scale(1.03)}
+.ai-walker-actor.minimized{transform:scale(.72);transform-origin:bottom left}
+.ai-walker-bubble{position:absolute;bottom:130px;left:0;right:auto;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--primary);padding:6px 11px;border-radius:14px;font-size:11px;font-weight:800;box-shadow:var(--shadow-md);white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto}
+.ai-3d-canvas-wrap{width:106px;height:124px;border-radius:20px;overflow:visible;display:flex;align-items:center;justify-content:center;position:relative;filter:drop-shadow(0 8px 14px rgba(15,23,42,.24))}
+.ai-3d-canvas-wrap canvas{width:106px!important;height:124px!important;display:block;pointer-events:none}
+.ai-state-pill{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);background:rgba(15,23,42,.84);color:#fff;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:99px;white-space:nowrap;border:1px solid rgba(255,255,255,.22)}
 
-.ai-chat-panel{position:fixed;bottom:195px;right:18px;width:405px;max-width:94vw;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:22px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;z-index:238}
+.ai-chat-panel{position:fixed;bottom:146px;left:14px;right:auto;width:390px;max-width:94vw;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);overflow:hidden;display:none;flex-direction:column;z-index:238}
 .ai-chat-panel.open{display:flex;animation:fadeTab .2s ease}
-.ai-chat-head{background:var(--header-grad);color:#fff;padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ai-chat-msgs{height:240px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
-.ai-msg{padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.55;max-width:88%;white-space:pre-line}
+.ai-chat-head{background:var(--header-grad);color:#fff;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:nowrap}
+.ai-head-brand{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.ai-head-brand strong{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-head-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.ai-icon-btn{width:28px;height:28px;border-radius:9px;background:rgba(255,255,255,.18);color:#fff;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.18)}
+.ai-icon-btn:hover{background:rgba(255,255,255,.32)}
+.ai-rate-sel{height:28px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:0 5px;font-size:10.5px;font-weight:800;cursor:pointer}
+.ai-subbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:11px;color:var(--text-muted)}
+.ai-mode-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:800;background:color-mix(in srgb,var(--primary) 14%,var(--surface-solid));color:var(--primary)}
+.ai-chat-msgs{height:255px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--surface-2)}
+.ai-msg{padding:9px 12px;border-radius:14px;font-size:12.5px;line-height:1.6;max-width:90%;white-space:pre-line;word-wrap:break-word}
 .ai-msg.bot{background:var(--surface-solid);border:1px solid var(--border);align-self:flex-start;border-bottom-right-radius:4px}
 .ai-msg.user{background:var(--primary-grad);color:#fff;align-self:flex-end;border-bottom-left-radius:4px}
 .ai-confirm-bar{display:none;padding:9px 12px;background:color-mix(in srgb,#f59e0b 14%,var(--surface-solid));border-top:1px solid #f59e0b;gap:8px;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800}
 .ai-confirm-bar.show{display:flex}
 .ai-voice-review-box{display:none;padding:9px 12px;background:color-mix(in srgb,#10b981 10%,var(--surface-solid));border-top:1px solid #10b981;flex-direction:column;gap:6px}
 .ai-voice-review-box.show{display:flex}
-.ai-voice-review-box textarea{width:100%;min-height:54px;padding:7px 9px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12.5px;resize:none}
+.ai-voice-review-box textarea{width:100%;min-height:52px;padding:7px 9px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-size:12.5px;resize:none}
 .ai-chat-controls{padding:8px 10px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:6px;background:var(--surface-solid)}
 .ai-input-row{display:flex;gap:6px;align-items:center}
 .ai-input-row input{flex:1;padding:8px 10px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text)}
@@ -779,25 +788,30 @@ th{background:var(--surface-2);font-weight:800}
     </section>
   </main>
 
-  <!-- V3.0 REAL 3D THREE.JS STUDENT ASSISTANT -->
+  <!-- V3.0 PRO 3D STUDENT ASSISTANT (BOTTOM-LEFT) -->
   <div class="ai-chat-panel" id="aiChatPanel">
     <div class="ai-chat-head">
-      <div style="display:flex;align-items:center;gap:6px">
+      <div class="ai-head-brand">
         <span>🎓</span>
-        <strong style="font-size:13px" id="aiAssistantHeaderName">دستیار سه‌بعدی پلنر</strong>
+        <strong id="aiAssistantHeaderName">دستیار هوشمند پلنر</strong>
       </div>
-      <div class="chip-row" style="gap:4px">
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])" title="شخصی‌سازی کاراکتر سه‌بعدی">🎨</button>
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="ConversationManager.clearHistory()" title="پاک کردن تاریخچه چت">🧹</button>
-        <select id="aiVoiceRateSel" onchange="SettingsManager.setVoiceRate(this.value)" title="سرعت صدای دستیار" style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:7px;padding:3px 5px;font-size:10.5px;font-weight:800">
-          <option value="0.85" style="color:#0f172a">۰.۸۵x</option>
-          <option value="1.0" selected style="color:#0f172a">۱x</option>
-          <option value="1.2" style="color:#0f172a">۱.۲x</option>
+      <div class="ai-head-actions">
+        <select class="ai-rate-sel" id="aiVoiceRateSel" onchange="SettingsManager.setVoiceRate(this.value)" title="سرعت صدا">
+          <option value="0.85" style="color:#0f172a">0.85x</option>
+          <option value="1.0" selected style="color:#0f172a">1x</option>
+          <option value="1.2" style="color:#0f172a">1.2x</option>
         </select>
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" id="btnAiTtsToggle" onclick="TextToSpeechModule.toggleMute()" title="قطع/وصل صدا">🔊</button>
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="toggleMascotSize()" title="کوچک/بزرگ">◱</button>
-        <button class="btn-sm" style="background:rgba(255,255,255,.18);color:#fff;padding:4px 7px;font-size:11px" onclick="toggleAssistantPanel(false)" title="بستن">✕</button>
+        <button class="ai-icon-btn" id="btnAiTtsToggle" onclick="TextToSpeechModule.toggleMute()" title="قطع/وصل صدا">🔊</button>
+        <button class="ai-icon-btn" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])" title="تنظیمات کاراکتر و هوش مصنوعی">⚙️</button>
+        <button class="ai-icon-btn" onclick="ConversationManager.clearHistory()" title="پاک کردن تاریخچه چت">🧹</button>
+        <button class="ai-icon-btn" onclick="toggleMascotSize()" title="کوچک/بزرگ کردن کاراکتر">◱</button>
+        <button class="ai-icon-btn" onclick="toggleAssistantPanel(false)" title="بستن">✕</button>
       </div>
+    </div>
+
+    <div class="ai-subbar">
+      <span class="ai-mode-badge" id="aiEngineModeBadge">⚡ موتور محلی + فرمان‌پذیر</span>
+      <button type="button" class="btn-sm btn-outline" style="padding:2px 8px;font-size:10.5px" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])">🔑 اتصال هوش مصنوعی (درسی و آزاد)</button>
     </div>
 
     <div class="ai-chat-msgs" id="aiChatMsgs"></div>
@@ -825,7 +839,7 @@ th{background:var(--surface-2);font-weight:800}
 
     <div class="ai-chat-controls">
       <div class="ai-voice-status">
-        <span id="aiMicStatusLbl">آماده دریافت فرمان متنی یا صوتی</span>
+        <span id="aiMicStatusLbl">آماده دریافت فرمان یا سؤال درسی</span>
         <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
           <input type="checkbox" id="wakeWordToggle" onchange="SpeechRecognitionModule.toggleWakeWord()">
           <span>بیدارباش «پلنر»</span>
@@ -834,17 +848,17 @@ th{background:var(--surface-2);font-weight:800}
       <div class="ai-input-row">
         <button class="btn-sm btn-start" id="aiMicBtn" onclick="SpeechRecognitionModule.toggleMic()" title="شروع/پایان صحبت">🎙️</button>
         <button class="btn-sm btn-danger" id="aiMicStopManualBtn" style="display:none;padding:7px 9px" onclick="SpeechRecognitionModule.finishManual()" title="پایان صحبت">⏹</button>
-        <input id="aiTextInput" placeholder="هر کاری در پلنر می‌خواهی بگو..." onkeydown="if(event.key==='Enter')sendAiUserText()">
+        <input id="aiTextInput" placeholder="فرمان پلنر یا سؤال درسی (زیست، ریاضی، شیمی، فیزیک)..." onkeydown="if(event.key==='Enter')sendAiUserText()">
         <button class="btn-sm btn-log" onclick="sendAiUserText()">ارسال</button>
       </div>
     </div>
   </div>
 
   <div class="ai-walk-stage" id="aiMascotDock">
-    <div class="ai-walker-actor" id="aiWalkerActor" onclick="toggleAssistantPanel()" title="کلیک برای باز کردن دستیار سه‌بعدی پلنر">
-      <div class="ai-walker-bubble" id="mascotBubble">سلام! بگو «پلنر» یا کلیک کن 👋</div>
+    <div class="ai-walker-actor" id="aiWalkerActor" onclick="toggleAssistantPanel()" title="دستیار هوشمند پلنر">
+      <div class="ai-walker-bubble" id="mascotBubble">سلام! من دستیار هوشمند پلنرم 👋</div>
       <div class="ai-3d-canvas-wrap" id="mascot3dWrap"></div>
-      <div class="ai-state-pill" id="aiStatePill">آماده (3D)</div>
+      <div class="ai-state-pill" id="aiStatePill">دستیار هوشمند</div>
     </div>
   </div>
 </div>
@@ -1152,6 +1166,27 @@ th{background:var(--surface-2);font-weight:800}
         <div class="chip-row" style="margin-top:10px;gap:14px">
           <label class="switch-wrap"><input type="checkbox" id="custMouseTrack" checked onchange="SettingsManager.updateChar({mouseTrack:this.checked})"><span>واکنش به ماوس</span></label>
           <label class="switch-wrap"><input type="checkbox" id="custAudioReact" checked onchange="SettingsManager.updateChar({audioReact:this.checked})"><span>واکنش به صدای محیط</span></label>
+        </div>
+      </div>
+            <div style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px">
+        <strong style="font-size:12.5px">🧠 اتصال به هوش مصنوعی واقعی (برای پاسخ به سؤالات زیست، ریاضی، شیمی، فیزیک و فرمان‌های پیچیده):</strong>
+        <p style="font-size:11px;color:var(--text-muted);margin:4px 0 8px">کلید API فقط در حافظه همین مرورگر ذخیره می‌شود و هرگز به سرور ابری ارسال نمی‌شود. با وارد کردن کلید رایگان Gemini (از Google AI Studio) یا API سازگار با OpenAI، دستیار به هر سؤال درسی و هر دستور پیچیده‌ای پاسخ و عمل می‌کند.</p>
+        <div class="form-grid" style="margin-bottom:0">
+          <div class="field"><label>سرویس هوش مصنوعی</label>
+            <select id="custAiProvider" onchange="SettingsManager.updateAiProviderUI()">
+              <option value="gemini">Google Gemini (پیشنهادی - رایگان)</option>
+              <option value="openai">OpenAI / سازگار با OpenAI (GapGPT / AvalAI / ...)</option>
+            </select>
+          </div>
+          <div class="field"><label>کلید API (ذخیره امن محلی)</label>
+            <input type="password" id="custAiApiKey" placeholder="AIza... یا sk-..." dir="ltr" onchange="SettingsManager.saveLocalApiKey(this.value)">
+          </div>
+          <div class="field"><label>نام مدل</label>
+            <input id="custAiModel" dir="ltr" placeholder="gemini-2.0-flash" onchange="SettingsManager.updateChar({aiModel:this.value.trim()})">
+          </div>
+          <div class="field" id="custAiBaseUrlWrap" style="display:none"><label>آدرس پایه API (اختیاری)</label>
+            <input id="custAiBaseUrl" dir="ltr" placeholder="https://api.openai.com/v1" onchange="SettingsManager.updateChar({aiBaseUrl:this.value.trim()})">
+          </div>
         </div>
       </div>
       <button class="btn-sm btn-danger" onclick="clearAllSlots()" data-i18n="clearAll">🧹 خالی کردن کل برنامه</button>
@@ -2570,7 +2605,7 @@ const DEFAULT_ASSISTANT_CFG={
   hairColor:'#1e1b4b',
   outfitStyle:'uniform',
   outfitColor:'#3b82f6',
-  eyeColor:'#0f172a',
+  eyeColor:'#1e293b',
   glasses:'none',
   bagColor:'#7c3aed',
   renderMode:'3d',
@@ -2579,11 +2614,25 @@ const DEFAULT_ASSISTANT_CFG={
   voiceRate:1.0,
   voiceVolume:1.0,
   ttsEnabled:true,
-  silenceDelayMs:1800
+  silenceDelayMs:1800,
+  aiProvider:'gemini',
+  aiModel:'gemini-2.0-flash',
+  aiBaseUrl:'https://api.openai.com/v1'
 };
 
-// 1. SettingsManager
+// 1. SettingsManager (Secure Local-Only API Key storage — never synced to cloud!)
 const SettingsManager={
+  apiKeyStorageKey(){return 'smart_planner_local_apikey_'+(currentUser||'guest');},
+  getLocalApiKey(){try{return localStorage.getItem(this.apiKeyStorageKey())||'';}catch(e){return '';}},
+  saveLocalApiKey(val){
+    try{
+      const clean=String(val||'').trim();
+      if(clean)localStorage.setItem(this.apiKeyStorageKey(),clean);
+      else localStorage.removeItem(this.apiKeyStorageKey());
+      this.syncSettingsUI();
+      showToast(clean?'🔑 کلید هوش مصنوعی به‌صورت امن در این مرورگر ذخیره شد':'کلید هوش مصنوعی پاک شد');
+    }catch(e){}
+  },
   get(){
     if(!appState)return {...DEFAULT_ASSISTANT_CFG};
     if(!appState.profile.assistantConfig)appState.profile.assistantConfig={...DEFAULT_ASSISTANT_CFG};
@@ -2609,156 +2658,216 @@ const SettingsManager={
     ThreeDRenderer.rebuildCharacter();
     saveState();
   },
-  setVoiceRate(val){
-    this.updateChar({voiceRate:Math.max(0.7,Math.min(1.5,Number(val)||1.0))});
+  updateAiProviderUI(){
+    const prov=document.getElementById('custAiProvider')?.value||'gemini';
+    const baseWrap=document.getElementById('custAiBaseUrlWrap');
+    const modelInp=document.getElementById('custAiModel');
+    if(baseWrap)baseWrap.style.display=prov==='openai'?'block':'none';
+    if(modelInp && (!modelInp.value || modelInp.value==='gemini-2.0-flash' || modelInp.value==='gpt-4o-mini')){
+      modelInp.value=prov==='openai'?'gpt-4o-mini':'gemini-2.0-flash';
+    }
+    this.updateChar({aiProvider:prov,aiModel:modelInp?.value||(prov==='openai'?'gpt-4o-mini':'gemini-2.0-flash')});
   },
+  setVoiceRate(val){this.updateChar({voiceRate:Math.max(0.7,Math.min(1.5,Number(val)||1.0))});},
   syncSettingsUI(){
     const cfg=this.get();
     document.getElementById('charOptBoy')?.classList.toggle('active',cfg.gender==='boy');
     document.getElementById('charOptGirl')?.classList.toggle('active',cfg.gender==='girl');
     const setVal=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v;};
     const setChk=(id,v)=>{const el=document.getElementById(id);if(el)el.checked=Boolean(v);};
-    setVal('custHairStyle',cfg.hairStyle);
-    setVal('custHairColor',cfg.hairColor);
-    setVal('custOutfitStyle',cfg.outfitStyle);
-    setVal('custOutfitColor',cfg.outfitColor);
-    setVal('custEyeColor',cfg.eyeColor);
-    setVal('custGlasses',cfg.glasses);
-    setVal('custBagColor',cfg.bagColor);
-    setVal('custRenderMode',cfg.renderMode);
+    setVal('custHairStyle',cfg.hairStyle);setVal('custHairColor',cfg.hairColor);
+    setVal('custOutfitStyle',cfg.outfitStyle);setVal('custOutfitColor',cfg.outfitColor);
+    setVal('custEyeColor',cfg.eyeColor);setVal('custGlasses',cfg.glasses);
+    setVal('custBagColor',cfg.bagColor);setVal('custRenderMode',cfg.renderMode);
     setVal('aiVoiceRateSel',String(cfg.voiceRate));
-    setChk('custMouseTrack',cfg.mouseTrack);
-    setChk('custAudioReact',cfg.audioReact);
+    setVal('custAiProvider',cfg.aiProvider||'gemini');
+    setVal('custAiModel',cfg.aiModel||'gemini-2.0-flash');
+    setVal('custAiBaseUrl',cfg.aiBaseUrl||'https://api.openai.com/v1');
+    const keyInp=document.getElementById('custAiApiKey');if(keyInp)keyInp.value=this.getLocalApiKey();
+    const baseWrap=document.getElementById('custAiBaseUrlWrap');if(baseWrap)baseWrap.style.display=(cfg.aiProvider==='openai')?'block':'none';
+    setChk('custMouseTrack',cfg.mouseTrack);setChk('custAudioReact',cfg.audioReact);
     const hdr=document.getElementById('aiAssistantHeaderName');
-    if(hdr)hdr.textContent=cfg.gender==='girl'?'دستیار سه‌بعدی دانش‌آموز دختر':'دستیار سه‌بعدی دانش‌آموز پسر';
+    if(hdr)hdr.textContent='دستیار هوشمند پلنر';
+    const badge=document.getElementById('aiEngineModeBadge');
+    if(badge){
+      const hasKey=Boolean(this.getLocalApiKey());
+      badge.textContent=hasKey?`🧠 هوش مصنوعی کامل فعال (${cfg.aiProvider==='openai'?'OpenAI':'Gemini'})`:'⚡ موتور فرمان محلی (برای پاسخ درسی کلید API بزن)';
+    }
   }
 };
 
-// 2. CharacterEngine (Procedural 3D Articulated Student Rig + 2D Fallback)
+// 2. CharacterEngine (High-Quality Stylized Pixar/Chibi 3D Articulated Student Rig)
 const CharacterEngine={
   buildThreeStudentGroup(THREE,cfg){
     const root=new THREE.Group();
-    const skinMat=new THREE.MeshStandardMaterial({color:0xfbd3bd,roughness:0.55});
-    const hairMat=new THREE.MeshStandardMaterial({color:cfg.hairColor||'#1e1b4b',roughness:0.45});
-    const outfitMat=new THREE.MeshStandardMaterial({color:cfg.outfitColor||'#3b82f6',roughness:0.5});
-    const whiteMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.4});
-    const pantsMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0x4c1d95:0x1e293b,roughness:0.6});
-    const bagMat=new THREE.MeshStandardMaterial({color:cfg.bagColor||'#7c3aed',roughness:0.45});
-    const eyeMat=new THREE.MeshStandardMaterial({color:cfg.eyeColor||'#0f172a',roughness:0.2});
-    const mouthMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0xbe123c:0x9f1239,roughness:0.4});
+    const skinMat=new THREE.MeshPhysicalMaterial({color:0xfdd8c4,roughness:0.42,metalness:0.0,clearcoat:0.12});
+    const blushMat=new THREE.MeshBasicMaterial({color:0xf472b6,transparent:true,opacity:0.35});
+    const hairMat=new THREE.MeshStandardMaterial({color:cfg.hairColor||'#1e1b4b',roughness:0.38,metalness:0.08});
+    const outfitMat=new THREE.MeshStandardMaterial({color:cfg.outfitColor||'#3b82f6',roughness:0.46,metalness:0.05});
+    const accentMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0xf472b6:0x38bdf8,roughness:0.35});
+    const whiteMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.35});
+    const pantsMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0x4c1d95:0x1e293b,roughness:0.55});
+    const bagMat=new THREE.MeshStandardMaterial({color:cfg.bagColor||'#7c3aed',roughness:0.4});
+    const eyeMat=new THREE.MeshPhysicalMaterial({color:cfg.eyeColor||'#1e293b',roughness:0.12,clearcoat:0.9});
+    const mouthMat=new THREE.MeshStandardMaterial({color:cfg.gender==='girl'?0xe11d48:0xb91c1c,roughness:0.35});
 
-    // Torso
-    const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.48,1.05,18),outfitMat);
-    torso.position.y=0.95;
+    // Soft Ground Shadow Disc
+    const shadowDisc=new THREE.Mesh(
+      new THREE.CircleGeometry(0.62,24),
+      new THREE.MeshBasicMaterial({color:0x0f172a,transparent:true,opacity:0.22})
+    );
+    shadowDisc.rotation.x=-Math.PI/2;shadowDisc.position.y=-0.16;
+    root.add(shadowDisc);
+
+    // Rounded Sculpted Torso (Blazer / Hoodie / Uniform)
+    const torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.36,0.52,10,20),outfitMat);
+    torso.position.y=0.92;torso.scale.set(1.06,1,0.84);
     root.add(torso);
 
-    // Collar
-    const collar=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.34,0.16,14),whiteMat);
-    collar.position.y=1.45;
-    root.add(collar);
+    // Crisp White Shirt V-Neck & Tie/Bow
+    const shirtFront=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.34,14),whiteMat);
+    shirtFront.rotation.x=Math.PI;shirtFront.position.set(0,1.22,0.23);
+    root.add(shirtFront);
+    const tie=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.24,0.04),accentMat);
+    tie.position.set(0,1.14,0.31);
+    root.add(tie);
 
-    // Skirt or Pants base
+    // Neck
+    const neck=new THREE.Mesh(new THREE.CylinderGeometry(0.13,0.16,0.22,14),skinMat);
+    neck.position.y=1.42;
+    root.add(neck);
+
+    // Skirt or Pants
     if(cfg.gender==='girl'){
-      const skirt=new THREE.Mesh(new THREE.ConeGeometry(0.62,0.58,20),pantsMat);
-      skirt.position.y=0.42;
+      const skirt=new THREE.Mesh(new THREE.ConeGeometry(0.56,0.48,24),pantsMat);
+      skirt.position.y=0.48;
       root.add(skirt);
+    }else{
+      const hips=new THREE.Mesh(new THREE.SphereGeometry(0.37,16,14),pantsMat);
+      hips.position.y=0.58;hips.scale.set(1.02,0.72,0.84);
+      root.add(hips);
     }
 
-    // Backpack / Bag
-    const bag=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.68,0.28),bagMat);
-    bag.position.set(0,1.02,-0.42);
-    root.add(bag);
+    // Detailed Backpack with Pocket & Straps
+    const bag=new THREE.Mesh(new THREE.BoxGeometry(0.52,0.62,0.24),bagMat);
+    bag.position.set(0,0.96,-0.38);
+    const bagPocket=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.22,0.08),accentMat);
+    bagPocket.position.set(0,0.82,-0.51);
+    const strapL=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.032,8,16,Math.PI),bagMat);
+    strapL.rotation.y=Math.PI/2;strapL.position.set(-0.26,1.1,-0.12);
+    const strapR=strapL.clone();strapR.position.x=0.26;
+    root.add(bag,bagPocket,strapL,strapR);
 
-    // Legs (Articulated pivots)
-    const leftLegPivot=new THREE.Group();leftLegPivot.position.set(-0.2,0.45,0);
-    const leftLeg=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.42,6,10),cfg.gender==='girl'?skinMat:pantsMat);
-    leftLeg.position.y=-0.28;
-    const leftShoe=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.14,0.34),whiteMat);
-    leftShoe.position.set(0,-0.56,0.06);
-    leftLegPivot.add(leftLeg,leftShoe);
-    root.add(leftLegPivot);
+    // Articulated Legs & Stylized Sneakers
+    const buildLeg=(xPos)=>{
+      const p=new THREE.Group();p.position.set(xPos,0.46,0);
+      const leg=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,0.36,8,14),cfg.gender==='girl'?skinMat:pantsMat);
+      leg.position.y=-0.24;
+      const shoe=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.14,8,12),whiteMat);
+      shoe.rotation.x=Math.PI/2;shoe.position.set(0,-0.52,0.07);
+      const sole=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.05,0.34),accentMat);
+      sole.position.set(0,-0.58,0.07);
+      p.add(leg,shoe,sole);
+      return p;
+    };
+    const leftLegPivot=buildLeg(-0.18),rightLegPivot=buildLeg(0.18);
+    root.add(leftLegPivot,rightLegPivot);
 
-    const rightLegPivot=new THREE.Group();rightLegPivot.position.set(0.2,0.45,0);
-    const rightLeg=new THREE.Mesh(new THREE.CapsuleGeometry(0.11,0.42,6,10),cfg.gender==='girl'?skinMat:pantsMat);
-    rightLeg.position.y=-0.28;
-    const rightShoe=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.14,0.34),whiteMat);
-    rightShoe.position.set(0,-0.56,0.06);
-    rightLegPivot.add(rightLeg,rightShoe);
-    root.add(rightLegPivot);
+    // Articulated Arms & Hands
+    const buildArm=(xPos)=>{
+      const p=new THREE.Group();p.position.set(xPos,1.28,0);
+      const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(0.095,0.42,8,14),outfitMat);
+      sleeve.position.y=-0.24;
+      const hand=new THREE.Mesh(new THREE.SphereGeometry(0.105,14,14),skinMat);
+      hand.position.y=-0.52;
+      p.add(sleeve,hand);
+      return p;
+    };
+    const leftArmPivot=buildArm(-0.46),rightArmPivot=buildArm(0.46);
+    root.add(leftArmPivot,rightArmPivot);
 
-    // Arms (Articulated pivots)
-    const leftArmPivot=new THREE.Group();leftArmPivot.position.set(-0.52,1.35,0);
-    const leftArm=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,0.5,6,10),outfitMat);
-    leftArm.position.y=-0.28;
-    const leftHand=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,10),skinMat);
-    leftHand.position.y=-0.58;
-    leftArmPivot.add(leftArm,leftHand);
-    root.add(leftArmPivot);
-
-    const rightArmPivot=new THREE.Group();rightArmPivot.position.set(0.52,1.35,0);
-    const rightArm=new THREE.Mesh(new THREE.CapsuleGeometry(0.1,0.5,6,10),outfitMat);
-    rightArm.position.y=-0.28;
-    const rightHand=new THREE.Mesh(new THREE.SphereGeometry(0.11,10,10),skinMat);
-    rightHand.position.y=-0.58;
-    rightArmPivot.add(rightArm,rightHand);
-    root.add(rightArmPivot);
-
-    // Head Group (LookAtMouse + Nod + Tilt)
-    const headPivot=new THREE.Group();headPivot.position.set(0,1.98,0);
-    const headMesh=new THREE.Mesh(new THREE.SphereGeometry(0.52,22,22),skinMat);
+    // Sculpted Stylized Chibi-3D Head
+    const headPivot=new THREE.Group();headPivot.position.set(0,1.94,0);
+    const headMesh=new THREE.Mesh(new THREE.SphereGeometry(0.52,32,32),skinMat);
+    headMesh.scale.set(1.02,0.97,0.98);
     headPivot.add(headMesh);
 
-    // Hair based on style
-    const hairCap=new THREE.Mesh(new THREE.SphereGeometry(0.55,20,16,0,Math.PI*2,0,Math.PI*0.62),hairMat);
-    hairCap.position.y=0.04;
-    headPivot.add(hairCap);
+    // Ears
+    const earL=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,12),skinMat);earL.position.set(-0.51,-0.02,0);earL.scale.set(0.55,1,0.8);
+    const earR=earL.clone();earR.position.x=0.51;
+    headPivot.add(earL,earR);
+
+    // Layered Hair Volume
+    const hairMain=new THREE.Mesh(new THREE.SphereGeometry(0.56,28,22,0,Math.PI*2,0,Math.PI*0.62),hairMat);
+    hairMain.position.set(0,0.04,-0.02);
+    headPivot.add(hairMain);
+    // Stylish Front Bangs
+    for(let b=-2;b<=2;b++){
+      const bang=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.28,10),hairMat);
+      bang.position.set(b*0.13,0.32,0.42-Math.abs(b)*0.05);
+      bang.rotation.x=Math.PI+0.25;bang.rotation.z=b*0.18;
+      headPivot.add(bang);
+    }
     if(cfg.hairStyle==='long' || cfg.gender==='girl'){
-      const backHair=new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.56,0.78,16),hairMat);
-      backHair.position.set(0,-0.32,-0.16);
+      const backHair=new THREE.Mesh(new THREE.CapsuleGeometry(0.46,0.52,10,20),hairMat);
+      backHair.position.set(0,-0.22,-0.2);
       headPivot.add(backHair);
+      const pin=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.05,0.05),accentMat);
+      pin.position.set(0.32,0.28,0.44);pin.rotation.z=-0.35;
+      headPivot.add(pin);
     }else if(cfg.hairStyle==='spiky'){
-      const tuft=new THREE.Mesh(new THREE.ConeGeometry(0.18,0.34,10),hairMat);
-      tuft.position.set(0,0.62,0.12);
-      headPivot.add(tuft);
+      const tuft1=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.34,10),hairMat);tuft1.position.set(-0.08,0.62,0.1);tuft1.rotation.z=0.25;
+      const tuft2=new THREE.Mesh(new THREE.ConeGeometry(0.13,0.3,10),hairMat);tuft2.position.set(0.12,0.6,0.08);tuft2.rotation.z=-0.28;
+      headPivot.add(tuft1,tuft2);
     }
 
-    // Eyes & Eyelids (for blinking & mouse look)
-    const leftEyeGroup=new THREE.Group();leftEyeGroup.position.set(-0.18,0.04,0.45);
-    const rightEyeGroup=new THREE.Group();rightEyeGroup.position.set(0.18,0.04,0.45);
-    const eyeWhiteL=new THREE.Mesh(new THREE.SphereGeometry(0.095,12,12),whiteMat);
-    const eyeWhiteR=new THREE.Mesh(new THREE.SphereGeometry(0.095,12,12),whiteMat);
-    const pupilL=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,10),eyeMat);pupilL.position.z=0.06;
-    const pupilR=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,10),eyeMat);pupilR.position.z=0.06;
-    leftEyeGroup.add(eyeWhiteL,pupilL);
-    rightEyeGroup.add(eyeWhiteR,pupilR);
-    headPivot.add(leftEyeGroup,rightEyeGroup);
+    // Expressive Glossy 3D Eyes with Specular Highlights & Eyebrows
+    const buildEye=(xPos)=>{
+      const g=new THREE.Group();g.position.set(xPos,0.04,0.44);
+      const sclera=new THREE.Mesh(new THREE.SphereGeometry(0.11,16,16),whiteMat);sclera.scale.set(1,1.12,0.65);
+      const pupil=new THREE.Mesh(new THREE.SphereGeometry(0.068,14,14),eyeMat);pupil.position.z=0.045;
+      const glint=new THREE.Mesh(new THREE.SphereGeometry(0.022,8,8),whiteMat);glint.position.set(0.025,0.028,0.1);
+      g.add(sclera,pupil,glint);
+      return {g,pupil};
+    };
+    const eL=buildEye(-0.18),eR=buildEye(0.18);
+    headPivot.add(eL.g,eR.g);
+
+    const browL=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.032,0.04),hairMat);browL.position.set(-0.18,0.19,0.47);browL.rotation.z=0.08;
+    const browR=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.032,0.04),hairMat);browR.position.set(0.18,0.19,0.47);browR.rotation.z=-0.08;
+    headPivot.add(browL,browR);
+
+    // Soft Blush Cheeks
+    const blushL=new THREE.Mesh(new THREE.CircleGeometry(0.075,14),blushMat);blushL.position.set(-0.27,-0.08,0.46);blushL.rotation.y=-0.35;
+    const blushR=new THREE.Mesh(new THREE.CircleGeometry(0.075,14),blushMat);blushR.position.set(0.27,-0.08,0.46);blushR.rotation.y=0.35;
+    headPivot.add(blushL,blushR);
 
     // Glasses (Optional)
     if(cfg.glasses && cfg.glasses!=='none'){
-      const frameMat=new THREE.MeshStandardMaterial({color:0x1e293b,metalness:0.5,roughness:0.3});
-      const gGeo=cfg.glasses==='round'?new THREE.TorusGeometry(0.13,0.018,8,18):new THREE.BoxGeometry(0.26,0.18,0.02);
+      const frameMat=new THREE.MeshStandardMaterial({color:0x0f172a,metalness:0.6,roughness:0.25});
+      const gGeo=cfg.glasses==='round'?new THREE.TorusGeometry(0.14,0.018,10,22):new THREE.BoxGeometry(0.26,0.18,0.02);
       const glL=new THREE.Mesh(gGeo,frameMat);glL.position.set(-0.18,0.04,0.53);
       const glR=new THREE.Mesh(gGeo,frameMat);glR.position.set(0.18,0.04,0.53);
-      const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.02,0.02),frameMat);bridge.position.set(0,0.04,0.53);
+      const bridge=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.02,0.02),frameMat);bridge.position.set(0,0.04,0.53);
       headPivot.add(glL,glR,bridge);
     }
 
-    // Animated Mouth (Lip-sync)
-    const mouth=new THREE.Mesh(new THREE.BoxGeometry(0.18,0.05,0.06),mouthMat);
-    mouth.position.set(0,-0.2,0.48);
+    // Smooth Animated Smile / Mouth
+    const mouth=new THREE.Mesh(new THREE.CapsuleGeometry(0.032,0.08,6,10),mouthMat);
+    mouth.rotation.z=Math.PI/2;mouth.position.set(0,-0.19,0.48);
     headPivot.add(mouth);
 
     root.add(headPivot);
-    root.position.y=-1.05;
-    return {root,headPivot,leftEyeGroup,rightEyeGroup,pupilL,pupilR,mouth,leftArmPivot,rightArmPivot,leftLegPivot,rightLegPivot};
+    root.position.y=-1.02;
+    return {root,headPivot,leftEyeGroup:eL.g,rightEyeGroup:eR.g,pupilL:eL.pupil,pupilR:eR.pupil,mouth,leftArmPivot,rightArmPivot,leftLegPivot,rightLegPivot};
   },
   render2DFallback(wrap,cfg){
     const col=cfg.outfitColor||'#3b82f6';
-    wrap.innerHTML=`<div style="width:110px;height:130px;border-radius:22px;background:linear-gradient(135deg,${col},#7c3aed);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 12px 24px rgba(0,0,0,.25);border:3px solid #fff"><div style="font-size:44px">${cfg.gender==='girl'?'👧':'👦'}</div><div style="font-size:11px;margin-top:4px">حالت سبک 2D</div></div>`;
+    wrap.innerHTML=`<div style="width:86px;height:98px;border-radius:18px;background:linear-gradient(135deg,${col},#7c3aed);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;box-shadow:0 10px 20px rgba(0,0,0,.22);border:2.5px solid #fff"><div style="font-size:36px">${cfg.gender==='girl'?'👧':'👦'}</div><div style="font-size:10px;margin-top:2px">پلنر</div></div>`;
   }
 };
 
-// 3. ThreeDRenderer (WebGL + Automatic 2D Fallback + Pause in Background Tab)
+// 3. ThreeDRenderer (Compact 106x124 Studio-Lit WebGL Canvas + Automatic 2D Fallback)
 const ThreeDRenderer={
   scene:null,camera:null,renderer:null,rig:null,rafId:null,is3D:false,
   init(){
@@ -2770,32 +2879,33 @@ const ThreeDRenderer={
       this.destroy();
       CharacterEngine.render2DFallback(wrap,cfg);
       this.is3D=false;
-      const pill=document.getElementById('aiStatePill');if(pill)pill.textContent='آماده (2D سبک)';
+      const pill=document.getElementById('aiStatePill');if(pill)pill.textContent='دستیار هوشمند';
       return;
     }
     try{
       this.destroy();
       const THREE=window.THREE;
       this.scene=new THREE.Scene();
-      this.camera=new THREE.PerspectiveCamera(34,148/172,0.1,50);
-      this.camera.position.set(0,0.45,5.1);
-      this.renderer=new THREE.WebGLRenderer({alpha:true,antialias:window.innerWidth>640,powerPreference:'low-power'});
-      this.renderer.setSize(148,172);
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,window.innerWidth>640?2:1.25));
+      this.camera=new THREE.PerspectiveCamera(32,106/124,0.1,50);
+      this.camera.position.set(0,0.48,5.15);
+      this.renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+      this.renderer.setSize(106,124);
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
       wrap.innerHTML='';
       wrap.appendChild(this.renderer.domElement);
 
-      const amb=new THREE.AmbientLight(0xffffff,0.85);
-      const dir=new THREE.DirectionalLight(0xffffff,0.9);
-      dir.position.set(2.5,4.5,3.5);
-      const rim=new THREE.DirectionalLight(0x818cf8,0.45);
-      rim.position.set(-2.5,2,-2);
-      this.scene.add(amb,dir,rim);
+      // 3-Point Studio Lighting for Pixar-like 3D Depth
+      const hemi=new THREE.HemisphereLight(0xffffff,0xc7d2fe,0.95);
+      const keyLight=new THREE.DirectionalLight(0xfff7ed,1.1);
+      keyLight.position.set(2.8,4.8,4.2);
+      const rimLight=new THREE.DirectionalLight(0x818cf8,0.65);
+      rimLight.position.set(-3.0,2.5,-2.5);
+      this.scene.add(hemi,keyLight,rimLight);
 
       this.rig=CharacterEngine.buildThreeStudentGroup(THREE,cfg);
       this.scene.add(this.rig.root);
       this.is3D=true;
-      const pill=document.getElementById('aiStatePill');if(pill)pill.textContent='آماده (3D)';
+      const pill=document.getElementById('aiStatePill');if(pill)pill.textContent='دستیار هوشمند';
       this.startLoop();
     }catch(e){
       this.destroy();
@@ -2803,17 +2913,14 @@ const ThreeDRenderer={
       this.is3D=false;
     }
   },
-  rebuildCharacter(){
-    this.init();
-  },
+  rebuildCharacter(){this.init();},
   startLoop(){
     if(this.rafId)cancelAnimationFrame(this.rafId);
     const clock=new window.THREE.Clock();
     const tick=()=>{
       this.rafId=requestAnimationFrame(tick);
       if(document.hidden || !this.renderer || !this.scene || !this.camera)return;
-      const t=clock.getElapsedTime();
-      AnimationController.update(this.rig,t);
+      AnimationController.update(this.rig,clock.getElapsedTime());
       this.renderer.render(this.scene,this.camera);
     };
     tick();
@@ -2825,82 +2932,65 @@ const ThreeDRenderer={
   }
 };
 
-// 4. AnimationController (18 Composable States: Idle, Blink, LookAtMouse, Greeting, Listening, Thinking, Speaking, Happy, Excited, Sad, Confused, Surprised, Encouraging, Studying, Celebrating, Error, Sleeping, Offline)
+// 4. AnimationController (18 Composable States)
 const AnimationController={
-  state:'idle',
-  mouseX:0,mouseY:0,
-  audioLevel:0,
-  isSpeaking:false,
-  lastBlinkTime:0,
+  state:'idle',mouseX:0,mouseY:0,audioLevel:0,isSpeaking:false,
   stateLabels:{
-    idle:'آماده',listening:'در حال گوش دادن...',thinking:'در حال فکر کردن...',speaking:'در حال صحبت...',
+    idle:'دستیار هوشمند',listening:'گوش می‌دهم...',thinking:'در حال فکر...',speaking:'در حال صحبت...',
     greeting:'خوش آمدی!',happy:'خوشحال ✨',excited:'پرانرژی 🚀',sad:'ناراحت',confused:'سردرگم 🤔',
-    surprised:'متعجب!',encouraging:'ادامه بده 💪',studying:'در حال مطالعه 📚',celebrating:'آفرین! 🎉',
+    surprised:'متعجب!',encouraging:'ادامه بده 💪',studying:'مطالعه 📚',celebrating:'آفرین! 🎉',
     error:'خطا ⚠️',sleeping:'استراحت 💤',offline:'آفلاین 📴'
   },
   setState(newState,bubbleText=''){
     this.state=newState||'idle';
     const pill=document.getElementById('aiStatePill');
-    if(pill)pill.textContent=this.stateLabels[this.state]||this.state;
+    if(pill)pill.textContent=this.stateLabels[this.state]||'دستیار هوشمند';
     const bubble=document.getElementById('mascotBubble');
     if(bubble && bubbleText)bubble.textContent=bubbleText;
   },
   update(rig,t){
     if(!rig)return;
     const cfg=SettingsManager.get();
-
-    // Composable Layer 1: Natural Blinking every ~3.5s
     const blinkCycle=t%3.6;
     const blinkScale=(blinkCycle>3.48)?0.12:1;
     rig.leftEyeGroup.scale.y=blinkScale;
     rig.rightEyeGroup.scale.y=blinkScale;
 
-    // Composable Layer 2: LookAtMouse (smoothly follows mouse cursor)
     const targetHeadY=cfg.mouseTrack?(this.mouseX*0.42):0;
     const targetHeadX=cfg.mouseTrack?(-this.mouseY*0.26):0;
     rig.headPivot.rotation.y+=(targetHeadY-rig.headPivot.rotation.y)*0.12;
     rig.headPivot.rotation.x+=(targetHeadX-rig.headPivot.rotation.x)*0.12;
     if(cfg.mouseTrack){
-      rig.pupilL.position.x=this.mouseX*0.03;rig.pupilL.position.y=this.mouseY*0.025;
-      rig.pupilR.position.x=this.mouseX*0.03;rig.pupilR.position.y=this.mouseY*0.025;
+      rig.pupilL.position.x=this.mouseX*0.028;rig.pupilL.position.y=this.mouseY*0.022;
+      rig.pupilR.position.x=this.mouseX*0.028;rig.pupilR.position.y=this.mouseY*0.022;
     }
 
-    // Composable Layer 3: Lip-Sync when Speaking
     if(this.isSpeaking || this.state==='speaking'){
-      rig.mouth.scale.y=1+Math.abs(Math.sin(t*16))*2.4;
+      rig.mouth.scale.x=1+Math.abs(Math.sin(t*16))*1.9;
     }else if(this.state==='surprised' || this.state==='error'){
-      rig.mouth.scale.y=2.1;
+      rig.mouth.scale.x=1.8;
     }else{
-      rig.mouth.scale.y=1;
+      rig.mouth.scale.x=1;
     }
 
-    // Base Body & Limb State Animations
-    rig.root.position.y=-1.05+Math.sin(t*2.2)*0.04;
-    rig.leftArmPivot.rotation.z=0.12;
-    rig.rightArmPivot.rotation.z=-0.12;
-    rig.leftArmPivot.rotation.x=0;
-    rig.rightArmPivot.rotation.x=0;
+    rig.root.position.y=-1.02+Math.sin(t*2.2)*0.035;
+    rig.leftArmPivot.rotation.z=0.14;rig.rightArmPivot.rotation.z=-0.14;
+    rig.leftArmPivot.rotation.x=0;rig.rightArmPivot.rotation.x=0;
     rig.headPivot.rotation.z=0;
 
     if(this.state==='greeting' || this.state==='encouraging'){
-      rig.rightArmPivot.rotation.z=-2.3+Math.sin(t*10)*0.35;
+      rig.rightArmPivot.rotation.z=-2.35+Math.sin(t*10)*0.32;
     }else if(this.state==='celebrating' || this.state==='happy' || this.state==='excited'){
-      rig.root.position.y=-1.05+Math.abs(Math.sin(t*6))*0.24;
-      rig.leftArmPivot.rotation.z=2.4;
-      rig.rightArmPivot.rotation.z=-2.4;
+      rig.root.position.y=-1.02+Math.abs(Math.sin(t*6))*0.22;
+      rig.leftArmPivot.rotation.z=2.3;rig.rightArmPivot.rotation.z=-2.3;
     }else if(this.state==='listening'){
       rig.headPivot.rotation.z=0.14+(this.audioLevel*0.18);
-      rig.root.position.y=-1.02;
     }else if(this.state==='thinking' || this.state==='confused'){
-      rig.headPivot.rotation.z=-0.18;
-      rig.rightArmPivot.rotation.x=-1.1;
+      rig.headPivot.rotation.z=-0.16;rig.rightArmPivot.rotation.x=-1.05;
     }else if(this.state==='error' || this.state==='sad'){
-      rig.headPivot.rotation.x=0.22;
-      rig.root.rotation.y=Math.sin(t*18)*0.12;
+      rig.headPivot.rotation.x=0.2;rig.root.rotation.y=Math.sin(t*18)*0.1;
     }else if(this.state==='sleeping' || this.state==='offline'){
-      rig.headPivot.rotation.x=0.35;
-      rig.leftEyeGroup.scale.y=0.12;
-      rig.rightEyeGroup.scale.y=0.12;
+      rig.headPivot.rotation.x=0.32;rig.leftEyeGroup.scale.y=0.12;rig.rightEyeGroup.scale.y=0.12;
     }else{
       rig.root.rotation.y=Math.sin(t*0.8)*0.08;
     }
@@ -2919,7 +3009,7 @@ const MouseInteraction={
   }
 };
 
-// 6. AudioInteraction (Voice Activity Detection separate from Speech Recognition)
+// 6. AudioInteraction
 const AudioInteraction={
   ctx:null,analyser:null,stream:null,raf:null,
   async start(){
@@ -2949,7 +3039,7 @@ const AudioInteraction={
   }
 };
 
-// 7. SpeechRecognitionModule (fa-IR, 1.8s silence buffer, manual finish, editable draft)
+// 7. SpeechRecognitionModule
 const SpeechRecognitionModule={
   rec:null,listening:false,wakeWord:false,silenceTimer:null,buffer:'',
   setup(){
@@ -2982,8 +3072,7 @@ const SpeechRecognitionModule={
       }
       clearTimeout(this.silenceTimer);
       if(combined){
-        const delay=SettingsManager.get().silenceDelayMs||1800;
-        this.silenceTimer=setTimeout(()=>this.finishManual(combined),delay);
+        this.silenceTimer=setTimeout(()=>this.finishManual(combined),SettingsManager.get().silenceDelayMs||1800);
       }
     };
     rec.onerror=()=>{
@@ -2998,7 +3087,7 @@ const SpeechRecognitionModule={
       if(this.wakeWord && !document.getElementById('aiChatPanel').classList.contains('open')){
         try{rec.start();}catch(e){}
       }else{
-        document.getElementById('aiMicStatusLbl').textContent='آماده دریافت فرمان متنی یا صوتی';
+        document.getElementById('aiMicStatusLbl').textContent='آماده دریافت فرمان یا سؤال درسی';
         if(!document.getElementById('aiVoiceReviewBox').classList.contains('show'))AnimationController.setState('idle','آماده فرمان بعدی');
       }
     };
@@ -3040,18 +3129,28 @@ const PersianTextProcessor={
   normalize(raw){return normalizeFaDigits(String(raw||'')).replace(/ي/g,'ی').replace(/ك/g,'ک').trim();},
   detectSubject(norm){
     if(!appState||!appState.subjects)return null;
-    for(const[k,v] of Object.entries(appState.subjects)){if(k!=='rest'&&norm.includes(v.name.toLowerCase()))return{key:k,name:v.name};}
+    if(/استراحت|ناهار|تایم\s*استراحت/.test(norm))return{key:'rest',name:'استراحت'};
+    for(const[k,v] of Object.entries(appState.subjects)){if(norm.includes(v.name.toLowerCase()))return{key:k,name:v.name};}
     const aliases=[{re:/زیست/,key:'biology'},{re:/شیمی/,key:'chemistry'},{re:/ریاضی|حسابان/,key:'math'},{re:/فیزیک/,key:'physics'},{re:/کار|پروژه/,key:'work'},{re:/مهارت/,key:'skill'},{re:/ورزش|سلامت/,key:'health'},{re:/مرور|جمع‌بندی/,key:'review'},{re:/آزمون/,key:'exam'}];
     for(const al of aliases){if(al.re.test(norm)&&appState.subjects[al.key])return{key:al.key,name:appState.subjects[al.key].name};}
     return null;
   },
+  extractDeltaMinutes(norm){
+    let mins=0;
+    const hM=norm.match(/(\d+(?:\.\d+)?)\s*ساعت/);
+    const wMap={'یک':1,'یه':1,'دو':2,'سه':3,'چهار':4};
+    if(hM)mins+=Math.round(parseFloat(hM[1])*60);
+    else{for(const[w,v] of Object.entries(wMap)){if(norm.includes(w+' ساعت')){mins+=v*60;break;}}}
+    if(/نیم\s*ساعت/.test(norm))mins+=30;
+    if(/ربع\s*ساعت/.test(norm))mins+=15;
+    const mM=norm.match(/(\d+)\s*دقیقه/);if(mM)mins+=parseInt(mM[1],10)||0;
+    if(mins<=0)return 0;
+    if(/عقب|زودتر|بیار\s*عقب|کم\s*کن/.test(norm))return -mins;
+    return mins;
+  },
   extractDurationHM(norm){
-    const numMatch=norm.match(/(\d+(?:\.\d+)?)\s*ساعت/),wordMap={'یک':1,'دو':2,'سه':3,'چهار':4,'پنج':5,'شش':6};
-    let hrs=0,mins=0;
-    if(numMatch)hrs=parseFloat(numMatch[1]);else{for(const[w,val] of Object.entries(wordMap)){if(norm.includes(w+' ساعت')){hrs=val;break;}}}
-    const minMatch=norm.match(/(\d+)\s*دقیقه/);if(minMatch)mins=parseInt(minMatch[1],10)||0;
-    if(norm.includes('نیم'))mins+=30;
-    const total=Math.round(hrs*60)+mins;return total>0?minToHM(total):0;
+    const mins=Math.abs(this.extractDeltaMinutes(norm));
+    return mins>0?minToHM(mins):0;
   },
   extractStartTime(norm){
     const m=norm.match(/(?:ساعت|از)\s*(\d{1,2})[:.](\d{2})/);if(m)return parse24hTime(`${m[1]}:${m[2]}`);
@@ -3069,7 +3168,7 @@ const PersianTextProcessor={
   }
 };
 
-// 9. TextToSpeechModule (Gender-matched Persian voice + honest fallback + Lip-sync hook)
+// 9. TextToSpeechModule
 const TextToSpeechModule={
   toggleMute(){
     const cfg=SettingsManager.get();
@@ -3085,7 +3184,7 @@ const TextToSpeechModule={
     if(!cfg.ttsEnabled || !('speechSynthesis' in window))return;
     try{
       window.speechSynthesis.cancel();
-      const clean=this.formatTTS(text);if(!clean)return;
+      const clean=this.formatTTS(text).slice(0,450);if(!clean)return;
       const utt=new SpeechSynthesisUtterance(clean);
       utt.lang='fa-IR';utt.rate=cfg.voiceRate||1.0;utt.volume=cfg.voiceVolume||1.0;
       utt.pitch=cfg.gender==='girl'?1.18:0.92;
@@ -3104,7 +3203,7 @@ const TextToSpeechModule={
   stop(){if('speechSynthesis' in window)window.speechSynthesis.cancel();AnimationController.isSpeaking=false;}
 };
 
-// 12. ConfirmationManager (Tier 3 Explicit Confirmation)
+// 12. ConfirmationManager
 const ConfirmationManager={
   pendingFn:null,
   ask(msg,fn){
@@ -3123,30 +3222,165 @@ const ConfirmationManager={
   }
 };
 
-// 13. ConversationManager (History & Context Memory)
+// 13. ConversationManager
 const ConversationManager={
   context:{},
+  history:[],
   addMessage(sender,text){
+    this.history.push({role:sender==='user'?'user':'assistant',content:text});
+    if(this.history.length>16)this.history=this.history.slice(-16);
     const box=document.getElementById('aiChatMsgs');if(!box)return;
     const div=document.createElement('div');div.className='ai-msg '+sender;div.textContent=text;
     box.appendChild(div);box.scrollTop=box.scrollHeight;
   },
   clearHistory(){
     const box=document.getElementById('aiChatMsgs');if(box)box.innerHTML='';
-    this.context={};
+    this.context={};this.history=[];
     this.addMessage('bot','تاریخچه مکالمه پاک شد. چطور کمکت کنم؟');
+  }
+};
+
+// Real AI Brain Module (Connects to Gemini or OpenAI-compatible API with full Planner Context + Tool Calling + Academic Q&A)
+const RealAiBrain={
+  buildSystemPrompt(){
+    const todayJ=getJalaliTodayStr(nowDate());
+    const todaySlots=appState.slots.filter(s=>s.date===todayJ).sort((a,b)=>toMin(a.start)-toMin(b.start))
+      .map(s=>({id:s.id,title:s.title,subject:s.subject,start:s.start,end:s.end,status:s.status,plannedHours:s.plannedHours}));
+    const subjectsList=Object.entries(appState.subjects).map(([k,v])=>`${k}:${v.name}`).join(', ');
+    return `تو «دستیار هوشمند پلنر» هستی؛ یک معلم خصوصی و دستیار برنامه‌ریزی حرفه‌ای فارسی‌زبان.
+تاریخ امروز شمسی: ${todayJ} (${getWeekdayName(todayJ)})
+درس‌های موجود: ${subjectsList}
+پارت‌های امروز کاربر: ${JSON.stringify(todaySlots)}
+
+اگر کاربر سؤال درسی (زیست، ریاضی، فیزیک، شیمی، کنکور یا هر موضوع عمومی) پرسید، با دقت، کامل، علمی و روان به فارسی توضیح بده.
+اگر کاربر خواست عملیاتی در پلنر انجام شود (مثل افزودن پارت، جابه‌جایی/شیفت یک پارت و هماهنگ‌سازی بقیه، ثبت عملکرد، باز کردن تقویم یا تغییر تم)، در انتهای پاسخ یک بلوک JSON دقیقاً به این شکل قرار بده:
+\`\`\`action
+{"action":"shift_slot","slotId":"...","deltaMinutes":30,"cascade":true}
+\`\`\`
+اکشن‌های مجاز:
+- {"action":"shift_slot","slotId":"ID","deltaMinutes":30,"cascade":true}
+- {"action":"add_slot","date":"1405/09/20","start":"16:00","subject":"math","title":"مطالعه ریاضی","plannedHours":2.0}
+- {"action":"log_slot","slotId":"ID","status":"done","actualHours":2.0,"testCount":30,"percentage":80}
+- {"action":"open_day_details","date":"1405/09/20"}
+- {"action":"set_theme","theme":"dark"}
+اگر فقط سؤال درسی یا گفت‌وگو است، هیچ بلوک action ننویس.`;
+  },
+  async ask(userText){
+    const apiKey=SettingsManager.getLocalApiKey();
+    if(!apiKey || !navigator.onLine)return null;
+    const cfg=SettingsManager.get();
+    const sysPrompt=this.buildSystemPrompt();
+    try{
+      let replyText='';
+      if(cfg.aiProvider==='openai'){
+        const base=(cfg.aiBaseUrl||'https://api.openai.com/v1').replace(/\/+$/,'');
+        const res=await fetchWithTimeout(`${base}/chat/completions`,{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},
+          body:JSON.stringify({
+            model:cfg.aiModel||'gpt-4o-mini',
+            messages:[{role:'system',content:sysPrompt},...ConversationManager.history.slice(-6)]
+          })
+        },18000);
+        if(!res.ok)return null;
+        const data=await res.json();
+        replyText=data?.choices?.[0]?.message?.content||'';
+      }else{
+        const model=cfg.aiModel||'gemini-2.0-flash';
+        const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const contents=[
+          {role:'user',parts:[{text:sysPrompt+'\n\nدرخواست کاربر: '+userText}]}
+        ];
+        const res=await fetchWithTimeout(url,{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({contents})
+        },18000);
+        if(!res.ok)return null;
+        const data=await res.json();
+        replyText=data?.candidates?.[0]?.content?.parts?.[0]?.text||'';
+      }
+      if(!replyText)return null;
+
+      // Execute any embedded structured action safely
+      const actMatch=replyText.match(/```action\s*([\s\S]*?)```/);
+      let cleanReply=replyText.replace(/```action[\s\S]*?```/g,'').trim();
+      if(actMatch){
+        try{
+          const cmd=JSON.parse(actMatch[1].trim());
+          const execNote=PlannerActionController.executeStructuredAction(cmd);
+          if(execNote)cleanReply=(cleanReply?cleanReply+'\n\n':'')+execNote;
+        }catch(e){}
+      }
+      return cleanReply;
+    }catch(e){
+      return null;
+    }
   }
 };
 
 // 10 & 11. CommandParser & PlannerActionController
 const PlannerActionController={
-  findSlot(norm,targetDate){
-    const list=appState.slots.filter(s=>!isRestSlot(s)&&(!targetDate||s.date===targetDate));
+  findSlot(norm,targetDate,includeRest=false){
+    const list=appState.slots.filter(s=>(includeRest||!isRestSlot(s))&&(!targetDate||s.date===targetDate)).sort((a,b)=>toMin(a.start)-toMin(b.start));
     if(!list.length)return null;
+    if(includeRest && /استراحت|ناهار|تایم\s*استراحت/.test(norm)){
+      const rSlot=list.find(s=>isRestSlot(s));
+      if(rSlot)return rSlot;
+    }
     const subj=PersianTextProcessor.detectSubject(norm);
-    if(subj){const m=list.find(s=>s.subject===subj.key&&s.status==='pending')||list.find(s=>s.subject===subj.key);if(m)return m;}
+    if(subj){
+      const m=list.find(s=>s.subject===subj.key&&s.status==='pending')||list.find(s=>s.subject===subj.key);
+      if(m)return m;
+    }
     for(const s of list){if(s.title&&norm.includes(s.title.toLowerCase()))return s;}
     return list.find(s=>s.status==='pending')||list[list.length-1];
+  },
+  shiftSlotAndCascade(slot,deltaMins,cascade=true){
+    if(!slot || !deltaMins)return '';
+    const oldStartMin=toMin(slot.start);
+    const sameDay=appState.slots.filter(s=>s.date===slot.date).sort((a,b)=>toMin(a.start)-toMin(b.start));
+    const affected=[];
+    for(const s of sameDay){
+      if(s.id===slot.id || (cascade && toMin(s.start)>=oldStartMin)){
+        if(!s.originalStart){s.originalStart=s.start;s.originalEnd=s.end;}
+        s.start=fromMin(toMin(s.start)+deltaMins);
+        s.end=fromMin(toMin(s.end)+deltaMins);
+        s.shiftMinutes=(s.shiftMinutes||0)+deltaMins;
+        affected.push(s);
+      }
+    }
+    saveState();selectedDate=slot.date;renderPlanner();tickAtomicClock();
+    const dirLbl=deltaMins>0?`${deltaMins} دقیقه جلوتر`:`${Math.abs(deltaMins)} دقیقه عقب‌تر`;
+    return `✅ پارت «${slot.title}» (${dirLbl}) به ساعت ${slot.start} تا ${slot.end} منتقل شد`+(cascade&&affected.length>1?` و ${affected.length-1} پارت بعدی همان روز با آن هماهنگ شدند.`:'.');
+  },
+  executeStructuredAction(cmd){
+    if(!cmd || !cmd.action)return '';
+    if(cmd.action==='shift_slot'){
+      const s=appState.slots.find(x=>x.id===cmd.slotId);
+      if(s)return this.shiftSlotAndCascade(s,Number(cmd.deltaMinutes)||0,cmd.cascade!==false);
+    }
+    if(cmd.action==='add_slot' && cmd.date && cmd.start && cmd.title){
+      const st=parse24hTime(cmd.start),dur=normalizeHM(cmd.plannedHours)||1;
+      const sl=mk('ai-'+Date.now(),cmd.date,getWeekdayName(cmd.date),st,fromMin(toMin(st)+hmToMin(dur)),appState.subjects[cmd.subject]?cmd.subject:'work',cmd.title,dur,'ثبت‌شده توسط دستیار هوشمند');
+      appState.slots.push(sl);if(appState.syncSlotsOnChange)normalizeDaySchedule(cmd.date);
+      saveState();selectedDate=cmd.date;renderPlanner();tickAtomicClock();
+      return `✅ پارت «${sl.title}» برای ${sl.date} (${sl.start}-${sl.end}) ثبت شد.`;
+    }
+    if(cmd.action==='log_slot'){
+      const s=appState.slots.find(x=>x.id===cmd.slotId);
+      if(s){
+        if(cmd.status)s.status=cmd.status;
+        if(cmd.actualHours!==undefined)s.actualHours=normalizeHM(cmd.actualHours);
+        if(cmd.testCount!==undefined)s.testCount=Number(cmd.testCount)||0;
+        if(cmd.percentage!==undefined)s.percentage=Number(cmd.percentage);
+        saveState();renderPlanner();tickAtomicClock();
+        return `✅ عملکرد پارت «${s.title}» ثبت شد.`;
+      }
+    }
+    if(cmd.action==='open_day_details' && cmd.date){openDayDetailsModal(cmd.date);return `📌 جزئیات روز ${cmd.date} باز شد.`;}
+    if(cmd.action==='set_theme' && cmd.theme){appState.theme=cmd.theme==='dark'?'dark':'light';saveState();applyTheme();return `🎨 تم تغییر کرد.`;}
+    return '';
   },
   continueSlotWizard(ctx){
     if(!ctx.subjectKey){
@@ -3159,7 +3393,7 @@ const PlannerActionController={
     if(!ctx.durHM){const q=`مدت زمان «${ctx.title}» چقدر باشد؟ (مثلاً: ۲ ساعت)`;AnimationController.setState('thinking','انتخاب مدت...');ConversationManager.addMessage('bot',q);TextToSpeechModule.speak(q);return;}
     ConversationManager.context={};
     const startClean=parse24hTime(ctx.start),endClean=fromMin(toMin(startClean)+hmToMin(ctx.durHM)),newId='ai-'+Date.now();
-    const slot=mk(newId,ctx.date,getWeekdayName(ctx.date),startClean,endClean,ctx.subjectKey,ctx.title,ctx.durHM,'ثبت‌شده توسط دستیار سه‌بعدی');
+    const slot=mk(newId,ctx.date,getWeekdayName(ctx.date),startClean,endClean,ctx.subjectKey,ctx.title,ctx.durHM,'ثبت‌شده توسط دستیار هوشمند');
     appState.slots.push(slot);
     if(appState.syncSlotsOnChange)normalizeDaySchedule(ctx.date);
     saveState();selectedDate=ctx.date;renderPlanner();tickAtomicClock();
@@ -3168,7 +3402,7 @@ const PlannerActionController={
     const msg=`✅ پارت «${verified.title}» برای ${getWeekdayName(ctx.date)} (${ctx.date}) از ساعت ${verified.start} تا ${verified.end} ثبت شد.`;
     AnimationController.setState('celebrating','پارت ثبت شد 🎉');ConversationManager.addMessage('bot',msg);TextToSpeechModule.speak(`پارت ${verified.title} با موفقیت ثبت شد.`);
   },
-  handleUserInput(rawInput,fromVoice=false){
+  async handleUserInput(rawInput,fromVoice=false){
     const norm=PersianTextProcessor.normalize(rawInput);
     ConversationManager.addMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
     AnimationController.setState('thinking','در حال تحلیل...');
@@ -3187,7 +3421,25 @@ const PlannerActionController={
       this.continueSlotWizard(ctx);return;
     }
 
-    // Tier 3: Destructive Actions
+    // 1. ADVANCED RELATIVE SHIFT & CASCADE (e.g. "تایم استراحت امروز رو نیم ساعت ببر جلو و بقیه پارت‌ها رو باهاش هماهنگ کن")
+    const deltaMins=PersianTextProcessor.extractDeltaMinutes(norm);
+    if(deltaMins!==0 && /ببر\s*جلو|ببر\s*عقب|بیار\s*جلو|بیار\s*عقب|شیفت|هماهنگ\s*کن|جلوتر|عقب‌تر/.test(norm)){
+      const targetDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||(selectedDate!=='all'?selectedDate:todayJ);
+      const targetSlot=this.findSlot(norm,targetDate,true);
+      if(!targetSlot){
+        AnimationController.setState('error','پارتی پیدا نشد');
+        ConversationManager.addMessage('bot',`در تاریخ ${targetDate} پارتی مطابق درخواستت پیدا نشد.`);
+        return;
+      }
+      const cascade=/بقیه|هماهنگ|بعدی|کل/.test(norm) || appState.autoShift;
+      const resMsg=this.shiftSlotAndCascade(targetSlot,deltaMins,cascade);
+      AnimationController.setState('celebrating','برنامه هماهنگ شد ✅');
+      ConversationManager.addMessage('bot',resMsg);
+      TextToSpeechModule.speak(resMsg);
+      return;
+    }
+
+    // 2. DESTRUCTIVE ACTIONS (Tier 3 Explicit Confirmation)
     if(/حذف|پاک\s*کردن|پاک\s*کن/.test(norm)){
       if(/هفته/.test(norm)){
         ConfirmationManager.ask('آیا از حذف کل پارت‌های هفته انتخابی مطمئن هستید؟',()=>{
@@ -3204,7 +3456,7 @@ const PlannerActionController={
         });return;
       }
       const expDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||todayJ;
-      const slot=this.findSlot(norm,expDate);
+      const slot=this.findSlot(norm,expDate,true);
       if(!slot){AnimationController.setState('error','پارتی پیدا نشد');ConversationManager.addMessage('bot','پارتی برای حذف در این تاریخ پیدا نشد.');return;}
       ConfirmationManager.ask(`پارت «${slot.title}» (${slot.date} ساعت ${slot.start}-${slot.end}) حذف شود؟`,()=>{
         appState.slots=appState.slots.filter(s=>s.id!==slot.id);if(appState.syncSlotsOnChange)normalizeDaySchedule(slot.date);
@@ -3213,7 +3465,7 @@ const PlannerActionController={
       });return;
     }
 
-    // Day & Week Details (Strict priority before theme)
+    // 3. DAY & WEEK DETAILS
     if(/جزئیات\s*روز|خلاصه\s*روز|وضعیت\s*روز/.test(norm)){
       const targetDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||(selectedDate!=='all'?selectedDate:todayJ);
       switchTab('planner',document.querySelector('.tab-btn'));selectedDate=targetDate;renderPlanner();tickAtomicClock();
@@ -3231,13 +3483,13 @@ const PlannerActionController={
       return;
     }
 
-    // Calendar
+    // 4. CALENDAR
     if(/تقویم/.test(norm)){
       openCalendarModal();if(/امروز/.test(norm))jumpCalendarToToday();
       AnimationController.setState('happy','تقویم باز شد');ConversationManager.addMessage('bot','📅 تقویم شمسی باز شد.');TextToSpeechModule.speak('تقویم شمسی باز شد.');return;
     }
 
-    // Schedule Read
+    // 5. SCHEDULE READ
     if(/(برنامه|کارهای|پارت‌های)\s*(امروز|فردا|دیروز|هفته|کل|همه)/.test(norm)||/امروز\s*چی\s*بخونم/.test(norm)){
       switchTab('planner',document.querySelector('.tab-btn'));
       if(/هفته|همه|کل/.test(norm)){selectedDate='all';renderPlanner();tickAtomicClock();const r=`📅 نمای کلی برنامه (${appState.slots.filter(s=>!isRestSlot(s)).length} پارت) نمایش داده شد.`;AnimationController.setState('happy','برنامه نمایش داده شد');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;}
@@ -3250,10 +3502,10 @@ const PlannerActionController={
       AnimationController.setState('encouraging','آماده مطالعه!');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(`برنامه شامل ${list.length} پارت است.`);return;
     }
 
-    // Log Performance
+    // 6. LOG PERFORMANCE
     if(/ثبت\s*عملکرد|انجام\s*شد|تکمیل\s*شد|ناقص|انجام\s*نشد|تست\s*زدم/.test(norm)&&!/آزمون/.test(norm)){
       const expDate=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ)||todayJ;
-      const slot=this.findSlot(norm,expDate);
+      const slot=this.findSlot(norm,expDate,false);
       if(!slot){AnimationController.setState('error','پارتی پیدا نشد');ConversationManager.addMessage('bot','پارتی برای ثبت عملکرد پیدا نشد.');return;}
       if(/انجام\s*شد|تکمیل\s*شد/.test(norm)){
         slot.status='done';const dur=PersianTextProcessor.extractDurationHM(norm);
@@ -3267,9 +3519,9 @@ const PlannerActionController={
       openLogModal(slot.id);AnimationController.setState('happy','فرم ثبت باز شد');ConversationManager.addMessage('bot',`📝 فرم ثبت عملکرد برای «${slot.title}» باز شد.`);return;
     }
 
-    // Move Slot
+    // 7. MOVE SLOT TO EXPLICIT TIME/DATE
     if(/انتقال|جابه‌?جا|تغییر\s*ساعت/.test(norm)&&!/خودکار/.test(norm)){
-      const slot=this.findSlot(norm,todayJ);
+      const slot=this.findSlot(norm,todayJ,true);
       if(!slot){AnimationController.setState('error','پارتی پیدا نشد');ConversationManager.addMessage('bot','پارتی برای انتقال پیدا نشد.');return;}
       const ns=PersianTextProcessor.extractStartTime(norm),nd=PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ);
       if(ns||nd){
@@ -3284,11 +3536,11 @@ const PlannerActionController={
       openMoveSlotModal(slot.id);ConversationManager.addMessage('bot',`🔀 پنجره انتقال برای «${slot.title}» باز شد.`);return;
     }
 
-    // Timer
+    // 8. TIMER
     if(/تایمر|پومودورو/.test(norm)){
       if(/شروع|استارت|بزن|روشن/.test(norm)){
         if(activeTimer){AnimationController.setState('studying','تایمر فعال است');ConversationManager.addMessage('bot',`تایمر «${activeTimer.title}» در حال اجراست.`);return;}
-        const cand=this.findSlot(norm,todayJ);
+        const cand=this.findSlot(norm,todayJ,false);
         if(!cand){AnimationController.setState('error','پارتی نیست');ConversationManager.addMessage('bot','پارتی برای شروع تایمر پیدا نشد.');return;}
         startTimer(cand.id);const m=`▶️ تایمر «${cand.title}» شروع شد. موفق باشی!`;
         AnimationController.setState('studying','تمرکز و مطالعه 📚');ConversationManager.addMessage('bot',m);TextToSpeechModule.speak(m);return;
@@ -3298,7 +3550,7 @@ const PlannerActionController={
       if(/پایان|ثبت|خاموش/.test(norm)){if(!activeTimer){ConversationManager.addMessage('bot','تایمری فعال نیست.');return;}stopAndSaveTimer();AnimationController.setState('celebrating','خسته نباشی! 🎉');ConversationManager.addMessage('bot','⏹ تایمر پایان یافت و فرم ثبت عملکرد باز شد.');TextToSpeechModule.speak('تایمر پایان یافت.');return;}
     }
 
-    // Notebook
+    // 9. NOTEBOOK
     if(/یادداشت/.test(norm)){
       switchTab('nbSection',document.querySelectorAll('.tab-btn')[1]);
       if(/جدید|بنویس|ایجاد|ثبت|بساز/.test(norm)){const s=PersianTextProcessor.detectSubject(norm);openNoteModal(null,s?s.key:'',s?`یادداشت ${s.name}`:'');AnimationController.setState('happy','یادداشت جدید');ConversationManager.addMessage('bot','📓 ویرایشگر یادداشت جدید باز شد.');return;}
@@ -3310,7 +3562,7 @@ const PlannerActionController={
       AnimationController.setState('happy','یادداشت‌ها');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(r);return;
     }
 
-    // Dashboard & Reports
+    // 10. DASHBOARD & REPORTS
     if(/گزارش|عملکرد|آمار|داشبورد|چقدر\s*.*خوندم|ساعت\s*مطالعه/.test(norm)){
       if(/کپی|متن\s*گزارش/.test(norm)){switchTab('gemini',document.querySelectorAll('.tab-btn')[4]);renderGeminiTab();AnimationController.setState('happy','گزارش آماده شد');ConversationManager.addMessage('bot','📋 تب گزارش عملکرد باز شد.');return;}
       switchTab('dashboard',document.querySelectorAll('.tab-btn')[2]);renderDashboard();
@@ -3319,14 +3571,14 @@ const PlannerActionController={
       AnimationController.setState('encouraging','گزارش آماده شد');ConversationManager.addMessage('bot',r);TextToSpeechModule.speak(`امروز ${hT} ساعت مطالعه ثبت شده است.`);return;
     }
 
-    // Backup & Sync
-    if(/پشتیبان|بکاپ|همگام|ابر/.test(norm)){
+    // 11. BACKUP & SYNC
+    if(/پشتیبان|بکاپ|همگام|ابر/.test(norm) && !/بقیه/.test(norm)){
       if(/دانلود/.test(norm)){downloadBackup();AnimationController.setState('happy','پشتیبان دانلود شد');ConversationManager.addMessage('bot','⬇️ فایل پشتیبان JSON دانلود شد.');return;}
       if(/همگام|ابر/.test(norm)){syncToCloud(true);AnimationController.setState('happy','همگام‌سازی شد');ConversationManager.addMessage('bot','☁️ همگام‌سازی انجام شد.');return;}
       openBackupModal();ConversationManager.addMessage('bot','☁️ پنجره پشتیبان‌گیری باز شد.');return;
     }
 
-    // Exams & Percentage Calculator
+    // 12. EXAMS & PERCENTAGE CALCULATOR
     if(/آزمون|کارنامه|درصد\s*بگیر|محاسبه\s*درصد|اشتباهات/.test(norm)){
       switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);renderNotebook();
       const cM=norm.match(/(\d+)\s*درست/),wM=norm.match(/(\d+)\s*(?:غلط|نادرست)/),uM=norm.match(/(\d+)\s*نزده/);
@@ -3341,33 +3593,43 @@ const PlannerActionController={
       AnimationController.setState('happy','بخش آزمون');ConversationManager.addMessage('bot','🏆 بخش آزمون و اشتباهات باز شد.');return;
     }
 
-    // Create Slot (Tier 2 - Zero guesswork)
+    // 13. CREATE SLOT (Tier 2)
     if(/برنامه‌ریزی|اضافه|ثبت\s*کن|بزار|بذار|پارت\s*جدید/.test(norm)){
       const s=PersianTextProcessor.detectSubject(norm);
       const ctx={mode:'create_slot',subjectKey:s?s.key:null,title:s?`مطالعه ${s.name}`:'',date:PersianTextProcessor.extractDate(norm,todayJ,tomorrowJ),start:PersianTextProcessor.extractStartTime(norm),durHM:PersianTextProcessor.extractDurationHM(norm)};
       ConversationManager.context=ctx;this.continueSlotWizard(ctx);return;
     }
 
-    // Theme, Character & Settings
+    // 14. THEME, CHARACTER & SETTINGS
     if(/حالت\s*شب|تم\s*تاریک|تاریک\s*کن/.test(norm)){appState.theme='dark';saveState();applyTheme();AnimationController.setState('happy','حالت شب');ConversationManager.addMessage('bot','🌙 حالت شب فعال شد.');TextToSpeechModule.speak('حالت شب فعال شد.');return;}
     if(/حالت\s*روز|تم\s*روشن|روشن\s*کن/.test(norm)){appState.theme='light';saveState();applyTheme();AnimationController.setState('happy','حالت روز');ConversationManager.addMessage('bot','☀️ حالت روز فعال شد.');TextToSpeechModule.speak('حالت روز فعال شد.');return;}
-    if(/شخصیت\s*دختر|کاراکتر\s*دختر|دختر\s*بشه/.test(norm)){SettingsManager.updateChar({gender:'girl'});AnimationController.setState('greeting','سلام! شخصیت دختر فعال شد');ConversationManager.addMessage('bot','👧 کاراکتر سه‌بعدی به دانش‌آموز دختر تغییر کرد.');TextToSpeechModule.speak('شخصیت دانش‌آموز دختر انتخاب شد.');return;}
-    if(/شخصیت\s*پسر|کاراکتر\s*پسر|پسر\s*بشه/.test(norm)){SettingsManager.updateChar({gender:'boy'});AnimationController.setState('greeting','سلام! شخصیت پسر فعال شد');ConversationManager.addMessage('bot','👦 کاراکتر سه‌بعدی به دانش‌آموز پسر تغییر کرد.');TextToSpeechModule.speak('شخصیت دانش‌آموز پسر انتخاب شد.');return;}
+    if(/شخصیت\s*دختر|کاراکتر\s*دختر|دختر\s*بشه/.test(norm)){SettingsManager.updateChar({gender:'girl'});AnimationController.setState('greeting','شخصیت دختر فعال شد');ConversationManager.addMessage('bot','👧 کاراکتر به دانش‌آموز دختر تغییر کرد.');TextToSpeechModule.speak('شخصیت دانش‌آموز دختر انتخاب شد.');return;}
+    if(/شخصیت\s*پسر|کاراکتر\s*پسر|پسر\s*بشه/.test(norm)){SettingsManager.updateChar({gender:'boy'});AnimationController.setState('greeting','شخصیت پسر فعال شد');ConversationManager.addMessage('bot','👦 کاراکتر به دانش‌آموز پسر تغییر کرد.');TextToSpeechModule.speak('شخصیت دانش‌آموز پسر انتخاب شد.');return;}
     if(/تنظیمات|شخصی‌سازی/.test(norm)){openSettingsModal();AnimationController.setState('happy','تنظیمات باز شد');ConversationManager.addMessage('bot','🎨 پنجره تنظیمات باز شد.');return;}
 
-    const help='هر کاری در پلنر بخواهی انجام می‌دهم! مثلاً بگو:\n• «جزئیات روز امروز رو نشون بده» یا «جزئیات هفته»\n• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «عملکرد پارت فیزیک رو انجام شد ثبت کن»\n• «تایمر مطالعه رو شروع کن»\n• «محاسبه درصد ۲۰ درست و ۳ غلط با نمره منفی»\n• «تقویم شمسی رو باز کن» یا «شخصیت دختر / حالت شب»';
-    AnimationController.setState('idle','چطور کمکت کنم؟');ConversationManager.addMessage('bot',help);TextToSpeechModule.speak('لطفاً فرمان خود را بگو تا انجام دهم.');
+    // 15. REAL AI BRAIN FALLBACK (Handles ANY academic question like Biology/Math/Physics/Chemistry OR any complex free-form request!)
+    const aiReply=await RealAiBrain.ask(rawInput);
+    if(aiReply){
+      AnimationController.setState('happy','پاسخ آماده شد ✨');
+      ConversationManager.addMessage('bot',aiReply);
+      TextToSpeechModule.speak(aiReply);
+      return;
+    }
+
+    const guideMsg='برای پاسخ به سؤالات درسی (زیست، ریاضی، شیمی، فیزیک) و اجرای فرمان‌های کاملاً آزاد، از دکمه «🔑 اتصال هوش مصنوعی» در بالای همین کادر کلید رایگان Gemini یا OpenAI را وارد کن.\n\nدر حالت محلی (بدون کلید API) می‌توانی فرمان‌هایی مثل این‌ها را بدهی:\n• «تایم استراحت امروز رو نیم ساعت ببر جلو و بقیه پارت‌ها رو باهاش هماهنگ کن»\n• «جزئیات روز امروز رو نشون بده» یا «جزئیات هفته»\n• «برای فردا ساعت 16:00 ریاضی رو ۲ ساعت برنامه‌ریزی کن»\n• «تایمر مطالعه رو شروع کن» یا «عملکرد فیزیک رو انجام شد ثبت کن»';
+    AnimationController.setState('confused','نیاز به اتصال هوش مصنوعی');
+    ConversationManager.addMessage('bot',guideMsg);
+    TextToSpeechModule.speak('برای پاسخ به سؤالات درسی و آزاد، کلید هوش مصنوعی را در تنظیمات وارد کن.');
   }
 };
 
-// Bridge functions for UI & existing hooks
 function renderCartoonStudentAvatar(){SettingsManager.syncSettingsUI();ThreeDRenderer.rebuildCharacter();}
 function toggleAssistantPanel(forceState){
   const panel=document.getElementById('aiChatPanel');if(!panel)return;
   const open=typeof forceState==='boolean'?forceState:!panel.classList.contains('open');
   panel.classList.toggle('open',open);
   if(open){AnimationController.setState('greeting','سلام! چطور کمکت کنم؟');setTimeout(()=>document.getElementById('aiTextInput')?.focus(),60);}
-  else AnimationController.setState('idle','بگو «پلنر» یا کلیک کن 👋');
+  else AnimationController.setState('idle','سلام! من دستیار هوشمند پلنرم 👋');
 }
 function toggleMascotSize(){document.getElementById('aiWalkerActor')?.classList.toggle('minimized');}
 function toggleMascotVisibility(){document.getElementById('aiMascotDock')?.classList.toggle('hidden-completely');}
@@ -3379,10 +3641,10 @@ function initAiAssistantV3(){
   setTimeout(()=>ThreeDRenderer.init(),150);
   const box=document.getElementById('aiChatMsgs');
   if(box && !box.children.length){
-    ConversationManager.addMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار سه‌بعدی دانش‌آموز پلنر هستم.\nحرفت رو تا انتها گوش می‌دم، به ماوس و صدا واکنش نشون می‌دم و تمام امکانات پلنر رو برات اجرا می‌کنم.`);
+    ConversationManager.addMessage('bot',`سلام ${currentUser||'دوست من'}! من دستیار هوشمند پلنر هستم.\nمی‌تونی هر فرمانی برای مدیریت برنامه بدی (مثل جابه‌جایی و هماهنگ‌سازی پارت‌ها) و با اتصال کلید رایگان هوش مصنوعی در تنظیمات، هر سؤال درسی در زیست، ریاضی، شیمی و فیزیک رو ازم بپرسی.`);
   }
-  AnimationController.setState('greeting','سلام! بگو «پلنر» یا کلیک کن 👋');
-  setTimeout(()=>AnimationController.setState(navigator.onLine?'idle':'offline',navigator.onLine?'بگو «پلنر» یا کلیک کن 👋':'حالت آفلاین فعال است'),2600);
+  AnimationController.setState('greeting','سلام! من دستیار هوشمند پلنرم 👋');
+  setTimeout(()=>AnimationController.setState(navigator.onLine?'idle':'offline',navigator.onLine?'سلام! من دستیار هوشمند پلنرم 👋':'حالت آفلاین فعال است'),2600);
 }
 
 (function init(){
