@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.4">
+<meta name="app-version" content="3.5">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -573,7 +573,7 @@ body.dark .ai-api-test-status.err{color:#fb7185}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.4</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.5</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -1573,7 +1573,7 @@ body.dark .ai-api-test-status.err{color:#fb7185}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.4';
+const APP_VERSION='3.5';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -3011,7 +3011,7 @@ const UserPreferencesManager={
 
 const AI_PROVIDER_PRESETS={
   auto:{label:'تشخیص خودکار',model:'',baseUrl:''},
-  gemini:{label:'Google Gemini',model:'gemini-2.0-flash',baseUrl:'https://generativelanguage.googleapis.com/v1beta'},
+  gemini:{label:'Google Gemini',model:'gemini-2.5-flash',baseUrl:'https://generativelanguage.googleapis.com/v1beta'},
   avalai:{label:'AvalAI',model:'gpt-4o-mini',baseUrl:'https://api.avalai.ir/v1'},
   gapgpt:{label:'GapGPT',model:'gpt-4o-mini',baseUrl:'https://api.gapgpt.app/v1'},
   openai:{label:'OpenAI',model:'gpt-4o-mini',baseUrl:'https://api.openai.com/v1'},
@@ -4323,24 +4323,66 @@ const RealAiBrain={
     if(u.endsWith('/v1') || u.includes('/v1/'))return u+'/chat/completions';
     return u+'/v1/chat/completions';
   },
-  async callGemini(apiKey,preferredModel,sysPrompt,userText){
-    const candidates=[preferredModel,'gemini-2.0-flash','gemini-2.5-flash','gemini-1.5-flash'].filter((v,i,a)=>v && a.indexOf(v)===i);
-    let lastErr='';
-    for(const m of candidates){
-      const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res=await fetchWithTimeout(url,{
-        method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({contents:[{role:'user',parts:[{text:sysPrompt+'\n\nدرخواست کاربر: '+userText}]}]})
-      },28000);
+  async discoverGeminiModels(apiKey){
+    try{
+      const url=`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`;
+      const res=await fetchWithTimeout(url,{method:'GET'},12000);
+      if(!res.ok)return [];
       const data=await res.json().catch(()=>({}));
-      if(res.ok){
-        const txt=data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if(txt)return {ok:true,text:txt,usedModel:m};
+      const list=(data.models||[])
+        .filter(m=>Array.isArray(m.supportedGenerationMethods)&&m.supportedGenerationMethods.includes('generateContent'))
+        .map(m=>String(m.name||'').replace(/^models\//,''))
+        .filter(n=>n && !/embedding|imagen|veo|tts|audio|live|aqa/i.test(n));
+      // Prefer newest flash models first, then pro
+      list.sort((a,b)=>{
+        const score=x=>(/flash/i.test(x)?100:0)+(/2\.5|3\./.test(x)?50:0)+(/2\.0/.test(x)?20:0)-(/exp|preview|thinking/i.test(x)?10:0);
+        return score(b)-score(a);
+      });
+      return list;
+    }catch(e){return [];}
+  },
+  async callGemini(apiKey,preferredModel,sysPrompt,userText){
+    const cleanPref=(preferredModel||'').replace(/^models\//,'').trim();
+    let candidates=[cleanPref,'gemini-2.5-flash','gemini-2.0-flash','gemini-2.5-flash-lite'].filter((v,i,a)=>v && a.indexOf(v)===i);
+    let lastErr='',firstQuotaErr='';
+    const tryModels=async(modelList)=>{
+      for(const m of modelList){
+        const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res=await fetchWithTimeout(url,{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({contents:[{role:'user',parts:[{text:sysPrompt+'\n\nدرخواست کاربر: '+userText}]}]})
+        },28000);
+        const data=await res.json().catch(()=>({}));
+        if(res.ok){
+          const txt=data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if(txt){
+            // Auto-save working model so future calls are instant
+            if(m!==cleanPref){
+              const inp=document.getElementById('custAiModel');if(inp)inp.value=m;
+              if(appState?.profile?.assistantConfig){appState.profile.assistantConfig.aiModel=m;saveStateObj(appState);}
+            }
+            return {ok:true,text:txt,usedModel:m};
+          }
+        }
+        const errMsg=`HTTP ${res.status} (${m}): ${data?.error?.message||res.statusText||'خطا در Gemini'}`;
+        if(res.status===429 && !firstQuotaErr)firstQuotaErr=errMsg;
+        lastErr=errMsg;
+        if(res.status===400||res.status===401||res.status===403)return {ok:false,stop:true,error:errMsg};
       }
-      lastErr=`HTTP ${res.status}: ${data?.error?.message||res.statusText||'خطا در Gemini'}`;
-      if(res.status===400||res.status===401||res.status===403)break; // invalid key, don't retry other models
+      return {ok:false};
+    };
+
+    let attempt=await tryModels(candidates);
+    if(attempt.ok || attempt.stop)return attempt;
+
+    // Auto-discover active models from Google ListModels API if hardcoded models returned 404/429
+    const discovered=await this.discoverGeminiModels(apiKey);
+    const fresh=discovered.filter(m=>!candidates.includes(m)).slice(0,5);
+    if(fresh.length){
+      attempt=await tryModels(fresh);
+      if(attempt.ok || attempt.stop)return attempt;
     }
-    return {ok:false,error:lastErr||'پاسخی از Gemini دریافت نشد'};
+    return {ok:false,error:firstQuotaErr||lastErr||'مدل فعالی برای این کلید Gemini یافت نشد'};
   },
   async callAnthropic(apiKey,model,baseUrl,sysPrompt,userText){
     const url=(baseUrl&&baseUrl.includes('messages'))?baseUrl:'https://api.anthropic.com/v1/messages';
