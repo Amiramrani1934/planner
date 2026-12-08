@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.6">
+<meta name="app-version" content="3.7">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -504,6 +504,21 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 .ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
 
+
+/* V3.7 Minimal AI Attachment Bar & Chat Media Preview */
+.ai-attach-preview{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:11.5px;font-weight:800}
+.ai-attach-preview.show{display:flex;animation:fadeTab .15s ease}
+.ai-attach-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ai-attach-thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.ai-attach-pdf-icon{width:34px;height:34px;border-radius:8px;background:rgba(225,29,72,.14);color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ai-attach-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.ai-attach-btn{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text-muted);border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;cursor:pointer;transition:all .15s ease}
+.ai-attach-btn:hover{border-color:var(--primary);color:var(--primary)}
+.ai-msg-media{margin-top:6px;border-radius:10px;overflow:hidden}
+.ai-msg-media img{max-width:190px;max-height:140px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.25)}
+.ai-msg-pdf-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.18);font-size:11px;font-weight:800;margin-top:5px}
+.ai-chat-panel.drag-over-file{outline:2.5px dashed var(--primary);outline-offset:-4px}
+
 </style>
 </head>
 <body>
@@ -594,7 +609,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.6</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.7</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -1001,6 +1016,10 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
     </div>
 
     <div class="ai-chat-controls">
+      <div class="ai-attach-preview" id="aiAttachPreview">
+        <div class="ai-attach-meta" id="aiAttachMeta"></div>
+        <button type="button" class="btn-sm btn-outline" style="padding:3px 8px;font-size:11px" onclick="AiAttachmentManager.clear()" title="حذف پیوست">✕</button>
+      </div>
       <div class="ai-voice-status">
         <span id="aiMicStatusLbl">آماده دریافت فرمان <span class="ai-kbd-hint">Alt+P</span></span>
         <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
@@ -1009,9 +1028,13 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
         </label>
       </div>
       <div class="ai-input-row">
+        <label class="ai-attach-btn" title="افزودن عکس یا PDF (کارنامه، جزوه، تمرین)">
+          📎
+          <input type="file" id="aiFileInput" accept="image/*,application/pdf" style="display:none" onchange="AiAttachmentManager.onFileSelect(event)">
+        </label>
         <button class="btn-sm btn-start" id="aiMicBtn" onclick="SpeechRecognitionModule.toggleMic()" title="شروع/پایان صحبت">🎙️</button>
         <button class="btn-sm btn-danger" id="aiMicStopManualBtn" style="display:none;padding:7px 9px" onclick="SpeechRecognitionModule.finishManual()" title="پایان صحبت">⏹</button>
-        <input id="aiTextInput" placeholder="فرمان پلنر یا سؤال درسی (زیست، ریاضی، شیمی، فیزیک)..." onkeydown="if(event.key==='Enter')sendAiUserText()">
+        <input id="aiTextInput" placeholder="فرمان، سؤال درسی، یا عکس کارنامه/PDF بفرست..." onkeydown="if(event.key==='Enter')sendAiUserText()" onpaste="AiAttachmentManager.onPaste(event)">
         <button class="btn-sm btn-log" onclick="sendAiUserText()">ارسال</button>
       </div>
     </div>
@@ -1598,7 +1621,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.6';
+const APP_VERSION='3.7';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -3976,13 +3999,24 @@ const ConversationContextManager={
   lastDisplayedSlots:[],
   lastDate:null,
   lastActionSummary:'',
-  addMessage(sender,text,actions=[]){
+  addMessage(sender,text,actions=[],attachment=null){
     this.history.push({role:sender==='user'?'user':'assistant',content:text});
     if(this.history.length>20)this.history=this.history.slice(-20);
     const box=document.getElementById('aiChatMsgs');if(!box)return;
     const div=document.createElement('div');div.className='ai-msg '+sender;
     const txtNode=document.createElement('div');txtNode.textContent=text;
     div.appendChild(txtNode);
+    if(attachment){
+      if(attachment.isImage && attachment.dataUrl){
+        const mw=document.createElement('div');mw.className='ai-msg-media';
+        const im=document.createElement('img');im.src=attachment.dataUrl;im.alt=attachment.name||'image';
+        mw.appendChild(im);div.appendChild(mw);
+      }else if(attachment.isPdf){
+        const pw=document.createElement('div');pw.className='ai-msg-pdf-pill';
+        pw.textContent=`📄 ${attachment.name||'فایل PDF'}`;
+        div.appendChild(pw);
+      }
+    }
     if(Array.isArray(actions)&&actions.length){
       const actWrap=document.createElement('div');actWrap.className='ai-inline-actions';
       actions.forEach(a=>{
@@ -4109,7 +4143,12 @@ const AssistantUndoManager={
   snapshots:[],
   capture(label='آخرین تغییر'){
     if(!appState)return;
-    this.snapshots.push({label,slots:JSON.parse(JSON.stringify(appState.slots||[]))});
+    this.snapshots.push({
+      label,
+      slots:JSON.parse(JSON.stringify(appState.slots||[])),
+      exams:JSON.parse(JSON.stringify(appState.exams||[])),
+      notes:JSON.parse(JSON.stringify(appState.notes||[]))
+    });
     if(this.snapshots.length>8)this.snapshots.shift();
     renderQuickActionChips();
   },
@@ -4118,7 +4157,9 @@ const AssistantUndoManager={
     if(!this.snapshots.length)return {ok:false,text:'تغییری برای بازگردانی وجود ندارد.'};
     const snap=this.snapshots.pop();
     appState.slots=snap.slots;
-    saveState();renderPlanner();tickAtomicClock();renderQuickActionChips();
+    if(Array.isArray(snap.exams))appState.exams=snap.exams;
+    if(Array.isArray(snap.notes))appState.notes=snap.notes;
+    saveState();renderPlanner();renderNotebook();renderNotebookModule();tickAtomicClock();renderQuickActionChips();
     return {ok:true,text:`↺ تغییر «${snap.label}» با موفقیت به حالت قبل برگردانده شد.`};
   }
 };
@@ -4337,7 +4378,91 @@ const PlannerActionController={
   }
 };
 
-// RealAiBrain V3.4 (Universal API Engine: Gemini w/ model fallback, OpenAI, AvalAI, GapGPT, OpenRouter, Groq, DeepSeek, Anthropic Claude & Custom URLs)
+// AiAttachmentManager V3.7 (Clean Image & PDF attachment + Drag&Drop + Paste + Local OCR Score-Sheet Fallback)
+const AiAttachmentManager={
+  current:null, // {file, name, mime, size, base64, dataUrl, isImage, isPdf}
+  MAX_BYTES: 12 * 1024 * 1024,
+  setFile(file){
+    if(!file)return;
+    const mime=file.type||'';
+    const isImage=mime.startsWith('image/');
+    const isPdf=(mime==='application/pdf'||/\.pdf$/i.test(file.name||''));
+    if(!isImage && !isPdf){showToast('فقط فایل‌های عکس (PNG/JPG/WEBP) و PDF پشتیبانی می‌شوند');return;}
+    if(file.size > this.MAX_BYTES){showToast('حداکثر حجم فایل پیوست ۱۲ مگابایت است');return;}
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const dataUrl=String(reader.result||'');
+      const base64=dataUrl.includes(',')?dataUrl.split(',')[1]:'';
+      this.current={file,name:file.name||(isImage?'image.png':'document.pdf'),mime:isPdf?'application/pdf':mime,size:file.size,base64,dataUrl,isImage,isPdf};
+      this.renderPreview();
+      document.getElementById('aiTextInput')?.focus();
+    };
+    reader.readAsDataURL(file);
+  },
+  onFileSelect(e){
+    const f=e?.target?.files?.[0];
+    if(f)this.setFile(f);
+    if(e?.target)e.target.value='';
+  },
+  onPaste(e){
+    const items=e?.clipboardData?.items||[];
+    for(const it of items){
+      if(it.type && (it.type.startsWith('image/') || it.type==='application/pdf')){
+        const f=it.getAsFile();
+        if(f){e.preventDefault();this.setFile(f);showToast('📎 فایل از کلیپ‌بورد پیوست شد');break;}
+      }
+    }
+  },
+  initDragDrop(){
+    const panel=document.getElementById('aiChatPanel');if(!panel||panel._ddBound)return;
+    panel._ddBound=true;
+    panel.addEventListener('dragover',e=>{e.preventDefault();panel.classList.add('drag-over-file');});
+    panel.addEventListener('dragleave',()=>panel.classList.remove('drag-over-file'));
+    panel.addEventListener('drop',e=>{
+      e.preventDefault();panel.classList.remove('drag-over-file');
+      const f=e.dataTransfer?.files?.[0];
+      if(f)this.setFile(f);
+    });
+  },
+  renderPreview(){
+    const bar=document.getElementById('aiAttachPreview'),meta=document.getElementById('aiAttachMeta');
+    if(!bar||!meta)return;
+    if(!this.current){bar.classList.remove('show');meta.innerHTML='';return;}
+    const kb=Math.max(1,Math.round(this.current.size/1024));
+    const sizeLbl=kb>=1024?(kb/1024).toFixed(1)+' MB':kb+' KB';
+    meta.innerHTML=this.current.isImage
+      ? `<img class="ai-attach-thumb" src="${this.current.dataUrl}" alt="preview"><span class="ai-attach-name">${esc(this.current.name)} <small style="opacity:.7">(${sizeLbl})</small></span>`
+      : `<div class="ai-attach-pdf-icon">📄</div><span class="ai-attach-name">${esc(this.current.name)} <small style="opacity:.7">(${sizeLbl})</small></span>`;
+    bar.classList.add('show');
+  },
+  consume(){
+    const att=this.current;
+    this.clear();
+    return att;
+  },
+  clear(){
+    this.current=null;
+    this.renderPreview();
+  },
+  async extractExamViaLocalOcr(att){
+    if(!att || !att.isImage || !att.file)return null;
+    let ocrText='';
+    if(window.Tesseract && typeof window.Tesseract.recognize==='function'){
+      try{
+        const worker=await window.Tesseract.createWorker(['fas','eng']);
+        const ret=await worker.recognize(att.file);
+        ocrText=ret?.data?.text||'';
+        await worker.terminate();
+      }catch(e1){
+        try{const res=await window.Tesseract.recognize(att.file,'eng');ocrText=res?.data?.text||'';}catch(e2){}
+      }
+    }
+    const parsed=parseScoreSheetText(ocrText,att.name);
+    return {...parsed,rawText:ocrText};
+  }
+};
+
+// RealAiBrain V3.7 (Universal API Engine: Gemini w/ model fallback, OpenAI, AvalAI, GapGPT, OpenRouter, Groq, DeepSeek, Anthropic Claude & Custom URLs)
 const RealAiBrain={
   resolveConfig(){
     const apiKey=SettingsManager.getLocalApiKey();
@@ -4375,22 +4500,25 @@ const RealAiBrain={
       return list;
     }catch(e){return [];}
   },
-  async callGemini(apiKey,preferredModel,sysPrompt,userText){
+  async callGemini(apiKey,preferredModel,sysPrompt,userText,attachment=null){
     const cleanPref=(preferredModel||'').replace(/^models\//,'').trim();
     let candidates=[cleanPref,'gemini-2.5-flash','gemini-2.0-flash','gemini-2.5-flash-lite'].filter((v,i,a)=>v && a.indexOf(v)===i);
     let lastErr='',firstQuotaErr='';
+    const parts=[{text:sysPrompt+'\n\nدرخواست کاربر: '+userText}];
+    if(attachment && attachment.base64 && (attachment.isImage || attachment.isPdf)){
+      parts.push({inline_data:{mime_type:attachment.mime,data:attachment.base64}});
+    }
     const tryModels=async(modelList)=>{
       for(const m of modelList){
         const url=`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(apiKey)}`;
         const res=await fetchWithTimeout(url,{
           method:'POST',headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({contents:[{role:'user',parts:[{text:sysPrompt+'\n\nدرخواست کاربر: '+userText}]}]})
-        },28000);
+          body:JSON.stringify({contents:[{role:'user',parts}]})
+        },45000);
         const data=await res.json().catch(()=>({}));
         if(res.ok){
           const txt=data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if(txt){
-            // Auto-save working model so future calls are instant
             if(m!==cleanPref){
               const inp=document.getElementById('custAiModel');if(inp)inp.value=m;
               if(appState?.profile?.assistantConfig){appState.profile.assistantConfig.aiModel=m;saveStateObj(appState);}
@@ -4405,11 +4533,8 @@ const RealAiBrain={
       }
       return {ok:false};
     };
-
     let attempt=await tryModels(candidates);
     if(attempt.ok || attempt.stop)return attempt;
-
-    // Auto-discover active models from Google ListModels API if hardcoded models returned 404/429
     const discovered=await this.discoverGeminiModels(apiKey);
     const fresh=discovered.filter(m=>!candidates.includes(m)).slice(0,5);
     if(fresh.length){
@@ -4418,28 +4543,40 @@ const RealAiBrain={
     }
     return {ok:false,error:firstQuotaErr||lastErr||'مدل فعالی برای این کلید Gemini یافت نشد'};
   },
-  async callAnthropic(apiKey,model,baseUrl,sysPrompt,userText){
+  async callAnthropic(apiKey,model,baseUrl,sysPrompt,userText,attachment=null){
     const url=(baseUrl&&baseUrl.includes('messages'))?baseUrl:'https://api.anthropic.com/v1/messages';
+    const contentBlocks=[];
+    if(attachment && attachment.base64){
+      if(attachment.isImage)contentBlocks.push({type:'image',source:{type:'base64',media_type:attachment.mime,data:attachment.base64}});
+      else if(attachment.isPdf)contentBlocks.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:attachment.base64}});
+    }
+    contentBlocks.push({type:'text',text:userText});
     const res=await fetchWithTimeout(url,{
       method:'POST',
       headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:model||'claude-3-5-haiku-latest',max_tokens:1024,system:sysPrompt,messages:[{role:'user',content:userText}]})
-    },28000);
+      body:JSON.stringify({model:model||'claude-3-5-haiku-latest',max_tokens:1400,system:sysPrompt,messages:[{role:'user',content:contentBlocks}]})
+    },45000);
     const data=await res.json().catch(()=>({}));
     if(!res.ok)return {ok:false,error:`HTTP ${res.status}: ${data?.error?.message||res.statusText}`};
     const txt=data?.content?.[0]?.text||'';
     return txt?{ok:true,text:txt}:{ok:false,error:'پاسخ خالی از Claude'};
   },
-  async callOpenAICompatible(apiKey,model,baseUrl,sysPrompt,userText,prov){
+  async callOpenAICompatible(apiKey,model,baseUrl,sysPrompt,userText,prov,attachment=null){
     const endpoint=this.normalizeChatEndpoint(baseUrl);
     const headers={'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`};
-    if(prov==='openrouter'){headers['HTTP-Referer']=location.origin||'https://planner.local';headers['X-Title']='Smart Planner 3.4';}
-    const msgs=[{role:'system',content:sysPrompt},...ConversationContextManager.history.slice(-6)];
-    if(!msgs.some(m=>m.role==='user'&&m.content.includes(userText)))msgs.push({role:'user',content:userText});
+    if(prov==='openrouter'){headers['HTTP-Referer']=location.origin||'https://planner.local';headers['X-Title']='Smart Planner 3.7';}
+    const msgs=[{role:'system',content:sysPrompt},...ConversationContextManager.history.slice(-5)];
+    if(attachment && attachment.isImage && attachment.dataUrl){
+      msgs.push({role:'user',content:[{type:'text',text:userText},{type:'image_url',image_url:{url:attachment.dataUrl}}]});
+    }else if(attachment && attachment.isPdf && attachment.base64){
+      msgs.push({role:'user',content:[{type:'text',text:userText},{type:'file',file:{filename:attachment.name||'document.pdf',file_data:attachment.dataUrl}}]});
+    }else if(!msgs.some(m=>m.role==='user'&&m.content===userText)){
+      msgs.push({role:'user',content:userText});
+    }
     const res=await fetchWithTimeout(endpoint,{
       method:'POST',headers,
       body:JSON.stringify({model:model||'gpt-4o-mini',messages:msgs})
-    },28000);
+    },45000);
     const data=await res.json().catch(()=>({}));
     if(!res.ok)return {ok:false,error:`HTTP ${res.status}: ${data?.error?.message||data?.message||res.statusText}`};
     const txt=data?.choices?.[0]?.message?.content||data?.output_text||data?.reply||data?.text||'';
@@ -4460,23 +4597,24 @@ const RealAiBrain={
   },
   buildAgentSystemPrompt(){
     const snap=this.buildPlannerContextSnapshot();
-    return `تو «دستیار هوشمند پلنر» هستی با دسترسی کامل برای اجرای واقعی دستورات کاربر روی پلنر.
+    return `تو «دستیار هوشمند پلنر» هستی با دسترسی کامل برای اجرای واقعی دستورات کاربر روی پلنر و تحلیل عکس‌ها و فایل‌های PDF.
 قوانین بسیار مهم:
-1. اگر کاربر از تو خواست کاری روی پلنر انجام بدهی (مثل جابه‌جایی یک روز یا چند روز به جلو/عقب، افزودن پارت، ویرایش پارت، حذف پارت، کپی روز، ثبت یادداشت، ثبت آزمون، تغییر هدف روزانه یا شروع تایمر)، حتماً در انتهای پاسخ فارسی‌ات یک بلوک دقیق با فرمت زیر قرار بده تا برنامه همان لحظه تغییرات را اعمال کند:
+1. اگر کاربر از تو خواست کاری روی پلنر انجام بدهی (مثل جابه‌جایی روزها، افزودن/ویرایش/حذف پارت، استخراج کارنامه از عکس/PDF و ثبت آن در بخش آزمون، ثبت یادداشت، تغییر هدف روزانه یا کنترل تایمر)، حتماً در انتهای پاسخ فارسی‌ات بلوک زیر را قرار بده تا همان لحظه اعمال شود:
 <<<ACTIONS
 [{"type":"...","...":"..."}]
 ACTIONS>>>
-2. فقط زمانی بلوک ACTIONS بگذار که کاربر درخواست تغییر یا اجرا در پلنر داشته باشد. برای سؤالات درسی یا مشاوره‌ای معمولی فقط پاسخ علمی و روان فارسی بده.
-3. انواع عملیات مجاز داخل آرایه JSON:
-- {"type":"shift_dates_from","fromDate":"1405/09/17","deltaDays":1,"toDate":""}  (همه پارت‌های از fromDate تا toDate یا تا آخر برنامه را به اندازه deltaDays روز جلو یا عقب می‌برد؛ مثلاً +1 یعنی یک روز جلو، -1 یعنی یک روز عقب)
-- {"type":"move_day_slots","fromDate":"1405/09/17","toDate":"1405/09/18"}  (انتقال همه پارت‌های یک روز به روز دیگر)
+2. اگر کاربر عکس یا PDF کارنامه آزمون فرستاد و خواست آن را وارد کارنامه/آزمون‌هایش کند، همه اطلاعات (مؤسسه مثل قلم‌چی/ماز/گزینه۲/سنجش، نام و تاریخ آزمون، تراز کل، میانگین درصد کل، و لیست دقیق درس‌به‌درس شامل name، correct، wrong، blank و pct) را با دقت از تصویر/PDF استخراج کن و با اکشن add_exam ثبت کن.
+3. اگر کاربر عکس جزوه، تمرین یا PDF درسی فرستاد و فقط سؤال یا خلاصه خواست، بدون بلوک ACTIONS پاسخ دقیق و علمی بده (مگر اینکه بخواهد در دفترچه یادداشت یا برنامه ثبت شود).
+4. انواع عملیات مجاز داخل آرایه JSON:
+- {"type":"shift_dates_from","fromDate":"1405/09/17","deltaDays":1,"toDate":""}
+- {"type":"move_day_slots","fromDate":"1405/09/17","toDate":"1405/09/18"}
 - {"type":"add_slots","slots":[{"date":"1405/09/18","start":"08:00","end":"10:00","subject":"biology","title":"مطالعه زیست","plannedHours":2.0}]}
 - {"type":"update_slot","id":"SLOT_ID","patch":{"date":"...","start":"...","end":"...","title":"...","subject":"...","plannedHours":2.0,"actualHours":2.0,"status":"done","testCount":30,"percentage":85,"notes":"..."}}
 - {"type":"delete_slots","ids":["SLOT_ID"],"date":"","fromDate":"","toDate":""}
 - {"type":"clone_day","fromDate":"1405/09/17","toDate":"1405/09/18"}
 - {"type":"shift_slot_time","id":"SLOT_ID","deltaMinutes":30,"cascade":true}
 - {"type":"add_note","title":"عنوان","content":"متن","subject":""}
-- {"type":"add_exam","inst":"مؤسسه","title":"نام آزمون","taraz":6500,"avg":72}
+- {"type":"add_exam","inst":"مؤسسه","title":"نام و تاریخ آزمون","taraz":6500,"avg":72.5,"subjects":[{"name":"زیست","correct":35,"wrong":5,"blank":10,"pct":66.7}]}
 - {"type":"update_settings","dailyGoal":9,"dailyCap":10.5,"theme":"dark"}
 - {"type":"start_timer","id":"SLOT_ID"} | {"type":"pause_timer"} | {"type":"stop_timer"} | {"type":"start_pomodoro"}
 - {"type":"navigate","tab":"planner","date":"1405/09/18"}
@@ -4484,7 +4622,7 @@ ACTIONS>>>
 وضعیت فعلی پلنر کاربر (JSON):
 ${snap}`;
   },
-  async ask(userText,withAgentTools=true){
+  async ask(userText,withAgentTools=true,attachment=null){
     const {apiKey,prov,model,baseUrl}=this.resolveConfig();
     if(!apiKey)return {ok:false,noKey:true,error:'کلید API وارد نشده است.'};
     if(!navigator.onLine)return {ok:false,error:'دستگاه در حالت آفلاین است.'};
@@ -4492,9 +4630,9 @@ ${snap}`;
     const histCtx=withAgentTools?ConversationContextManager.history.slice(-6).map(m=>`${m.role==='user'?'کاربر':'دستیار'}: ${m.content}`).join('\n'):'';
     const fullUserMsg=histCtx?`سابقه کوتاه گفتگو:\n${histCtx}\n\nپیام جدید کاربر: ${userText}`:userText;
     try{
-      if(prov==='gemini')return await this.callGemini(apiKey,model,sysPrompt,fullUserMsg);
-      if(prov==='anthropic')return await this.callAnthropic(apiKey,model,baseUrl,sysPrompt,fullUserMsg);
-      return await this.callOpenAICompatible(apiKey,model,baseUrl,sysPrompt,userText,prov);
+      if(prov==='gemini')return await this.callGemini(apiKey,model,sysPrompt,fullUserMsg,attachment);
+      if(prov==='anthropic')return await this.callAnthropic(apiKey,model,baseUrl,sysPrompt,fullUserMsg,attachment);
+      return await this.callOpenAICompatible(apiKey,model,baseUrl,sysPrompt,userText,prov,attachment);
     }catch(e){
       ErrorAndLoggingManager.reportError('RealAiBrain',e);
       const isTimeout=(e?.name==='AbortError');
@@ -4615,9 +4753,18 @@ const AiAgentExecutor={
         }else if(act.type==='add_note' && act.title){
           appState.notes.unshift({id:'n_'+Date.now(),title:act.title,html:`<p>${esc(act.content||'')}</p>`,folderId:'f_general',subject:act.subject||'',date:getJalaliTodayStr(nowDate()),tags:[],starred:false,status:'published',archived:false,deleted:false,versions:[],createdAt:Date.now(),updatedAt:Date.now()});
           changed=true;renderNotebookModule();summaries.push(`📓 یادداشت «${act.title}» ثبت شد`);
-        }else if(act.type==='add_exam' && act.title){
-          appState.exams.push({inst:act.inst||'-',title:act.title,taraz:Number(act.taraz)||0,avg:Number(act.avg)||0,subjects:[]});
-          changed=true;renderNotebook();summaries.push(`🏆 آزمون «${act.title}» ثبت شد`);
+        }else if(act.type==='add_exam' && (act.title || act.taraz)){
+          const subList=Array.isArray(act.subjects)?act.subjects.map(x=>({
+            name:String(x.name||'درس'),correct:Number(x.correct)||0,wrong:Number(x.wrong)||0,blank:Number(x.blank)||0,pct:Number(x.pct)||0,score:Number(x.score)||0
+          })):[];
+          const exTitle=String(act.title||`آزمون ${getJalaliTodayStr(nowDate())}`);
+          const exInst=String(act.inst||'-');
+          const exTaraz=Number(act.taraz)||0;
+          let exAvg=Number(act.avg)||0;
+          if(!exAvg && subList.length){const vp=subList.map(x=>x.pct).filter(p=>p!==0);if(vp.length)exAvg=Number((vp.reduce((a,b)=>a+b,0)/vp.length).toFixed(1));}
+          appState.exams.push({inst:exInst,title:exTitle,taraz:exTaraz,avg:exAvg,subjects:subList});
+          changed=true;renderNotebook();
+          summaries.push(`🏆 کارنامه «${exTitle}» (تراز: ${exTaraz}، میانگین: ${exAvg}%${subList.length?'، '+subList.length+' درس':''}) در بخش آزمون ثبت شد`);
         }else if(act.type==='update_settings'){
           if(act.dailyGoal)appState.profile.dailyGoal=normalizeHM(act.dailyGoal);
           if(act.dailyCap)appState.profile.dailyCap=Number(act.dailyCap);
@@ -4645,11 +4792,55 @@ const AiAgentExecutor={
 
 // 13. CommandPlanner (Orchestrates Multi-Turn Wizards, Multi-Command Chains & Semantic Actions)
 const CommandPlanner={
-  async processUserTurn(rawInput,fromVoice=false){
-    ConversationContextManager.addMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
+  async processUserTurn(rawInput,fromVoice=false,attachment=null){
+    ConversationContextManager.addMessage('user',(fromVoice?'🎙️ ':'')+rawInput,[],attachment);
     setAiTyping(true);
-    AnimationController.setState('thinking','در حال تحلیل و اجرا...');
+    AnimationController.setState('thinking',attachment?'در حال بررسی فایل پیوست...':'در حال تحلیل و اجرا...');
     const normFull=PersianTextNormalizer.normalize(rawInput);
+
+    // If user attached an Image or PDF
+    if(attachment){
+      const wantsExamImport=/کارنامه|آزمون|تراز|وارد\s*کارنامه|ثبت\s*کارنامه|ثبت\s*آزمون/.test(normFull);
+      const hasConnectedAi=Boolean(SettingsManager.getLocalApiKey() && navigator.onLine);
+      if(hasConnectedAi){
+        const aiRes=await RealAiBrain.ask(rawInput,true,attachment);
+        if(aiRes && aiRes.ok){
+          const {cleanText,actions}=AiAgentExecutor.parseResponse(aiRes.text);
+          const execSums=AiAgentExecutor.executeActions(actions);
+          let finalMsg=cleanText||(execSums.length?'✅ فایل بررسی و روی پلنر اعمال شد.':'تحلیل انجام شد.');
+          if(execSums.length)finalMsg+=`\n\n✅ تغییرات اعمال‌شده روی پلنر:\n• ${execSums.join('\n• ')}`;
+          const inlineActs=[];
+          if(execSums.length)inlineActs.push({label:'↺ برگرداندن تغییر',onClick:()=>{const r=AssistantUndoManager.undo();ResponseGenerator.reply(r.text,r.ok?'happy':'idle');}});
+          if(actions.some(a=>a.type==='add_exam'))inlineActs.push({label:'🏆 مشاهده بخش آزمون',onClick:()=>{switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);renderNotebook();toggleAiFullscreen(false);}});
+          ResponseGenerator.reply(finalMsg,execSums.length?'celebrating':'happy',execSums.length?'ثبت شد ✅':'تحلیل آماده شد ✨',inlineActs);
+          return;
+        }
+        // If AI failed but user wants exam extraction from image, seamlessly fall back to Local OCR!
+        if(!(wantsExamImport && attachment.isImage)){
+          ResponseGenerator.reply(`⚠️ خطا در تحلیل فایل توسط API:\n${aiRes?.error||'پاسخی دریافت نشد'}\n\nنکته: مطمئن شو مدل انتخابی از عکس/PDF پشتیبانی می‌کند (مدل‌های Gemini 2.5 Flash هر دو را کامل پشتیبانی می‌کنند).`,'error','خطای تحلیل فایل');
+          return;
+        }
+      }
+      // Offline / No-API Local OCR fallback for Exam Score-Sheet Images
+      if(attachment.isImage && wantsExamImport){
+        const parsed=await AiAttachmentManager.extractExamViaLocalOcr(attachment);
+        if(parsed && (parsed.taraz>0 || parsed.subjects.length)){
+          const sums=AiAgentExecutor.executeActions([{
+            type:'add_exam',inst:parsed.inst||'-',title:parsed.title||`آزمون ${getJalaliTodayStr(nowDate())}`,
+            taraz:parsed.taraz||0,avg:parsed.avgPct||0,subjects:parsed.subjects||[]
+          }]);
+          ResponseGenerator.reply(`📷 کارنامه با OCR محلی استخراج و ذخیره شد!\n• ${sums.join('\n• ')}\n\n(اگر عددی نیاز به اصلاح داشت، از تب «🏆 آزمون» قابل بررسی است.)`,'celebrating','کارنامه ثبت شد 🏆',[
+            {label:'🏆 مشاهده کارنامه',onClick:()=>{switchTab('notebook',document.querySelectorAll('.tab-btn')[3]);renderNotebook();toggleAiFullscreen(false);}},
+            {label:'↺ برگرداندن',onClick:()=>{const r=AssistantUndoManager.undo();ResponseGenerator.reply(r.text,r.ok?'happy':'idle');}}
+          ]);
+          return;
+        }
+        ResponseGenerator.reply('⚠️ با OCR محلی نتوانستم اعداد کارنامه را دقیق بخوانم. برای استخراج فوق‌دقیق کارنامه و تحلیل PDF، کلید رایگان Gemini را از منوی «⋯ ← 🔑 اتصال API» وصل کن.','confused');
+        return;
+      }
+      ResponseGenerator.reply('📎 فایل پیوست شد! برای تحلیل هوشمند عکس‌ها و فایل‌های PDF، لطفاً کلید API (مثل Gemini) را از منوی «⋯ ← 🔑 اتصال API» وارد کن.','confused');
+      return;
+    }
 
     if(/^لغو$|^بیخیال$|^ولش\s*کن$/.test(normFull)){
       ConversationContextManager.wizard=null;ConfirmationManager.resolve(false);return;
@@ -5033,9 +5224,18 @@ function toggleAssistantPanel(forceState){
 function toggleMascotSize(){document.getElementById('aiWalkerActor')?.classList.toggle('minimized');}
 function toggleMascotVisibility(){document.getElementById('aiMascotDock')?.classList.toggle('hidden-completely');}
 function stopAiSpeechAndMic(){TextToSpeechModule.stop();SpeechRecognitionModule.stopAll();}
-function sendAiUserText(){const inp=document.getElementById('aiTextInput');if(!inp)return;const txt=inp.value.trim();if(!txt)return;inp.value='';CommandPlanner.processUserTurn(txt,false);}
+function sendAiUserText(){
+  const inp=document.getElementById('aiTextInput');if(!inp)return;
+  const txt=inp.value.trim();
+  const att=AiAttachmentManager.consume();
+  if(!txt && !att)return;
+  inp.value='';
+  const finalTxt=txt||(att.isImage?'این تصویر را بررسی کن (اگر کارنامه است اطلاعاتش را استخراج کن)':'این فایل PDF را بررسی و خلاصه کن');
+  CommandPlanner.processUserTurn(finalTxt,false,att);
+}
 function initAiAssistantV3(){
   MouseInteractionController.init();
+  AiAttachmentManager.initDragDrop();
   SettingsManager.syncSettingsUI();
   setTimeout(()=>ThreeDRenderer.init(),150);
   renderQuickActionChips();
@@ -5556,6 +5756,21 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 .ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
 
+
+/* V3.7 Minimal AI Attachment Bar & Chat Media Preview */
+.ai-attach-preview{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:11.5px;font-weight:800}
+.ai-attach-preview.show{display:flex;animation:fadeTab .15s ease}
+.ai-attach-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ai-attach-thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.ai-attach-pdf-icon{width:34px;height:34px;border-radius:8px;background:rgba(225,29,72,.14);color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ai-attach-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.ai-attach-btn{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text-muted);border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;cursor:pointer;transition:all .15s ease}
+.ai-attach-btn:hover{border-color:var(--primary);color:var(--primary)}
+.ai-msg-media{margin-top:6px;border-radius:10px;overflow:hidden}
+.ai-msg-media img{max-width:190px;max-height:140px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.25)}
+.ai-msg-pdf-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.18);font-size:11px;font-weight:800;margin-top:5px}
+.ai-chat-panel.drag-over-file{outline:2.5px dashed var(--primary);outline-offset:-4px}
+
 </style></head><body><h2>📅 ${esc(appState.profile.title)} — برنامه هفتگی</h2><p>تاریخ چاپ: ${getJalaliTodayStr(nowDate())}</p><table><thead><tr><th>تاریخ / روز</th><th>ساعت</th><th>بخش / درس</th><th>عنوان پارت</th><th>مدت برنامه</th><th>وضعیت</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.date)} (${esc(getWeekdayName(s.date))})</td><td dir="ltr">${esc(s.start)} - ${esc(s.end)}</td><td>${esc(getSubj(s.subject).name)}</td><td>${esc(s.title)}</td><td>${fmtHM(s.plannedHours)}h</td><td>${s.status==='done'?'✅ انجام شد':s.status==='partial'?'⚠️ ناقص':s.status==='missed'?'❌ انجام نشد':'⏳ در انتظار'}</td></tr>`).join('')}</tbody></table><script>window.print();<\/script></body></html>`);
   w.document.close();
 }
@@ -5630,6 +5845,21 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 .ai-more-menu.open{display:flex;animation:fadeTab .15s ease}
 .ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
+
+
+/* V3.7 Minimal AI Attachment Bar & Chat Media Preview */
+.ai-attach-preview{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:11.5px;font-weight:800}
+.ai-attach-preview.show{display:flex;animation:fadeTab .15s ease}
+.ai-attach-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.ai-attach-thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
+.ai-attach-pdf-icon{width:34px;height:34px;border-radius:8px;background:rgba(225,29,72,.14);color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ai-attach-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.ai-attach-btn{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text-muted);border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;cursor:pointer;transition:all .15s ease}
+.ai-attach-btn:hover{border-color:var(--primary);color:var(--primary)}
+.ai-msg-media{margin-top:6px;border-radius:10px;overflow:hidden}
+.ai-msg-media img{max-width:190px;max-height:140px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.25)}
+.ai-msg-pdf-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.18);font-size:11px;font-weight:800;margin-top:5px}
+.ai-chat-panel.drag-over-file{outline:2.5px dashed var(--primary);outline-offset:-4px}
 
 </style></head><body><h2>📊 گزارش عملکرد — ${esc(appState.profile.title)}</h2><p>تاریخ گزارش: ${getJalaliTodayStr(nowDate())} | مجموع کل مطالعه: <b>${th} ساعت</b> | مجموع تست: <b>${tt}</b></p><table><thead><tr><th>درس / دسته‌بندی</th><th>زمان مطالعه</th><th>تعداد تست</th><th>میانگین درصد</th></tr></thead><tbody>${subRows}</tbody></table><script>window.print();<\/script></body></html>`);
   w.document.close();
