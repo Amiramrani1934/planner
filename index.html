@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.5">
+<meta name="app-version" content="3.6">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -483,6 +483,27 @@ html[dir="ltr"] .pt-more-menu{left:auto;right:0}
 body.dark .ai-api-test-status.ok{color:#34d399}
 body.dark .ai-api-test-status.err{color:#fb7185}
 
+
+/* V3.6 Sleek Assistant Header, More Menu, Fullscreen Mode & Action Badges */
+.ai-chat-panel{transition:all .22s cubic-bezier(.4,0,.2,1)}
+.ai-chat-panel.fullscreen-ai{position:fixed!important;inset:14px!important;width:auto!important;max-width:none!important;height:auto!important;z-index:420!important;border-radius:22px!important}
+.ai-chat-panel.fullscreen-ai .ai-chat-msgs{height:auto!important;flex:1!important;padding:18px 24px!important;font-size:14px}
+.ai-chat-panel.fullscreen-ai .ai-msg{max-width:76%!important;font-size:13.5px!important;padding:12px 16px!important}
+.ai-chat-panel.fullscreen-ai .ai-chat-controls{padding:12px 20px!important}
+.ai-chat-head{padding:11px 14px!important;position:relative}
+.ai-head-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.ai-brand-avatar{width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ai-brand-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ai-brand-meta strong{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-status-sub{font-size:10px;opacity:.88;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-status-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;flex-shrink:0}
+.ai-status-dot.connected{background:#34d399;box-shadow:0 0 8px #34d399}
+.ai-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:12px;min-width:215px;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:15px;padding:7px;box-shadow:var(--shadow-lg);z-index:460;flex-direction:column;gap:4px}
+html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
+.ai-more-menu.open{display:flex;animation:fadeTab .15s ease}
+.ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
+
 </style>
 </head>
 <body>
@@ -573,7 +594,7 @@ body.dark .ai-api-test-status.err{color:#fb7185}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.5</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.6</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -921,33 +942,37 @@ body.dark .ai-api-test-status.err{color:#fb7185}
     </section>
   </main>
 
-  <!-- V3.0 PRO 3D STUDENT ASSISTANT (BOTTOM-LEFT) -->
+  <!-- V3.6 SLEEK PRO AI AGENT PANEL (WITH FULLSCREEN & CLEAN HEADER) -->
   <div class="ai-chat-panel" id="aiChatPanel">
     <div class="ai-chat-head">
       <div class="ai-head-brand">
-        <span>🎓</span>
-        <strong id="aiAssistantHeaderName">دستیار هوشمند پلنر</strong>
+        <div class="ai-brand-avatar">🎓</div>
+        <div class="ai-brand-meta">
+          <strong id="aiAssistantHeaderName">دستیار هوشمند پلنر</strong>
+          <span class="ai-status-sub"><span class="ai-status-dot" id="aiStatusDot"></span><span id="aiEngineModeBadge">آماده اجرای فرمان</span></span>
+        </div>
       </div>
       <div class="ai-head-actions">
-        <select class="ai-rate-sel" id="aiVoiceRateSel" onchange="SettingsManager.setVoiceRate(this.value)" title="سرعت صدا">
-          <option value="0.85" style="color:#0f172a">0.85x</option>
-          <option value="1.0" selected style="color:#0f172a">1x</option>
-          <option value="1.2" style="color:#0f172a">1.2x</option>
-        </select>
-        <button class="ai-icon-btn" id="btnAiTtsToggle" onclick="TextToSpeechModule.toggleMute()" title="قطع/وصل صدا">🔊</button>
-        <button class="ai-icon-btn" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])" title="تنظیمات کاراکتر و هوش مصنوعی">⚙️</button>
-        <button class="ai-icon-btn" id="btnZenFocusToggle" onclick="toggleZenFocusMode()" title="حالت تمرکز (Zen Mode)">🎯</button>
-        <button class="ai-icon-btn" onclick="ConversationManager.clearHistory()" title="پاک کردن تاریخچه چت">🧹</button>
-        <button class="ai-icon-btn" onclick="toggleMascotSize()" title="کوچک/بزرگ کردن کاراکتر">◱</button>
+        <button class="ai-icon-btn" id="btnAiFullscreen" onclick="toggleAiFullscreen()" title="تمام‌صفحه / عادی">⛶</button>
+        <button class="ai-icon-btn" onclick="toggleAiMoreMenu(event)" title="ابزارها و تنظیمات دستیار">⋯</button>
         <button class="ai-icon-btn" onclick="toggleAssistantPanel(false)" title="بستن">✕</button>
       </div>
+      <div class="ai-more-menu" id="aiMoreMenu" onclick="event.stopPropagation()">
+        <button class="ai-more-item" onclick="closeAiMoreMenu();openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])"><span>🔑 اتصال API و کاراکتر</span><span>›</span></button>
+        <button class="ai-more-item" onclick="TextToSpeechModule.toggleMute();closeAiMoreMenu()"><span id="btnAiTtsToggle">🔊 صدای دستیار (روشن)</span></button>
+        <div class="ai-more-item" style="cursor:default">
+          <span>🎚️ سرعت گفتار</span>
+          <select id="aiVoiceRateSel" onchange="SettingsManager.setVoiceRate(this.value)" style="padding:3px 6px;border-radius:7px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800;font-size:11px">
+            <option value="0.85">0.85x</option>
+            <option value="1.0" selected>1x</option>
+            <option value="1.2">1.2x</option>
+          </select>
+        </div>
+        <button class="ai-more-item" id="btnZenFocusToggle" onclick="toggleZenFocusMode();closeAiMoreMenu()"><span>🎯 حالت تمرکز (Zen Mode)</span></button>
+        <button class="ai-more-item" onclick="toggleMascotSize();closeAiMoreMenu()"><span>◱ اندازه کاراکتر سه‌بعدی</span></button>
+        <button class="ai-more-item" onclick="ConversationManager.clearHistory();closeAiMoreMenu()" style="color:#e11d48"><span>🧹 پاک کردن تاریخچه چت</span></button>
+      </div>
     </div>
-
-    <div class="ai-subbar">
-      <span class="ai-mode-badge" id="aiEngineModeBadge">⚡ موتور محلی + فرمان‌پذیر</span>
-      <button type="button" class="btn-sm btn-outline" style="padding:2px 8px;font-size:10.5px" onclick="openSettingsModal();switchSetTab('goals',document.querySelectorAll('.set-tab')[2])">🔑 اتصال هوش مصنوعی (درسی و آزاد)</button>
-    </div>
-
     <div class="ai-chat-msgs" id="aiChatMsgs">
       <div class="ai-typing-bubble" id="aiTypingBubble"><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span><span class="ai-typing-dot"></span></div>
     </div>
@@ -1573,7 +1598,7 @@ body.dark .ai-api-test-status.err{color:#fb7185}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.5';
+const APP_VERSION='3.6';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -3134,8 +3159,10 @@ const SettingsManager={
     if(badge){
       const hasKey=Boolean(this.getLocalApiKey());
       const pLabel=(AI_PROVIDER_PRESETS[prov]||AI_PROVIDER_PRESETS.custom).label;
-      if(!navigator.onLine)badge.textContent='📴 حالت آفلاین (موتور معنایی محلی فعال)';
-      else badge.textContent=hasKey?`🧠 هوش مصنوعی متصل (${pLabel})`:'🧠 موتور معنایی هوشمند (کلید API وارد کن)';
+      const dot=document.getElementById('aiStatusDot');
+      if(dot)dot.classList.toggle('connected',Boolean(navigator.onLine && hasKey));
+      if(!navigator.onLine)badge.textContent='آفلاین • موتور محلی';
+      else badge.textContent=hasKey?`متصل به ${pLabel} • اجرا روی پلنر فعال`:'موتور محلی • برای هوش کامل کلید API بزن';
     }
   }
 };
@@ -3771,6 +3798,13 @@ const EntityExtraction={
   extractDate(norm,todayJ,tomorrowJ){
     const full=norm.match(/(14\d{2})\/(\d{1,2})\/(\d{1,2})/);
     if(full)return `${full[1]}/${String(full[2]).padStart(2,'0')}/${String(full[3]).padStart(2,'0')}`;
+    const curYear=(todayJ||'1405/09/01').split('/')[0];
+    const monthNames=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر|اذر','دی','بهمن','اسفند'];
+    for(let mi=0;mi<monthNames.length;mi++){
+      const re=new RegExp('(\\d{1,2})\\s*(?:'+monthNames[mi]+')');
+      const mm=norm.match(re);
+      if(mm)return `${curYear}/${String(mi+1).padStart(2,'0')}/${String(mm[1]).padStart(2,'0')}`;
+    }
     if(/پس‌?\s*فردا/.test(norm))return shiftJalaliDateStr(todayJ,2);
     if(/دیروز/.test(norm))return shiftJalaliDateStr(todayJ,-1);
     if(/فردا/.test(norm))return tomorrowJ;
@@ -4030,7 +4064,7 @@ const TextToSpeechModule={
   toggleMute(){
     const cfg=SettingsManager.get();
     SettingsManager.updateChar({ttsEnabled:!cfg.ttsEnabled});
-    const btn=document.getElementById('btnAiTtsToggle');if(btn)btn.textContent=!cfg.ttsEnabled?'🔊':'🔇';
+    const btn=document.getElementById('btnAiTtsToggle');if(btn)btn.textContent=!cfg.ttsEnabled?'🔊 صدای دستیار (روشن)':'🔇 صدای دستیار (خاموش)';
     if(cfg.ttsEnabled)this.stop();
   },
   formatTTS(text){
@@ -4411,15 +4445,55 @@ const RealAiBrain={
     const txt=data?.choices?.[0]?.message?.content||data?.output_text||data?.reply||data?.text||'';
     return txt?{ok:true,text:txt}:{ok:false,error:'پاسخ خالی از سرویس هوش مصنوعی'};
   },
-  async ask(userText){
+  buildPlannerContextSnapshot(){
+    const todayJ=getJalaliTodayStr(nowDate());
+    const subjects=Object.entries(appState?.subjects||{}).map(([k,v])=>`${k}:${v.name}`).join(', ');
+    const slots=(appState?.slots||[]).slice().sort((a,b)=>a.date.localeCompare(b.date)||toMin(a.start)-toMin(b.start)).slice(-90).map(s=>({
+      id:s.id,date:s.date,day:s.dayName,start:s.start,end:s.end,subj:s.subject,title:s.title,planH:s.plannedHours,actH:s.actualHours,st:s.status
+    }));
+    const dates=[...new Set(slots.map(s=>s.date))];
+    return JSON.stringify({
+      todayJalali:todayJ,todayWeekday:getWeekdayName(todayJ),
+      dailyGoal:appState?.profile?.dailyGoal||8,dailyCap:appState?.profile?.dailyCap||10.5,
+      subjects,activeDates:dates,totalSlots:slots.length,slots
+    });
+  },
+  buildAgentSystemPrompt(){
+    const snap=this.buildPlannerContextSnapshot();
+    return `تو «دستیار هوشمند پلنر» هستی با دسترسی کامل برای اجرای واقعی دستورات کاربر روی پلنر.
+قوانین بسیار مهم:
+1. اگر کاربر از تو خواست کاری روی پلنر انجام بدهی (مثل جابه‌جایی یک روز یا چند روز به جلو/عقب، افزودن پارت، ویرایش پارت، حذف پارت، کپی روز، ثبت یادداشت، ثبت آزمون، تغییر هدف روزانه یا شروع تایمر)، حتماً در انتهای پاسخ فارسی‌ات یک بلوک دقیق با فرمت زیر قرار بده تا برنامه همان لحظه تغییرات را اعمال کند:
+<<<ACTIONS
+[{"type":"...","...":"..."}]
+ACTIONS>>>
+2. فقط زمانی بلوک ACTIONS بگذار که کاربر درخواست تغییر یا اجرا در پلنر داشته باشد. برای سؤالات درسی یا مشاوره‌ای معمولی فقط پاسخ علمی و روان فارسی بده.
+3. انواع عملیات مجاز داخل آرایه JSON:
+- {"type":"shift_dates_from","fromDate":"1405/09/17","deltaDays":1,"toDate":""}  (همه پارت‌های از fromDate تا toDate یا تا آخر برنامه را به اندازه deltaDays روز جلو یا عقب می‌برد؛ مثلاً +1 یعنی یک روز جلو، -1 یعنی یک روز عقب)
+- {"type":"move_day_slots","fromDate":"1405/09/17","toDate":"1405/09/18"}  (انتقال همه پارت‌های یک روز به روز دیگر)
+- {"type":"add_slots","slots":[{"date":"1405/09/18","start":"08:00","end":"10:00","subject":"biology","title":"مطالعه زیست","plannedHours":2.0}]}
+- {"type":"update_slot","id":"SLOT_ID","patch":{"date":"...","start":"...","end":"...","title":"...","subject":"...","plannedHours":2.0,"actualHours":2.0,"status":"done","testCount":30,"percentage":85,"notes":"..."}}
+- {"type":"delete_slots","ids":["SLOT_ID"],"date":"","fromDate":"","toDate":""}
+- {"type":"clone_day","fromDate":"1405/09/17","toDate":"1405/09/18"}
+- {"type":"shift_slot_time","id":"SLOT_ID","deltaMinutes":30,"cascade":true}
+- {"type":"add_note","title":"عنوان","content":"متن","subject":""}
+- {"type":"add_exam","inst":"مؤسسه","title":"نام آزمون","taraz":6500,"avg":72}
+- {"type":"update_settings","dailyGoal":9,"dailyCap":10.5,"theme":"dark"}
+- {"type":"start_timer","id":"SLOT_ID"} | {"type":"pause_timer"} | {"type":"stop_timer"} | {"type":"start_pomodoro"}
+- {"type":"navigate","tab":"planner","date":"1405/09/18"}
+
+وضعیت فعلی پلنر کاربر (JSON):
+${snap}`;
+  },
+  async ask(userText,withAgentTools=true){
     const {apiKey,prov,model,baseUrl}=this.resolveConfig();
     if(!apiKey)return {ok:false,noKey:true,error:'کلید API وارد نشده است.'};
     if(!navigator.onLine)return {ok:false,error:'دستگاه در حالت آفلاین است.'};
-    const todayJ=getJalaliTodayStr(nowDate());
-    const sysPrompt=`تو «دستیار هوشمند پلنر» هستی؛ معلم خصوصی و مشاور درسی فارسی‌زبان. تاریخ امروز شمسی: ${todayJ}. به سؤال کاربر دقیق، علمی و روان به فارسی پاسخ بده.`;
+    const sysPrompt=withAgentTools?this.buildAgentSystemPrompt():'تو دستیار فارسی‌زبان هستی. کوتاه پاسخ بده.';
+    const histCtx=withAgentTools?ConversationContextManager.history.slice(-6).map(m=>`${m.role==='user'?'کاربر':'دستیار'}: ${m.content}`).join('\n'):'';
+    const fullUserMsg=histCtx?`سابقه کوتاه گفتگو:\n${histCtx}\n\nپیام جدید کاربر: ${userText}`:userText;
     try{
-      if(prov==='gemini')return await this.callGemini(apiKey,model,sysPrompt,userText);
-      if(prov==='anthropic')return await this.callAnthropic(apiKey,model,baseUrl,sysPrompt,userText);
+      if(prov==='gemini')return await this.callGemini(apiKey,model,sysPrompt,fullUserMsg);
+      if(prov==='anthropic')return await this.callAnthropic(apiKey,model,baseUrl,sysPrompt,fullUserMsg);
       return await this.callOpenAICompatible(apiKey,model,baseUrl,sysPrompt,userText,prov);
     }catch(e){
       ErrorAndLoggingManager.reportError('RealAiBrain',e);
@@ -4437,7 +4511,7 @@ const RealAiBrain={
       aiBaseUrl:document.getElementById('custAiBaseUrl')?.value?.trim()||''
     });
     if(stBox){stBox.className='ai-api-test-status ok';stBox.textContent='⏳ در حال تست اتصال به سرویس هوش مصنوعی...';}
-    const r=await this.ask('فقط بگو: اتصال برقرار است');
+    const r=await this.ask('فقط بگو: اتصال برقرار است',false);
     if(r.ok){
       if(stBox){stBox.className='ai-api-test-status ok';stBox.textContent=`✅ اتصال با موفقیت برقرار شد! پاسخ مدل: «${r.text.slice(0,90)}»`;}
       showToast('✅ اتصال API موفق بود!');
@@ -4447,25 +4521,183 @@ const RealAiBrain={
     }
   }
 };
+// AiAgentExecutor V3.6 (Executes real structured actions returned by AI LLM safely with automatic Undo snapshot)
+const AiAgentExecutor={
+  parseResponse(rawText){
+    const txt=String(rawText||'');
+    const m=txt.match(/<<<ACTIONS\s*([\s\S]*?)\s*ACTIONS>>>/i) || txt.match(/```json\s*(\[\s*\{[\s\S]*?"type"[\s\S]*?\])\s*```/i);
+    if(!m)return {cleanText:txt.trim(),actions:[]};
+    let actions=[];
+    try{
+      const parsed=JSON.parse(m[1].trim());
+      if(Array.isArray(parsed))actions=parsed;
+      else if(parsed && typeof parsed==='object')actions=[parsed];
+    }catch(e){ErrorAndLoggingManager.reportError('AiAgentExecutor.parse',e);}
+    const cleanText=txt.replace(m[0],'').trim();
+    return {cleanText,actions};
+  },
+  executeActions(actions){
+    if(!Array.isArray(actions)||!actions.length)return [];
+    AssistantUndoManager.capture('اجرای فرمان دستیار هوشمند');
+    const summaries=[];
+    let changed=false;
+    for(const act of actions){
+      if(!act||!act.type)continue;
+      try{
+        if(act.type==='shift_dates_from'){
+          const fromD=String(act.fromDate||'').trim(),toD=String(act.toDate||'').trim(),delta=parseInt(act.deltaDays,10)||0;
+          if(fromD && delta!==0){
+            let cnt=0;
+            for(const s of appState.slots){
+              if(s.date>=fromD && (!toD || s.date<=toD)){
+                const nd=shiftJalaliDateStr(s.date,delta);
+                if(nd){s.date=nd;s.dayName=getWeekdayName(nd);cnt++;}
+              }
+            }
+            if(cnt>0){changed=true;summaries.push(`📅 ${cnt} پارت از تاریخ ${fromD} به اندازه ${delta>0?'+':''}${delta} روز منتقل شد`);}
+          }
+        }else if(act.type==='move_day_slots'){
+          const fromD=String(act.fromDate||'').trim(),toD=String(act.toDate||'').trim();
+          if(fromD && toD){
+            let cnt=0;
+            for(const s of appState.slots){
+              if(s.date===fromD){s.date=toD;s.dayName=getWeekdayName(toD);cnt++;}
+            }
+            if(cnt>0){changed=true;summaries.push(`🔀 ${cnt} پارت از ${fromD} به ${toD} منتقل شد`);}
+          }
+        }else if(act.type==='add_slots' && Array.isArray(act.slots)){
+          let cnt=0;
+          for(const it of act.slots){
+            if(!it.date||!it.title)continue;
+            const subKey=appState.subjects[it.subject]?it.subject:(Object.keys(appState.subjects).find(k=>k!=='rest')||'work');
+            const st=parse24hTime(it.start||'08:00');
+            const dur=normalizeHM(it.plannedHours)||1.0;
+            const en=it.end?parse24hTime(it.end):fromMin(toMin(st)+hmToMin(dur));
+            const sl=mk('ai-'+Date.now()+'-'+cnt+'-'+Math.floor(Math.random()*999),it.date,getWeekdayName(it.date),st,en,subKey,it.title,dur,it.subtitle||'ثبت توسط دستیار هوشمند');
+            appState.slots.push(sl);cnt++;
+          }
+          if(cnt>0){changed=true;summaries.push(`➕ ${cnt} پارت جدید به برنامه اضافه شد`);}
+        }else if(act.type==='update_slot' && act.id && act.patch){
+          const s=appState.slots.find(x=>x.id===act.id);
+          if(s){
+            const p=act.patch;
+            if(p.date){s.date=p.date;s.dayName=getWeekdayName(p.date);}
+            if(p.start)s.start=parse24hTime(p.start);
+            if(p.end)s.end=parse24hTime(p.end);
+            if(p.title)s.title=p.title;
+            if(p.subject && appState.subjects[p.subject])s.subject=p.subject;
+            if(p.plannedHours!==undefined)s.plannedHours=normalizeHM(p.plannedHours);
+            if(p.actualHours!==undefined)s.actualHours=normalizeHM(p.actualHours);
+            if(p.status)s.status=p.status;
+            if(p.testCount!==undefined)s.testCount=Math.max(0,Number(p.testCount)||0);
+            if(p.percentage!==undefined)s.percentage=p.percentage===null?null:Math.min(100,Math.max(0,Number(p.percentage)));
+            if(p.notes!==undefined)s.notes=String(p.notes);
+            changed=true;summaries.push(`✏️ پارت «${s.title}» ویرایش شد`);
+          }
+        }else if(act.type==='delete_slots'){
+          const before=appState.slots.length;
+          if(Array.isArray(act.ids)&&act.ids.length){
+            const set=new Set(act.ids);appState.slots=appState.slots.filter(s=>!set.has(s.id));
+          }else if(act.date){
+            appState.slots=appState.slots.filter(s=>s.date!==act.date);
+          }else if(act.fromDate){
+            appState.slots=appState.slots.filter(s=>!(s.date>=act.fromDate && (!act.toDate || s.date<=act.toDate)));
+          }
+          const delCnt=before-appState.slots.length;
+          if(delCnt>0){changed=true;summaries.push(`🗑️ ${delCnt} پارت حذف شد`);}
+        }else if(act.type==='clone_day' && act.fromDate && act.toDate){
+          const src=appState.slots.filter(s=>s.date===act.fromDate);
+          src.forEach((s,i)=>{appState.slots.push(mk('aicln-'+Date.now()+'-'+i,act.toDate,getWeekdayName(act.toDate),s.start,s.end,s.subject,s.title,s.plannedHours,s.subtitle||''));});
+          if(src.length){changed=true;summaries.push(`📋 ${src.length} پارت از ${act.fromDate} به ${act.toDate} کپی شد`);}
+        }else if(act.type==='shift_slot_time' && act.id && act.deltaMinutes){
+          const s=appState.slots.find(x=>x.id===act.id);
+          if(s){PlannerActionController.shiftSlotAndCascade(s,Number(act.deltaMinutes),act.cascade!==false);summaries.push(`⏱️ ساعت «${s.title}» تنظیم شد`);}
+        }else if(act.type==='add_note' && act.title){
+          appState.notes.unshift({id:'n_'+Date.now(),title:act.title,html:`<p>${esc(act.content||'')}</p>`,folderId:'f_general',subject:act.subject||'',date:getJalaliTodayStr(nowDate()),tags:[],starred:false,status:'published',archived:false,deleted:false,versions:[],createdAt:Date.now(),updatedAt:Date.now()});
+          changed=true;renderNotebookModule();summaries.push(`📓 یادداشت «${act.title}» ثبت شد`);
+        }else if(act.type==='add_exam' && act.title){
+          appState.exams.push({inst:act.inst||'-',title:act.title,taraz:Number(act.taraz)||0,avg:Number(act.avg)||0,subjects:[]});
+          changed=true;renderNotebook();summaries.push(`🏆 آزمون «${act.title}» ثبت شد`);
+        }else if(act.type==='update_settings'){
+          if(act.dailyGoal)appState.profile.dailyGoal=normalizeHM(act.dailyGoal);
+          if(act.dailyCap)appState.profile.dailyCap=Number(act.dailyCap);
+          if(act.theme==='dark'||act.theme==='light'){appState.theme=act.theme;applyTheme();}
+          changed=true;summaries.push('⚙️ تنظیمات پلنر به‌روزرسانی شد');
+        }else if(act.type==='start_timer'){
+          const s=act.id?appState.slots.find(x=>x.id===act.id):appState.slots.find(x=>!isRestSlot(x)&&x.status==='pending');
+          if(s){startTimer(s.id);summaries.push(`▶️ تایمر «${s.title}» شروع شد`);}
+        }else if(act.type==='pause_timer'){pauseTimer();summaries.push('⏸ تایمر متوقف شد');}
+        else if(act.type==='stop_timer'){stopAndSaveTimer();summaries.push('⏹ تایمر پایان یافت');}
+        else if(act.type==='start_pomodoro'){startPomodoroSession();summaries.push('🍅 پومودورو شروع شد');}
+        else if(act.type==='navigate'){
+          if(act.tab){const idx=['planner','nbSection','dashboard','notebook','gemini'].indexOf(act.tab);if(idx>=0)switchTab(act.tab,document.querySelectorAll('.tab-btn')[idx]);}
+          if(act.date){selectedWeek='all';selectedDate=act.date;renderPlanner();tickAtomicClock();}
+        }
+      }catch(err){ErrorAndLoggingManager.reportError('AiAgentExecutor',err);}
+    }
+    if(changed){
+      selectedWeek='all';
+      saveState();renderPlanner();tickAtomicClock();renderQuickActionChips();
+    }
+    return summaries;
+  }
+};
+
 // 13. CommandPlanner (Orchestrates Multi-Turn Wizards, Multi-Command Chains & Semantic Actions)
 const CommandPlanner={
   async processUserTurn(rawInput,fromVoice=false){
     ConversationContextManager.addMessage('user',(fromVoice?'🎙️ ':'')+rawInput);
     setAiTyping(true);
-    AnimationController.setState('thinking','در حال تحلیل...');
+    AnimationController.setState('thinking','در حال تحلیل و اجرا...');
     const normFull=PersianTextNormalizer.normalize(rawInput);
 
     if(/^لغو$|^بیخیال$|^ولش\s*کن$/.test(normFull)){
       ConversationContextManager.wizard=null;ConfirmationManager.resolve(false);return;
     }
+    // Instant local Undo always takes priority
+    if(/^(?:برگردون|بازگردانی|undo|آن‌?دو|برگرداندن\s*آخرین\s*تغییر)$/.test(normFull)){
+      const r=AssistantUndoManager.undo();
+      ResponseGenerator.reply(r.text,r.ok?'happy':'idle');
+      return;
+    }
+    // Local bulk day-shift handler (works even offline! e.g. "برنامه ۱۷ آذر به بعد رو یه روز ببر جلو")
+    const bulkShiftEnt=EntityExtraction.extractAll(normFull);
+    if(bulkShiftEnt.date && /تا\s*آخر|به\s*بعد|همین\s*طور|همین\s*ور/.test(normFull) && /روز/.test(normFull) && /جلو|بعد|عقب/.test(normFull)){
+      const dayMatch=normFull.match(/(\d+)\s*روز/);
+      const absDays=dayMatch?parseInt(dayMatch[1],10):1;
+      const delta=/عقب/.test(normFull)?-absDays:absDays;
+      const sums=AiAgentExecutor.executeActions([{type:'shift_dates_from',fromDate:bulkShiftEnt.date,deltaDays:delta}]);
+      if(sums.length){
+        ResponseGenerator.reply(`✅ انجام شد!\n${sums.join('\n')}\n(اگر خواستی به حالت قبل برگردانی، روی «↺ برگرداندن آخرین تغییر» بزن.)`,'celebrating','برنامه جابه‌جا شد ✅',[{label:'↺ برگرداندن تغییر',onClick:()=>{const r=AssistantUndoManager.undo();ResponseGenerator.reply(r.text,r.ok?'happy':'idle');}}]);
+        return;
+      }
+    }
 
-    // Continue active multi-turn wizard if any
+    // Full-Control AI Agent Mode when API key is connected & online!
+    const hasConnectedAi=Boolean(SettingsManager.getLocalApiKey() && navigator.onLine);
+    const isSimpleInstantLocal=/^(?:خلاصه هوشمند امروز|برنامه امروز رو نشون بده|شروع پومودورو|توقف تایمر|ادامه تایمر|پایان تایمر|زمان خالی امروز کی هست؟|این هفته چند ساعت درس خوندم؟)$/.test(rawInput.trim());
+    if(hasConnectedAi && !isSimpleInstantLocal && !ConversationContextManager.wizard){
+      const aiRes=await RealAiBrain.ask(rawInput,true);
+      if(aiRes && aiRes.ok){
+        const {cleanText,actions}=AiAgentExecutor.parseResponse(aiRes.text);
+        const execSums=AiAgentExecutor.executeActions(actions);
+        let finalMsg=cleanText||(execSums.length?'✅ دستور شما روی پلنر اعمال شد.':'انجام شد.');
+        if(execSums.length)finalMsg+=`\n\n✅ تغییرات اعمال‌شده روی پلنر:\n• ${execSums.join('\n• ')}`;
+        const inlineActs=execSums.length?[{label:'↺ برگرداندن تغییر',onClick:()=>{const r=AssistantUndoManager.undo();ResponseGenerator.reply(r.text,r.ok?'happy':'idle');}}]:[];
+        ResponseGenerator.reply(finalMsg,execSums.length?'celebrating':'happy',execSums.length?'روی پلنر اعمال شد ✅':'پاسخ آماده شد ✨',inlineActs);
+        return;
+      }
+      if(aiRes && !aiRes.noKey && aiRes.error){
+        ResponseGenerator.reply(`⚠️ کلید API شما ثبت شده، اما در اتصال به سرویس هوش مصنوعی خطا رخ داد:\n${aiRes.error}\n\nاز منوی «⋯ ← 🔑 اتصال API و کاراکتر» روی «🧪 تست اتصال API» بزن.`,'error','خطای اتصال API');
+        return;
+      }
+    }
+
+    // Offline / Local NLU fallback
     if(ConversationContextManager.wizard){
       this.continueWizard(normFull);
       return;
     }
-
-    // Split compound multi-task sentences into sequential clauses
     const clauses=NaturalLanguageUnderstanding.splitCompoundRequest(rawInput);
     const outputs=[];
     let lastAnim='happy';
@@ -4475,29 +4707,14 @@ const CommandPlanner={
       if(res && res.stopChain)return;
       if(res && res.text){outputs.push(res.text);lastAnim=res.anim||lastAnim;}
     }
-
     if(outputs.length){
       ResponseGenerator.reply(outputs.join('\n\n'),lastAnim);
       return;
     }
 
-    // Fallback to Real LLM Brain for academic Q&A (Biology, Math, Physics, Chemistry)
-    const aiRes=await RealAiBrain.ask(rawInput);
-    if(aiRes && aiRes.ok){
-      ResponseGenerator.reply(aiRes.text,'happy','پاسخ آماده شد ✨');
-      return;
-    }
-    if(aiRes && !aiRes.noKey && aiRes.error){
-      ResponseGenerator.reply(`⚠️ کلید API شما ثبت شده، اما در اتصال به سرویس هوش مصنوعی خطا رخ داد:
-${aiRes.error}
-
-از «تنظیمات ← اهداف و دستیار» روی دکمه «🧪 تست اتصال API» بزن تا سرویس/مدل را بررسی کنی.`,'error','خطای اتصال API');
-      return;
-    }
-
     const offlineNotice=OfflineAssistant.isOffline()?' (در حالت آفلاین، فقط فرمان‌های محلی پلنر فعال هستند.)':'';
     ResponseGenerator.reply(
-      `متوجه منظورت نشدم یا برای پاسخ به سؤالات درسی آزاد نیاز به اتصال کلید هوش مصنوعی در تنظیمات هست.${offlineNotice}\nمی‌تونی به فارسی طبیعی بگی: «امروز چه برنامه‌ای دارم؟»، «برای فردا برنامه‌ریزی کن»، «تایم استراحت رو نیم ساعت جلو ببر»، «این هفته چند ساعت درس خوندم و کدوم درس رو کمتر خوندم؟»`,
+      `متوجه منظورت نشدم یا برای اجرای دستورات پیچیده و سؤالات درسی نیاز به اتصال کلید API هست.${offlineNotice}\nمی‌تونی بگی: «برنامه ۱۷ آذر به بعد رو یه روز ببر جلو»، «امروز چه برنامه‌ای دارم؟» یا کلید API رو از منوی ⋯ وصل کنی.`,
       'confused','کمی بیشتر توضیح بده'
     );
   },
@@ -4791,6 +5008,21 @@ ${aiRes.error}
 // Bridge functions for existing Planner hooks
 const ConversationManager=ConversationContextManager;
 function renderCartoonStudentAvatar(){SettingsManager.syncSettingsUI();ThreeDRenderer.rebuildCharacter();}
+
+function toggleAiFullscreen(force){
+  const p=document.getElementById('aiChatPanel');if(!p)return;
+  const isFs=typeof force==='boolean'?force:!p.classList.contains('fullscreen-ai');
+  p.classList.toggle('fullscreen-ai',isFs);
+  const btn=document.getElementById('btnAiFullscreen');
+  if(btn)btn.textContent=isFs?'🗗':'⛶';
+}
+function toggleAiMoreMenu(e){
+  if(e)e.stopPropagation();
+  document.getElementById('aiMoreMenu')?.classList.toggle('open');
+}
+function closeAiMoreMenu(){document.getElementById('aiMoreMenu')?.classList.remove('open');}
+window.addEventListener('click',()=>closeAiMoreMenu());
+
 function toggleAssistantPanel(forceState){
   const panel=document.getElementById('aiChatPanel');if(!panel)return;
   const open=typeof forceState==='boolean'?forceState:!panel.classList.contains('open');
@@ -5012,7 +5244,7 @@ window.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey) && (e.key.toLowerCase()==='k'||e.code==='KeyK')){
     e.preventDefault();if(currentUser)openCmdPalette();
   }else if(e.key==='Escape'){
-    closeCmdPalette();closeFullscreenFocus();
+    closeCmdPalette();closeFullscreenFocus();toggleAiFullscreen(false);
   }
 });
 
@@ -5303,6 +5535,27 @@ html[dir="ltr"] .pt-more-menu{left:auto;right:0}
 body.dark .ai-api-test-status.ok{color:#34d399}
 body.dark .ai-api-test-status.err{color:#fb7185}
 
+
+/* V3.6 Sleek Assistant Header, More Menu, Fullscreen Mode & Action Badges */
+.ai-chat-panel{transition:all .22s cubic-bezier(.4,0,.2,1)}
+.ai-chat-panel.fullscreen-ai{position:fixed!important;inset:14px!important;width:auto!important;max-width:none!important;height:auto!important;z-index:420!important;border-radius:22px!important}
+.ai-chat-panel.fullscreen-ai .ai-chat-msgs{height:auto!important;flex:1!important;padding:18px 24px!important;font-size:14px}
+.ai-chat-panel.fullscreen-ai .ai-msg{max-width:76%!important;font-size:13.5px!important;padding:12px 16px!important}
+.ai-chat-panel.fullscreen-ai .ai-chat-controls{padding:12px 20px!important}
+.ai-chat-head{padding:11px 14px!important;position:relative}
+.ai-head-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.ai-brand-avatar{width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ai-brand-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ai-brand-meta strong{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-status-sub{font-size:10px;opacity:.88;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-status-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;flex-shrink:0}
+.ai-status-dot.connected{background:#34d399;box-shadow:0 0 8px #34d399}
+.ai-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:12px;min-width:215px;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:15px;padding:7px;box-shadow:var(--shadow-lg);z-index:460;flex-direction:column;gap:4px}
+html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
+.ai-more-menu.open{display:flex;animation:fadeTab .15s ease}
+.ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
+
 </style></head><body><h2>📅 ${esc(appState.profile.title)} — برنامه هفتگی</h2><p>تاریخ چاپ: ${getJalaliTodayStr(nowDate())}</p><table><thead><tr><th>تاریخ / روز</th><th>ساعت</th><th>بخش / درس</th><th>عنوان پارت</th><th>مدت برنامه</th><th>وضعیت</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.date)} (${esc(getWeekdayName(s.date))})</td><td dir="ltr">${esc(s.start)} - ${esc(s.end)}</td><td>${esc(getSubj(s.subject).name)}</td><td>${esc(s.title)}</td><td>${fmtHM(s.plannedHours)}h</td><td>${s.status==='done'?'✅ انجام شد':s.status==='partial'?'⚠️ ناقص':s.status==='missed'?'❌ انجام نشد':'⏳ در انتظار'}</td></tr>`).join('')}</tbody></table><script>window.print();<\/script></body></html>`);
   w.document.close();
 }
@@ -5356,6 +5609,27 @@ html[dir="ltr"] .pt-more-menu{left:auto;right:0}
 .ai-api-test-status.err{display:block;background:rgba(225,29,72,.12);color:#e11d48;border:1px solid rgba(225,29,72,.38)}
 body.dark .ai-api-test-status.ok{color:#34d399}
 body.dark .ai-api-test-status.err{color:#fb7185}
+
+
+/* V3.6 Sleek Assistant Header, More Menu, Fullscreen Mode & Action Badges */
+.ai-chat-panel{transition:all .22s cubic-bezier(.4,0,.2,1)}
+.ai-chat-panel.fullscreen-ai{position:fixed!important;inset:14px!important;width:auto!important;max-width:none!important;height:auto!important;z-index:420!important;border-radius:22px!important}
+.ai-chat-panel.fullscreen-ai .ai-chat-msgs{height:auto!important;flex:1!important;padding:18px 24px!important;font-size:14px}
+.ai-chat-panel.fullscreen-ai .ai-msg{max-width:76%!important;font-size:13.5px!important;padding:12px 16px!important}
+.ai-chat-panel.fullscreen-ai .ai-chat-controls{padding:12px 20px!important}
+.ai-chat-head{padding:11px 14px!important;position:relative}
+.ai-head-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
+.ai-brand-avatar{width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ai-brand-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.ai-brand-meta strong{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-status-sub{font-size:10px;opacity:.88;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ai-status-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;flex-shrink:0}
+.ai-status-dot.connected{background:#34d399;box-shadow:0 0 8px #34d399}
+.ai-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:12px;min-width:215px;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:15px;padding:7px;box-shadow:var(--shadow-lg);z-index:460;flex-direction:column;gap:4px}
+html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
+.ai-more-menu.open{display:flex;animation:fadeTab .15s ease}
+.ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
 
 </style></head><body><h2>📊 گزارش عملکرد — ${esc(appState.profile.title)}</h2><p>تاریخ گزارش: ${getJalaliTodayStr(nowDate())} | مجموع کل مطالعه: <b>${th} ساعت</b> | مجموع تست: <b>${tt}</b></p><table><thead><tr><th>درس / دسته‌بندی</th><th>زمان مطالعه</th><th>تعداد تست</th><th>میانگین درصد</th></tr></thead><tbody>${subRows}</tbody></table><script>window.print();<\/script></body></html>`);
   w.document.close();
