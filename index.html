@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.8">
+<meta name="app-version" content="3.9">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,7 +609,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.8</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.9</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -1621,7 +1621,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.8';
+const APP_VERSION='3.9';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -2161,9 +2161,20 @@ function createFreshState(username,major='general'){
   };
 }
 
-function autoCompletePastSlots(slots,todayStr){
-  if(!todayStr)return slots;
-  return slots.map(s=>(!isRestSlot(s) && s.status==='pending' && s.date && s.date < todayStr)?{...s,status:'done'}:s);
+function autoCompletePastSlots(slots,todayStr,nowMins=null){
+  if(!todayStr || !Array.isArray(slots))return slots;
+  const curMins=(typeof nowMins==='number')?nowMins:(nowDate().getHours()*60+nowDate().getMinutes());
+  const runningId=(typeof activeTimer!=='undefined' && activeTimer)?activeTimer.slotId:null;
+  return slots.map(s=>{
+    if(isRestSlot(s) || s.status!=='pending' || !s.date)return s;
+    if(runningId && s.id===runningId)return s;
+    const isPastDay=(s.date < todayStr);
+    const isPastTimeToday=(s.date === todayStr && s.end && curMins >= toMin(s.end));
+    if(isPastDay || isPastTimeToday){
+      return {...s,status:'missed',actualHours:0};
+    }
+    return s;
+  });
 }
 
 function normalizeState(p,u){
@@ -2323,6 +2334,17 @@ function getSlotLiveProgressPct(slot,liveElapsedSec=0){
 function tickAtomicClock(){
   if(!appState)return;
   const d=nowDate();checkScheduledSlotAlarms(d);updateCountdownBadge(d);
+  const liveTodayJ=getJalaliTodayStr(d),liveMins=d.getHours()*60+d.getMinutes();
+  const runId=activeTimer?activeTimer.slotId:null;
+  let autoMissedChanged=false;
+  for(const s of appState.slots){
+    if(!isRestSlot(s) && s.status==='pending' && s.id!==runId && s.date){
+      if(s.date < liveTodayJ || (s.date === liveTodayJ && s.end && liveMins >= toMin(s.end))){
+        s.status='missed';s.actualHours=0;autoMissedChanged=true;
+      }
+    }
+  }
+  if(autoMissedChanged){saveStateObj(appState);renderPlanner();}
   document.getElementById('atomicClock').textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
   document.getElementById('atomicSourceLbl').textContent=atomicSynced?(lang()==='en'?'🕒 Live Clock':'🕒 ساعت زنده سیستم'):(lang()==='en'?'💻 System Clock':'💻 ساعت سیستم');
   const jToday=getTodayStr(d),todayDayName=getWeekdayName(jToday),todaySlots=appState.slots.filter(x=>x.date===jToday).sort((a,b)=>toMin(a.start)-toMin(b.start)),hasTodaySlots=todaySlots.length>0;
