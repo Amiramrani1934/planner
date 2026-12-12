@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.7">
+<meta name="app-version" content="3.8">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -609,7 +609,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.7</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.8</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -1621,7 +1621,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.7';
+const APP_VERSION='3.8';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -2938,7 +2938,67 @@ function generateGeminiReport(){const f=document.getElementById('repFrom').value
 function copyGeminiReport(){const e=document.getElementById('geminiReportText');e.select();navigator.clipboard.writeText(e.value).then(()=>showToast('📋 OK'))}
 function insertSampleJson(){const sample=[{date:'1405/09/15',dayName:'یکشنبه',start:'08:00',end:'10:00',subject:'work',title:'پروژه و کار تخصصی',plannedHours:2.00},{date:'1405/09/15',dayName:'یکشنبه',start:'10:15',end:'11:45',subject:'skill',title:'تمرین مهارت و یادگیری',plannedHours:1.30}];document.getElementById('importJsonText').value=JSON.stringify(sample,null,2);showToast('📄 OK');}
 function copyAiPromptTemplate(){const subList=Object.keys(appState.subjects).join(', ');const prompt=`Return ONLY a valid JSON array of schedule slots with keys: date, dayName, start, end, subject, title, plannedHours. Allowed subject keys: [${subList}]. Use HH:MM for start/end and H.MM (base-60) for plannedHours.`;navigator.clipboard.writeText(prompt).then(()=>showToast('🤖 OK'));}
-function importWeekJson(){try{const arr=JSON.parse(document.getElementById('importJsonText').value.trim());if(!Array.isArray(arr))throw 0;const ex=new Set(appState.slots.map(s=>`${s.date}|${s.originalStart||s.start}`));let n=0;for(const it of arr){if(!it.date||!it.start||!it.title)continue;const k=`${it.date}|${it.start}`;if(!ex.has(k)){const sl=mk('imp-'+Date.now()+'-'+n,it.date,it.dayName||'',it.start,it.end||'',appState.subjects[it.subject]?it.subject:Object.keys(appState.subjects)[0],it.title,Number(it.plannedHours)||0,it.subtitle||'');if(isRestSlot(sl)){sl.subject='rest';sl.plannedHours=0;sl.status='done';}appState.slots.push(sl);ex.add(k);n++}}saveState();document.getElementById('importJsonText').value='';renderPlanner();showToast(`✅ +${n}`)}catch(e){showToast('❌ JSON')}}
+function resolveImportSubject(rawSubj){
+  const s=String(rawSubj||'').trim().toLowerCase();
+  if(appState.subjects[s])return s;
+  if(s==='break'||s==='rest'||s==='lunch')return 'rest';
+  if(s==='practice'||s==='test'||s==='quiz')return appState.subjects.review?'review':(appState.subjects.exam?'exam':Object.keys(appState.subjects)[0]);
+  return Object.keys(appState.subjects).find(k=>k!=='rest')||Object.keys(appState.subjects)[0];
+}
+function importSlotsArraySmart(arr,replaceDuplicates=false){
+  if(!Array.isArray(arr)||!arr.length)return {added:0,replaced:0,skipped:0};
+  if(typeof AssistantUndoManager!=='undefined')AssistantUndoManager.capture('وارد کردن برنامه JSON');
+  const existingMap=new Map();
+  appState.slots.forEach((s,idx)=>existingMap.set(`${s.date}|${parse24hTime(s.originalStart||s.start)}`,idx));
+  let added=0,replaced=0,skipped=0;
+  for(const it of arr){
+    if(!it||!it.date||!it.start||!it.title)continue;
+    const normDate=normalizeFaDigits(String(it.date)).trim();
+    const normStart=parse24hTime(it.start);
+    const normEnd=it.end?parse24hTime(it.end):fromMin(toMin(normStart)+Math.max(30,hmToMin(it.plannedHours||1)));
+    const k=`${normDate}|${normStart}`;
+    const subj=resolveImportSubject(it.subject);
+    const sl=mk('imp-'+Date.now()+'-'+(added+replaced)+'-'+Math.floor(Math.random()*999),normDate,it.dayName||'',normStart,normEnd,subj,String(it.title).trim(),Number(it.plannedHours)||0,it.subtitle||'');
+    if(isRestSlot(sl)||subj==='rest'){sl.subject='rest';sl.plannedHours=0;sl.status='done';}
+    if(existingMap.has(k)){
+      if(replaceDuplicates){
+        const oldIdx=existingMap.get(k);
+        appState.slots[oldIdx]=sl;
+        replaced++;
+      }else{skipped++;}
+    }else{
+      existingMap.set(k,appState.slots.length);
+      appState.slots.push(sl);
+      added++;
+    }
+  }
+  if(added>0||replaced>0){
+    selectedWeek='all';selectedDate='all';
+    saveState();renderPlanner();tickAtomicClock();
+  }
+  return {added,replaced,skipped};
+}
+function importWeekJson(){
+  try{
+    let raw=document.getElementById('importJsonText').value.trim();
+    raw=raw.replace(/^```json\s*/i,'').replace(/```$/,'').trim();
+    const arr=JSON.parse(raw);
+    if(!Array.isArray(arr))throw 0;
+    const ex=new Set(appState.slots.map(s=>`${s.date}|${parse24hTime(s.originalStart||s.start)}`));
+    const dupCount=arr.filter(it=>it&&it.date&&it.start&&ex.has(`${normalizeFaDigits(String(it.date)).trim()}|${parse24hTime(it.start)}`)).length;
+    let replaceDup=false;
+    if(dupCount>0){
+      replaceDup=confirm(`تعداد ${dupCount} پارت در همین تاریخ و ساعت قبلاً در برنامه وجود دارد.\n\nآیا می‌خواهی پارت‌های جدید جایگزین قبلی‌ها شوند؟\n(تأیید = جایگزینی | انصراف = فقط پارت‌های غیرتکراری اضافه شوند)`);
+    }
+    const res=importSlotsArraySmart(arr,replaceDup);
+    document.getElementById('importJsonText').value='';
+    if(res.added+res.replaced>0){
+      showToast(`✅ ${res.added} پارت جدید اضافه و ${res.replaced} پارت جایگزین شد`);
+    }else{
+      showToast(`⚠️ همه ${res.skipped} پارت تکراری بودند و جایگزینی لغو شد`);
+    }
+  }catch(e){showToast('❌ فرمت JSON معتبر نیست')}
+}
 function openBackupModal(){document.getElementById('backupModal').classList.add('open')}
 function closeBackupModal(){document.getElementById('backupModal').classList.remove('open')}
 function downloadBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(appState,null,2)],{type:'application/json'}));a.download=`planner-${currentUser}-${getJalaliTodayStr(nowDate()).replace(/\//g,'-')}.json`;a.click();showToast('⬇️ OK')}
@@ -4797,6 +4857,24 @@ const CommandPlanner={
     setAiTyping(true);
     AnimationController.setState('thinking',attachment?'در حال بررسی فایل پیوست...':'در حال تحلیل و اجرا...');
     const normFull=PersianTextNormalizer.normalize(rawInput);
+
+    // Direct JSON schedule array pasted into AI Assistant chat -> import immediately!
+    const trimmedRaw=String(rawInput||'').trim();
+    const jsonBlockMatch=trimmedRaw.match(/(\[\s*\{[\s\S]*\}\s*\])/);
+    if(jsonBlockMatch){
+      try{
+        const arr=JSON.parse(jsonBlockMatch[1]);
+        if(Array.isArray(arr)&&arr.length&&arr[0].date&&arr[0].title){
+          const res=importSlotsArraySmart(arr,true);
+          ResponseGenerator.reply(
+            `✅ برنامه JSON با موفقیت روی پلنر اعمال شد!\n• پارت جدید اضافه‌شده: ${res.added}\n• پارت به‌روزرسانی/جایگزین‌شده: ${res.replaced}`,
+            'celebrating','برنامه وارد شد ✅',
+            [{label:'↺ برگرداندن تغییر',onClick:()=>{const r=AssistantUndoManager.undo();ResponseGenerator.reply(r.text,r.ok?'happy':'idle');}}]
+          );
+          return;
+        }
+      }catch(e){}
+    }
 
     // If user attached an Image or PDF
     if(attachment){
