@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="3.9">
+<meta name="app-version" content="4.0">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -519,6 +519,36 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 .ai-msg-pdf-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.18);font-size:11px;font-weight:800;margin-top:5px}
 .ai-chat-panel.drag-over-file{outline:2.5px dashed var(--primary);outline-offset:-4px}
 
+
+/* V4.0 Pro Suite: Smart Pause Control, Reality Check Engine, Schedule Recovery, Daily Reflection & Score Ledger */
+.rc-banner{border-radius:14px;padding:10px 13px;margin-bottom:11px;font-size:12px;font-weight:800;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid var(--border)}
+.rc-banner.rc-balanced{background:color-mix(in srgb,#10b981 10%,var(--surface-solid));border-color:rgba(16,185,129,.45);color:#047857}
+.rc-banner.rc-tight{background:color-mix(in srgb,#f59e0b 13%,var(--surface-solid));border-color:rgba(245,158,11,.55);color:#b45309}
+.rc-banner.rc-unrealistic{background:color-mix(in srgb,#ef4444 12%,var(--surface-solid));border-color:rgba(239,68,68,.55);color:#b91c1c}
+body.dark .rc-banner.rc-balanced{color:#34d399}
+body.dark .rc-banner.rc-tight{color:#fde047}
+body.dark .rc-banner.rc-unrealistic{color:#fca5a5}
+.rc-conf-pill{font-size:10.5px;padding:2px 8px;border-radius:99px;background:rgba(15,23,42,.1);font-weight:800}
+body.dark .rc-conf-pill{background:rgba(255,255,255,.12)}
+.pause-reason-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+@media(max-width:520px){.pause-reason-grid{grid-template-columns:1fr}}
+.pause-reason-opt{padding:9px 11px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800;font-size:12px;text-align:start;display:flex;align-items:center;gap:7px;transition:all .15s ease}
+.pause-reason-opt:hover{border-color:var(--primary)}
+.pause-reason-opt.selected{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 16%,var(--surface-solid));color:var(--primary)}
+.pause-penalty-box{background:color-mix(in srgb,#e11d48 12%,var(--surface-solid));border:1.5px solid #e11d48;color:#be123c;border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;margin:10px 0;line-height:1.6}
+body.dark .pause-penalty-box{color:#fda4af}
+.pause-free-box{background:color-mix(in srgb,#10b981 12%,var(--surface-solid));border:1.5px solid #10b981;color:#047857;border-radius:12px;padding:9px 12px;font-size:12px;font-weight:800;margin:10px 0}
+body.dark .pause-free-box{color:#6ee7b7}
+.pause-log-card{background:var(--surface-solid);border:1.5px solid var(--border);border-inline-start:5px solid #f59e0b;border-radius:14px;padding:11px 13px;margin-bottom:9px;font-size:12px;display:flex;flex-direction:column;gap:5px}
+.pause-log-card.is-penalized{border-inline-start-color:#e11d48}
+.pause-log-card.is-tech{border-inline-start-color:#0284c7}
+.rc-live-box{border-radius:12px;padding:9px 11px;font-size:11.5px;font-weight:800;margin-bottom:10px;border:1.5px solid var(--border);display:none}
+.rc-live-box.show{display:block}
+.ledger-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);margin-bottom:6px;font-size:12px}
+.ledger-pos{color:#059669;font-weight:900}
+.ledger-neg{color:#e11d48;font-weight:900}
+.recovery-preview-item{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:8px 11px;margin-bottom:7px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
@@ -609,7 +639,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v3.9</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v4.0</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -644,7 +674,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
       </div>
       <div class="timer-clock" id="timerClock">00:00:00</div>
       <div class="timer-btns">
-        <button class="tbtn tbtn-pause" id="btnPauseTimer" onclick="pauseTimer()" data-i18n="pause">⏸ توقف</button>
+        <button class="tbtn tbtn-pause" id="btnPauseTimer" onclick="TimerInterruptionManager.requestPause()" data-i18n="pause">⏸ توقف</button>
         <button class="tbtn tbtn-resume" id="btnResumeTimer" onclick="resumeTimer()" style="display:none" data-i18n="resume">▶ ادامه</button>
         <button class="tbtn tbtn-stop" onclick="stopAndSaveTimer()" data-i18n="stopSave">⏹ پایان و ثبت</button>
         <select id="timerAmbientSel" onchange="AmbientSoundEngine.setMode(this.value)" title="صدای پس‌زمینه تمرکز آفلاین" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:5px 7px;font-size:11.5px;font-weight:800">
@@ -706,6 +736,8 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
               <button class="btn-sm btn-outline" onclick="togglePlannerMoreMenu(event)">⋯ ابزارها</button>
               <div class="pt-more-menu" id="plannerMoreMenu">
                 <button class="pt-more-item" id="btnWeekDetails" style="display:none" onclick="closePlannerMoreMenu();openSelectedWeekDetails()">📊 جزئیات هفته</button>
+                <button class="pt-more-item" onclick="closePlannerMoreMenu();openScheduleRecoveryModal()">🛟 نجات برنامه امروز</button>
+                <button class="pt-more-item" onclick="closePlannerMoreMenu();openDailyReflectionModal()">🌙 جمع‌بندی پایان روز</button>
                 <button class="pt-more-item" onclick="closePlannerMoreMenu();openCloneTemplateModal()">📋 کپی روز/هفته و قالب</button>
                 <button class="pt-more-item" onclick="closePlannerMoreMenu();printWeeklySchedule()">🖨️ چاپ / خروجی PDF</button>
                 <button class="pt-more-item" onclick="closePlannerMoreMenu();togglePlannerAdvOptions()">⚙️ گزینه‌های پیشرفته</button>
@@ -777,6 +809,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
           <button class="nb-nav-btn" id="nbNav-draft" onclick="setNbSection('draft')"><span>✏️ پیش‌نویس</span><span id="nbCntDraft">0</span></button>
           <button class="nb-nav-btn" id="nbNav-archived" onclick="setNbSection('archived')"><span>📦 آرشیو</span><span id="nbCntArch">0</span></button>
           <button class="nb-nav-btn" id="nbNav-trash" onclick="setNbSection('trash')"><span>🗑️ سطل زباله</span><span id="nbCntTrash">0</span></button>
+          <button class="nb-nav-btn" id="nbNav-pauses" onclick="setNbSection('pauses')"><span>⏸️ گزارش توقف‌های مطالعه</span><span id="nbCntPauses">0</span></button>
 
           <hr class="drawer-sep">
           <div class="flex-between" style="margin-bottom:6px">
@@ -788,6 +821,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
 
         <div>
           <div id="nbHomeHighlights" class="panel-box" style="display:none"></div>
+          <div id="nbPauseReportContainer" style="display:none"></div>
           <div id="nbNotesContainer" class="nb-notes-grid"></div>
         </div>
       </div>
@@ -808,6 +842,14 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
           <small id="goldenPeakHint" style="color:var(--primary);font-weight:800"></small>
         </div>
         <div class="golden-grid" id="goldenHoursGrid"></div>
+      </div>
+      <div class="panel-box" id="weeklyRealismPanel">
+        <div class="flex-between" style="margin-bottom:8px">
+          <h3 style="font-size:15px">🎯 شاخص واقع‌گرایی برنامه‌ریزی و گزارش هفتگی</h3>
+          <span class="rc-conf-pill" id="dashRealityConfBadge">—</span>
+        </div>
+        <div class="detail-mini-grid" id="dashRealismKpis"></div>
+        <div id="dashRealismInsights" style="font-size:12px;line-height:1.8;color:var(--text-muted)"></div>
       </div>
 
       <div class="panel-box">
@@ -1245,6 +1287,7 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
       </div>
     </div>
 
+    <div id="editModalRealityBox" class="rc-live-box"></div>
     <div class="flex-between">
       <div class="chip-row"><button class="btn-sm btn-start" onclick="saveEditModal()" data-i18n="save">💾 ذخیره</button><button class="btn-sm btn-outline" onclick="closeEditModal()" data-i18n="cancel">انصراف</button></div>
       <button class="btn-sm btn-danger" id="btnDeleteSlot" onclick="deleteCurrentSlot()" data-i18n="delSlot">🗑️ حذف</button>
@@ -1313,6 +1356,20 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
         </div>
         <div class="field"><label data-i18n="breakMin">هشدار استراحت (دقیقه)</label><input id="setBreakMin" type="number" step="15"></div>
         <div class="field"><label>⚠️ سقف مطالعه روزانه (ساعت)</label><input id="setDailyCap" type="number" step="0.5" min="2" max="18" value="10.5"></div>
+        <div class="field"><label>⏸️ جریمه توقف دوم به بعد (امتیاز)</label><input id="setPausePenalty" type="number" min="0" max="50" value="5"></div>
+        <div class="field"><label>🌅 ساعت بیداری (۲۴ ساعته)</label><input id="setWakeTime" dir="ltr" value="07:00" placeholder="07:00"></div>
+        <div class="field"><label>🌙 ساعت خواب (۲۴ ساعته)</label><input id="setSleepTime" dir="ltr" value="23:00" placeholder="23:00"></div>
+      </div>
+      <div style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:11px;margin-bottom:12px">
+        <strong style="font-size:12.5px">🔊 تنظیمات پیشرفته صدای دستیار فارسی:</strong>
+        <div class="form-grid" style="margin-top:8px;margin-bottom:8px">
+          <div class="field"><label>انتخاب صدا (در دسترس مرورگر)</label><select id="custVoiceSelect" onchange="SettingsManager.updateChar({voiceURI:this.value})"><option value="">خودکار (متناسب با کاراکتر)</option></select></div>
+          <div class="field"><label>بلندی صدا (<span id="custVoiceVolLbl">100%</span>)</label><input type="range" id="custVoiceVol" min="0" max="100" value="100" oninput="document.getElementById('custVoiceVolLbl').textContent=this.value+'%';SettingsManager.updateChar({voiceVolume:Number(this.value)/100})"></div>
+        </div>
+        <div class="chip-row">
+          <button type="button" class="btn-sm btn-log" onclick="TextToSpeechModule.testSampleVoice()">🔊 شنیدن صدای نمونه</button>
+          <small style="font-size:11px;color:var(--text-muted)" id="voiceSupportNote">اگر صدای فارسی در مرورگر نباشد، از صدای پیش‌فرض سیستم استفاده می‌شود.</small>
+        </div>
       </div>
 
       <div style="background:var(--surface-2);border:1.5px solid var(--border);border-radius:14px;padding:12px;margin-bottom:12px">
@@ -1611,17 +1668,82 @@ html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
     <input type="range" min="0" max="100" value="40" id="fsAmbientVol" oninput="AmbientSoundEngine.setVolume(this.value)" style="width:95px;accent-color:#34d399">
   </div>
   <div class="chip-row" style="gap:10px">
-    <button class="tbtn tbtn-pause" id="fsPauseBtn" onclick="pauseTimer()">⏸ توقف</button>
+    <button class="tbtn tbtn-pause" id="fsPauseBtn" onclick="TimerInterruptionManager.requestPause()">⏸ توقف</button>
     <button class="tbtn tbtn-resume" id="fsResumeBtn" style="display:none" onclick="resumeTimer()">▶ ادامه</button>
     <button class="tbtn tbtn-stop" onclick="closeFullscreenFocus();stopAndSaveTimer()">⏹ پایان و ثبت</button>
     <button class="tbtn tbtn-cancel" onclick="closeFullscreenFocus()">✕ خروج از تمام‌صفحه</button>
   </div>
 </div>
 
+
+<!-- MODAL 13: SMART PAUSE REASON & PENALTY CONFIRMATION -->
+<div class="modal-backdrop" id="pauseReasonModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>⏸️ چرا می‌خواهی این پارت را متوقف کنی؟</h3>
+      <button class="btn-sm btn-outline" onclick="TimerInterruptionManager.cancelRequest()">✕</button>
+    </div>
+    <div id="pauseStatusBanner"></div>
+    <div class="pause-reason-grid" id="pauseReasonGrid"></div>
+    <div class="field" id="pauseOtherWrap" style="margin-bottom:10px">
+      <label id="pauseDetailLabel">توضیح تکمیلی (اختیاری)</label>
+      <textarea id="pauseDetailInput" placeholder="جزئیات کوتاه درباره علت توقف..."></textarea>
+    </div>
+    <div id="pausePenaltyConfirmBox" class="pause-penalty-box" style="display:none"></div>
+    <div class="flex-between" style="margin-top:10px">
+      <button class="btn-sm btn-danger" id="btnConfirmPauseExec" onclick="TimerInterruptionManager.confirmPause()">⏸️ تأیید توقف</button>
+      <button class="btn-sm btn-start" onclick="TimerInterruptionManager.cancelRequest()">▶ بازگشت به مطالعه</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 14: REALITY CHECK ANALYSIS & SUGGESTIONS -->
+<div class="modal-backdrop" id="realityCheckModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="rcModalTitle">⚖️ تحلیل واقع‌بینی برنامه</h3>
+      <button class="btn-sm btn-outline" onclick="closeRealityCheckModal()">✕</button>
+    </div>
+    <div id="rcModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL 15: SMART SCHEDULE RECOVERY -->
+<div class="modal-backdrop" id="recoveryModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🛟 نجات هوشمند برنامه امروز</h3>
+      <button class="btn-sm btn-outline" onclick="closeScheduleRecoveryModal()">✕</button>
+    </div>
+    <div id="recoveryModalBody"></div>
+  </div>
+</div>
+
+<!-- MODAL 16: DAILY REFLECTION (گزارش هوشمند پایان روز) -->
+<div class="modal-backdrop" id="dailyReflectionModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="reflectionModalTitle">🌙 جمع‌بندی هوشمند پایان روز</h3>
+      <button class="btn-sm btn-outline" onclick="closeDailyReflectionModal()">✕</button>
+    </div>
+    <div id="reflectionAutoStats"></div>
+    <div class="form-grid" style="grid-template-columns:1fr;margin-top:10px">
+      <div class="field"><label>۱. امروز چه چیزی خوب پیش رفت؟ (اختیاری)</label><textarea id="refQGood" placeholder="مثلاً: تمرکز صبح عالی بود یا تست‌های زیست رو کامل زدم..."></textarea></div>
+      <div class="field"><label>۲. چه چیزی مانع اجرای برنامه شد؟ (اختیاری)</label><textarea id="refQBlocker" placeholder="مثلاً: خستگی بعدازظهر یا طول کشیدن یک مبحث..."></textarea></div>
+      <div class="field"><label>۳. فردا دوست داری چه چیزی را تغییر بدهی؟ (اختیاری)</label><textarea id="refQTomorrow" placeholder="مثلاً: پارت‌های کوتاه‌تر با استراحت منظم‌تر..."></textarea></div>
+    </div>
+    <div class="flex-between" style="margin-top:10px">
+      <button class="btn-sm btn-start" onclick="saveDailyReflection()">💾 ذخیره جمع‌بندی (+۱۰ امتیاز)</button>
+      <button class="btn-sm btn-outline" onclick="closeDailyReflectionModal()">بستن</button>
+    </div>
+    <div id="reflectionHistoryList" style="margin-top:14px"></div>
+  </div>
+</div>
+
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='3.9';
+const APP_VERSION='4.0';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -2157,6 +2279,7 @@ function createFreshState(username,major='general'){
     profile:{title:`🎯 پلنر ${username}`,subtitle:'برنامه شخصی و روزانه',targetDate:'2027-04-04',targetLabel:'',dailyGoal:8,breakMin:120,accent:'default',assistantCharacter:'boy'},
     subjects:JSON.parse(JSON.stringify(MAJOR_PRESETS[major]||MAJOR_PRESETS.general)),
     slots:[],exams:[],notes:[],folders:JSON.parse(JSON.stringify(DEFAULT_NOTE_FOLDERS)),
+    pauseLogs:[],scoreLedger:[],reflections:{},events:[],
     autoShift:true,autoEndNow:true,syncSlotsOnChange:true,muted:false,theme:'light',updatedAt:Date.now()
   };
 }
@@ -2190,6 +2313,14 @@ function normalizeState(p,u){
   if(!Array.isArray(p.slots))p.slots=[];if(!Array.isArray(p.exams))p.exams=[];
   if(!Array.isArray(p.folders)||!p.folders.length)p.folders=JSON.parse(JSON.stringify(DEFAULT_NOTE_FOLDERS));
   if(!Array.isArray(p.notes))p.notes=[];
+  if(!Array.isArray(p.pauseLogs))p.pauseLogs=[];
+  if(!Array.isArray(p.scoreLedger))p.scoreLedger=[];
+  if(!p.reflections || typeof p.reflections!=='object')p.reflections={};
+  if(!Array.isArray(p.events))p.events=[];
+  if(p.profile.pausePenaltyPoints===undefined)p.profile.pausePenaltyPoints=5;
+  if(!p.profile.wakeTime)p.profile.wakeTime='07:00';
+  if(!p.profile.sleepTime)p.profile.sleepTime='23:00';
+  if(!p.profile.specialDays || typeof p.profile.specialDays!=='object')p.profile.specialDays={};
   p.notes=p.notes.map(n=>({
     id:n.id||('n_'+Date.now()+'_'+Math.random().toString(36).slice(2,6)),
     title:n.title||'یادداشت بدون عنوان',html:n.html||'',folderId:n.folderId||'f_general',subject:n.subject||'',
@@ -2336,15 +2467,21 @@ function tickAtomicClock(){
   const d=nowDate();checkScheduledSlotAlarms(d);updateCountdownBadge(d);
   const liveTodayJ=getJalaliTodayStr(d),liveMins=d.getHours()*60+d.getMinutes();
   const runId=activeTimer?activeTimer.slotId:null;
-  let autoMissedChanged=false;
-  for(const s of appState.slots){
-    if(!isRestSlot(s) && s.status==='pending' && s.id!==runId && s.date){
-      if(s.date < liveTodayJ || (s.date === liveTodayJ && s.end && liveMins >= toMin(s.end))){
-        s.status='missed';s.actualHours=0;autoMissedChanged=true;
+  if(!window._missedCheckLock){
+    window._missedCheckLock=true;
+    try{
+      let autoMissedChanged=false;
+      for(const s of appState.slots){
+        if(!isRestSlot(s) && s.status==='pending' && s.id!==runId && s.date){
+          if(s.date < liveTodayJ || (s.date === liveTodayJ && s.end && liveMins >= toMin(s.end))){
+            s.status='missed';s.actualHours=0;autoMissedChanged=true;
+            if(typeof PlannerEventBus!=='undefined')PlannerEventBus.emit('plan_missed',{slotId:s.id,date:s.date,title:s.title},`missed_${s.id}_${s.date}`);
+          }
+        }
       }
-    }
+      if(autoMissedChanged){saveStateObj(appState);renderPlanner();}
+    }finally{window._missedCheckLock=false;}
   }
-  if(autoMissedChanged){saveStateObj(appState);renderPlanner();}
   document.getElementById('atomicClock').textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`;
   document.getElementById('atomicSourceLbl').textContent=atomicSynced?(lang()==='en'?'🕒 Live Clock':'🕒 ساعت زنده سیستم'):(lang()==='en'?'💻 System Clock':'💻 ساعت سیستم');
   const jToday=getTodayStr(d),todayDayName=getWeekdayName(jToday),todaySlots=appState.slots.filter(x=>x.date===jToday).sort((a,b)=>toMin(a.start)-toMin(b.start)),hasTodaySlots=todaySlots.length>0;
@@ -2404,7 +2541,7 @@ function switchTab(name,btn){document.querySelectorAll('.tab-panel').forEach(p=>
 // Notebook Module Logic
 function toggleEditorFullscreen(){const box=document.getElementById('nbEditorModalBox');if(box)box.classList.toggle('fullscreen-mode');}
 function applyEditorPaperStyle(mode){const ed=document.getElementById('nbRichEditor');if(!ed)return;ed.classList.remove('paper-white','paper-black','paper-lined');if(mode==='white')ed.classList.add('paper-white');else if(mode==='black')ed.classList.add('paper-black');else if(mode==='lined')ed.classList.add('paper-lined');}
-function setNbSection(sec){nbSection=sec;nbFolderId='all';['home','all','starred','today','draft','archived','trash'].forEach(k=>{const el=document.getElementById('nbNav-'+k);if(el)el.classList.toggle('active',k===sec);});renderNotebookModule();}
+function setNbSection(sec){nbSection=sec;nbFolderId='all';['home','all','starred','today','draft','archived','trash','pauses'].forEach(k=>{const el=document.getElementById('nbNav-'+k);if(el)el.classList.toggle('active',k===sec);});renderNotebookModule();}
 function selectNbFolder(fid){nbFolderId=(nbFolderId===fid)?'all':fid;nbSection='all';renderNotebookModule();}
 function setNbViewMode(mode){nbViewMode=mode;document.getElementById('nbNotesContainer').classList.toggle('list-mode',mode==='list');}
 function createNbFolder(){const name=prompt('نام پوشه جدید:');if(!name||!name.trim())return;const colors=['#4f46e5','#059669','#0284c7','#e11d48','#d97706','#7c3aed'];const col=colors[(appState.folders||[]).length%colors.length];appState.folders.push({id:'f_'+Date.now(),name:name.trim(),color:col});saveState();renderNotebookModule();showToast('📁 پوشه ساخته شد');}
@@ -2431,7 +2568,19 @@ function renderNotebookModule(){
   if(q){baseList=baseList.filter(n=>{const plain=stripHtml(n.html).toLowerCase(),folderName=((appState.folders||[]).find(f=>f.id===n.folderId)?.name||'').toLowerCase(),subjName=(n.subject?getSubj(n.subject).name:'').toLowerCase(),tagsStr=(n.tags||[]).join(' ').toLowerCase();return (n.title||'').toLowerCase().includes(q)||plain.includes(q)||folderName.includes(q)||subjName.includes(q)||tagsStr.includes(q)||(n.date||'').includes(q);});}
   const sortBy=document.getElementById('nbSortSelect')?.value||'updated';
   baseList=[...baseList].sort((a,b)=>{if(sortBy==='title')return(a.title||'').localeCompare(b.title||'');if(sortBy==='created')return(b.createdAt||0)-(a.createdAt||0);return(b.updatedAt||0)-(a.updatedAt||0);});
+  const pCntEl=document.getElementById('nbCntPauses');
+  if(pCntEl)pCntEl.textContent=(appState.pauseLogs||[]).length;
+  const pauseCont=document.getElementById('nbPauseReportContainer');
   const cont=document.getElementById('nbNotesContainer');
+  if(nbSection==='pauses'){
+    if(homeBox)homeBox.style.display='none';
+    if(cont)cont.style.display='none';
+    if(pauseCont){pauseCont.style.display='block';renderPauseReportSection();}
+    return;
+  }else{
+    if(pauseCont)pauseCont.style.display='none';
+    if(cont)cont.style.display='grid';
+  }
   cont.classList.toggle('list-mode',nbViewMode==='list');
   cont.innerHTML=baseList.length?baseList.map(n=>{const fld=(appState.folders||[]).find(f=>f.id===n.folderId),col=fld?.color||'var(--primary)',subObj=n.subject && appState.subjects[n.subject]?appState.subjects[n.subject]:null,snippet=stripHtml(n.html).slice(0,140);return `<div class="nb-note-card" style="--nb-c:${col}"><div class="flex-between"><div><strong style="font-size:14px">${esc(n.title)}</strong><div><small style="color:var(--text-muted)">📅 ${esc(n.date)} ${fld?`• 📁 ${esc(fld.name)}`:''} ${subObj?`• ${esc(subObj.name)}`:''}</small></div></div><button class="btn-sm btn-outline" onclick="toggleStarNote('${n.id}')">${n.starred?'⭐':'☆'}</button></div><div style="font-size:12px;color:var(--text-muted)">${esc(snippet)||'—'}</div>${(n.tags||[]).length?`<div class="chip-row">${n.tags.map(tg=>`<span class="nb-tag-chip">#${esc(tg)}</span>`).join('')}</div>`:''}<div class="slot-actions">${!n.deleted?`<button class="btn-sm btn-log" onclick="openNoteModal('${n.id}')">✏️ ویرایش</button><button class="btn-sm btn-outline" onclick="toggleArchiveNote('${n.id}')">${n.archived?'📤 خروج از آرشیو':'📦 آرشیو'}</button><button class="btn-sm btn-danger" onclick="moveNoteToTrash('${n.id}')">🗑️ حذف</button>`:`<button class="btn-sm btn-start" onclick="restoreNoteFromTrash('${n.id}')">♻️ بازیابی</button><button class="btn-sm btn-danger" onclick="deleteNotePermanently('${n.id}')">❌ حذف دائمی</button>`}</div></div>`;}).join(''):`<div class="panel-box">یادداشتی در این بخش یافت نشد.</div>`;
 }
@@ -2698,9 +2847,14 @@ function undoLastShift(){if(!lastShiftSnapshot)return;for(const x of lastShiftSn
 function resetDayTimes(dt){for(const s of appState.slots.filter(x=>x.date===dt)){if(s.originalStart){s.start=s.originalStart;s.end=s.originalEnd;s.originalStart=null;s.originalEnd=null;s.shiftMinutes=0}}saveState();renderPlanner()}
 
 function getElapsedSec(){if(!activeTimer)return 0;let s=activeTimer.accumulatedSec||0;if(!activeTimer.paused&&activeTimer.lastStartTs)s+=Math.floor((Date.now()-activeTimer.lastStartTs)/1000);return s}
-function startTimer(id){if(activeTimer&&activeTimer.slotId!==id&&!confirm('Replace active timer?'))return;const slot=appState.slots.find(s=>s.id===id);if(!slot)return;activeTimer={slotId:id,title:slot.title,startClock:nowHHMM(),lastStartTs:Date.now(),accumulatedSec:0,paused:false,pauses:[],currentPauseStart:null,alerted:false};document.body.classList.add('timer-running-pad');saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
+function startTimer(id){if(activeTimer&&activeTimer.slotId!==id&&!confirm('Replace active timer?'))return;const slot=appState.slots.find(s=>s.id===id);if(!slot)return;activeTimer={slotId:id,title:slot.title,startClock:nowHHMM(),lastStartTs:Date.now(),lastHeartbeatTs:Date.now(),accumulatedSec:0,paused:false,pauses:[],freePauseUsed:false,pauseCount:0,currentPauseStart:null,alerted:false};
+  if(typeof PlannerEventBus!=='undefined')PlannerEventBus.emit('timer_started',{slotId:id,title:slot.title},`tstart_${id}_${Date.now()}`);
+  if(typeof AnimationController!=='undefined')AnimationController.setState('studying','شروع مطالعه پرانرژی 📚');document.body.classList.add('timer-running-pad');saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
 function pauseTimer(){if(!activeTimer||activeTimer.paused)return;AmbientSoundEngine.pause();activeTimer.accumulatedSec=getElapsedSec();activeTimer.paused=true;activeTimer.lastStartTs=null;activeTimer.currentPauseStart={ts:Date.now(),clock:nowHHMM()};saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
-function resumeTimer(){if(!activeTimer||!activeTimer.paused)return;AmbientSoundEngine.resume();if(activeTimer.currentPauseStart){activeTimer.pauses.push({pausedAt:activeTimer.currentPauseStart.clock,resumedAt:nowHHMM(),durationSec:Math.floor((Date.now()-activeTimer.currentPauseStart.ts)/1000)});activeTimer.currentPauseStart=null}activeTimer.paused=false;activeTimer.lastStartTs=Date.now();saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
+function resumeTimer(){if(!activeTimer||!activeTimer.paused)return;AmbientSoundEngine.resume();if(activeTimer.currentPauseStart){activeTimer.pauses.push({pausedAt:activeTimer.currentPauseStart.clock,resumedAt:nowHHMM(),durationSec:Math.floor((Date.now()-activeTimer.currentPauseStart.ts)/1000)});activeTimer.currentPauseStart=null}activeTimer.paused=false;activeTimer.lastStartTs=Date.now();activeTimer.lastHeartbeatTs=Date.now();
+  if(typeof TimerInterruptionManager!=='undefined')TimerInterruptionManager.markResumed(activeTimer.slotId);
+  if(typeof PlannerEventBus!=='undefined')PlannerEventBus.emit('timer_resumed',{slotId:activeTimer.slotId},`tres_${activeTimer.slotId}_${Date.now()}`);
+  saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
 function cancelTimer(){if(!confirm('Cancel timer?'))return;AmbientSoundEngine.setMode('off');closeFullscreenFocus();activeTimer=null;document.body.classList.remove('timer-running-pad');saveActiveTimer();updateTimerUI();if(typeof renderQuickActionChips==='function')renderQuickActionChips();renderPlanner();tickAtomicClock()}
 function stopAndSaveTimer(){
   if(!activeTimer)return;AmbientSoundEngine.setMode('off');closeFullscreenFocus();const sec=getElapsedSec(),slot=appState.slots.find(s=>s.id===activeTimer.slotId),sc=activeTimer.startClock,ec=nowHHMM(),ps=activeTimer.pauses||[];
@@ -2724,6 +2878,7 @@ function updateTimerUI(){
     if(!activeTimer)return;
     const sec=getElapsedSec();document.getElementById('timerClock').textContent=fmtClock(sec);syncFullscreenFocusUI(slot,sec);document.getElementById('timerMeta').textContent=`${activeTimer.startClock} | ⏸ ${(activeTimer.pauses||[]).length}`;
     if(slot)syncTimerProgressDisplay(slot,sec);
+    if(sec%15===0 && activeTimer){activeTimer.lastHeartbeatTs=Date.now();saveActiveTimer();}
     const curMinStep=Math.floor(sec/60);if(curMinStep!==lastMinStep){lastMinStep=curMinStep;renderPlanner();}
     if(sec>=limitSec&&!activeTimer.alerted){activeTimer.alerted=true;saveActiveTimer();playMelodyTone('chime',80);showToast(`⏰ ${lang()==='en'?'Break time!':'وقت استراحت کوتاه!'}`)}};
   tick();if(!timerInterval)timerInterval=setInterval(tick,1000);
@@ -2764,6 +2919,7 @@ function openAddSlotModal(){
   setSplitFromHM('editTargH','editTargM','editTargetHours',0);document.getElementById('editTargetTests').value='';toggleTargetFields();
   document.getElementById('editSlotReminderEnabled').checked=true;document.getElementById('editSlotAlarmTime').value='08:00';document.getElementById('editSlotAlarmMelody').value='bell';document.getElementById('editSlotAlarmVol').value=80;document.getElementById('editSlotAlarmRepeat').value=3;toggleSlotReminderFields();
   document.getElementById('btnDeleteSlot').style.display='none';document.getElementById('editModal').classList.add('open');
+  if(typeof updateEditModalRealityPreview==='function')updateEditModalRealityPreview();
 }
 function openEditModal(id){
   populateSubjectSelect();const s=appState.slots.find(x=>x.id===id);if(!s)return;
@@ -2813,6 +2969,10 @@ function openSettingsModal(){
   document.getElementById('setTitle').value=appState.profile.title;document.getElementById('setSub').value=appState.profile.subtitle;
   populateTargetJalaliSelectors(appState.profile.targetDate||'2027-04-04');document.getElementById('setTargetLabel').value=appState.profile.targetLabel||'';document.getElementById('setLang').value=appState.lang||'fa';
   setSplitFromHM('setGoalH','setGoalM','setDailyGoal',appState.profile.dailyGoal||8);document.getElementById('setBreakMin').value=appState.profile.breakMin||120;if(document.getElementById('setDailyCap'))document.getElementById('setDailyCap').value=appState.profile.dailyCap||10.5;
+  if(document.getElementById('setPausePenalty'))document.getElementById('setPausePenalty').value=appState.profile.pausePenaltyPoints??5;
+  if(document.getElementById('setWakeTime'))document.getElementById('setWakeTime').value=appState.profile.wakeTime||'07:00';
+  if(document.getElementById('setSleepTime'))document.getElementById('setSleepTime').value=appState.profile.sleepTime||'23:00';
+  if(typeof TextToSpeechModule!=='undefined' && TextToSpeechModule.populateVoiceList)TextToSpeechModule.populateVoiceList();
   pickAccent(appState.profile.accent||'default');renderSubjectsEditor();
   const curChar=appState.profile.assistantCharacter||'boy';
   document.getElementById('charOptBoy')?.classList.toggle('active',curChar==='boy');
@@ -2824,6 +2984,9 @@ function closeSettingsModal(){document.getElementById('settingsModal').classList
 function saveSettings(){
   syncTargetJalaliToIso();syncSplitToHidden('setGoalH','setGoalM','setDailyGoal');
   appState.profile.title=document.getElementById('setTitle').value.trim()||'🎯 پلنر';appState.profile.subtitle=document.getElementById('setSub').value.trim();appState.profile.targetDate=document.getElementById('setTargetDate').value||'2027-04-04';appState.profile.targetLabel=document.getElementById('setTargetLabel').value.trim();appState.lang=document.getElementById('setLang').value;appState.profile.dailyGoal=normalizeHM(document.getElementById('setDailyGoal').value)||8;appState.profile.breakMin=Math.max(15,Number(document.getElementById('setBreakMin').value)||120);appState.profile.dailyCap=Math.max(2,Math.min(18,Number(document.getElementById('setDailyCap')?.value)||10.5));
+  appState.profile.pausePenaltyPoints=Math.max(0,Math.min(50,Number(document.getElementById('setPausePenalty')?.value ?? 5)));
+  appState.profile.wakeTime=parse24hTime(document.getElementById('setWakeTime')?.value||'07:00');
+  appState.profile.sleepTime=parse24hTime(document.getElementById('setSleepTime')?.value||'23:00');
   const rawKey=document.getElementById('custAiApiKey')?.value;
   if(rawKey!==undefined)SettingsManager.saveLocalApiKey(rawKey,true);
   const provVal=document.getElementById('custAiProvider')?.value;
@@ -2924,6 +3087,7 @@ function renderDashboard(){
   const pa=st.filter(s=>s.percentage!==null&&s.percentage!==''),ap=pa.length?(pa.reduce((a,b)=>a+Number(b.percentage),0)/pa.length).toFixed(1):'—',dc=st.filter(s=>s.status==='done').length;
   document.getElementById('kpiGrid').innerHTML=`<div class="kpi-card" style="--kpi-c:#4f46e5"><div class="lbl">${lang()==='en'?'Total Time':'کل زمان'}</div><div class="val">${fmtHM(th)}h</div></div><div class="kpi-card" style="--kpi-c:#059669"><div class="lbl">${lang()==='en'?'Count / Tests':'شمارنده / تست'}</div><div class="val">${tt}</div></div><div class="kpi-card" style="--kpi-c:#ea580c"><div class="lbl">${lang()==='en'?'Avg Accuracy':'میانگین درصد'}</div><div class="val">${ap}${ap!=='—'?'%':''}</div></div><div class="kpi-card" style="--kpi-c:#e11d48"><div class="lbl">${lang()==='en'?'Completed':'تکمیل‌شده'}</div><div class="val">${dc}/${st.length}</div></div>`;
   renderGoldenHours(st);
+  if(typeof renderWeeklyRealismDashboard==='function')renderWeeklyRealismDashboard();
   renderComparisonSection(st);renderChartSubjectPicker();renderSubjectDailyTrend();
   document.getElementById('courseProgressList').innerHTML=Object.entries(appState.subjects).filter(([k,v])=>k!=='rest'&&v.total>0).map(([k,c])=>{const pct=Math.min(100,Math.round(((c.watched||0)/c.total)*100));return`<div class="progress-row"><div class="progress-head"><span>${esc(c.name)}</span><div class="chip-row"><span>${c.watched||0}/${c.total} (${pct}%)</span><button class="btn-sm btn-outline" onclick="adjustCourse('${k}',-1)">-</button><button class="btn-sm btn-outline" onclick="adjustCourse('${k}',1)">+</button></div></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%;background:${c.color}"></div></div></div>`}).join('')||'—';
   const dates=[...new Set(st.map(s=>s.date))].sort().slice(-14),dd=dates.map(d=>{const h=sumHM(st.filter(s=>s.date===d),b=>getEffectiveSlotHours(b));return{l:d.slice(5),v:h,m:hmToMin(h)}}),md=Math.max(600,...dd.map(x=>x.m));
@@ -4008,6 +4172,11 @@ const IntentRecognition={
     if(/فلش‌?کارت|لایتنر/.test(norm))add('OPEN_LEITNER',12);
     if(/صدای\s*باران|نویز\s*سفید|نویز\s*قهوه‌ای|صدای\s*کتابخانه/.test(norm))add('AMBIENT_SOUND',12);
     if(/چاپ|پرینت|pdf/.test(norm))add('PRINT_REPORT',12);
+    if(/سبک‌?تر|نجات\s*برنامه|عقب\s*افتاد|فشرده\s*است|خیلی\s*کار\s*دارم/.test(norm))add('LIGHTEN_OR_RECOVER_SCHEDULE',13);
+    if(/واقع‌?بینانه|ظرفیت\s*من|سنجش\s*برنامه|reality/.test(norm))add('CHECK_REALITY',12);
+    if(/جمع‌?بندی\s*پایان\s*روز|گزارش\s*پایان\s*روز|ارزیابی\s*امروز/.test(norm))add('OPEN_DAILY_REFLECTION',12);
+    if(/گزارش\s*توقف|توقف‌?هام|دلایل\s*توقف/.test(norm))add('SHOW_PAUSE_REPORT',12);
+    if(/تاریخچه\s*امتیاز|جریمه‌?هام|امتیازهام/.test(norm))add('SHOW_SCORE_HISTORY',12);
     // Correction / Learning
     if(/منظورم\s*این\s*نبود|اشتباه\s*متوجه|وقتی\s*می‌?گم.*یعنی|منظورم.*بود/.test(norm))add('USER_CORRECTION',10);
     // Destructive Delete
@@ -4198,10 +4367,15 @@ const TextToSpeechModule={
       utt.lang='fa-IR';utt.rate=cfg.voiceRate||1.0;utt.volume=cfg.voiceVolume||1.0;
       utt.pitch=cfg.gender==='girl'?1.18:0.92;
       const voices=window.speechSynthesis.getVoices()||[];
-      const faVoices=voices.filter(v=>/fa|persian/i.test(v.lang||v.name));
-      if(faVoices.length){
-        const preferred=faVoices.find(v=>cfg.gender==='girl'?/female|woman|dilara|sara/i.test(v.name):/male|man|farid|ali/i.test(v.name))||faVoices[0];
-        utt.voice=preferred;
+      if(cfg.voiceURI){
+        const chosen=voices.find(v=>v.voiceURI===cfg.voiceURI);
+        if(chosen)utt.voice=chosen;
+      }else{
+        const faVoices=voices.filter(v=>/fa|persian/i.test(v.lang||v.name));
+        if(faVoices.length){
+          const preferred=faVoices.find(v=>cfg.gender==='girl'?/female|woman|dilara|sara/i.test(v.name):/male|man|farid|ali/i.test(v.name))||faVoices[0];
+          utt.voice=preferred;
+        }
       }
       utt.onstart=()=>{LipSyncEngine.startForText(clean);AnimationController.setState('speaking','در حال صحبت...');};
       utt.onend=()=>{LipSyncEngine.stop();AnimationController.setState('idle','آماده فرمان بعدی');};
@@ -5102,6 +5276,28 @@ const CommandPlanner={
       if(/گزارش/.test(clause))printMonthlyReport();else printWeeklySchedule();
       return {anim:'happy',text:'🖨️ نسخه آماده چاپ / PDF باز شد.'};
     }
+    if(intent==='LIGHTEN_OR_RECOVER_SCHEDULE'){
+      openScheduleRecoveryModal();
+      return {anim:'encouraging',text:'🛟 برنامه امروزت را تحلیل کردم و پنجره «نجات و سبک‌سازی برنامه» را با پیشنهادهای عملی باز کردم. می‌توانی قبل از اعمال، تغییرات را بررسی و تأیید کنی.'};
+    }
+    if(intent==='CHECK_REALITY'){
+      const dt=ent.date||todayJ;
+      openRealityCheckModal(dt);
+      return {anim:'thinking',text:`⚖️ تحلیل واقع‌بینی برنامه ${getWeekdayName(dt)} (${dt}) باز شد.`};
+    }
+    if(intent==='OPEN_DAILY_REFLECTION'){
+      openDailyReflectionModal();
+      return {anim:'happy',text:'🌙 پنجره جمع‌بندی هوشمند پایان روز باز شد.'};
+    }
+    if(intent==='SHOW_PAUSE_REPORT'){
+      switchTab('nbSection',document.querySelectorAll('.tab-btn')[1]);
+      setNbSection('pauses');
+      return {anim:'encouraging',text:'⏸️ گزارش یکپارچه توقف‌های مطالعه و تحلیل الگوها باز شد.'};
+    }
+    if(intent==='SHOW_SCORE_HISTORY'){
+      openGamificationModal();
+      return {anim:'happy',text:'🏅 پنجره امتیازها، سطح و تاریخچه شفاف کسر و دریافت امتیاز باز شد.'};
+    }
     if(intent==='USER_CORRECTION'){
       const learnMatch=rawInput.match(/وقتی\s*می‌?گم\s*(.+?)\s*یعنی\s*(.+)/);
       if(learnMatch){
@@ -5709,8 +5905,10 @@ function computeGamificationStats(){
     if(curStreak>bestStreak)bestStreak=curStreak;
   }
 
-  // Tighter XP formula + steep curve up to Level 100
-  const xp=Math.round((totalMins*0.35)+(doneSlots.length*10)+(totalTests*0.35)+(examsCnt*40)+(notesCnt*6)+(bestStreak*15));
+  // Fair XP formula + transparent ScoreManager ledger (never drops below 0)
+  const ledgerNet=(appState?.scoreLedger||[]).reduce((a,b)=>a+(Number(b.delta)||0),0);
+  const baseXp=Math.round((totalMins*0.35)+(doneSlots.length*10)+(totalTests*0.35)+(examsCnt*40)+(notesCnt*6)+(bestStreak*15));
+  const xp=Math.max(0,baseXp+ledgerNet);
   let level=1;
   while(level<100 && xp>=getXpForLevel(level+1))level++;
   const curLvXp=getXpForLevel(level),nextLvXp=level<100?getXpForLevel(level+1):curLvXp;
@@ -5793,85 +5991,7 @@ function printWeeklySchedule(){
   const set=new Set(dates);
   const rows=appState.slots.filter(s=>set.has(s.date)).sort((a,b)=>a.date.localeCompare(b.date)||toMin(a.start)-toMin(b.start));
   const w=window.open('','_blank');if(!w)return;
-  w.document.write(`<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>برنامه هفتگی</title><style>body{font-family:Tahoma,sans-serif;padding:20px;color:#0f172a}h2{margin-bottom:6px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:right}th{background:#f1f5f9}
-/* V3.3 Clean Professional Planner Toolbar & Hardcore Gamification */
-.planner-toolbar-box{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:12px}
-.pt-top-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.pt-nav-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:220px}
-.pt-week-select{padding:8px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800;font-size:12.5px;min-width:210px;max-width:340px;flex:1;cursor:pointer}
-.pt-week-select:focus{outline:none;border-color:var(--primary)}
-.pt-actions-group{display:flex;align-items:center;gap:8px;position:relative}
-.pt-more-wrap{position:relative}
-.pt-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:195px;background:var(--surface-solid);border:1.5px solid var(--border);border-radius:14px;padding:6px;box-shadow:var(--shadow-lg);z-index:150;flex-direction:column;gap:4px}
-html[dir="ltr"] .pt-more-menu{left:auto;right:0}
-.pt-more-menu.open{display:flex;animation:fadeTab .16s ease}
-.pt-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;gap:8px}
-.pt-more-item:hover{background:var(--surface-2);color:var(--primary)}
-.pt-more-item.danger{color:#e11d48}
-.pt-more-item.danger:hover{background:rgba(225,29,72,.12);color:#e11d48}
-.pt-days-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
-.pt-days-strip .day-chip{flex-shrink:0;min-width:86px;padding:7px 11px;border-radius:12px}
-.pt-subj-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pt-subj-strip .chip{padding:5px 11px;font-size:11.5px;border-radius:99px}
-.pt-adv-drawer{display:none;padding-top:10px;border-top:1px dashed var(--border);font-size:11.5px}
-.pt-adv-drawer.open{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.rank-banner{background:var(--primary-grad);color:#fff;border-radius:15px;padding:12px 15px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin:10px 0}
-.badge-tile{background:var(--surface-2);border:1.5px solid var(--border);border-radius:13px;padding:10px;text-align:center;font-size:11.5px;font-weight:800;opacity:.62;display:flex;flex-direction:column;gap:4px}
-.badge-tile.unlocked{opacity:1;border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 11%,var(--surface-solid));box-shadow:0 4px 12px rgba(245,158,11,.15)}
-.badge-diff{font-size:9.5px;padding:1px 7px;border-radius:99px;display:inline-block;margin:0 auto;font-weight:900}
-.diff-normal{background:rgba(16,185,129,.15);color:#059669}
-.diff-hard{background:rgba(245,158,11,.18);color:#d97706}
-.diff-legend{background:rgba(225,29,72,.16);color:#e11d48}
-.badge-prog-bar{height:5px;background:rgba(148,163,184,.25);border-radius:99px;overflow:hidden;margin-top:3px}
-.badge-prog-fill{height:100%;background:var(--primary-grad);border-radius:99px}
-
-
-/* V3.4 Universal API Diagnostics & Mythic Tier CSS */
-.diff-mythic{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
-.ai-api-test-status{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:800;display:none;line-height:1.6}
-.ai-api-test-status.ok{display:block;background:rgba(16,185,129,.14);color:#059669;border:1px solid rgba(16,185,129,.4)}
-.ai-api-test-status.err{display:block;background:rgba(225,29,72,.12);color:#e11d48;border:1px solid rgba(225,29,72,.38)}
-body.dark .ai-api-test-status.ok{color:#34d399}
-body.dark .ai-api-test-status.err{color:#fb7185}
-
-
-/* V3.6 Sleek Assistant Header, More Menu, Fullscreen Mode & Action Badges */
-.ai-chat-panel{transition:all .22s cubic-bezier(.4,0,.2,1)}
-.ai-chat-panel.fullscreen-ai{position:fixed!important;inset:14px!important;width:auto!important;max-width:none!important;height:auto!important;z-index:420!important;border-radius:22px!important}
-.ai-chat-panel.fullscreen-ai .ai-chat-msgs{height:auto!important;flex:1!important;padding:18px 24px!important;font-size:14px}
-.ai-chat-panel.fullscreen-ai .ai-msg{max-width:76%!important;font-size:13.5px!important;padding:12px 16px!important}
-.ai-chat-panel.fullscreen-ai .ai-chat-controls{padding:12px 20px!important}
-.ai-chat-head{padding:11px 14px!important;position:relative}
-.ai-head-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.ai-brand-avatar{width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.ai-brand-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.ai-brand-meta strong{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-status-sub{font-size:10px;opacity:.88;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-status-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;flex-shrink:0}
-.ai-status-dot.connected{background:#34d399;box-shadow:0 0 8px #34d399}
-.ai-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:12px;min-width:215px;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:15px;padding:7px;box-shadow:var(--shadow-lg);z-index:460;flex-direction:column;gap:4px}
-html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
-.ai-more-menu.open{display:flex;animation:fadeTab .15s ease}
-.ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
-
-
-/* V3.7 Minimal AI Attachment Bar & Chat Media Preview */
-.ai-attach-preview{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:11.5px;font-weight:800}
-.ai-attach-preview.show{display:flex;animation:fadeTab .15s ease}
-.ai-attach-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.ai-attach-thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
-.ai-attach-pdf-icon{width:34px;height:34px;border-radius:8px;background:rgba(225,29,72,.14);color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.ai-attach-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-.ai-attach-btn{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text-muted);border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;cursor:pointer;transition:all .15s ease}
-.ai-attach-btn:hover{border-color:var(--primary);color:var(--primary)}
-.ai-msg-media{margin-top:6px;border-radius:10px;overflow:hidden}
-.ai-msg-media img{max-width:190px;max-height:140px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.25)}
-.ai-msg-pdf-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.18);font-size:11px;font-weight:800;margin-top:5px}
-.ai-chat-panel.drag-over-file{outline:2.5px dashed var(--primary);outline-offset:-4px}
-
-</style></head><body><h2>📅 ${esc(appState.profile.title)} — برنامه هفتگی</h2><p>تاریخ چاپ: ${getJalaliTodayStr(nowDate())}</p><table><thead><tr><th>تاریخ / روز</th><th>ساعت</th><th>بخش / درس</th><th>عنوان پارت</th><th>مدت برنامه</th><th>وضعیت</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.date)} (${esc(getWeekdayName(s.date))})</td><td dir="ltr">${esc(s.start)} - ${esc(s.end)}</td><td>${esc(getSubj(s.subject).name)}</td><td>${esc(s.title)}</td><td>${fmtHM(s.plannedHours)}h</td><td>${s.status==='done'?'✅ انجام شد':s.status==='partial'?'⚠️ ناقص':s.status==='missed'?'❌ انجام نشد':'⏳ در انتظار'}</td></tr>`).join('')}</tbody></table><script>window.print();<\/script></body></html>`);
+  w.document.write(`<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>برنامه هفتگی</title><style>body{font-family:Tahoma,sans-serif;padding:20px;color:#0f172a}h2{margin-bottom:6px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:12.5px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:right}th{background:#f1f5f9}</style></head><body><h2>📅 ${esc(appState.profile.title)} — برنامه هفتگی</h2><p>تاریخ چاپ: ${getJalaliTodayStr(nowDate())}</p><table><thead><tr><th>تاریخ / روز</th><th>ساعت</th><th>بخش / درس</th><th>عنوان پارت</th><th>مدت برنامه</th><th>وضعیت</th></tr></thead><tbody>${rows.map(s=>`<tr><td>${esc(s.date)} (${esc(getWeekdayName(s.date))})</td><td dir="ltr">${esc(s.start)} - ${esc(s.end)}</td><td>${esc(getSubj(s.subject).name)}</td><td>${esc(s.title)}</td><td>${fmtHM(s.plannedHours)}h</td><td>${s.status==='done'?'✅ انجام شد':s.status==='partial'?'⚠️ ناقص':s.status==='missed'?'❌ انجام نشد':'⏳ در انتظار'}</td></tr>`).join('')}</tbody></table><script>window.print();<\/script></body></html>`);
   w.document.close();
 }
 function printMonthlyReport(){
@@ -5883,87 +6003,760 @@ function printMonthlyReport(){
     return `<tr><td>${esc(v.name)}</td><td>${h} ساعت</td><td>${tCnt}</td><td>${avg}</td></tr>`;
   }).join('');
   const w=window.open('','_blank');if(!w)return;
-  w.document.write(`<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>گزارش عملکرد</title><style>body{font-family:Tahoma,sans-serif;padding:20px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:9px;text-align:right}th{background:#f1f5f9}
-/* V3.3 Clean Professional Planner Toolbar & Hardcore Gamification */
-.planner-toolbar-box{background:var(--surface);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px;box-shadow:var(--shadow-md);display:flex;flex-direction:column;gap:12px}
-.pt-top-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.pt-nav-group{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:220px}
-.pt-week-select{padding:8px 12px;border-radius:11px;border:1.5px solid var(--border);background:var(--surface-2);color:var(--text);font-weight:800;font-size:12.5px;min-width:210px;max-width:340px;flex:1;cursor:pointer}
-.pt-week-select:focus{outline:none;border-color:var(--primary)}
-.pt-actions-group{display:flex;align-items:center;gap:8px;position:relative}
-.pt-more-wrap{position:relative}
-.pt-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:0;min-width:195px;background:var(--surface-solid);border:1.5px solid var(--border);border-radius:14px;padding:6px;box-shadow:var(--shadow-lg);z-index:150;flex-direction:column;gap:4px}
-html[dir="ltr"] .pt-more-menu{left:auto;right:0}
-.pt-more-menu.open{display:flex;animation:fadeTab .16s ease}
-.pt-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;gap:8px}
-.pt-more-item:hover{background:var(--surface-2);color:var(--primary)}
-.pt-more-item.danger{color:#e11d48}
-.pt-more-item.danger:hover{background:rgba(225,29,72,.12);color:#e11d48}
-.pt-days-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
-.pt-days-strip .day-chip{flex-shrink:0;min-width:86px;padding:7px 11px;border-radius:12px}
-.pt-subj-strip{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.pt-subj-strip .chip{padding:5px 11px;font-size:11.5px;border-radius:99px}
-.pt-adv-drawer{display:none;padding-top:10px;border-top:1px dashed var(--border);font-size:11.5px}
-.pt-adv-drawer.open{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.rank-banner{background:var(--primary-grad);color:#fff;border-radius:15px;padding:12px 15px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:9px;margin:10px 0}
-.badge-tile{background:var(--surface-2);border:1.5px solid var(--border);border-radius:13px;padding:10px;text-align:center;font-size:11.5px;font-weight:800;opacity:.62;display:flex;flex-direction:column;gap:4px}
-.badge-tile.unlocked{opacity:1;border-color:#f59e0b;background:color-mix(in srgb,#f59e0b 11%,var(--surface-solid));box-shadow:0 4px 12px rgba(245,158,11,.15)}
-.badge-diff{font-size:9.5px;padding:1px 7px;border-radius:99px;display:inline-block;margin:0 auto;font-weight:900}
-.diff-normal{background:rgba(16,185,129,.15);color:#059669}
-.diff-hard{background:rgba(245,158,11,.18);color:#d97706}
-.diff-legend{background:rgba(225,29,72,.16);color:#e11d48}
-.badge-prog-bar{height:5px;background:rgba(148,163,184,.25);border-radius:99px;overflow:hidden;margin-top:3px}
-.badge-prog-fill{height:100%;background:var(--primary-grad);border-radius:99px}
-
-
-/* V3.4 Universal API Diagnostics & Mythic Tier CSS */
-.diff-mythic{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff}
-.ai-api-test-status{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:11.5px;font-weight:800;display:none;line-height:1.6}
-.ai-api-test-status.ok{display:block;background:rgba(16,185,129,.14);color:#059669;border:1px solid rgba(16,185,129,.4)}
-.ai-api-test-status.err{display:block;background:rgba(225,29,72,.12);color:#e11d48;border:1px solid rgba(225,29,72,.38)}
-body.dark .ai-api-test-status.ok{color:#34d399}
-body.dark .ai-api-test-status.err{color:#fb7185}
-
-
-/* V3.6 Sleek Assistant Header, More Menu, Fullscreen Mode & Action Badges */
-.ai-chat-panel{transition:all .22s cubic-bezier(.4,0,.2,1)}
-.ai-chat-panel.fullscreen-ai{position:fixed!important;inset:14px!important;width:auto!important;max-width:none!important;height:auto!important;z-index:420!important;border-radius:22px!important}
-.ai-chat-panel.fullscreen-ai .ai-chat-msgs{height:auto!important;flex:1!important;padding:18px 24px!important;font-size:14px}
-.ai-chat-panel.fullscreen-ai .ai-msg{max-width:76%!important;font-size:13.5px!important;padding:12px 16px!important}
-.ai-chat-panel.fullscreen-ai .ai-chat-controls{padding:12px 20px!important}
-.ai-chat-head{padding:11px 14px!important;position:relative}
-.ai-head-brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1}
-.ai-brand-avatar{width:32px;height:32px;border-radius:11px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.ai-brand-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
-.ai-brand-meta strong{font-size:13px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-status-sub{font-size:10px;opacity:.88;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ai-status-dot{width:7px;height:7px;border-radius:50%;background:#fbbf24;display:inline-block;flex-shrink:0}
-.ai-status-dot.connected{background:#34d399;box-shadow:0 0 8px #34d399}
-.ai-more-menu{display:none;position:absolute;top:calc(100% + 6px);left:12px;min-width:215px;background:var(--surface-solid);color:var(--text);border:1.5px solid var(--border);border-radius:15px;padding:7px;box-shadow:var(--shadow-lg);z-index:460;flex-direction:column;gap:4px}
-html[dir="ltr"] .ai-more-menu{left:auto;right:12px}
-.ai-more-menu.open{display:flex;animation:fadeTab .15s ease}
-.ai-more-item{width:100%;text-align:start;padding:8px 11px;border-radius:10px;background:transparent;color:var(--text);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.ai-more-item:hover{background:var(--surface-2);color:var(--primary)}
-
-
-/* V3.7 Minimal AI Attachment Bar & Chat Media Preview */
-.ai-attach-preview{display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:11.5px;font-weight:800}
-.ai-attach-preview.show{display:flex;animation:fadeTab .15s ease}
-.ai-attach-meta{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
-.ai-attach-thumb{width:34px;height:34px;border-radius:8px;object-fit:cover;border:1px solid var(--border);flex-shrink:0}
-.ai-attach-pdf-icon{width:34px;height:34px;border-radius:8px;background:rgba(225,29,72,.14);color:#e11d48;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.ai-attach-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-.ai-attach-btn{width:34px;height:34px;border-radius:10px;background:var(--surface-2);color:var(--text-muted);border:1.5px solid var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;cursor:pointer;transition:all .15s ease}
-.ai-attach-btn:hover{border-color:var(--primary);color:var(--primary)}
-.ai-msg-media{margin-top:6px;border-radius:10px;overflow:hidden}
-.ai-msg-media img{max-width:190px;max-height:140px;border-radius:9px;display:block;border:1px solid rgba(255,255,255,.25)}
-.ai-msg-pdf-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:8px;background:rgba(255,255,255,.18);font-size:11px;font-weight:800;margin-top:5px}
-.ai-chat-panel.drag-over-file{outline:2.5px dashed var(--primary);outline-offset:-4px}
-
-</style></head><body><h2>📊 گزارش عملکرد — ${esc(appState.profile.title)}</h2><p>تاریخ گزارش: ${getJalaliTodayStr(nowDate())} | مجموع کل مطالعه: <b>${th} ساعت</b> | مجموع تست: <b>${tt}</b></p><table><thead><tr><th>درس / دسته‌بندی</th><th>زمان مطالعه</th><th>تعداد تست</th><th>میانگین درصد</th></tr></thead><tbody>${subRows}</tbody></table><script>window.print();<\/script></body></html>`);
+  w.document.write(`<html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>گزارش عملکرد</title><style>body{font-family:Tahoma,sans-serif;padding:20px;color:#0f172a}table{width:100%;border-collapse:collapse;margin-top:14px;font-size:13px}th,td{border:1px solid #cbd5e1;padding:9px;text-align:right}th{background:#f1f5f9}</style></head><body><h2>📊 گزارش عملکرد — ${esc(appState.profile.title)}</h2><p>تاریخ گزارش: ${getJalaliTodayStr(nowDate())} | مجموع کل مطالعه: <b>${th} ساعت</b> | مجموع تست: <b>${tt}</b></p><table><thead><tr><th>درس / دسته‌بندی</th><th>زمان مطالعه</th><th>تعداد تست</th><th>میانگین درصد</th></tr></thead><tbody>${subRows}</tbody></table><script>window.print();<\/script></body></html>`);
   w.document.close();
 }
+
+
+// =========================================================================
+// V4.0 PRO STUDY INTELLIGENCE MODULES
+// 1. PlannerEventBus           5. PersonalPerformanceAnalyzer
+// 2. ScoreManager              6. StudyRealityCheckEngine
+// 3. StopReasonManager         7. AdaptivePlanningEngine (Smart Recovery)
+// 4. TimerInterruptionManager  8. DailyReflection & Pause Analytics UI
+// =========================================================================
+
+// 1. PlannerEventBus (Deduplicated Event Tracking across all modules)
+const PlannerEventBus={
+  emit(type,payload={},dedupKey=''){
+    if(!appState)return false;
+    if(!Array.isArray(appState.events))appState.events=[];
+    const key=dedupKey||`${type}_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
+    if(dedupKey && appState.events.some(e=>e.key===dedupKey))return false;
+    appState.events.push({key,type,ts:Date.now(),date:getJalaliTodayStr(nowDate()),payload});
+    if(appState.events.length>400)appState.events=appState.events.slice(-400);
+    return true;
+  }
+};
+
+// 2. ScoreManager (Transparent, Idempotent Fair Gamification Ledger)
+const ScoreManager={
+  addEntry(delta,reason,category='general',eventId=''){
+    if(!appState)return false;
+    if(!Array.isArray(appState.scoreLedger))appState.scoreLedger=[];
+    const eid=eventId||`sc_${category}_${Date.now()}`;
+    if(eventId && appState.scoreLedger.some(x=>x.eventId===eventId))return false;
+    appState.scoreLedger.unshift({
+      id:'sl_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
+      eventId:eid,ts:Date.now(),date:getJalaliTodayStr(nowDate()),
+      delta:Number(delta)||0,reason:String(reason||''),category
+    });
+    if(appState.scoreLedger.length>200)appState.scoreLedger=appState.scoreLedger.slice(0,200);
+    if(delta<0)PlannerEventBus.emit('points_deducted',{delta,reason,category},eid);
+    saveState();
+    return true;
+  },
+  getTotalDeducted(){
+    return (appState?.scoreLedger||[]).filter(x=>x.delta<0).reduce((a,b)=>a+Math.abs(b.delta),0);
+  }
+};
+
+// 3. StopReasonManager
+const StopReasonManager={
+  REASONS:[
+    {key:'short_break',label:'نیاز به استراحت کوتاه',icon:'☕',tech:false},
+    {key:'mental_fatigue',label:'خستگی ذهنی',icon:'🧠',tech:false},
+    {key:'food_water',label:'تشنگی یا نیاز به غذا',icon:'💧',tech:false},
+    {key:'urgent_call',label:'تماس یا کار ضروری',icon:'📞',tech:false},
+    {key:'low_focus',label:'کاهش تمرکز',icon:'🌫️',tech:false},
+    {key:'distraction',label:'حواس‌پرتی',icon:'📱',tech:false},
+    {key:'hard_topic',label:'دشواری مبحث یا سؤال',icon:'🧩',tech:false},
+    {key:'health',label:'مشکل جسمی',icon:'🩺',tech:false},
+    {key:'unexpected',label:'اتفاق پیش‌بینی‌نشده',icon:'⚡',tech:false},
+    {key:'technical',label:'مشکل فنی / سیستمی (بدون جریمه)',icon:'🛠️',tech:true},
+    {key:'other',label:'سایر موارد (توضیح الزامی)',icon:'✏️',tech:false}
+  ],
+  getByKey(k){return this.REASONS.find(r=>r.key===k)||this.REASONS[0];}
+};
+
+// 4. TimerInterruptionManager (Smart Pause Control: 1st Pause Free, 2nd+ Transparent Penalty with Confirmation)
+const TimerInterruptionManager={
+  selectedReason:null,
+  pendingSlotId:null,
+  _confirmLock:false,
+  getSlotPauseCount(slotId){
+    const fromLogs=(appState?.pauseLogs||[]).filter(p=>p.slotId===slotId && !p.isTechnical).length;
+    const fromTimer=(activeTimer && activeTimer.slotId===slotId)?(Number(activeTimer.pauseCount)||0):0;
+    return Math.max(fromLogs,fromTimer);
+  },
+  requestPause(){
+    if(!activeTimer || activeTimer.paused)return;
+    this.pendingSlotId=activeTimer.slotId;
+    this.selectedReason=null;
+    this._confirmLock=false;
+    const prevPauses=this.getSlotPauseCount(activeTimer.slotId);
+    const nextNum=prevPauses+1;
+    const penalty=Math.max(0,Number(appState?.profile?.pausePenaltyPoints ?? 5));
+    const banner=document.getElementById('pauseStatusBanner');
+    if(nextNum===1){
+      banner.className='pause-free-box';
+      banner.textContent='🎁 این اولین توقف این پارت است و به‌صورت کاملاً رایگان (بدون کسر امتیاز) ثبت می‌شود.';
+    }else{
+      banner.className='pause-penalty-box';
+      banner.textContent=`⚠️ این پارت قبلاً ${prevPauses} بار متوقف شده است. توقف شماره ${nextNum} مشمول کسر ${penalty} امتیاز خواهد بود (مگر در حالت مشکل فنی/سیستمی).`;
+    }
+    const grid=document.getElementById('pauseReasonGrid');
+    grid.innerHTML=StopReasonManager.REASONS.map(r=>`
+      <button type="button" class="pause-reason-opt" id="prOpt-${r.key}" onclick="TimerInterruptionManager.selectReason('${r.key}')">
+        <span>${r.icon}</span><span>${r.label}</span>
+      </button>
+    `).join('');
+    document.getElementById('pauseDetailInput').value='';
+    document.getElementById('pauseDetailLabel').textContent='توضیح تکمیلی (اختیاری)';
+    const penBox=document.getElementById('pausePenaltyConfirmBox');
+    penBox.style.display='none';
+    document.getElementById('btnConfirmPauseExec').textContent=nextNum===1?'⏸️ ثبت توقف رایگان':`⏸️ تأیید توقف (کسر ${penalty} امتیاز)`;
+    document.getElementById('pauseReasonModal').classList.add('open');
+    if(typeof AnimationController!=='undefined')AnimationController.setState('thinking','دلیل توقف را انتخاب کن');
+  },
+  selectReason(key){
+    this.selectedReason=key;
+    document.querySelectorAll('.pause-reason-opt').forEach(el=>el.classList.remove('selected'));
+    document.getElementById('prOpt-'+key)?.classList.add('selected');
+    const rObj=StopReasonManager.getByKey(key);
+    document.getElementById('pauseDetailLabel').textContent=key==='other'?'توضیح علت توقف (الزامی *)':'توضیح تکمیلی (اختیاری)';
+    const prevPauses=this.getSlotPauseCount(this.pendingSlotId);
+    const nextNum=prevPauses+1;
+    const penalty=Math.max(0,Number(appState?.profile?.pausePenaltyPoints ?? 5));
+    const penBox=document.getElementById('pausePenaltyConfirmBox');
+    const btn=document.getElementById('btnConfirmPauseExec');
+    if(nextNum>=2 && !rObj.tech && penalty>0){
+      penBox.style.display='block';
+      penBox.textContent=`این پارت قبلاً یک بار به‌صورت رایگان متوقف شده است. با تأیید توقف فعلی، ${penalty} امتیاز از امتیاز شما کسر خواهد شد. آیا ادامه می‌دهید؟`;
+      btn.textContent=`⏸️ تأیید توقف و کسر ${penalty} امتیاز`;
+    }else if(rObj.tech){
+      penBox.style.display='none';
+      btn.textContent='🛠️ ثبت توقف فنی (بدون کسر امتیاز)';
+    }else{
+      penBox.style.display='none';
+      btn.textContent='⏸️ ثبت توقف رایگان';
+    }
+  },
+  cancelRequest(){
+    document.getElementById('pauseReasonModal')?.classList.remove('open');
+    this.selectedReason=null;this.pendingSlotId=null;
+    if(typeof AnimationController!=='undefined')AnimationController.setState('studying','ادامه مطالعه عالیه 💪');
+  },
+  confirmPause(){
+    if(this._confirmLock || !activeTimer || activeTimer.paused)return;
+    if(!this.selectedReason){showToast('⚠️ لطفاً ابتدا دلیل توقف را انتخاب کن');return;}
+    const detail=(document.getElementById('pauseDetailInput')?.value||'').trim();
+    if(this.selectedReason==='other' && detail.length<2){
+      showToast('⚠️ برای گزینه «سایر موارد» نوشتن توضیح الزامی است');
+      document.getElementById('pauseDetailInput')?.focus();
+      return;
+    }
+    this._confirmLock=true;
+    try{
+      const rObj=StopReasonManager.getByKey(this.selectedReason);
+      const slot=appState.slots.find(s=>s.id===activeTimer.slotId);
+      const elapsedSec=getElapsedSec();
+      const planSec=Math.max(60,hmToMin(slot?.plannedHours||1)*60);
+      const remSec=Math.max(0,planSec-elapsedSec);
+      const prevNonTech=this.getSlotPauseCount(activeTimer.slotId);
+      const isTech=Boolean(rObj.tech);
+      const pauseNum=isTech?prevNonTech:(prevNonTech+1);
+      const isFree=isTech || pauseNum<=1;
+      const penalty=(!isFree)?Math.max(0,Number(appState?.profile?.pausePenaltyPoints ?? 5)):0;
+      const eventId=`pause_${activeTimer.slotId}_${Date.now()}`;
+
+      // Actually pause timer
+      if(typeof AmbientSoundEngine!=='undefined')AmbientSoundEngine.pause();
+      activeTimer.accumulatedSec=elapsedSec;
+      activeTimer.paused=true;
+      activeTimer.lastStartTs=null;
+      if(!isTech)activeTimer.pauseCount=pauseNum;
+      if(pauseNum>=1 && !isTech)activeTimer.freePauseUsed=true;
+      activeTimer.currentPauseStart={ts:Date.now(),clock:nowHHMM(),reason:rObj.label,detail,isFree,isTech,penalty,eventId};
+      saveActiveTimer();
+
+      // Record structured pause log for Notebook -> Pause Report
+      if(!Array.isArray(appState.pauseLogs))appState.pauseLogs=[];
+      appState.pauseLogs.unshift({
+        id:'pl_'+Date.now(),eventId,user:currentUser||'',
+        slotId:activeTimer.slotId,slotTitle:slot?.title||activeTimer.title,
+        subject:slot?.subject||'',date:getJalaliTodayStr(nowDate()),
+        pausedAt:nowHHMM(),elapsedSec,remainingSec:remSec,
+        pauseNumber:isTech?0:pauseNum,reasonKey:rObj.key,reasonLabel:rObj.label,
+        detail,isFree,isTechnical:isTech,pointsDeducted:penalty,confirmed:true,
+        resumed:false,resumedAt:null
+      });
+      if(penalty>0){
+        ScoreManager.addEntry(-penalty,`توقف شماره ${pauseNum} در پارت «${slot?.title||activeTimer.title}» (${rObj.label})`,'pause_penalty',eventId);
+      }
+      PlannerEventBus.emit('timer_paused',{slotId:activeTimer.slotId,pauseNum,isFree,isTech,penalty},eventId);
+      PlannerEventBus.emit('pause_reason_recorded',{slotId:activeTimer.slotId,reason:rObj.key},'pr_'+eventId);
+      saveState();
+      document.getElementById('pauseReasonModal')?.classList.remove('open');
+      updateTimerUI();
+      if(typeof renderQuickActionChips==='function')renderQuickActionChips();
+      renderPlanner();tickAtomicClock();
+      if(typeof AnimationController!=='undefined')AnimationController.setState('sadMild',isFree?'توقف ثبت شد؛ زود برگرد!':'توقف ثبت شد');
+      showToast(isTech?'🛠️ توقف فنی ثبت شد (بدون کسر امتیاز)':(isFree?'⏸️ توقف رایگان ثبت شد':`⏸️ توقف ثبت شد (${penalty}- امتیاز)`));
+    }finally{this._confirmLock=false;}
+  },
+  markResumed(slotId){
+    const openLog=(appState?.pauseLogs||[]).find(p=>p.slotId===slotId && !p.resumed);
+    if(openLog){openLog.resumed=true;openLog.resumedAt=nowHHMM();saveStateObj(appState);}
+  }
+};
+
+// Render Unified Pause Report inside Notebook Tab
+function renderPauseReportSection(){
+  const box=document.getElementById('nbPauseReportContainer');if(!box||!appState)return;
+  const logs=appState.pauseLogs||[];
+  const fSubj=document.getElementById('prFilterSubj')?.value||'all';
+  const fReason=document.getElementById('prFilterReason')?.value||'all';
+  const fDate=(document.getElementById('prFilterDate')?.value||'').trim();
+  const fSearch=(document.getElementById('prFilterSearch')?.value||'').trim().toLowerCase();
+
+  let filtered=logs.filter(l=>{
+    if(fSubj!=='all' && l.subject!==fSubj)return false;
+    if(fReason!=='all' && l.reasonKey!==fReason)return false;
+    if(fDate && !String(l.date||'').includes(fDate))return false;
+    if(fSearch && !`${l.slotTitle} ${l.reasonLabel} ${l.detail||''}`.toLowerCase().includes(fSearch))return false;
+    return true;
+  });
+
+  const totalPauses=logs.length;
+  const totalDeducted=logs.reduce((a,b)=>a+(Number(b.pointsDeducted)||0),0);
+  const techCnt=logs.filter(l=>l.isTechnical).length;
+  const reasonCounts={};
+  logs.forEach(l=>{reasonCounts[l.reasonLabel]=(reasonCounts[l.reasonLabel]||0)+1;});
+  const topReason=Object.entries(reasonCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  // Pattern Analysis (only when >= 4 non-technical pauses exist)
+  const nonTech=logs.filter(l=>!l.isTechnical);
+  let patternHtml='';
+  if(nonTech.length>=4){
+    const subjCounts={};
+    nonTech.forEach(l=>{if(l.subject)subjCounts[l.subject]=(subjCounts[l.subject]||0)+1;});
+    const topSubj=Object.entries(subjCounts).sort((a,b)=>b[1]-a[1])[0];
+    const tips=[];
+    if(topReason && topReason[1]>=2)tips.push(`• پرتکرارترین علت توقف تو «${topReason[0]}» (${topReason[1]} بار) بوده است.`);
+    if(topSubj && topSubj[1]>=2)tips.push(`• بیشترین توقف‌ها هنگام مطالعه «${getSubj(topSubj[0]).name}» ثبت شده؛ شاید تقسیم پارت‌های این درس به دو بخش کوتاه‌تر کمک کند.`);
+    const fatigueCnt=nonTech.filter(l=>l.reasonKey==='mental_fatigue'||l.reasonKey==='low_focus').length;
+    if(fatigueCnt>=2)tips.push('• توقف‌های ناشی از خستگی/کاهش تمرکز تکرار شده‌اند؛ افزایش فاصله استراحت بین پارت‌ها توصیه می‌شود.');
+    if(tips.length){
+      patternHtml=`<div class="guide-item" style="margin-bottom:12px"><b>🧠 تحلیل الگوهای توقف (بر اساس ${nonTech.length} سابقه ثبت‌شده)</b><div>${tips.join('<br>')}</div></div>`;
+    }
+  }else{
+    patternHtml=`<div class="guide-item" style="margin-bottom:12px"><b>🧠 تحلیل الگوهای توقف</b><span>برای تشخیص الگوی دقیق‌تر نیاز به ثبت حداقل ۴ توقف است (فعلاً ${nonTech.length} مورد ثبت شده).</span></div>`;
+  }
+
+  // Mini SVG Bar Chart by Reason
+  const rEntries=Object.entries(reasonCounts).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxR=Math.max(1,...rEntries.map(x=>x[1]));
+  const chartHtml=rEntries.length?`<div class="panel-box" style="margin-bottom:12px"><strong style="font-size:13px">📊 نمودار فراوانی دلایل توقف</strong><div style="margin-top:8px">${rEntries.map(([lbl,cnt])=>`<div style="margin-bottom:6px;font-size:11.5px"><div class="flex-between"><span>${esc(lbl)}</span><b>${cnt} بار</b></div><div class="progress-track" style="height:8px;margin-top:3px"><div class="progress-fill" style="width:${Math.round((cnt/maxR)*100)}%"></div></div></div>`).join('')}</div></div>`:'';
+
+  const subjOpts=`<option value="all">همه درس‌ها</option>`+Object.entries(appState.subjects).filter(([k])=>k!=='rest').map(([k,v])=>`<option value="${k}" ${fSubj===k?'selected':''}>${esc(v.name)}</option>`).join('');
+  const reasonOpts=`<option value="all">همه دلایل</option>`+StopReasonManager.REASONS.map(r=>`<option value="${r.key}" ${fReason===r.key?'selected':''}>${esc(r.label)}</option>`).join('');
+
+  box.innerHTML=`
+    <div class="panel-box">
+      <div class="flex-between" style="margin-bottom:10px">
+        <strong style="font-size:15px">⏸️ گزارش یکپارچه توقف‌های مطالعه</strong>
+        <span class="stat-pill">کل امتیاز کسرشده: ${totalDeducted}-</span>
+      </div>
+      <div class="detail-mini-grid">
+        <div class="detail-mini-card"><small>مجموع توقف‌ها</small><strong>${totalPauses}</strong></div>
+        <div class="detail-mini-card"><small>امتیاز کسرشده</small><strong style="color:#e11d48">${totalDeducted}-</strong></div>
+        <div class="detail-mini-card"><small>توقف فنی (معاف)</small><strong style="color:#0284c7">${techCnt}</strong></div>
+        <div class="detail-mini-card"><small>بیشترین دلیل</small><strong style="font-size:13px">${topReason?esc(topReason[0]):'—'}</strong></div>
+      </div>
+      <div class="form-grid" style="margin-bottom:0">
+        <div class="field"><label>فیلتر درس</label><select id="prFilterSubj" onchange="renderPauseReportSection()">${subjOpts}</select></div>
+        <div class="field"><label>فیلتر دلیل</label><select id="prFilterReason" onchange="renderPauseReportSection()">${reasonOpts}</select></div>
+        <div class="field"><label>فیلتر تاریخ</label><input id="prFilterDate" dir="ltr" value="${esc(fDate)}" placeholder="1405/09/15" oninput="renderPauseReportSection()"></div>
+        <div class="field"><label>جست‌وجو در توضیحات</label><input id="prFilterSearch" value="${esc(fSearch)}" placeholder="متن..." oninput="renderPauseReportSection()"></div>
+      </div>
+    </div>
+    ${patternHtml}
+    ${chartHtml}
+    <div>
+      ${filtered.length?filtered.map(l=>`
+        <div class="pause-log-card ${l.isTechnical?'is-tech':(l.pointsDeducted>0?'is-penalized':'')}">
+          <div class="flex-between">
+            <div><b>${esc(l.slotTitle)}</b> <span class="subj-badge" style="--subj-color:${getSubj(l.subject).color};padding:2px 7px;font-size:10.5px">${esc(getSubj(l.subject).name)}</span></div>
+            <div class="chip-row">
+              <span class="stat-pill">📅 ${esc(l.date)} • ⏰ ${esc(l.pausedAt)}</span>
+              <span class="stat-pill">${l.isTechnical?'🛠️ فنی (رایگان)':(l.isFree?'🎁 توقف اول (رایگان)':`⚠️ توقف #${l.pauseNumber} (${l.pointsDeducted}- امتیاز)`)}</span>
+            </div>
+          </div>
+          <div><b>دلیل:</b> ${esc(l.reasonLabel)} ${l.detail?`— <i>«${esc(l.detail)}»</i>`:''}</div>
+          <div style="font-size:11px;color:var(--text-muted)">⏱️ سپری‌شده تا توقف: ${fmtClock(l.elapsedSec||0)} • باقی‌مانده: ${fmtClock(l.remainingSec||0)} • وضعیت ادامه: ${l.resumed?`✅ ادامه داده شد (${esc(l.resumedAt||'-')})`:'⏸️ متوقف'}</div>
+        </div>
+      `).join(''):'<div class="panel-box">هنوز هیچ توقفی با این فیلتر ثبت نشده است.</div>'}
+    </div>
+  `;
+}
+
+// 5. PersonalPerformanceAnalyzer (Adaptive learning from real user history)
+const PersonalPerformanceAnalyzer={
+  analyze(){
+    const allSlots=(appState?.slots||[]).filter(s=>!isRestSlot(s));
+    const todayJ=getJalaliTodayStr(nowDate());
+    const specialDays=appState?.profile?.specialDays||{};
+    const evaluated=allSlots.filter(s=>s.date<todayJ || s.status==='done' || s.status==='missed' || s.status==='partial');
+    const byDate={};
+    for(const s of evaluated){
+      if(specialDays[s.date])continue;
+      if(!byDate[s.date])byDate[s.date]={date:s.date,planMins:0,actMins:0,planCnt:0,doneCnt:0,missedCnt:0,weekday:getWeekdayIndex(s.date)};
+      byDate[s.date].planMins+=hmToMin(s.plannedHours);
+      byDate[s.date].actMins+=hmToMin(getEffectiveSlotHours(s));
+      byDate[s.date].planCnt++;
+      if(s.status==='done')byDate[s.date].doneCnt++;
+      if(s.status==='missed')byDate[s.date].missedCnt++;
+    }
+    const days=Object.values(byDate).sort((a,b)=>a.date.localeCompare(b.date));
+    const validDays=days.filter(d=>d.planCnt>0);
+    const totalEvalSlots=validDays.reduce((a,b)=>a+b.planCnt,0);
+
+    // Confidence Level
+    let mode='baseline',confidence='داده ناکافی',confScore=0;
+    if(validDays.length>=12 && totalEvalSlots>=30){mode='adaptive';confidence='تخمین دارای سابقه کافی';confScore=90;}
+    else if(validDays.length>=5 && totalEvalSlots>=12){mode='adaptive';confidence='تخمین نسبتاً قابل‌اعتماد';confScore=65;}
+    else if(validDays.length>=2 && totalEvalSlots>=4){mode='baseline';confidence='تخمین اولیه';confScore=35;}
+
+    // Recency-weighted capacity (recent days get higher weight)
+    let weightedActMins=0,weightedDoneCnt=0,weightedPlanMins=0,wSum=0;
+    validDays.slice(-21).forEach((d,idx)=>{
+      const w=1+(idx*0.18);
+      weightedActMins+=d.actMins*w;
+      weightedDoneCnt+=d.doneCnt*w;
+      weightedPlanMins+=d.planMins*w;
+      wSum+=w;
+    });
+    const estDailyMins=wSum>0?Math.round(weightedActMins/wSum):Math.round((Number(appState?.profile?.dailyGoal)||8)*60);
+    const estDailySlots=wSum>0?Math.max(2,Math.round(weightedDoneCnt/wSum)):5;
+    const avgPlanMins=wSum>0?Math.round(weightedPlanMins/wSum):estDailyMins;
+    const completionRate=totalEvalSlots>0?Math.round((validDays.reduce((a,b)=>a+b.doneCnt,0)/totalEvalSlots)*100):0;
+
+    // Subject overrun ratios (actual / planned)
+    const subjOverruns={};
+    for(const s of evaluated){
+      if(s.status==='done' && hmToMin(s.plannedHours)>0 && hmToMin(s.actualHours)>0){
+        if(!subjOverruns[s.subject])subjOverruns[s.subject]={sumRatio:0,cnt:0};
+        subjOverruns[s.subject].sumRatio+=(hmToMin(s.actualHours)/hmToMin(s.plannedHours));
+        subjOverruns[s.subject].cnt++;
+      }
+    }
+
+    // Planning Accuracy Index (0-100)
+    const accuracySamples=validDays.slice(-14).map(d=>{
+      if(d.planMins<=0)return 100;
+      const ratio=Math.min(d.actMins,d.planMins)/Math.max(d.actMins,d.planMins);
+      return Math.round(ratio*100);
+    });
+    const planningAccuracy=accuracySamples.length?Math.round(accuracySamples.reduce((a,b)=>a+b,0)/accuracySamples.length):null;
+
+    return {mode,confidence,confScore,validDaysCount:validDays.length,totalEvalSlots,estDailyMins,estDailySlots,avgPlanMins,completionRate,subjOverruns,planningAccuracy,recentDays:validDays.slice(-7)};
+  }
+};
+
+// 6. StudyRealityCheckEngine (Baseline + Personal Adaptive Mode, 3 Warning Levels, Non-Blocking Actionable Fixes)
+const StudyRealityCheckEngine={
+  evaluateDay(dt,daySlotsOverride=null){
+    const allDay=(daySlotsOverride||appState.slots.filter(s=>s.date===dt)).slice().sort((a,b)=>toMin(a.start)-toMin(b.start));
+    const studySlots=allDay.filter(s=>!isRestSlot(s));
+    const restSlots=allDay.filter(s=>isRestSlot(s));
+    const totalPlanMins=studySlots.reduce((a,b)=>a+(hmToMin(b.plannedHours)||Math.max(0,toMin(b.end)-toMin(b.start))),0);
+    const totalRestMins=restSlots.reduce((a,b)=>a+Math.max(0,toMin(b.end)-toMin(b.start)),0);
+
+    // Available wake-sleep window
+    const wakeM=toMin(appState?.profile?.wakeTime||'07:00');
+    const sleepM=toMin(appState?.profile?.sleepTime||'23:00');
+    const availWindowMins=Math.max(360,sleepM>wakeM?(sleepM-wakeM):960);
+    const capMins=Math.round((Number(appState?.profile?.dailyCap)||10.5)*60);
+
+    const perf=PersonalPerformanceAnalyzer.analyze();
+    // Target capacity: in adaptive mode blend personal estimate with a realistic +15% growth margin
+    const personalCapMins=perf.mode==='adaptive'?Math.min(capMins,Math.max(180,Math.round(perf.estDailyMins*1.15))):capMins;
+
+    // Indicators (multi-factor, never rely on a single blind metric)
+    const reasons=[];
+    let riskScore=0;
+
+    // 1. Total planned vs capacity
+    const capRatio=totalPlanMins/Math.max(1,personalCapMins);
+    if(capRatio>1.2){riskScore+=45;reasons.push(`مجموع برنامه (${fmtHM(minToHM(totalPlanMins))} ساعت) بیش از ۲۰٪ بالاتر از ظرفیت تخمینی (${fmtHM(minToHM(personalCapMins))} ساعت) است.`);}
+    else if(capRatio>1.0){riskScore+=24;reasons.push(`مجموع برنامه (${fmtHM(minToHM(totalPlanMins))} ساعت) کمی از ظرفیت تخمینی (${fmtHM(minToHM(personalCapMins))} ساعت) فراتر رفته است.`);}
+
+    // 2. Wake-sleep window crowding (> 75% filled with study)
+    if(totalPlanMins > availWindowMins*0.72){riskScore+=25;reasons.push('بخش زیادی از ساعات بیداری روز بدون زمان شناور پر شده است.');}
+
+    // 3. Continuous study > 150 mins without break
+    let maxStreak=0,streak=0;
+    for(let i=0;i<allDay.length;i++){
+      const s=allDay[i];
+      if(isRestSlot(s)){streak=0;continue;}
+      if(i>0 && toMin(s.start)-toMin(allDay[i-1].end)>=15)streak=0;
+      streak+=(hmToMin(s.plannedHours)||Math.max(0,toMin(s.end)-toMin(s.start)));
+      if(streak>maxStreak)maxStreak=streak;
+    }
+    if(maxStreak>180){riskScore+=22;reasons.push(`بیش از ${fmtHM(minToHM(maxStreak))} ساعت مطالعه پیوسته بدون فاصله استراحت کافی وجود دارد.`);}
+    if(totalPlanMins>=300 && totalRestMins<30){riskScore+=15;reasons.push('برای حجم بالای مطالعه امروز، زمان استراحت کافی ثبت نشده است.');}
+
+    // 4. Adaptive slot count check
+    if(perf.mode==='adaptive' && studySlots.length >= perf.estDailySlots+2){
+      riskScore+=20;
+      reasons.push(`بر اساس سابقه اخیرت، معمولاً حدود ${perf.estDailySlots} پارت در روز تکمیل می‌کنی اما امروز ${studySlots.length} پارت چیده‌ای.`);
+    }
+
+    // 5. Overdue backlog check
+    const todayJ=getJalaliTodayStr(nowDate());
+    const recentMissed=appState.slots.filter(s=>!isRestSlot(s)&&s.status==='missed'&&s.date>=shiftJalaliDateStr(todayJ,-3)&&s.date<todayJ).length;
+    if(recentMissed>=3 && capRatio>0.9){riskScore+=12;reasons.push(`در ۳ روز اخیر ${recentMissed} پارت عقب‌افتاده داشته‌ای؛ بهتر است برنامه امروز کمی انعطاف بیشتری داشته باشد.`);}
+
+    // Determine 3 Warning Levels
+    let level='balanced',title='🟢 برنامه متعادل',summary='برنامه امروزت از نظر زمانی متعادل به نظر می‌رسه و فضای کافی برای اجرای باکیفیت داری.';
+    if(riskScore>=50){
+      level='unrealistic';title='🔴 احتمال برنامه‌ریزی غیرواقع‌بینانه';
+      summary='به نظر می‌رسه حجم برنامه این روز بیشتر از ظرفیت فعلیته و احتمال داره تمام پارت‌ها کامل نشن. پیشنهاد می‌کنیم با یک کلیک برنامه رو کمی سبک‌تر کنی.';
+    }else if(riskScore>=24){
+      level='tight';title='🟡 برنامه فشرده';
+      summary='برنامه این روز کمی فشرده است. بهتره مقداری زمان آزاد یا استراحت برای اتفاقات پیش‌بینی‌نشده در نظر بگیری.';
+    }
+
+    // Identify slots most likely to be missed (late evening or very long pending slots)
+    const highRiskSlots=studySlots.filter(s=>s.status==='pending').sort((a,b)=>(toMin(b.start)+hmToMin(b.plannedHours))-(toMin(a.start)+hmToMin(a.plannedHours))).slice(0,2);
+
+    return {dt,level,title,summary,riskScore,reasons,totalPlanMins,personalCapMins,availWindowMins,totalRestMins,studyCount:studySlots.length,perf,highRiskSlots};
+  }
+};
+
+// Upgrade renderDayBalanceWarning to use StudyRealityCheckEngine (clean, non-cluttered single bar!)
+function renderDayBalanceWarning(dt,allDay){
+  if(!allDay || !allDay.some(s=>!isRestSlot(s)))return '';
+  const rc=StudyRealityCheckEngine.evaluateDay(dt,allDay);
+  const isSpecial=Boolean(appState?.profile?.specialDays?.[dt]);
+  if(isSpecial)return `<div class="rc-banner rc-balanced"><span>📌 روز خاص (${esc(appState.profile.specialDays[dt])}) — هشدار واقع‌بینی برای این روز موقتاً غیرفعال است</span><button class="btn-sm btn-outline" style="padding:3px 8px;font-size:11px" onclick="toggleSpecialDay('${dt}',false)">لغو</button></div>`;
+  if(rc.level==='balanced' && rc.studyCount<2)return '';
+  const cls=rc.level==='unrealistic'?'rc-unrealistic':(rc.level==='tight'?'rc-tight':'rc-balanced');
+  const todayJ=getJalaliTodayStr(nowDate());
+  const hasMissedToday=(dt===todayJ && allDay.some(s=>!isRestSlot(s)&&s.status==='missed'));
+  return `<div class="rc-banner ${cls}">
+    <span>${rc.title} • برنامه: ${fmtHM(minToHM(rc.totalPlanMins))}h / ظرفیت تخمینی: ${fmtHM(minToHM(rc.personalCapMins))}h <span class="rc-conf-pill">${rc.perf.confidence}</span></span>
+    <div class="chip-row">
+      ${hasMissedToday?`<button class="btn-sm btn-log" style="padding:4px 9px;font-size:11px" onclick="openScheduleRecoveryModal()">🛟 نجات برنامه امروز</button>`:''}
+      <button class="btn-sm btn-outline" style="padding:4px 9px;font-size:11px" onclick="openRealityCheckModal('${dt}')">🔍 تحلیل و پیشنهاد اصلاح</button>
+    </div>
+  </div>`;
+}
+
+function toggleSpecialDay(dt,enable=true){
+  if(!appState.profile.specialDays)appState.profile.specialDays={};
+  if(enable){
+    const r=prompt('دلیل خاص بودن این روز (مثلاً: هفته امتحان، بیماری، تعطیلات):','هفته امتحان');
+    if(!r)return;
+    appState.profile.specialDays[dt]=r.trim();
+  }else{
+    delete appState.profile.specialDays[dt];
+  }
+  saveState();renderPlanner();closeRealityCheckModal();
+}
+
+function openRealityCheckModal(dt){
+  const rc=StudyRealityCheckEngine.evaluateDay(dt);
+  PlannerEventBus.emit('reality_warning_shown',{date:dt,level:rc.level,riskScore:rc.riskScore},`rc_${dt}_${rc.level}`);
+  if(rc.level==='unrealistic' && typeof AnimationController!=='undefined')AnimationController.setState('encouraging','برنامه رو کمی سبک‌تر کنیم؟');
+  document.getElementById('rcModalTitle').textContent=`⚖️ تحلیل واقع‌بینی — ${getWeekdayName(dt)} (${dt})`;
+  const densityPct=Math.min(150,Math.round((rc.totalPlanMins/Math.max(1,rc.personalCapMins))*100));
+  const pendingCount=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)&&s.status==='pending').length;
+  document.getElementById('rcModalBody').innerHTML=`
+    <div class="rc-banner rc-${rc.level}"><span><b>${rc.title}</b> — ${rc.summary}</span></div>
+    <div class="detail-mini-grid">
+      <div class="detail-mini-card"><small>زمان برنامه‌ریزی‌شده</small><strong>${fmtHM(minToHM(rc.totalPlanMins))}h</strong></div>
+      <div class="detail-mini-card"><small>ظرفیت تخمینی</small><strong>${fmtHM(minToHM(rc.personalCapMins))}h</strong></div>
+      <div class="detail-mini-card"><small>فشردگی برنامه</small><strong>${densityPct}%</strong></div>
+      <div class="detail-mini-card"><small>سطح اطمینان مدل</small><strong style="font-size:12px">${rc.perf.confidence}</strong></div>
+    </div>
+    ${rc.reasons.length?`<div class="guide-item"><b>📌 دلایل تحلیل:</b>${rc.reasons.map(r=>`<div>• ${esc(r)}</div>`).join('')}</div>`:''}
+    ${rc.highRiskSlots.length?`<div class="guide-item"><b>⚠️ پارت‌های دارای بیشترین احتمال انجام‌نشدن:</b>${rc.highRiskSlots.map(s=>`<div>• ${esc(s.title)} (${s.start} تا ${s.end} • ${fmtHM(s.plannedHours)}h)</div>`).join('')}</div>`:''}
+    ${pendingCount>0?`
+    <div style="margin-top:12px">
+      <strong style="font-size:12.5px">🛠️ پیشنهادهای اصلاحی (با قابلیت Undo):</strong>
+      <div class="chip-row" style="margin-top:8px">
+        <button class="btn-sm btn-log" onclick="applyRealityFix('${dt}','move_last')">➡️ انتقال آخرین پارت به روز خلوت بعدی</button>
+        <button class="btn-sm btn-start" onclick="applyRealityFix('${dt}','trim_15')">✂️ کوتاه کردن ۱۵٪ پارت‌های در انتظار</button>
+        <button class="btn-sm btn-outline" onclick="applyRealityFix('${dt}','split_longest')">🔀 تقسیم طولانی‌ترین پارت + ۱۵د استراحت</button>
+        <button class="btn-sm btn-outline" onclick="toggleSpecialDay('${dt}',true)">📌 ثبت به‌عنوان روز خاص (امتحان/شرایط ویژه)</button>
+      </div>
+    </div>`:''}
+    <div class="flex-between" style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
+      <small style="color:var(--text-muted)">حالت تحلیل: ${rc.perf.mode==='adaptive'?'یادگیری شخصی‌سازی‌شده (Adaptive)':'استاندارد اولیه (Baseline)'}</small>
+      <button class="btn-sm btn-outline" onclick="closeRealityCheckModal()">نادیده گرفتن و بستن</button>
+    </div>
+  `;
+  document.getElementById('realityCheckModal').classList.add('open');
+}
+function closeRealityCheckModal(){document.getElementById('realityCheckModal')?.classList.remove('open');}
+
+function findNextFreeCapacityDate(fromDate){
+  const capMins=PersonalPerformanceAnalyzer.analyze().estDailyMins || 480;
+  for(let offset=1;offset<=14;offset++){
+    const cand=shiftJalaliDateStr(fromDate,offset);
+    if(!cand)continue;
+    const mins=appState.slots.filter(s=>s.date===cand&&!isRestSlot(s)).reduce((a,b)=>a+hmToMin(b.plannedHours),0);
+    if(mins <= capMins*0.8)return cand;
+  }
+  return shiftJalaliDateStr(fromDate,1);
+}
+
+function applyRealityFix(dt,fixType){
+  const pending=appState.slots.filter(s=>s.date===dt&&!isRestSlot(s)&&s.status==='pending').sort((a,b)=>toMin(a.start)-toMin(b.start));
+  if(!pending.length){showToast('پارت در انتظاری برای اصلاح نیست');return;}
+  AssistantUndoManager.capture('اصلاح واقع‌بینی برنامه '+dt);
+  if(fixType==='move_last'){
+    const last=pending[pending.length-1];
+    const targetDay=findNextFreeCapacityDate(dt);
+    last.date=targetDay;last.dayName=getWeekdayName(targetDay);
+    showToast(`➡️ «${last.title}» به ${getWeekdayName(targetDay)} (${targetDay}) منتقل شد`);
+  }else if(fixType==='trim_15'){
+    pending.forEach(s=>{
+      const curM=hmToMin(s.plannedHours)||(toMin(s.end)-toMin(s.start));
+      const newM=Math.max(30,Math.round(curM*0.85));
+      s.plannedHours=minToHM(newM);s.end=fromMin(toMin(s.start)+newM);
+    });
+    showToast('✂️ مدت پارت‌های در انتظار ۱۵٪ کوتاه‌تر و سبک‌تر شد');
+  }else if(fixType==='split_longest'){
+    const longest=pending.slice().sort((a,b)=>hmToMin(b.plannedHours)-hmToMin(a.plannedHours))[0];
+    const totalM=hmToMin(longest.plannedHours);
+    if(totalM<60){showToast('پارت به اندازه کافی کوتاه است');return;}
+    const half=Math.floor(totalM/2);
+    const st1=toMin(longest.start);
+    longest.plannedHours=minToHM(half);longest.end=fromMin(st1+half);
+    const st2=st1+half+15;
+    const part2=mk('spl-'+Date.now(),dt,getWeekdayName(dt),fromMin(st2),fromMin(st2+(totalM-half)),longest.subject,longest.title+' (بخش دوم)',minToHM(totalM-half),'تقسیم‌شده برای تمرکز بهتر');
+    appState.slots.push(part2);
+    if(appState.syncSlotsOnChange)normalizeDaySchedule(dt);
+    showToast('🔀 پارت طولانی با ۱۵ دقیقه استراحت میانی تقسیم شد');
+  }
+  ScoreManager.addEntry(5,'اصلاح واقع‌بینانه برنامه روزانه','realistic_planning',`rcfix_${dt}_${fixType}`);
+  saveState();closeRealityCheckModal();renderPlanner();tickAtomicClock();
+}
+
+function updateEditModalRealityPreview(){
+  const box=document.getElementById('editModalRealityBox');if(!box||!appState)return;
+  const dt=document.getElementById('editDate')?.value?.trim();
+  if(!dt){box.classList.remove('show');return;}
+  const id=document.getElementById('editSlotId')?.value;
+  const dur=normalizeHM(document.getElementById('editPlannedHours')?.value)||1;
+  const st=parse24hTime(document.getElementById('editStart')?.value||'08:00');
+  const en=parse24hTime(document.getElementById('editEnd')?.value||fromMin(toMin(st)+hmToMin(dur)));
+  const subj=document.getElementById('editSubject')?.value||'work';
+  const simSlots=appState.slots.filter(s=>s.date===dt && s.id!==id).concat([mk('sim',dt,'',st,en,subj,'پارت جدید',dur)]);
+  const rc=StudyRealityCheckEngine.evaluateDay(dt,simSlots);
+  box.className=`rc-live-box show rc-banner rc-${rc.level}`;
+  box.textContent=`${rc.title} (${fmtHM(minToHM(rc.totalPlanMins))}h از ظرفیت ${fmtHM(minToHM(rc.personalCapMins))}h) — ${rc.perf.confidence}`;
+}
+
+// 7. AdaptivePlanningEngine (Smart Schedule Recovery — نجات برنامه روزانه)
+let _pendingRecoveryPlan=null;
+function openScheduleRecoveryModal(){
+  const todayJ=getJalaliTodayStr(nowDate());
+  const nowM=nowDate().getHours()*60+nowDate().getMinutes();
+  const sleepM=toMin(appState?.profile?.sleepTime||'23:00');
+  const remDayMins=Math.max(0,sleepM-nowM);
+  const pendingToday=appState.slots.filter(s=>s.date===todayJ&&!isRestSlot(s)&&s.status==='pending').sort((a,b)=>toMin(a.start)-toMin(b.start));
+  const missedToday=appState.slots.filter(s=>s.date===todayJ&&!isRestSlot(s)&&s.status==='missed');
+  const body=document.getElementById('recoveryModalBody');
+
+  if(!pendingToday.length && !missedToday.length){
+    body.innerHTML=`<div class="guide-item"><b>✅ برنامه امروزت کاملاً تحت کنترل است!</b><span>هیچ پارت عقب‌افتاده یا در انتظارِ فشرده‌ای برای نجات برنامه امروز وجود ندارد.</span></div><button class="btn-sm btn-start" onclick="closeScheduleRecoveryModal()">بستن</button>`;
+    document.getElementById('recoveryModal').classList.add('open');
+    return;
+  }
+
+  // Build smart recovery proposal (never dump blindly onto tomorrow; pick a future day with free capacity!)
+  const targetOverflowDay=findNextFreeCapacityDate(todayJ);
+  let cursor=Math.max(nowM+10,480);
+  const maxUsableMins=Math.max(60,Math.round(remDayMins*0.78)); // leave 22% buffer/rest
+  let usedToday=0;
+  const planActions=[];
+
+  for(const s of pendingToday){
+    const origM=hmToMin(s.plannedHours)||60;
+    const trimmedM=origM>90?Math.round(origM*0.85):origM;
+    if(usedToday+trimmedM<=maxUsableMins && cursor+trimmedM<=sleepM){
+      planActions.push({slotId:s.id,title:s.title,action:'keep_today',newDate:todayJ,newStart:fromMin(cursor),newEnd:fromMin(cursor+trimmedM),newHours:minToHM(trimmedM),trimmed:trimmedM<origM});
+      cursor+=trimmedM+15; // 15 min mandatory rest buffer
+      usedToday+=trimmedM;
+    }else{
+      planActions.push({slotId:s.id,title:s.title,action:'move_future',newDate:targetOverflowDay,newStart:s.start,newEnd:s.end,newHours:s.plannedHours});
+    }
+  }
+  _pendingRecoveryPlan=planActions;
+  PlannerEventBus.emit('schedule_recovery_suggested',{date:todayJ,count:planActions.length},`recsug_${todayJ}_${planActions.length}`);
+
+  body.innerHTML=`
+    <div class="guide-item">
+      <b>🛟 تحلیل وضعیت باقی‌مانده امروز (${todayJ})</b>
+      <span>زمان باقی‌مانده تا خواب: <b>${fmtHM(minToHM(remDayMins))} ساعت</b> • پارت‌های در انتظار: <b>${pendingToday.length}</b> • پارت‌های انجام‌نشده امروز: <b>${missedToday.length}</b></span>
+    </div>
+    <div style="margin:10px 0">
+      <strong style="font-size:12.5px">پیشنهاد چیدمان نجات برنامه (قبل از اعمال بررسی کن):</strong>
+      <div style="margin-top:8px">
+        ${planActions.map(a=>`
+          <div class="recovery-preview-item">
+            <span><b>${esc(a.title)}</b></span>
+            <span>${a.action==='keep_today'
+              ? `✅ امروز ${a.newStart} تا ${a.newEnd} ${a.trimmed?'(کمی کوتاه‌تر + ۱۵د استراحت)':'(+ ۱۵د استراحت)'}`
+              : `➡️ انتقال هوشمند به ${getWeekdayName(a.newDate)} (${a.newDate})`}</span>
+          </div>
+        `).join('')||'<small>پارت در انتظاری برای جابه‌جایی نیست.</small>'}
+      </div>
+    </div>
+    <div class="flex-between" style="margin-top:12px">
+      <button class="btn-sm btn-start" onclick="applyScheduleRecovery()">✅ تأیید و اعمال برنامه نجات</button>
+      <button class="btn-sm btn-outline" onclick="closeScheduleRecoveryModal()">انصراف</button>
+    </div>
+  `;
+  document.getElementById('recoveryModal').classList.add('open');
+}
+function closeScheduleRecoveryModal(){document.getElementById('recoveryModal')?.classList.remove('open');_pendingRecoveryPlan=null;}
+function applyScheduleRecovery(){
+  if(!Array.isArray(_pendingRecoveryPlan)||!_pendingRecoveryPlan.length){closeScheduleRecoveryModal();return;}
+  AssistantUndoManager.capture('نجات برنامه امروز');
+  for(const a of _pendingRecoveryPlan){
+    const s=appState.slots.find(x=>x.id===a.slotId);if(!s)continue;
+    s.date=a.newDate;s.dayName=getWeekdayName(a.newDate);
+    s.start=a.newStart;s.end=a.newEnd;s.plannedHours=a.newHours;
+  }
+  const todayJ=getJalaliTodayStr(nowDate());
+  PlannerEventBus.emit('schedule_recovery_accepted',{date:todayJ},`recacc_${todayJ}`);
+  ScoreManager.addEntry(5,'اصلاح هوشمند و نجات برنامه روزانه','schedule_recovery',`recxp_${todayJ}`);
+  saveState();closeScheduleRecoveryModal();renderPlanner();tickAtomicClock();
+  showToast('🛟 برنامه امروزت هوشمندانه نجات داده و مرتب شد!');
+  if(typeof AnimationController!=='undefined')AnimationController.setState('celebrating','برنامه نجات یافت! 🛟');
+}
+
+// 8. Daily Reflection (گزارش هوشمند پایان روز)
+function openDailyReflectionModal(dateStr=null){
+  const dt=dateStr||getJalaliTodayStr(nowDate());
+  const daySlots=appState.slots.filter(s=>s.date===dt && !isRestSlot(s));
+  const done=daySlots.filter(s=>s.status==='done').length;
+  const missed=daySlots.filter(s=>s.status==='missed').length;
+  const actH=fmtHM(sumHM(daySlots,b=>getEffectiveSlotHours(b)));
+  const planH=fmtHM(sumHM(daySlots,b=>b.plannedHours));
+  const pauses=(appState.pauseLogs||[]).filter(p=>p.date===dt).length;
+  document.getElementById('reflectionModalTitle').textContent=`🌙 جمع‌بندی پایان روز — ${getWeekdayName(dt)} (${dt})`;
+  document.getElementById('reflectionAutoStats').innerHTML=`
+    <div class="detail-mini-grid">
+      <div class="detail-mini-card"><small>تکمیل‌شده / کل</small><strong>${done} / ${daySlots.length}</strong></div>
+      <div class="detail-mini-card"><small>مطالعه واقعی / برنامه</small><strong>${actH} / ${planH}h</strong></div>
+      <div class="detail-mini-card"><small>انجام‌نشده</small><strong style="color:#e11d48">${missed}</strong></div>
+      <div class="detail-mini-card"><small>تعداد توقف‌ها</small><strong>${pauses}</strong></div>
+    </div>`;
+  const existing=(appState.reflections||{})[dt]||{};
+  document.getElementById('refQGood').value=existing.qGood||'';
+  document.getElementById('refQBlocker').value=existing.qBlocker||'';
+  document.getElementById('refQTomorrow').value=existing.qTomorrow||'';
+  document.getElementById('dailyReflectionModal').dataset.refDate=dt;
+
+  const histEntries=Object.values(appState.reflections||{}).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,5);
+  document.getElementById('reflectionHistoryList').innerHTML=histEntries.length?`
+    <strong style="font-size:12px">📚 آخرین جمع‌بندی‌های ثبت‌شده:</strong>
+    <div style="margin-top:6px">${histEntries.map(r=>`<div class="detail-slot-item"><div><b>${esc(r.date)}</b> — ${esc((r.qGood||r.qTomorrow||'ثبت‌شده').slice(0,75))}</div><button class="btn-sm btn-outline" onclick="openDailyReflectionModal('${r.date}')">مشاهده</button></div>`).join('')}</div>`:'';
+  document.getElementById('dailyReflectionModal').classList.add('open');
+}
+function closeDailyReflectionModal(){document.getElementById('dailyReflectionModal')?.classList.remove('open');}
+function saveDailyReflection(){
+  const dt=document.getElementById('dailyReflectionModal')?.dataset.refDate||getJalaliTodayStr(nowDate());
+  if(!appState.reflections)appState.reflections={};
+  appState.reflections[dt]={
+    date:dt,
+    qGood:(document.getElementById('refQGood')?.value||'').trim(),
+    qBlocker:(document.getElementById('refQBlocker')?.value||'').trim(),
+    qTomorrow:(document.getElementById('refQTomorrow')?.value||'').trim(),
+    savedAt:Date.now()
+  };
+  PlannerEventBus.emit('daily_reflection_saved',{date:dt},`ref_${dt}`);
+  ScoreManager.addEntry(10,`ثبت جمع‌بندی پایان روز (${dt})`,'daily_reflection',`refxp_${dt}`);
+  saveState();closeDailyReflectionModal();
+  showToast('🌙 جمع‌بندی پایان روز ذخیره شد!');
+  if(typeof AnimationController!=='undefined')AnimationController.setState('celebrating','خسته نباشی قهرمان! 🌙');
+}
+
+// Weekly Realism Report & Planning Accuracy Index on Dashboard
+function renderWeeklyRealismDashboard(){
+  const kpiEl=document.getElementById('dashRealismKpis'),insEl=document.getElementById('dashRealismInsights'),confEl=document.getElementById('dashRealityConfBadge');
+  if(!kpiEl||!insEl||!appState)return;
+  const perf=PersonalPerformanceAnalyzer.analyze();
+  if(confEl)confEl.textContent=`${perf.mode==='adaptive'?'حالت یادگیری شخصی':'حالت استاندارد'} • ${perf.confidence}`;
+  const accStr=perf.planningAccuracy!==null?`${perf.planningAccuracy}%`:'—';
+  kpiEl.innerHTML=`
+    <div class="detail-mini-card"><small>شاخص واقع‌گرایی</small><strong>${accStr}</strong></div>
+    <div class="detail-mini-card"><small>تکمیل برنامه</small><strong>${perf.completionRate}%</strong></div>
+    <div class="detail-mini-card"><small>میانگین برنامه / واقعی</small><strong>${fmtHM(minToHM(perf.avgPlanMins))} / ${fmtHM(minToHM(perf.estDailyMins))}h</strong></div>
+    <div class="detail-mini-card"><small>ظرفیت تخمینی هفته بعد</small><strong>${fmtHM(minToHM(perf.estDailyMins))}h (${perf.estDailySlots} پارت)</strong></div>
+  `;
+  const overSubjs=Object.entries(perf.subjOverruns).map(([k,v])=>({name:getSubj(k).name,ratio:v.sumRatio/v.cnt})).filter(x=>x.ratio>1.15).sort((a,b)=>b.ratio-a.ratio);
+  const lines=[];
+  if(perf.validDaysCount<2)lines.push('• با ثبت چند روز مطالعه، شاخص واقع‌گرایی و ظرفیت شخصی تو به‌طور خودکار دقیق‌تر می‌شود.');
+  else{
+    lines.push(`• بر اساس ${perf.validDaysCount} روز سابقه، به‌طور میانگین حدود ${fmtHM(minToHM(perf.estDailyMins))} ساعت مطالعه مؤثر در روز داری.`);
+    if(overSubjs.length)lines.push(`• درس‌هایی که معمولاً بیشتر از زمان پیش‌بینی‌شده طول می‌کشند: <b>${overSubjs.map(x=>x.name).join('، ')}</b>.`);
+    const tightDays=perf.recentDays.filter(d=>d.planMins > d.actMins*1.35 && d.missedCnt>0);
+    if(tightDays.length)lines.push(`• در ${tightDays.length} روز اخیر برنامه بیش از حد فشرده بوده و تعدادی پارت انجام نشده است.`);
+  }
+  insEl.innerHTML=lines.join('<br>');
+}
+
+// Voice List & Sample Voice Test on TextToSpeechModule
+TextToSpeechModule.populateVoiceList=function(){
+  const sel=document.getElementById('custVoiceSelect');if(!sel||!('speechSynthesis' in window))return;
+  const voices=window.speechSynthesis.getVoices()||[];
+  const cfg=SettingsManager.get();
+  const faV=voices.filter(v=>/fa|persian/i.test(v.lang||v.name));
+  const list=faV.length?faV:voices.slice(0,15);
+  sel.innerHTML=`<option value="">خودکار (متناسب با کاراکتر)</option>`+list.map(v=>`<option value="${esc(v.voiceURI)}" ${cfg.voiceURI===v.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+  const volEl=document.getElementById('custVoiceVol'),volLbl=document.getElementById('custVoiceVolLbl');
+  if(volEl){const vp=Math.round((cfg.voiceVolume??1)*100);volEl.value=vp;if(volLbl)volLbl.textContent=vp+'%';}
+  const note=document.getElementById('voiceSupportNote');
+  if(note)note.textContent=faV.length?`✅ ${faV.length} صدای فارسی روی دستگاه شناسایی شد.`:'⚠️ مرورگر شما صدای بومی فارسی ندارد؛ از صدای سیستم استفاده می‌شود (در ویندوز/اندروید نصب بسته زبان فارسی کیفیت را بسیار بالا می‌برد).';
+};
+TextToSpeechModule.testSampleVoice=function(){
+  const cfg=SettingsManager.get();
+  const txt=cfg.gender==='girl'?'سلام! من دستیار هوشمند پلنر هستم و کمکت می‌کنم برنامه‌ای واقع‌بینانه و عالی بسازی.':'سلام رفیق! من دستیار هوشمند پلنر هستم؛ با هم مطالعه منظم و باکیفیتی می‌سازیم.';
+  this.speak(txt);
+};
+if('speechSynthesis' in window){window.speechSynthesis.onvoiceschanged=()=>TextToSpeechModule.populateVoiceList();}
+
+// Append Transparent Score Ledger to Gamification Modal
+const _origOpenGamificationModal=openGamificationModal;
+openGamificationModal=function(){
+  _origOpenGamificationModal();
+  const body=document.getElementById('gamificationBody');if(!body)return;
+  const ledger=(appState?.scoreLedger||[]).slice(0,15);
+  const ledgerHtml=`
+    <div style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--border)">
+      <div class="flex-between" style="margin-bottom:8px">
+        <strong style="font-size:13px">📜 تاریخچه شفاف امتیازها (دریافتی و کسرشده)</strong>
+        <small style="color:var(--text-muted)">کل کسرشده: ${ScoreManager.getTotalDeducted()}-</small>
+      </div>
+      ${ledger.length?ledger.map(x=>`
+        <div class="ledger-row">
+          <div><b>${esc(x.reason)}</b> <small style="opacity:.7">(${esc(x.date)})</small></div>
+          <span class="${x.delta>=0?'ledger-pos':'ledger-neg'}">${x.delta>0?'+':''}${x.delta}</span>
+        </div>
+      `).join(''):'<small style="color:var(--text-muted)">هنوز رویداد امتیاز دریافتی یا کسرشده ثبت نشده است.</small>'}
+    </div>`;
+  body.insertAdjacentHTML('beforeend',ledgerHtml);
+};
+
+// Unexpected browser close / crash recovery check on login
+const _origUpdateTimerUI=updateTimerUI;
+updateTimerUI=function(){
+  if(activeTimer && !activeTimer.paused && activeTimer.lastHeartbeatTs && (Date.now()-activeTimer.lastHeartbeatTs)>120000){
+    const gapMin=Math.round((Date.now()-activeTimer.lastHeartbeatTs)/60000);
+    activeTimer.lastHeartbeatTs=Date.now();
+    saveActiveTimer();
+    PlannerEventBus.emit('timer_interrupted',{slotId:activeTimer.slotId,gapMin,technical:true},`tint_${activeTimer.slotId}_${Date.now()}`);
+    showToast(`🛠️ تایمر پس از ${gapMin} دقیقه بسته‌شدن مرورگر بدون جریمه بازیابی شد`);
+  }
+  _origUpdateTimerUI();
+};
 
 (function init(){
   applyLanguage();
