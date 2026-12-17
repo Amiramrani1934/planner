@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#4f46e5">
-<meta name="app-version" content="4.0">
+<meta name="app-version" content="4.1">
 <link rel="manifest" href="manifest.json">
 <title>پلنر هوشمند – دستیار شخصی برنامه‌ریزی و مطالعه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -639,7 +639,7 @@ body.dark .pause-free-box{color:#6ee7b7}
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="mainDrawer">
     <div class="drawer-head"><h3 data-i18n="menuTitle">☰ منو</h3><button class="btn-sm btn-outline" onclick="toggleDrawer(false)">✕</button></div>
-    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v4.0</small></div>
+    <div class="drawer-user"><span>👤 <b id="drawerUsername"></b></span><small style="opacity:.7" id="drawerVer">v4.1</small></div>
     <button class="drawer-item drawer-install" id="btnInstallApp" onclick="installPWA()"><span data-i18n="installApp">📲 نصب اپلیکیشن (ویندوز/اندروید)</span><span>›</span></button>
     <button class="drawer-item drawer-primary" onclick="toggleDrawer(false);openAddSlotModal()"><span data-i18n="addSlot">➕ افزودن پارت جدید</span><span>›</span></button>
     <button class="drawer-item" onclick="toggleDrawer(false);openNoteModal()"><span>📓 یادداشت سریع جدید</span><span>›</span></button>
@@ -1743,7 +1743,7 @@ body.dark .pause-free-box{color:#6ee7b7}
 <div class="toast" id="toastBox"><span id="toastMsg"></span><button class="btn-sm btn-resume" id="toastUndoBtn" style="display:none" onclick="undoLastShift()">↺ Undo</button></div>
 
 <script>
-const APP_VERSION='4.0';
+const APP_VERSION='4.1';
 const DEFAULT_CLOUD_URL='https://my-planner-f95ca-default-rtdb.firebaseio.com';
 const USERS_KEY='konkoor_1406_users_db',SESSION_KEY='konkoor_1406_current_user',LEGACY_KEY='konkoor_1406_planner_v1';
 
@@ -1755,6 +1755,21 @@ function idbPutState(userKey,obj){
     req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IDB_STORE))req.result.createObjectStore(IDB_STORE);};
     req.onsuccess=()=>{const tx=req.result.transaction(IDB_STORE,'readwrite');tx.objectStore(IDB_STORE).put(obj,userKey);};
   }catch(e){}
+}
+function idbGetState(userKey){
+  return new Promise(resolve=>{
+    try{
+      const req=indexedDB.open(IDB_NAME,1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(IDB_STORE))req.result.createObjectStore(IDB_STORE);};
+      req.onsuccess=()=>{
+        const tx=req.result.transaction(IDB_STORE,'readonly');
+        const g=tx.objectStore(IDB_STORE).get(userKey);
+        g.onsuccess=()=>resolve(g.result||null);
+        g.onerror=()=>resolve(null);
+      };
+      req.onerror=()=>resolve(null);
+    }catch(e){resolve(null);}
+  });
 }
 
 let deferredPrompt=null;
@@ -2117,37 +2132,79 @@ async function fetchWithTimeout(url,options={},timeoutMs=2500){
   }
 }
 
-async function syncToCloud(manual=false){
+let _syncDebounceTimer=null;
+function scheduleCloudSync(){
+  if(!currentUser)return;
+  localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
+  clearTimeout(_syncDebounceTimer);
+  _syncDebounceTimer=setTimeout(()=>syncToCloud(false),600);
+}
+async function syncToCloud(manual=false,useKeepalive=false){
   const url=getCloudUrl();
-  if(!url||!currentUser||!navigator.onLine){
-    if(currentUser)localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
+  if(!url||!currentUser||!appState)return false;
+  if(!navigator.onLine){
+    localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
     if(manual)showToast(lang()==='en'?'Saved locally; will sync when online':'در حافظه دستگاه ذخیره شد؛ پس از اتصال همگام می‌شود');
-    return;
+    return false;
   }
+  const payload={...appState,updatedAt:appState.updatedAt||Date.now()};
+  const endpoint=`${url}/planners/${encodeURIComponent(currentUser)}.json`;
   try{
-    const res=await fetchWithTimeout(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...appState,updatedAt:Date.now()})});
-    if(res.ok){localStorage.removeItem('konkoor_pending_sync_'+currentUser);if(manual)showToast(lang()==='en'?'☁️ Synced to cloud':'☁️ اطلاعات در ابر ذخیره شد');}
-  }catch(e){localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');if(manual)showToast(lang()==='en'?'Saved locally':'در حافظه محلی ذخیره شد');}
+    if(useKeepalive){
+      fetch(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),keepalive:true}).catch(()=>{});
+      return true;
+    }
+    const res=await fetchWithTimeout(endpoint,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)},8000);
+    if(res.ok){
+      localStorage.removeItem('konkoor_pending_sync_'+currentUser);
+      if(manual)showToast(lang()==='en'?'☁️ Synced to cloud':'☁️ اطلاعات در ابر ذخیره شد');
+      return true;
+    }else{
+      localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
+      if(manual)showToast(lang()==='en'?'Cloud sync failed; kept safely locally':'خطا در ذخیره ابری؛ اطلاعات روی دستگاه محفوظ ماند');
+      return false;
+    }
+  }catch(e){
+    localStorage.setItem('konkoor_pending_sync_'+currentUser,'1');
+    if(manual)showToast(lang()==='en'?'Saved locally':'در حافظه محلی ذخیره شد');
+    return false;
+  }
 }
 async function pullFromCloud(manual=false){
   const url=getCloudUrl();if(!url||!currentUser||!navigator.onLine)return;
   try{
-    const res=await fetchWithTimeout(`${url}/planners/${encodeURIComponent(currentUser)}.json`);
+    const res=await fetchWithTimeout(`${url}/planners/${encodeURIComponent(currentUser)}.json`,{},8000);
     if(res.ok){
       const data=await res.json();
       if(data&&typeof data==='object'&&Array.isArray(data.slots)){
-        const localObj=loadUserState(currentUser);
+        const localTs=Number(appState?.updatedAt||0);
+        const remoteTs=Number(data.updatedAt||0);
         const hasPending=localStorage.getItem('konkoor_pending_sync_'+currentUser)==='1';
-        if(!hasPending || (data.updatedAt||0) >= (localObj.updatedAt||0)){
+        if(manual){
           appState=normalizeState(data,currentUser);
-          saveStateObj(appState);
-          applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();tickAtomicClock();
-          if(manual)showToast(lang()==='en'?'☁️ Data restored from cloud':'☁️ اطلاعات از ابر بازیابی شد');
+          appState.updatedAt=remoteTs||Date.now();
+          saveStateObj(appState,false);
+          localStorage.removeItem('konkoor_pending_sync_'+currentUser);
+          applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();renderNotebookModule();renderNotebook();tickAtomicClock();
+          showToast(lang()==='en'?'☁️ Data restored from cloud':'☁️ اطلاعات از ابر بازیابی شد');
+        }else if(!hasPending && remoteTs > localTs){
+          appState=normalizeState(data,currentUser);
+          appState.updatedAt=remoteTs;
+          saveStateObj(appState,false);
+          applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();renderPlanner();renderNotebookModule();renderNotebook();tickAtomicClock();
+        }else if(hasPending || localTs > remoteTs){
+          syncToCloud(false);
         }
-      }else if(manual)showToast(lang()==='en'?'No cloud data found yet':'هنوز داده‌ای در ابر برای این حساب ثبت نشده');
+      }else if(manual){
+        showToast(lang()==='en'?'No cloud data found yet':'هنوز داده‌ای در ابر برای این حساب ثبت نشده');
+      }else if(appState && (appState.slots.length || appState.notes.length)){
+        syncToCloud(false);
+      }
     }
   }catch(e){if(manual)showToast(lang()==='en'?'Cloud error':'خطا در ارتباط با ابر')}
 }
+window.addEventListener('pagehide',()=>{if(currentUser&&appState){saveStateObj(appState,false);syncToCloud(false,true);}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&currentUser&&appState){saveStateObj(appState,false);syncToCloud(false,true);}});
 async function checkForUpdates(manual=false){
   if(!navigator.onLine||location.protocol==='file:'){if(manual)showToast(lang()==='en'?'Open via GitHub link':'از لینک گیت‌هاب باز کن');return}
   try{
@@ -2364,15 +2421,46 @@ function loginSuccess(u){
   applyLanguage();applyProfile();applyTheme();applyAccent();applyMuteUI();updateNetworkBadge();
   renderQuote();updateTimerUI();renderPlanner();renderNotebookModule();syncAtomicClock(false);tickAtomicClock();checkForUpdates(false);
   initAiAssistantV3();
-  pullFromCloud(false);
+  if(appState && !appState.slots.length && !appState.notes.length){
+    idbGetState(userDataKey(u)).then(idbData=>{
+      if(idbData && Array.isArray(idbData.slots) && idbData.slots.length && (!appState.slots.length || (idbData.updatedAt||0)>(appState.updatedAt||0))){
+        appState=normalizeState(idbData,u);
+        appState.updatedAt=idbData.updatedAt||Date.now();
+        saveStateObj(appState,false);
+        renderPlanner();renderNotebookModule();renderNotebook();tickAtomicClock();
+      }
+      pullFromCloud(false);
+    });
+  }else{
+    pullFromCloud(false);
+  }
   if(!clockInterval)clockInterval=setInterval(tickAtomicClock,1000);
   if(!quoteInterval)quoteInterval=setInterval(()=>{if(appState){quoteIndex=(quoteIndex+1)%QUOTES_FA.length;renderQuote();}},45000);
 }
 function logoutUser(){toggleDrawer(false);stopSlotAlarm();dismissPrestartBanner();stopAiSpeechAndMic();localStorage.removeItem(SESSION_KEY);currentUser=null;appState=null;clearInterval(timerInterval);timerInterval=null;document.body.classList.remove('timer-running-pad');document.getElementById('appShell').style.display='none';document.getElementById('authScreen').style.display='flex';document.getElementById('authPass').value=''}
 
-function loadUserState(u){let p=null;try{const r=localStorage.getItem(userDataKey(u));if(r)p=JSON.parse(r)}catch(e){}const norm=normalizeState(p,u);saveStateObj(norm);return norm;}
-function saveStateObj(o){if(!currentUser)return;o.updatedAt=Date.now();try{localStorage.setItem(userDataKey(currentUser),JSON.stringify(o));idbPutState(userDataKey(currentUser),o);}catch(e){}}
-function saveState(){saveStateObj(appState);if(typeof updateGamificationUI==='function')updateGamificationUI();syncToCloud(false)}
+function loadUserState(u){
+  let p=null;
+  try{const r=localStorage.getItem(userDataKey(u));if(r)p=JSON.parse(r);}catch(e){}
+  const origUpdatedAt=(p&&typeof p.updatedAt==='number')?p.updatedAt:0;
+  const norm=normalizeState(p,u);
+  norm.updatedAt=origUpdatedAt;
+  try{localStorage.setItem(userDataKey(u),JSON.stringify(norm));idbPutState(userDataKey(u),norm);}catch(e){}
+  return norm;
+}
+function saveStateObj(o,bumpTs=true){
+  if(!currentUser||!o)return;
+  if(bumpTs)o.updatedAt=Date.now();
+  try{
+    localStorage.setItem(userDataKey(currentUser),JSON.stringify(o));
+    idbPutState(userDataKey(currentUser),o);
+  }catch(e){}
+}
+function saveState(){
+  saveStateObj(appState,true);
+  if(typeof updateGamificationUI==='function')updateGamificationUI();
+  scheduleCloudSync();
+}
 function loadActiveTimer(){if(!currentUser)return null;try{const r=localStorage.getItem(userTimerKey(currentUser));return r?JSON.parse(r):null}catch(e){return null}}
 function saveActiveTimer(){if(!currentUser)return;if(activeTimer)localStorage.setItem(userTimerKey(currentUser),JSON.stringify(activeTimer));else localStorage.removeItem(userTimerKey(currentUser))}
 
